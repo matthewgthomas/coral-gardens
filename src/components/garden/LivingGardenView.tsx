@@ -15,8 +15,8 @@ import type {
   GardenZone,
 } from '../../types/atlas';
 import { BotanicalArt } from '../illustrations/BotanicalArt';
-import { GardenBaseLandscape } from './GardenBaseLandscape';
 import { GardenDiorama } from './GardenDiorama';
+import { GardenIllustratedLandscape } from './GardenIllustratedLandscape';
 import {
   GardenLayerOverlays,
   type SpatialConnectionThread,
@@ -526,10 +526,21 @@ export function LivingGardenView(props: LivingGardenViewProps): JSX.Element {
       {isMapVisible && (
         <section
           className="cg-stage-frame garden-map"
+          data-renderer={renderer}
           aria-label="Omarakana and Buyagu Garden Map"
         >
           <div className="garden-map__navigation">
             <h2 id="garden-zone-heading">Choose a place to explore</h2>
+            <div className="garden-map__formats" role="group" aria-label="Map appearance">
+              <button type="button" aria-pressed={renderer === '3d'} onClick={() => {
+                setWebglFailed(false);
+                setRenderer('3d');
+              }}>3D garden</button>
+              <button type="button" aria-pressed={renderer === 'illustrated'} onClick={() => {
+                setWebglFailed(false);
+                setRenderer('illustrated');
+              }}>Illustrated map</button>
+            </div>
             <div className="cg-zone-pills" role="group" aria-labelledby="garden-zone-heading">
               <button
                 type="button"
@@ -566,7 +577,7 @@ export function LivingGardenView(props: LivingGardenViewProps): JSX.Element {
               onFailure={handleDioramaFailure}
             />
           ) : (
-            <>
+            <div className="garden-map__plate">
               <div className="cg-stage-toolbar">
                 <div className="cg-zoom-controls" role="group" aria-label="Map zoom controls">
                   <button
@@ -599,7 +610,7 @@ export function LivingGardenView(props: LivingGardenViewProps): JSX.Element {
               </div>
 
               <div
-                className={`cg-svg-viewport ${isDragging ? 'is-dragging' : ''}`}
+                className={`cg-svg-viewport${viewport.scale > 1.01 ? ' is-zoomed' : ''}${isDragging ? ' is-dragging' : ''}`}
                 onWheel={handleWheel}
                 onPointerDown={handlePointerDown}
                 onPointerMove={handlePointerMove}
@@ -617,7 +628,7 @@ export function LivingGardenView(props: LivingGardenViewProps): JSX.Element {
                   <g
                     transform={`translate(${viewport.tx}, ${viewport.ty}) scale(${viewport.scale})`}
                   >
-                    <GardenBaseLandscape palette={seasonalPalette} />
+                    <GardenIllustratedLandscape season={seasonalPalette.state} />
                     <GardenLayerOverlays
                       hotspots={sortedHotspots}
                       entityMap={entityMap}
@@ -635,18 +646,8 @@ export function LivingGardenView(props: LivingGardenViewProps): JSX.Element {
                 </svg>
               </div>
 
-            </>
+            </div>
           )}
-          <div className="garden-map__formats" role="group" aria-label="Map appearance">
-            <button type="button" aria-pressed={renderer === '3d'} onClick={() => {
-              setWebglFailed(false);
-              setRenderer('3d');
-            }}>3D garden</button>
-            <button type="button" aria-pressed={renderer === 'illustrated'} onClick={() => {
-              setWebglFailed(false);
-              setRenderer('illustrated');
-            }}>Illustrated map</button>
-          </div>
           {webglFailed && (
             <p className="garden-map__notice" role="status">3D is unavailable. You can explore the illustrated map with the same season and layers.</p>
           )}
@@ -659,7 +660,10 @@ export function LivingGardenView(props: LivingGardenViewProps): JSX.Element {
               </span>
               <span>{seasonalPalette.landscapeNote}</span>
             </div>
-            <span className="garden-map__credit">Interpretive reconstruction of Kiriwina and Omarakana</span>
+            <span className="garden-map__credit">
+              Interpretive reconstruction of Kiriwina and Omarakana
+              {renderer === 'illustrated' && <small>Illustration made with AI for the atlas.</small>}
+            </span>
           </footer>
         </section>
       )}

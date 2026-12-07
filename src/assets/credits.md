@@ -1,6 +1,6 @@
 # Illustration credits
 
-The four WebP illustrations in this directory were generated for Coral Gardens with OpenAI ImageGen and exported at WebP quality 85. They are interpretive studies. The botanical description used for the opening plate comes from the Japan International Research Center for Agricultural Sciences. [Dioscorea esculenta](https://www.jircas.go.jp/en/database/thaivege/046)
+The WebP illustrations in this directory were generated for Coral Gardens with OpenAI ImageGen. They are interpretive studies. The botanical description used for the opening plate comes from the Japan International Research Center for Agricultural Sciences. [Dioscorea esculenta](https://www.jircas.go.jp/en/database/thaivege/046)
 
 ## [Taytu](taytu.webp)
 
@@ -17,3 +17,19 @@ The four WebP illustrations in this directory were generated for Coral Gardens w
 ## [The yam storehouse](yam-storehouse.webp)
 
 > Landscape image for a natural-history atlas, graphite with transparent walnut brown and soft muted green watercolor on unmarked white paper. Illustrative cutaway study of yam storage after harvest on Kiriwina. At the centre of the composition stands a modest raised ventilated open-log yam storehouse with a steep thatched pitched roof and four short supports. Side facing the viewer, part of the plain wall is cut away so one sees many carefully stacked small grey-brown oval yams behind spaced horizontal timber slats. A close, compelling glimpse of the few dozen individual tubers through the slats. Frame entire building, on white with just a pencil ground line, daylight side light, room around edges, visible pen hatching and restrained muted wash. Simple uncarved timbers, no ceremonial designs, no invented cultural motifs, no people, no text, no annotations or borders. Credible interpretive architectural illustration from a modern scholarly atlas, not a photograph. Landscape 3:2.
+
+## [The Living Garden panorama](garden-panorama.webp)
+
+The garden plot and yam storehouse plates served as visual references. The panorama compresses the reef, ridge, gardens, and village into the atlas’s schematic layout.
+
+> Create the full-bleed 3:2 landscape artwork for an interactive 2D ethnographic atlas map of early 20th-century Kiriwina, Papua New Guinea. The two supplied plates are style and material references. Use closely observed yam foliage, coral earth, delicate graphite over muted transparent watercolour, steep palm thatch, and raised, open-log bwayma yam storehouses. Make this feel like the centrepiece foldout of the same natural-history atlas. Build a continuous landscape at a steep oblique bird’s-eye angle. Use fine graphite hatching, organic contours, delicate pen lines, and granulating washes. Show sunlight on porous coral and palm crowns, cool mineral teal in the sea, moss and olive on land, and warm umber in cultivated earth.
+>
+> Arrange four districts from left to right. Fill the leftmost 17% with deep teal lagoon, jade shallows, branching reefs, fine surf, and a small outrigger canoe near the landing. Follow with a raised pale coral limestone ridge and scrubby tropical fallow bush. Across the middle, place six cultivated yam plots in two columns and three rows, divided by narrow paths and framed by a low wooden fence. Show earthen mounds, triangular corner frames, and thin stakes bearing airy heart-shaped yam leaves. A footpath runs from the canoe landing across the garden to the village. At right, set an oval open plaza inside an outer ring of simple island dwellings and an inner ring of gabled, raised yam storehouses. Place a larger bwayma near the plaza’s centre. Surround the clearing with banyans, pandanus, and coconut palms. Let the terrain reach all four edges. Leave labels, markers, and borders to the interface.
+
+### Seasonal plot artwork
+
+The edits preserve the panorama’s framing, graphite and watercolour treatment, fence, and paths. Only the cultivated beds were used from each edit.
+
+- [Resting and clearing plots](garden-plots-resting.webp). Remove the vines and climbing poles from all six beds. Show bare turned earth, stubble, irregular mounds, limestone fragments, and patches of ashy soil.
+- [Planting plots](garden-plots-planting.webp). Retain the gridded rows of delicate wooden poles. Show dark planting mounds and sparse shoots with heart-shaped leaves emerging at the bases of some poles.
+- [Harvest plots](garden-plots-harvest.webp). Show remaining foliage in yellow olive and bronze, empty stakes, and disturbed earth. Place conical twig-lattice bowers over short brown yams in the right-middle and both lower beds.

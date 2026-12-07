@@ -722,20 +722,11 @@ export function GardenLayerOverlays({
                 <circle
                   cx="0"
                   cy="0"
-                  r="24"
-                  fill="#DD826D"
-                  fillOpacity="0.22"
-                  stroke="#DD826D"
-                  strokeWidth="1.6"
-                />
-                <circle
-                  cx="0"
-                  cy="0"
-                  r="17"
+                  r="18"
                   fill="none"
-                  stroke="#E8C879"
-                  strokeWidth="1.5"
-                  strokeDasharray="4 3"
+                  stroke="#FFF0BC"
+                  strokeWidth="1.6"
+                  strokeDasharray="3 4"
                 />
               </g>
             )}
@@ -755,19 +746,19 @@ export function GardenLayerOverlays({
 
             {/* Integrated medallion collar & spot emblem */}
             <circle
+              className="cg-hotspot-medallion"
               cx="0"
               cy="0"
               r="9.5"
-              fill="#102E32"
-              fillOpacity="0.92"
+              fill="#26382E"
               stroke={
                 isSelected
-                  ? '#E8C879'
+                  ? '#FFE39A'
                   : isTaytuFirstDiscovery
-                    ? '#DD826D'
+                    ? '#F4D795'
                     : isConnectedPeer
                       ? '#54B9B2'
-                      : '#F1E9D6'
+                      : '#F2E9D4'
               }
               strokeWidth={isSelected || isTaytuFirstDiscovery ? 2 : 1.25}
             />
@@ -791,7 +782,7 @@ export function GardenLayerOverlays({
               );
             })}
 
-            {/* Subtle compact Kilivila whisper when idle, or full plaque when active */}
+            {/* Show the place name when it is active or in focus. */}
             {showFullLabel && (
               <g
                 transform={`translate(${plaqueOffsetX}, ${plaqueY})`}
@@ -802,18 +793,17 @@ export function GardenLayerOverlays({
                   y="0"
                   width={labelWidth}
                   height="19"
-                  rx="9.5"
-                  fill="#102E32"
-                  fillOpacity="0.95"
-                  stroke={isSelected ? '#E8C879' : '#54B9B2'}
+                  rx="3"
+                  fill="#F9F2DF"
+                  stroke={isSelected ? '#8E682C' : '#66624B'}
                   strokeWidth="1.1"
                 />
                 <text
                   x="0"
                   y="12.6"
                   textAnchor="middle"
-                  fill="#F4EFE2"
-                  fontSize="8.6"
+                  fill="#29382D"
+                  fontSize="9.4"
                   fontFamily="'DM Sans', system-ui, sans-serif"
                   fontWeight="600"
                 >
