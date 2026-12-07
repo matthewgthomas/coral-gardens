@@ -177,6 +177,8 @@ export function App(): JSX.Element {
       setDrawerOpen(Boolean(validEnt && parsed.drawerOpen));
       if (parsed.seasonId && validSeasonIds.has(parsed.seasonId)) {
         setActiveSeasonId(parsed.seasonId);
+      } else if (!parsed.isArrival && parsed.perspective === 'year') {
+        setActiveSeasonId(defaultSeasonId);
       }
       setActiveJourneySlug(parsed.journeySlug);
       if (parsed.layers) {
@@ -192,7 +194,7 @@ export function App(): JSX.Element {
 
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
-  }, [validEntityIds, validSeasonIds, passageMap, hasSeenWholeGarden]);
+  }, [validEntityIds, validSeasonIds, defaultSeasonId, passageMap, hasSeenWholeGarden]);
 
   // Global keyboard shortcuts: `/` or `Cmd/Ctrl + K` opens search
   useEffect(() => {

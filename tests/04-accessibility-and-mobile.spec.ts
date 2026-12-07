@@ -63,7 +63,7 @@ test.describe('4. WCAG 2.2 AA Accessibility, Textual Explorers, Reduced Motion &
     });
   }
 
-  test('Accessible textual explorer equivalents pass WCAG 2.2 AA for Garden, Year, and Relations', async ({
+  test('Accessible textual explorer equivalents pass WCAG 2.2 AA for Garden and Relations', async ({
     page,
   }) => {
     const monitor = attachPageHealthMonitor(page);
@@ -79,17 +79,7 @@ test.describe('4. WCAG 2.2 AA Accessibility, Textual Explorers, Reduced Motion &
       'Garden Textual Explorer axe violations',
     ).toEqual([]);
 
-    // 2. Turning Year Textual Chronology Table
-    await page.goto('./year/', { waitUntil: 'networkidle' });
-    await page.getByRole('button', { name: 'Textual Chronology Table', exact: true }).click();
-    await expect(page.locator('table.ty-chronology-table')).toBeVisible();
-    const yearAxe = await new AxeBuilder({ page }).withTags(WCAG_TAGS).analyze();
-    expect(
-      yearAxe.violations.map((v) => ({ id: v.id, elements: v.nodes.slice(0, 4).map((n) => n.failureSummary) })),
-      'Turning Year Textual Chronology Table axe violations',
-    ).toEqual([]);
-
-    // 3. Web of Relations Textual Graph Explorer
+    // 2. Web of Relations Textual Graph Explorer
     await page.goto('./relations/', { waitUntil: 'networkidle' });
     await page.getByRole('button', { name: 'Textual Graph Explorer', exact: true }).click();
     await expect(page.locator('body')).toContainText(/taytu/i);
@@ -100,6 +90,34 @@ test.describe('4. WCAG 2.2 AA Accessibility, Textual Explorers, Reduced Motion &
     ).toEqual([]);
 
     monitor.assertClean('Textual explorers');
+  });
+
+  test('Turning Year desktop chronology table passes the axe audit', async ({ page }) => {
+    await page.goto('./year/');
+    await page.getByRole('button', { name: 'Chronology', exact: true }).click();
+    await expect(page.getByRole('table', { name: 'Kiriwinian agricultural phases in documented sequence' })).toBeVisible();
+    const results = await new AxeBuilder({ page }).withTags(WCAG_TAGS).analyze();
+    expect(results.violations.map((violation) => violation.id)).toEqual([]);
+  });
+
+  test('Turning Year chronology fits phones and exposes phase details to keyboard users', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 844 });
+    await page.goto('./year/');
+    await expect(page.getByRole('heading', { name: 'Kavatam & Pwakova', exact: true })).toBeInViewport();
+    await page.getByRole('button', { name: 'Chronology', exact: true }).click();
+    await expect(page.getByRole('table')).toHaveCount(0);
+    const phases = page.getByRole('list', { name: 'Agricultural phases' });
+    await expect(phases.getByRole('listitem')).toHaveCount(10);
+    const kayaku = phases.getByRole('listitem').filter({
+      has: page.getByRole('heading', { name: 'Kayaku', exact: true }),
+    });
+    await kayaku.getByText('Phase details for Kayaku', { exact: true }).press('Enter');
+    await expect(kayaku.getByText('Agricultural labour', { exact: true })).toBeVisible();
+    await kayaku.getByRole('button', { name: 'Select phase: Kayaku', exact: true }).click();
+    await expect(kayaku).toHaveAttribute('aria-current', 'step');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+    const results = await new AxeBuilder({ page }).withTags(WCAG_TAGS).analyze();
+    expect(results.violations.map((violation) => violation.id)).toEqual([]);
   });
 
   test('Keyboard navigation and prefers-reduced-motion: reduce are respected', async ({ page }) => {

@@ -650,7 +650,7 @@ const entityMap = new Map(atlasDataset.entities.map((e) => [e.id, e]));
     'Verified all 5 seasonal states, 5 combinable layer combinations, the yam study and its harvest routes, all 20 hotspot connection trails, Split View, and Textual Landscape Explorer',
   );
 
-  // 4B. TurningYearView across all 10 Kiriwinian phases + Textual Chronology Table
+  // 4B. TurningYearView across all 10 Kiriwinian phases and chronology displays
   for (const phase of atlasDataset.calendar) {
     const html = renderWithOverrides(
       React.createElement(
@@ -659,8 +659,8 @@ const entityMap = new Map(atlasDataset.entities.map((e) => [e.id, e]));
       ),
     );
     auditRenderedMarkup(html, `TurningYearView(phase=${phase.id})`);
-    assert.match(html, /See the Living Garden during/);
-    assert.match(html, /Regional &amp; Ecological Variation/);
+    assert.match(html, /See this phase in the Living Garden/);
+    assert.match(html, /Regional variation/);
   }
 
   const yearChronologyHtml = renderWithOverrides(
@@ -669,7 +669,8 @@ const entityMap = new Map(atlasDataset.entities.map((e) => [e.id, e]));
   );
   auditRenderedMarkup(yearChronologyHtml, 'TurningYearView(Textual Chronology Table)');
   assert.match(yearChronologyHtml, /<table class="ty-chronology-table">/);
-  assert.match(yearChronologyHtml, /Sequential Kiriwinian Agricultural Chronology/);
+  assert.match(yearChronologyHtml, /Agricultural chronology/);
+  assert.match(yearChronologyHtml, /<ol class="ty-chronology-list"/);
 
   recordPass(
     '3B. The Turning Year',

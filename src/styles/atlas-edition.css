@@ -134,14 +134,8 @@
 .gift-reading h3 { margin: 0; font: 550 1.25rem var(--font-display); }
 .gift-reading p { margin-block: .5rem; }
 .yj-root .yj-visual-column { position: static; }
-.season-plate { margin: 0 0 .65rem; }
-.season-plate svg { display: block; width: 100%; max-height: 250px; }
-.season-plate figcaption { padding-top: .4rem; font: .87rem/1.5 var(--font-ui); }
-.rhythm-fold { background: #233e39; padding: .8rem 1rem; color: #fff; margin: 1rem 0; }
-.rhythm-fold summary, .graph-options summary { cursor: pointer; font: 550 .95rem/1.5 var(--font-ui); padding-block: .35rem; }
-.rhythm-fold .ty-rhythm-toggles { grid-template-columns: 1fr; }
-.ty-phase-ribbon { margin-top: .8rem; }
-.ty-root, .cg-rel-root { background: #263a31; }
+.graph-options summary { cursor: pointer; font: 550 .95rem/1.5 var(--font-ui); padding-block: .35rem; }
+.cg-rel-root { background: #263a31; }
 .cg-words-root { background: #2b4149; }
 .word-controls { display: flex; flex-wrap: wrap; gap: .75rem 1.2rem; }
 .word-controls label { display: grid; gap: .35rem; color: #fff; font: 500 .88rem/1.4 var(--font-ui); }

@@ -68,43 +68,85 @@ test.describe('3. Complete Vertical Slice & All 6 Perspectives', () => {
     monitor.assertClean('Arrival -> Garden -> First Discovery -> Layers -> Root Map');
   });
 
-  test('The Turning Year: Kiriwinian agricultural wheel, 5 temporal rhythms, regional variation, and season sync back to Garden', async ({
-    page,
-  }) => {
-    const monitor = attachPageHealthMonitor(page);
-    await page.goto('./year/', { waitUntil: 'networkidle' });
+  test('The Turning Year phase picker, wheel, and browser history stay in sync', async ({ page }) => {
+    await page.goto('./year/');
 
     await expect(page.getByRole('heading', { name: 'The Turning Year' })).toBeVisible();
-    const yearText = await page.locator('body').innerText();
-    expect(yearText).toMatch(/Kayaku|Yowota|Sopu|Kousisuwa|Milamala/i);
-    expect(yearText).toMatch(/Vakuta|Sinaketa/i);
+    await expect(page.getByRole('button', { name: 'Vakuta & Sinaketa', exact: true })).toBeVisible();
+    const phasePicker = page.getByLabel('Agricultural phase', { exact: true });
+    await expect(phasePicker.locator('option')).toHaveCount(10);
+    await expect(phasePicker).toHaveValue('phase-kavatam-pwakova');
+    await page.getByRole('button', { name: 'Next phase', exact: true }).click();
+    await expect(phasePicker).toHaveValue('phase-kamkokola-growth');
+    await expect(page).toHaveURL(/\?season=phase-kamkokola-growth$/);
+    await page.goBack();
+    await expect(phasePicker).toHaveValue('phase-kavatam-pwakova');
 
-    // Verify all 5 temporal rhythm toggles work
-    await page.getByText('Choose rhythms on the wheel', { exact: true }).click();
-    const rhythmGroup = page.getByRole('group', { name: /Toggle individual temporal rhythms/i });
-    const rhythmButtons = rhythmGroup.locator('button');
-    expect(await rhythmButtons.count()).toBe(5);
-    await rhythmButtons.first().click();
-    await expect(rhythmButtons.first()).toHaveAttribute('aria-pressed', 'false');
-    await rhythmButtons.first().click();
-    await expect(rhythmButtons.first()).toHaveAttribute('aria-pressed', 'true');
+    await phasePicker.selectOption('phase-vilamalia-milamala');
+    await page.getByRole('button', { name: 'Next phase', exact: true }).click();
+    await expect(phasePicker).toHaveValue('phase-kayaku');
+    await page.getByRole('button', { name: 'Previous phase', exact: true }).click();
+    await expect(phasePicker).toHaveValue('phase-vilamalia-milamala');
+    const wheel = page.getByRole('group', { name: 'Kiriwinian agricultural calendar wheel' });
+    await expect(wheel.locator('[tabindex="0"]')).toHaveCount(1);
+    await wheel.getByRole('button', { name: /^Phase 10:/ }).press('ArrowRight');
+    await expect(wheel.getByRole('button', { name: /^Phase 1:/ })).toBeFocused();
+    await expect(phasePicker).toHaveValue('phase-kayaku');
+    await wheel.getByRole('button', { name: /^Phase 1:/ }).press('End');
+    await expect(phasePicker).toHaveValue('phase-vilamalia-milamala');
+  });
 
-    // Advance to next agricultural phase & synchronize back to Living Garden
-    const beforeSelectValue = await page.locator('#ty-active-phase-heading').innerText();
-    await page.getByRole('button', { name: /Select next agricultural phase/i }).click();
-    const afterSelectValue = await page.locator('#ty-active-phase-heading').innerText();
-    expect(afterSelectValue).not.toBe(beforeSelectValue);
+  test('The Turning Year shares phase selection and rhythm filters across views', async ({ page }) => {
+    await page.goto('./year/');
+    const wheel = page.getByRole('group', { name: 'Kiriwinian agricultural calendar wheel' });
 
-    await page.locator('.ty-garden-cta').click();
-    await expect(page).toHaveURL(/\/coral-gardens\/garden\//);
-    const selectedOptionText = await page
-      .locator('#cg-garden-season-select option:checked')
-      .innerText();
-    expect(selectedOptionText.toLowerCase()).toContain(
-      afterSelectValue.trim().toLowerCase(),
-    );
+    const rhythms = page.getByRole('group', { name: 'Rhythms on the wheel' });
+    await expect(rhythms.getByRole('button')).toHaveCount(5);
+    await rhythms.getByRole('button', { name: 'Ecology' }).click();
+    await expect(rhythms.getByRole('button', { name: 'Ecology' })).toHaveAttribute('aria-pressed', 'false');
+    await expect(wheel.locator('[data-rhythm="ecological"]')).toHaveCount(0);
+
+    await page.getByRole('button', { name: 'Chronology', exact: true }).click();
+    await expect(page.getByRole('columnheader', { name: 'Ecological processes' })).toHaveCount(0);
+    await page.getByRole('button', { name: 'Show all rhythms', exact: true }).click();
+    await expect(page.getByRole('columnheader', { name: 'Ecological processes' })).toBeVisible();
+    await page.getByRole('button', { name: 'Hide all rhythms', exact: true }).click();
+    await expect(page.getByRole('columnheader')).toHaveCount(4);
+    await page.getByRole('button', { name: 'Select phase: Sopu & Kali', exact: true }).click();
+    await page.getByRole('button', { name: 'Wheel', exact: true }).click();
+    await expect(page.getByLabel('Agricultural phase', { exact: true })).toHaveValue('phase-sopu-kali');
+    await expect(page.getByRole('heading', { name: 'Sopu & Kali', exact: true })).toBeVisible();
+    await expect(wheel.locator('[data-rhythm]')).toHaveCount(0);
+    await expect(page.getByText('All rhythms are hidden.', { exact: false })).toBeVisible();
+    await page.getByRole('button', { name: 'Show all rhythms', exact: true }).click();
+    await expect(wheel.locator('[data-rhythm]')).toHaveCount(5);
+  });
+
+  test('The Turning Year opens the Living Garden at the deep-linked season', async ({ page }) => {
+    const monitor = attachPageHealthMonitor(page);
+    await page.goto('./year/?season=phase-sopu-kali');
+    await expect(page.getByLabel('Agricultural phase', { exact: true })).toHaveValue('phase-sopu-kali');
+    await page.getByRole('button', { name: 'See this phase in the Living Garden' }).click();
+    await expect(page).toHaveURL(/\/coral-gardens\/garden\/\?season=phase-sopu-kali$/);
+    await page.getByRole('button', { name: 'Map options', exact: true }).click();
+    await expect(page.locator('#cg-garden-season-select')).toHaveValue('phase-sopu-kali');
 
     monitor.assertClean('Turning Year & Garden season sync');
+  });
+
+  test('The Turning Year keeps its entity, evidence, and Yam Journey links', async ({ page }) => {
+    await page.goto('./year/?season=phase-kousisuwa');
+    await page.getByRole('button', { name: /^Read source notes for/ }).first().click();
+    await expect(page.getByRole('dialog')).toContainText('Source record');
+    await page.keyboard.press('Escape');
+    await expect(page.getByRole('dialog')).toHaveCount(0);
+    await page.getByRole('button', { name: 'Vakuta & Sinaketa', exact: true }).click();
+    await expect(page.locator('aside.entity-folio')).toContainText('Vakuta');
+
+    await page.goto('./year/?season=phase-kousisuwa');
+    await page.getByRole('button', { name: 'Follow this stage in the Yam Journey' }).click();
+    await expect(page).toHaveURL(/\/coral-gardens\/journey\/harvest\//);
+    await expect(page.getByRole('heading', { name: 'Sorting the harvest', exact: true })).toBeVisible();
   });
 
   test('The Journey of a Yam: all 7 stages, Stage 5 branching pathways, and each stage’s sources', async ({
