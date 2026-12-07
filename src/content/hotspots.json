@@ -1,0 +1,327 @@
+[
+  {
+    "id": "hs-vakuta-sinaketa",
+    "entityId": "vakuta-sinaketa",
+    "label": "Lagoon Horizon & Southern Districts",
+    "kilivila": "Vakuta & Sinaketa",
+    "x": 82,
+    "y": 238,
+    "zone": "reef_coast",
+    "layers": [
+      "land",
+      "people",
+      "exchange"
+    ],
+    "isReconstruction": true,
+    "caption": "Looking across the turquoise lagoon toward southern districts where fishing, Kula voyages, and stonier coral soils shift the gardening calendar."
+  },
+  {
+    "id": "hs-composite-map",
+    "entityId": "composite-garden-map",
+    "label": "Coral Reef Shallows & Atlas Scale",
+    "kilivila": "Illustrative Reconstruction",
+    "x": 136,
+    "y": 468,
+    "zone": "reef_coast",
+    "layers": [
+      "land",
+      "words"
+    ],
+    "isReconstruction": true,
+    "caption": "Schematic transition from coral reef landing to inland plain—compressing several kilometres of Kiriwina into one explorable frame."
+  },
+  {
+    "id": "hs-rayboag",
+    "entityId": "rayboag",
+    "label": "Coastal Coral Limestone Ridge",
+    "kilivila": "rayboag",
+    "x": 218,
+    "y": 268,
+    "zone": "rayboag_odila",
+    "layers": [
+      "land",
+      "growth",
+      "words"
+    ],
+    "isReconstruction": true,
+    "caption": "Uplifted coral-reef rim honeycombed with deep black humus pockets prized for giant kuvi tubers and forest botanicals."
+  },
+  {
+    "id": "hs-odila",
+    "entityId": "odila",
+    "label": "Uncut Fallow Scrubland",
+    "kilivila": "odila",
+    "x": 286,
+    "y": 412,
+    "zone": "rayboag_odila",
+    "layers": [
+      "land",
+      "growth",
+      "words"
+    ],
+    "isReconstruction": false,
+    "caption": "Regenerating bush-fallow plain resting between cultivation cycles while supplying straight kavatam stakes, fencing timber, and ritual herbs."
+  },
+  {
+    "id": "hs-takaywa",
+    "entityId": "takaywa",
+    "label": "Clearing the Scrub Margin",
+    "kilivila": "takaywa",
+    "x": 318,
+    "y": 208,
+    "zone": "rayboag_odila",
+    "layers": [
+      "growth",
+      "people",
+      "land"
+    ],
+    "isReconstruction": true,
+    "caption": "Edge where men wielding hafted kema axes cut fallow saplings after the towosi opens the tract at yowota."
+  },
+  {
+    "id": "hs-kali",
+    "entityId": "kali",
+    "label": "Perimeter Garden Fence",
+    "kilivila": "kali",
+    "x": 362,
+    "y": 336,
+    "zone": "buyagu_garden",
+    "layers": [
+      "land",
+      "people",
+      "growth"
+    ],
+    "isReconstruction": false,
+    "caption": "Continuous palisade of lashed horizontal logs and paired stakes built collectively to bar wild bush pigs from the buyagu."
+  },
+  {
+    "id": "hs-pisila",
+    "entityId": "pisila",
+    "label": "Stepped Fence Stile",
+    "kilivila": "pisila",
+    "x": 382,
+    "y": 468,
+    "zone": "buyagu_garden",
+    "layers": [
+      "land",
+      "people",
+      "words"
+    ],
+    "isReconstruction": false,
+    "caption": "Threshold crossing on the footpath where villagers carrying peta baskets step into the swept geometry of the garden."
+  },
+  {
+    "id": "hs-kamkokola",
+    "entityId": "kamkokola",
+    "label": "Magical Corner Prism",
+    "kilivila": "kamkokola",
+    "x": 418,
+    "y": 222,
+    "zone": "buyagu_garden",
+    "layers": [
+      "magic",
+      "growth",
+      "land"
+    ],
+    "isReconstruction": false,
+    "caption": "Monumental bark-stripped corner post braced by slanted poles where the towosi anchors mid-season vine growth rites."
+  },
+  {
+    "id": "hs-tukulumwala",
+    "entityId": "tukulumwala",
+    "label": "Coral Boundary Stone Heaps",
+    "kilivila": "tukulumwala",
+    "x": 444,
+    "y": 422,
+    "zone": "buyagu_garden",
+    "layers": [
+      "land",
+      "growth"
+    ],
+    "isReconstruction": false,
+    "caption": "Neatly stacked piles of cleared limestone stones freeing friable soil while visibly marking plot diligence."
+  },
+  {
+    "id": "hs-baleko",
+    "entityId": "baleko",
+    "label": "Allocated Garden Plot",
+    "kilivila": "baleko",
+    "x": 472,
+    "y": 332,
+    "zone": "buyagu_garden",
+    "layers": [
+      "land",
+      "growth",
+      "people",
+      "exchange"
+    ],
+    "isReconstruction": false,
+    "caption": "Named plot unit held under matrilineal dala soil-citizenship and assigned for seasonal household cultivation at kayaku."
+  },
+  {
+    "id": "hs-gubwatala",
+    "entityId": "gubwatala",
+    "label": "Squared Planting Grid",
+    "kilivila": "gubwatala",
+    "x": 516,
+    "y": 452,
+    "zone": "buyagu_garden",
+    "layers": [
+      "land",
+      "growth",
+      "magic",
+      "words"
+    ],
+    "isReconstruction": false,
+    "caption": "Right-angled stick subdivisions ordering planting pockets and women's systematic pwakova weeding across the plot."
+  },
+  {
+    "id": "hs-taytu",
+    "entityId": "taytu",
+    "label": "Staple Taytu Yam Mound",
+    "kilivila": "taytu",
+    "x": 536,
+    "y": 308,
+    "zone": "buyagu_garden",
+    "layers": [
+      "growth",
+      "exchange",
+      "people",
+      "words",
+      "magic"
+    ],
+    "isReconstruction": false,
+    "caption": "Heart-leaved Dioscorea esculenta vine rising from coral humus—simultaneously crop, craft, affinal gift, and stored political renown."
+  },
+  {
+    "id": "hs-kavatam",
+    "entityId": "kavatam",
+    "label": "Tall Vine Support Poles",
+    "kilivila": "kavatam",
+    "x": 568,
+    "y": 214,
+    "zone": "buyagu_garden",
+    "layers": [
+      "growth",
+      "magic",
+      "words"
+    ],
+    "isReconstruction": false,
+    "caption": "Slender peeled poles guiding spiraling taytu shoots into sunlight and displaying a tokwaybagula's pride."
+  },
+  {
+    "id": "hs-dayma",
+    "entityId": "dayma",
+    "label": "Wooden Digging Stick & Seed Bed",
+    "kilivila": "dayma",
+    "x": 594,
+    "y": 396,
+    "zone": "buyagu_garden",
+    "layers": [
+      "growth",
+      "people",
+      "words"
+    ],
+    "isReconstruction": false,
+    "caption": "Fire-hardened hardwood staff tailored to pry between coral ledges during sopu planting and kousisuwa digging."
+  },
+  {
+    "id": "hs-uri",
+    "entityId": "uri",
+    "label": "Damp-Pocket Taro & Early Crop",
+    "kilivila": "uri",
+    "x": 626,
+    "y": 486,
+    "zone": "buyagu_garden",
+    "layers": [
+      "growth",
+      "land",
+      "exchange"
+    ],
+    "isReconstruction": true,
+    "caption": "Moisture-loving Colocasia taro corms bridging pre-harvest lean months and supplying mona puddings for sagali feasts."
+  },
+  {
+    "id": "hs-kalimomyo",
+    "entityId": "kalimomyo",
+    "label": "Conical Harvest Yam Bower",
+    "kilivila": "kalimomyo",
+    "x": 654,
+    "y": 316,
+    "zone": "buyagu_garden",
+    "layers": [
+      "exchange",
+      "growth",
+      "people"
+    ],
+    "isReconstruction": false,
+    "caption": "Shaded latticework arbour displaying cleaned conical heaps of urigubu yams for public admiration before village carriage."
+  },
+  {
+    "id": "hs-towosi",
+    "entityId": "towosi",
+    "label": "Garden Magician on Showcase Plot",
+    "kilivila": "towosi",
+    "x": 682,
+    "y": 222,
+    "zone": "buyagu_garden",
+    "layers": [
+      "magic",
+      "people",
+      "growth",
+      "words"
+    ],
+    "isReconstruction": true,
+    "caption": "Hereditary ritual specialist inspecting the showcase leywota corner where public rites pace every stage of collective work."
+  },
+  {
+    "id": "hs-kaboma",
+    "entityId": "kaboma",
+    "label": "Sacred Uncut Village Grove",
+    "kilivila": "kaboma",
+    "x": 736,
+    "y": 262,
+    "zone": "village_baku",
+    "layers": [
+      "land",
+      "growth",
+      "magic"
+    ],
+    "isReconstruction": false,
+    "caption": "Tabooed ring of mango, coconut, betel, and ficus canopy sheltering Omarakana from wind and separating dwellings from gardens."
+  },
+  {
+    "id": "hs-bwayma",
+    "entityId": "bwayma",
+    "label": "Open-Log Yam Storehouse",
+    "kilivila": "bwayma",
+    "x": 826,
+    "y": 284,
+    "zone": "village_baku",
+    "layers": [
+      "exchange",
+      "people",
+      "land",
+      "magic"
+    ],
+    "isReconstruction": false,
+    "caption": "Inner-ring round-log yam house raised on coral stones so ventilated urigubu harvests gleam visibly toward the plaza."
+  },
+  {
+    "id": "hs-baku",
+    "entityId": "baku",
+    "label": "Central Ceremonial Plaza",
+    "kilivila": "baku",
+    "x": 902,
+    "y": 406,
+    "zone": "village_baku",
+    "layers": [
+      "people",
+      "exchange",
+      "magic",
+      "land"
+    ],
+    "isReconstruction": false,
+    "caption": "Swept civic heart of Omarakana (Vol. I Fig. 2) where kayaku councils, urigubu basket processions, sagali, and milamala dances meet."
+  }
+]

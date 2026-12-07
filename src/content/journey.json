@@ -1,0 +1,413 @@
+[
+  {
+    "id": "stage-1-seed-yam",
+    "step": 1,
+    "slug": "seed-yam",
+    "title": "The Seed Yam Kept in Trust",
+    "kilivila": "yagogu",
+    "subtitle": "Before a garden exists on the plain, next year's harvest sleeps inside the lower bins of a village storehouse.",
+    "narrative": [
+      "Every journey of a Kiriwinian yam begins with restraint. At the previous harvest, while gleaming prime tubers were stacked for gift presentation, the gardener and his household carefully set aside sound, unbruished smaller tubers as yagogu—seed yams reserved strictly for replanting.",
+      "Even if dry months stretch long, eating one's yagogu carries deep social stigma, signalling either terrible drought famine (molu) or household improvidence. When the guyau and towosi convene the kayaku council on the Omarakana baku, each cultivator already knows how many baskets of yagogu wait to populate his newly assigned plots."
+    ],
+    "questionsRevealed": [
+      {
+        "question": "Where does a garden start before the bush is cleared?",
+        "answer": "Inside household foresight and cultivar continuity: conserving yagogu links past harvests to future obligations decided publicly at the kayaku council."
+      },
+      {
+        "question": "Why not plant sliced pieces of giant display yams?",
+        "answer": "For staple taytu, Kiriwinian gardeners bed whole, unblemished yagogu tubers whose intact skin resists rot in damp coral humus."
+      }
+    ],
+    "illustration": "yagogu",
+    "primaryEntityId": "yagogu",
+    "connectedEntityIds": [
+      "taytu",
+      "kayaku",
+      "baku",
+      "malia-molu"
+    ],
+    "calendarPhaseId": "phase-kayaku",
+    "passageIds": [
+      "p-v1-05",
+      "p-v1-08",
+      "p-v1-19"
+    ],
+    "inspectionPrompts": [
+      {
+        "label": "Inspect intact tuber eye",
+        "detail": "Whole yagogu are chosen at harvest for clean skin and vigorous sprouting eyes before resting in cool lower storehouse bins.",
+        "entityId": "yagogu"
+      },
+      {
+        "label": "Hear the plot count on the baku",
+        "detail": "At kayaku on the central plaza, elders match seed reserves and household labour to named plots in the upcoming garden.",
+        "entityId": "kayaku"
+      }
+    ]
+  },
+  {
+    "id": "stage-2-garden-plot",
+    "step": 2,
+    "slug": "garden-plot",
+    "title": "A Named Plot in Coral Earth",
+    "kilivila": "baleko & gubwatala",
+    "subtitle": "Fallow scrub becomes a bounded legal, geometric, and ritual stage.",
+    "narrative": [
+      "Carried out along the path past the sacred kaboma grove and over the stepped pisila stile, the seed yam enters the newly enclosed buyagu. Here land is never anonymous dirt: every baleko plot bears a permanent name anchored in the ancestral emergence charter of the local matrilineal sub-clan (dala) and its citizen-owners (tolipwaypwaya).",
+      "Following the towosi's inaugural yowota rite,takaywa axe-clearing, and gabugabu firing, the gardener clears loose limestone fragments into tidy tukulumwala stone heaps and lays poles at right angles to partition the baleko into crisp rectangular squares (gubwatala)—ready for the critical eyes of neighbours."
+    ],
+    "questionsRevealed": [
+      {
+        "question": "Who has access to the land?",
+        "answer": "Underlying root title belongs inalienably to local dala citizen-owners (tolipwaypwaya), while seasonal cultivation rights in specific baleko are allocated or leased among kin and affines at kayaku."
+      },
+      {
+        "question": "Why lay out geometric squares across rocky coral ground?",
+        "answer": "Gubwatala squares organize planting and weeding methodically while turning the plot floor into public proof of a tokwaybagula's diligence."
+      }
+    ],
+    "illustration": "baleko",
+    "primaryEntityId": "baleko",
+    "connectedEntityIds": [
+      "buyagu",
+      "gubwatala",
+      "tukulumwala",
+      "tolipwaypwaya",
+      "dala",
+      "yowota"
+    ],
+    "calendarPhaseId": "phase-yowota-koumwala",
+    "passageIds": [
+      "p-v1-06",
+      "p-v1-07",
+      "p-v1-16",
+      "p-v2-04"
+    ],
+    "inspectionPrompts": [
+      {
+        "label": "Trace the layered tenure of a baleko",
+        "detail": "A single plot unites matrilineal ancestral title, towosi ritual jurisdiction, chiefly council coordination, and seasonal household labour.",
+        "entityId": "tolipwaypwaya"
+      },
+      {
+        "label": "Examine coral stone heaps",
+        "detail": "Piling limestone rubble into tukulumwala opens friable black humus pockets while inscribing crisp plot borders.",
+        "entityId": "tukulumwala"
+      }
+    ]
+  },
+  {
+    "id": "stage-3-cultivation",
+    "step": 3,
+    "slug": "cultivation",
+    "title": "Digging Stick, Climbing Pole, and Spoken Rite",
+    "kilivila": "sopu, kavatam & kamkokola",
+    "subtitle": "Skilled hands, gendered labour, and towosi ceremonies nurture the hidden tuber.",
+    "narrative": [
+      "Kneeling inside a swept gubwatala square, the gardener drives his fire-hardened wooden digging stick (dayma) between buried coral ledges, pulverizes clods by hand, and beds the yagogu seed tuber at a gentle slant in sopu planting. Around the perimeter, every cultivator lashes his assigned stretch of the stout kali fence against wild pigs.",
+      "As monsoon showers awaken tender shoots, men set tall peeled kavatam poles for the spiralling vines and erect monumental bark-stripped kamkokola prisms at the four plot corners. Women sustain the plot through meticulous pwakova weeding while the towosi paces each botanical threshold with hereditary megwa rites—never substituting magic for weeding or fencing, yet binding the community to shared care."
+    ],
+    "questionsRevealed": [
+      {
+        "question": "Who cultivates the growing yam, and with what tools?",
+        "answer": "Men clear, plant (sopu) with the dayma, fence (kali), and stake poles (kavatam), while women perform indispensable systematic weeding (pwakova) across the growing months."
+      },
+      {
+        "question": "How do technical skill and garden magic relate?",
+        "answer": "In Malinowski's account—and Tambiah's performative reanalysis—towosi rites at the kamkokola frame, pace, and focus collective labour while addressing unmastered hazards of drought and blight."
+      }
+    ],
+    "illustration": "kavatam",
+    "primaryEntityId": "sopu",
+    "connectedEntityIds": [
+      "dayma",
+      "kavatam",
+      "kamkokola",
+      "pwakova",
+      "kali",
+      "towosi",
+      "megwa"
+    ],
+    "calendarPhaseId": "phase-sopu-kali",
+    "passageIds": [
+      "p-v1-08",
+      "p-v1-09",
+      "p-v1-19",
+      "p-ls-03"
+    ],
+    "inspectionPrompts": [
+      {
+        "label": "Feel why the wooden dayma outperforms iron spades",
+        "detail": "A slender sharpened hardwood staff slips deftly into honeycombed coral humus without shattering against subterranean limestone.",
+        "entityId": "dayma"
+      },
+      {
+        "label": "Look up the kamkokola corner prism",
+        "detail": "Upright corner posts braced by diagonal timbers transform the plot into an architectural stage for both climbing vines and growth rites.",
+        "entityId": "kamkokola"
+      }
+    ]
+  },
+  {
+    "id": "stage-4-harvest",
+    "step": 4,
+    "slug": "harvest",
+    "title": "Unearthed into Public Judgement",
+    "kilivila": "kousisuwa & kalimomyo",
+    "subtitle": "Lifted unbruised from the soil, a botanical tuber becomes a graded social statement.",
+    "narrative": [
+      "When trade winds return and leaves yellow down the kavatam poles, families gather for the main taytu harvest (kousisuwa). Loosening soil delicately with the dayma so no tuber skin is nicked, cultivators lift full clusters into daylight, brush away every crumb of dark earth, and trim fine root hairs.",
+      "Immediately on the baleko floor, the harvest divides by social destiny: unblemished prime tubers rise into a gleaming symmetrical cone shaded beneath a latticework kalimomyo bower, flanked by smaller heaps of taytumwala household yams and next season's yagogu seed. Neighbours walk the paths admiring each kalimomyo before a single basket leaves the garden."
+    ],
+    "questionsRevealed": [
+      {
+        "question": "Why stack harvested yams in the garden before carrying them home?",
+        "answer": "The kalimomyo bower turns private underground growth into visible civic art, allowing the community to witness a tokwaybagula's generosity and skill."
+      },
+      {
+        "question": "How does one harvest split into multiple legal categories?",
+        "answer": "Grading on the plot separates inalienable seed (yagogu), domestic sustenance (taytumwala), and obligatory affinal gifts (urigubu)."
+      }
+    ],
+    "illustration": "kalimomyo",
+    "primaryEntityId": "kousisuwa",
+    "connectedEntityIds": [
+      "kalimomyo",
+      "taytu",
+      "tokwaybagula",
+      "yagogu",
+      "taytumwala",
+      "urigubu"
+    ],
+    "calendarPhaseId": "phase-kousisuwa",
+    "passageIds": [
+      "p-v1-10",
+      "p-v1-11",
+      "p-v2-09"
+    ],
+    "inspectionPrompts": [
+      {
+        "label": "Step inside the kalimomyo arbour",
+        "detail": "Slender stakes and palm thatch shelter the conical urigubu heap from sun scorch while framing it along the garden path.",
+        "entityId": "kalimomyo"
+      },
+      {
+        "label": "Compare prime gift tubers with household heaps",
+        "detail": "Only smooth, unscarred tubers enter the central cone; irregular tubers remain behind as domestic taytumwala.",
+        "entityId": "taytumwala"
+      }
+    ]
+  },
+  {
+    "id": "stage-5-gift-transfer",
+    "step": 5,
+    "slug": "gift-transfer",
+    "title": "Paths of Obligation and Transfer",
+    "kilivila": "urigubu & peta",
+    "subtitle": "Measured into round baskets, the yam travels along lines of kinship, marriage, and rank.",
+    "narrative": [
+      "Now comes the movement that astonished early readers of Coral Gardens: the finest yams a man has laboured all year to grow do not enter his own prime storehouse. Counted into round plaited coconut-leaf baskets (peta), they are lifted by singing files of carriers over the pisila stile and borne along village paths as urigubu.",
+      "Yet not every tuber travels the exact same road. Depending on plot type, lineage rank, and harvest grading, documented pathways carry yams into three distinct social relationships—each revealing a different facet of Trobriand political and gendered economy."
+    ],
+    "questionsRevealed": [
+      {
+        "question": "Who receives the prime produce, and why?",
+        "answer": "Under matrilineal law (dala), a brother provisions his married sister's virilocal household—honouring her status, nurturing her children (his lineage heirs), and building lifelong reciprocal claims."
+      },
+      {
+        "question": "Did Malinowski capture the whole exchange story?",
+        "answer": "Annette Weiner showed that men's urigubu yam transfers interlock with women's banana-leaf wealth (doba): husbands who receive yams must later help finance their wives' mortuary sagali distributions."
+      }
+    ],
+    "illustration": "urigubu",
+    "primaryEntityId": "urigubu",
+    "connectedEntityIds": [
+      "peta",
+      "sister-household",
+      "dala",
+      "guyau",
+      "taytumwala",
+      "doba-womens-wealth"
+    ],
+    "calendarPhaseId": "phase-urigubu-bwayma",
+    "passageIds": [
+      "p-v1-12",
+      "p-v2-09",
+      "p-ls-01",
+      "p-ls-02"
+    ],
+    "branches": [
+      {
+        "id": "branch-sister-urigubu",
+        "title": "Brother's Urigubu to a Married Sister's Household",
+        "kilivila": "urigubu",
+        "summary": "Filled peta baskets travel from the cultivator's kaymata plot to the village where his sister resides with her husband, standing in conical heaps before filling their bwayma.",
+        "socialMeaning": "Expresses matrilineal guardianship across virilocal marriage and, as Weiner demonstrated, obligates the sister's husband to support women's doba wealth at future mortuary sagali.",
+        "entityIds": [
+          "urigubu",
+          "sister-household",
+          "dala",
+          "peta",
+          "doba-womens-wealth"
+        ],
+        "passageIds": [
+          "p-v1-12",
+          "p-ls-01",
+          "p-ls-02"
+        ]
+      },
+      {
+        "id": "branch-chiefly-tribute",
+        "title": "Affinal Tribute Converging on the Chief's Great Bwayma",
+        "kilivila": "urigubu / pokala to guyau",
+        "summary": "In Omarakana, headmen of allied sub-clans whose sisters marry the polygynous Tabalu chief (guyau) deliver scores of peta baskets into his towering central storehouse.",
+        "socialMeaning": "Converts kinship marriage rules into public political finance—supplying the yam capital with which a chief sponsors communal work, Kula canoes, and village-wide sagali feasts.",
+        "entityIds": [
+          "guyau",
+          "omarakana",
+          "bwayma",
+          "liku",
+          "colonial-papua-1915"
+        ],
+        "passageIds": [
+          "p-v1-04",
+          "p-v1-12",
+          "p-v1-20"
+        ]
+      },
+      {
+        "id": "branch-household-taytumwala",
+        "title": "Retained Domestic Harvest & Early Garden Fare",
+        "kilivila": "taytumwala & kaymugwa",
+        "summary": "Secondary tubers from main plots (taytumwala) and mixed produce from early kaymugwa plots travel quietly into the gardener's own enclosed domestic storehouse.",
+        "socialMeaning": "Sustains daily family meals alongside urigubu received from the wife's brothers while safeguarding yagogu seed stock for the coming cycle.",
+        "entityIds": [
+          "taytumwala",
+          "kaymugwa",
+          "yagogu",
+          "appendix-confessions"
+        ],
+        "passageIds": [
+          "p-v1-11",
+          "p-v1-21",
+          "p-v2-09"
+        ]
+      }
+    ],
+    "inspectionPrompts": [
+      {
+        "label": "Count filled peta baskets",
+        "detail": "Standardized round coconut-frond baskets let villagers compare harvest generosity aloud without scales.",
+        "entityId": "peta"
+      },
+      {
+        "label": "Follow Weiner's link to women's doba wealth",
+        "detail": "Men's annual yam gifts and women's banana-leaf bundles form two halves of one intergenerational cycle of dala regeneration.",
+        "entityId": "doba-womens-wealth"
+      }
+    ]
+  },
+  {
+    "id": "stage-6-yam-house",
+    "step": 6,
+    "slug": "yam-house",
+    "title": "Architecture of Visible Renown",
+    "kilivila": "bwayma & liku",
+    "subtitle": "Raised on coral stones around the central plaza, the storehouse turns tubers into civic architecture.",
+    "narrative": [
+      "Arriving on the swept Omarakana baku, urigubu yams are stacked carefully inside the recipient household's bwayma. Engineered on coral-limestone foundation piers beneath high thatched eaves, horizontal round logs create open-slatted walls and internal compartments (liku) where dry trade winds circulate to keep tubers firm for months.",
+      "Just as importantly, gaps between the liku logs let everyone crossing the baku see the golden wall of yams within—positioned largest-outward. Commoners build smaller or palm-screened stores out of respect for rank, whereas the Tabalu chief's open central bwayma towers above the plaza as an unmistakable index of alliance and malia abundance."
+    ],
+    "questionsRevealed": [
+      {
+        "question": "Why stand storehouses in front of family houses on the central plaza?",
+        "answer": "Omarakana's concentric layout (Vol. I Fig. 2) places bwayma on the inner public ring around the baku because stored gift yams represent civic relationship and honour rather than private hoarding."
+      },
+      {
+        "question": "How do liku compartments remember social relationships?",
+        "answer": "Internal vertical bins partition harvests by donor lineage, keeping visible who fulfilled obligations and how long plenty endures."
+      }
+    ],
+    "illustration": "bwayma",
+    "primaryEntityId": "bwayma",
+    "connectedEntityIds": [
+      "liku",
+      "baku",
+      "omarakana",
+      "guyau",
+      "sister-household",
+      "malia-molu"
+    ],
+    "calendarPhaseId": "phase-urigubu-bwayma",
+    "passageIds": [
+      "p-v1-04",
+      "p-v1-13",
+      "p-ls-02"
+    ],
+    "inspectionPrompts": [
+      {
+        "label": "Peer between horizontal liku logs",
+        "detail": "Ventilation gaps simultaneously cure tubers against tropical damp and display harvest fullness to the entire plaza.",
+        "entityId": "liku"
+      },
+      {
+        "label": "Read Omarakana's concentric village rings",
+        "detail": "Inner storehouses face the public baku while family sleeping dwellings form the sheltered outer ring beside the kaboma grove.",
+        "entityId": "omarakana"
+      }
+    ]
+  },
+  {
+    "id": "stage-7-consumption-feast",
+    "step": 7,
+    "slug": "consumption-feast",
+    "title": "Anchored Plenty, Feast, and Ancestral Return",
+    "kilivila": "vilamalia, sagali & milamala",
+    "subtitle": "Restrained daily appetite, ceremonial redistribution, and ancestral spirits complete the circle.",
+    "narrative": [
+      "Even inside the bwayma, a yam's social life is not finished. First the towosi performs vilamalia—pressing heavy stones and herbs into the storehouse floor not to multiply tubers magically, but to make stored yams sit heavy and curb reckless appetite so malia abundance endures across the year.",
+      "As the harvest moon of milamala rises, ancestral baloma spirits return from Tuma to behold full storehouses, nightly dances, and generous sagali distributions on the baku—where yams, taro puddings, and women's doba bundles repay kin obligations across life and death. Meanwhile, down in a cool lower bin, untouched yagogu seed tubers begin sprouting pale shoots, ready to re-enter the coral soil."
+    ],
+    "questionsRevealed": [
+      {
+        "question": "Why perform magic over yams that are already harvested and stored?",
+        "answer": "Vilamalia expresses a moral philosophy of abundance: true prosperity (malia) lies in disciplined endurance and public generosity rather than rapid consumption."
+      },
+      {
+        "question": "How does the end of the journey reconnect to the source archive?",
+        "answer": "Every link—from seed yam and plot tenure to urigubu, bwayma, and milamala—traces directly to verified passages in Malinowski's 1935 volumes and seven decades of critical Trobriand scholarship."
+      }
+    ],
+    "illustration": "milamala",
+    "primaryEntityId": "vilamalia",
+    "connectedEntityIds": [
+      "milamala",
+      "baloma",
+      "sagali",
+      "baku",
+      "malia-molu",
+      "yagogu"
+    ],
+    "calendarPhaseId": "phase-vilamalia-milamala",
+    "passageIds": [
+      "p-v1-14",
+      "p-v1-20",
+      "p-ls-01",
+      "p-ls-07"
+    ],
+    "inspectionPrompts": [
+      {
+        "label": "Understand vilamalia appetite restraint",
+        "detail": "Heavy basalt or coral stones pressed into storehouse foundations symbolize unshakeable permanence against famine (molu).",
+        "entityId": "vilamalia"
+      },
+      {
+        "label": "Witness sagali wealth redistribution on the baku",
+        "detail": "Counted heaps of yams, taro, and women's doba bundles transform stored tubers back into living kinship ties.",
+        "entityId": "sagali"
+      }
+    ]
+  }
+]

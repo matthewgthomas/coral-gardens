@@ -1,0 +1,316 @@
+[
+  {
+    "id": "phase-kayaku",
+    "order": 1,
+    "name": "Garden Council & Counting Plots",
+    "kilivila": "Kayaku",
+    "seasonLabel": "Late south-east trade-wind transition after Milamala",
+    "summary": "Chief, hereditary towosi, and cultivators gather on the swept baku to choose the rested odila tract for the new buyagu and allocate named baleko plots.",
+    "gardenVisualState": "clearing",
+    "rhythms": {
+      "ecological": "Cooler south-east trade winds ease; rested odila scrub holds accumulated leaf litter over coral humus pockets.",
+      "labour": "Light preparatory inspection of footpaths, tool hafting, and checking yagogu seed stores inside village bwayma.",
+      "ritual": "The towosi announces the opening of council deliberations and aligns upcoming yowota preparations with village taboos.",
+      "social": "Public deliberation on the Omarakana baku balances guyau authority, tolipwaypwaya soil-citizenship, and seasonal usufruct.",
+      "exchange": "Each man commits to specific kaymata plots according to the urigubu obligations owed to his married sisters' households."
+    },
+    "regionalVariation": "In inland Omarakana, kayaku centres on extensive kaymata yam enclosures; in southern Vakuta and lagoon Sinaketa, council timing adjusts around overseas Kula canoe repairs and fishing winds, while early kaymugwa plots open weeks ahead.",
+    "entityIds": [
+      "kayaku",
+      "baku",
+      "guyau",
+      "towosi",
+      "buyagu",
+      "baleko",
+      "tolipwaypwaya",
+      "odila"
+    ],
+    "passageIds": [
+      "p-v1-05",
+      "p-v1-16",
+      "p-v2-01"
+    ]
+  },
+  {
+    "id": "phase-takaywa-gabugabu",
+    "order": 2,
+    "name": "Cutting & Burning the Scrub",
+    "kilivila": "Takaywa & Gabugabu",
+    "seasonLabel": "Dry trade-wind spell suited to drying felled brushwood",
+    "summary": "Men fell fallow saplings across the new tract with kema axes (takaywa), let sun and wind cure the slash, and sweep controlled fire (gabugabu) across the garden floor.",
+    "gardenVisualState": "clearing",
+    "rhythms": {
+      "ecological": "Dry sunny spells cure cut brushwood; controlled gabugabu fire releases mineral-rich wood ash into shallow limestone pockets.",
+      "labour": "Vigorous collective and household axe-work (takaywa), saving straight poles for fences and stakes before firing.",
+      "ritual": "Towosi torch-rites initiate gabugabu firing only after preparatory taboos and wind conditions align.",
+      "social": "Neighbouring plot-holders coordinate clearing edges and occasional communal work feasts (tammwala) animate the bush.",
+      "exchange": "Hosts of communal clearing parties distribute cooked food, betel nut, and tobacco from stored reserves."
+    },
+    "regionalVariation": "Northern Kiriwina plains allow broad contiguous burns across flat buyagu tracts; in rockier rayboag margins and southern districts, pocket clearing around dense coral outcrops proceeds more piecemeal.",
+    "entityIds": [
+      "takaywa",
+      "gabugabu",
+      "kema",
+      "odila",
+      "buyagu",
+      "towosi",
+      "rayboag"
+    ],
+    "passageIds": [
+      "p-v1-06",
+      "p-v1-07",
+      "p-v1-15"
+    ]
+  },
+  {
+    "id": "phase-yowota-koumwala",
+    "order": 3,
+    "name": "Inaugural Rite & Subdividing Squares",
+    "kilivila": "Yowota & Koumwala",
+    "seasonLabel": "Pre-monsoon dry ground clearing and plot geometry",
+    "summary": "Anchored by the towosi's inaugural yowota striking of the soil and koumwala sweeping, gardeners stack coral stones into tukulumwala heaps and grid each baleko into neat gubwatala squares.",
+    "gardenVisualState": "clearing",
+    "rhythms": {
+      "ecological": "Charred ash settles into crevices among exposed white coral limestone as humid calms herald approaching rains.",
+      "labour": "Painstaking koumwala clearing of unburned sticks, piling tukulumwala stone heaps, and laying straight sticks to form gubwatala squares.",
+      "ritual": "Yowota wraps kema axes with aromatic herbs, strikes the showcase leywota plot, and consecrates ritual corners.",
+      "social": "Passers-by already judge who works as a true tokwaybagula by the crisp geometry of his cleared squares.",
+      "exchange": "Customary gifts of fish or valuables acknowledge the towosi's lineage leadership on behalf of the gardening team."
+    },
+    "regionalVariation": "Omarakana's showcase leywota plots receive elaborate four-corner preparation; early household kaymugwa gardens employ a much simpler clearing sequence.",
+    "entityIds": [
+      "yowota",
+      "baleko",
+      "gubwatala",
+      "tukulumwala",
+      "tokwaybagula",
+      "towosi",
+      "kema"
+    ],
+    "passageIds": [
+      "p-v1-06",
+      "p-v1-07",
+      "p-v2-04"
+    ]
+  },
+  {
+    "id": "phase-sopu-kali",
+    "order": 4,
+    "name": "Planting Taytu & Enclosing the Fence",
+    "kilivila": "Sopu & Kali",
+    "seasonLabel": "Onset of north-west monsoon showers moistening humus",
+    "summary": "Kneeling with fire-hardened dayma digging sticks, gardeners bed sprouted yagogu seed tubers (sopu) while completing the shared kali palisade and pisila stiles.",
+    "gardenVisualState": "planting",
+    "rhythms": {
+      "ecological": "Early warm rains soften humus pockets inside coral hollows; nocturnal bush pigs press toward newly planted tubers.",
+      "labour": "Intensive kneeling sopu planting with the dayma paired with urgent lashing of upright posts and rails along the kali fence.",
+      "ritual": "Planting rites invoke subterranean anchoring and rapid sprouting across the newly seeded squares.",
+      "social": "Strict mutual accountability binds every plot-holder to seal his stretch of the perimeter kali before pigs breach the enclosure.",
+      "exchange": "Seed stock (yagogu) conserved from the prior cycle re-enters the soil, occasionally supplemented by kin loans."
+    },
+    "regionalVariation": "Damp taro gardens (uri) propagate leafy crowns continuously where moisture holds, whereas northern kaymata sopu concentrates sharply around early rains.",
+    "entityIds": [
+      "sopu",
+      "dayma",
+      "yagogu",
+      "taytu",
+      "kali",
+      "pisila",
+      "kuvi",
+      "uri"
+    ],
+    "passageIds": [
+      "p-v1-08",
+      "p-v1-19",
+      "p-v2-07"
+    ]
+  },
+  {
+    "id": "phase-kavatam-pwakova",
+    "order": 5,
+    "name": "Staking Vines & Communal Weeding",
+    "kilivila": "Kavatam & Pwakova",
+    "seasonLabel": "Early wet-season sprouting and rapid herbaceous growth",
+    "summary": "Men set slender peeled kavatam poles beside spiralling taytu shoots while women work square by gubwatala square in thorough pwakova weeding.",
+    "gardenVisualState": "growing",
+    "rhythms": {
+      "ecological": "Heavy showers and tropical sun drive vigorous vine elongation alongside dense flushes of competing weeds.",
+      "labour": "Cutting and planting hundreds of kavatam vine stakes; women's sustained individual and communal pwakova weeding.",
+      "ritual": "Growth rites encourage tender shoots to clasp their poles firmly and climb without blight.",
+      "social": "Reciprocal women's weeding parties (kammamalu) highlight gendered cooperation across households inside the buyagu.",
+      "exchange": "Stored yams in village bwayma begin gradually drawing down to feed hard-working households."
+    },
+    "regionalVariation": "Where large kuvi vines climb tall trees or trellises in rayboag pockets, staking geometry differs from the uniform kavatam forests of inland taytu plots.",
+    "entityIds": [
+      "kavatam",
+      "pwakova",
+      "gubwatala",
+      "taytu",
+      "tokwaybagula",
+      "baleko"
+    ],
+    "passageIds": [
+      "p-v1-09",
+      "p-v2-07"
+    ]
+  },
+  {
+    "id": "phase-kamkokola-growth",
+    "order": 6,
+    "name": "Corner Prisms & Lush Vine Canopy",
+    "kilivila": "Kamkokola & Growth Magic",
+    "seasonLabel": "Height of wet-season canopy closure and tuber swelling",
+    "summary": "Towering bark-stripped kamkokola corner prisms frame each plot as dense green taytu canopies cloak the garden and underground tubers swell.",
+    "gardenVisualState": "growing",
+    "rhythms": {
+      "ecological": "Closed leaf canopies shade coral soil; underground stolons thicken into clusters of new taytu tubers.",
+      "labour": "Felling and erecting heavy kamkokola corner posts and diagonal braces; training heavy vines and inspecting fences.",
+      "ritual": "Major towosi growth ceremonies consecrate herbs at the kamkokola and invoke lush foliage and firm underground anchorage.",
+      "social": "Garden paths become galleries of civic aesthetics where tall poles and monumental kamkokola command admiration.",
+      "exchange": "Old-season yam reserves approach their leanest pre-harvest point, heightening anticipation of early crops."
+    },
+    "regionalVariation": "Monumental kamkokola reach their grandest scale on chiefly Omarakana kaymata corners; smaller coastal gardens build lighter corner markers.",
+    "entityIds": [
+      "kamkokola",
+      "towosi",
+      "megwa",
+      "biga-megwa",
+      "kavatam",
+      "taytu",
+      "kaymata"
+    ],
+    "passageIds": [
+      "p-v1-09",
+      "p-v2-08",
+      "p-ls-03"
+    ]
+  },
+  {
+    "id": "phase-isunapulo",
+    "order": 7,
+    "name": "First-Fruits Harvest of Taro & Early Yams",
+    "kilivila": "Isunapulo",
+    "seasonLabel": "Slackening rains and early crop maturation",
+    "summary": "Performing isunapulo, the towosi lifts custom taboos on early kaymugwa plots, allowing households to harvest ripe uri taro and early kuvi yams.",
+    "gardenVisualState": "harvest",
+    "rhythms": {
+      "ecological": "Monsoon squalls give way to brighter intervals; early uri corms and kuvi tubers reach maturity while main taytu skins harden.",
+      "labour": "Selective digging of early taro and kuvi, replanting taro crowns, and preparing stakes for harvest bowers.",
+      "ritual": "Isunapulo first-fruits rites (and subsequent okwala over maturing kaymata) ritually authorize early consumption.",
+      "social": "Freshly cooked taro and early yams relieve pre-harvest belt-tightening across family hearths.",
+      "exchange": "Early kaymugwa produce flows primarily into domestic household pots rather than formal urigubu storehouses."
+    },
+    "regionalVariation": "Districts with extensive damp taro pockets (tapopu) celebrate earlier and more continuous taro harvests than dry northern yam plains.",
+    "entityIds": [
+      "isunapulo",
+      "uri",
+      "kuvi",
+      "kaymugwa",
+      "towosi",
+      "malia-molu"
+    ],
+    "passageIds": [
+      "p-v1-10",
+      "p-v1-15",
+      "p-v2-08"
+    ]
+  },
+  {
+    "id": "phase-kousisuwa",
+    "order": 8,
+    "name": "Main Taytu Harvest & Kalimomyo Bowers",
+    "kilivila": "Kousisuwa & Kalimomyo",
+    "seasonLabel": "Returning dry trade winds and yellowing taytu foliage",
+    "summary": "Families unearth mature taytu clusters gently with dayma sticks, brush every tuber spotless, sort seed from household and gift shares, and build conical heaps inside kalimomyo bowers.",
+    "gardenVisualState": "harvest",
+    "rhythms": {
+      "ecological": "Vines wither down the kavatam poles in dry breezes, signalling firm, cured taytu skins ready for long storage.",
+      "labour": "Delicate dayma excavation, brushing soil and root hairs, sorting yagogu, taytumwala, and urigubu, and building kalimomyo arbours.",
+      "ritual": "Harvest magic honours the unearthed crop before conical display heaps rise across the plots.",
+      "social": "Entire villages stroll garden paths admiring gleaming kalimomyo cones and debating each tokwaybagula's harvest.",
+      "exchange": "Harvested tubers visibly bifurcate on the baleko floor into domestic taytumwala and public urigubu obligations."
+    },
+    "regionalVariation": "Northern Kiriwina kaymata produce vast conical kalimomyo displays of uniform taytu; lagoon villages pair smaller yam heaps with fish and craft exchanges.",
+    "entityIds": [
+      "kousisuwa",
+      "kalimomyo",
+      "taytu",
+      "dayma",
+      "yagogu",
+      "taytumwala",
+      "urigubu",
+      "baleko"
+    ],
+    "passageIds": [
+      "p-v1-10",
+      "p-v1-11",
+      "p-v2-09"
+    ]
+  },
+  {
+    "id": "phase-urigubu-bwayma",
+    "order": 9,
+    "name": "Urigubu Processions & Filling the Bwayma",
+    "kilivila": "Urigubu & Bwayma",
+    "seasonLabel": "Height of dry-season harvest carriage and village display",
+    "summary": "Counted peta baskets of prime taytu travel in festive, calling processions from garden bowers across the pisila stile to the recipient sister's household bwayma on the baku.",
+    "gardenVisualState": "storage_festive",
+    "rhythms": {
+      "ecological": "Steady dry breezes ventilate open-log bwayma cribs, curing stacked tubers against rot.",
+      "labour": "Loading peta baskets, carrying heavy loads along inter-village paths, and skilfully stacking liku compartments.",
+      "ritual": "Conical heaps set briefly before the bwayma publicly witness fulfilled lineage obligations prior to storage rites.",
+      "social": "Matrilineal brothers honour married sisters' households while allied headmen fill the paramount guyau's towering storehouse.",
+      "exchange": "Peak annual movement of wealth across households, laying affinal foundations that also intersect with women's doba obligations."
+    },
+    "regionalVariation": "In Omarakana, tributary processions converge from multiple villages onto Chief To'uluwa's central bwayma; commoner hamlets exchange modest basket counts among immediate affines.",
+    "entityIds": [
+      "urigubu",
+      "peta",
+      "sister-household",
+      "bwayma",
+      "liku",
+      "guyau",
+      "dala",
+      "doba-womens-wealth"
+    ],
+    "passageIds": [
+      "p-v1-12",
+      "p-v1-13",
+      "p-ls-01",
+      "p-ls-02"
+    ]
+  },
+  {
+    "id": "phase-vilamalia-milamala",
+    "order": 10,
+    "name": "Prosperity Magic & Festival of Ancestral Return",
+    "kilivila": "Vilamalia & Milamala",
+    "seasonLabel": "Harvest full moon and ceremonial inter-season pause",
+    "summary": "The towosi anchors enduring plenty in filled storehouses through vilamalia before drums, dances, sagali distributions, and returning baloma spirits fill the baku during milamala.",
+    "gardenVisualState": "storage_festive",
+    "rhythms": {
+      "ecological": "Harvested plots revert toward fallow odila rest while cool nights frame the milamala full moon.",
+      "labour": "Field tillage pauses; village effort turns to cooking feast foods, plaiting finery, and staging public distributions.",
+      "ritual": "Vilamalia presses heavy stones and herbs into bwayma floors; milamala welcomes and later drums farewell to ancestral baloma.",
+      "social": "Nightly dances, inter-village visiting, and public sagali unite living kin under the gaze of lineage ancestors.",
+      "exchange": "Generous sagali distributions of yams, taro puddings, pork, and women's doba convert stored malia into enduring renown."
+    },
+    "regionalVariation": "Milamala lunar observance shifts by a full moon cycle across four traditional Trobriand calendar districts—Northern Kiriwina, Tilataula, Sinaketa, and Vakuta do not celebrate simultaneously!",
+    "entityIds": [
+      "vilamalia",
+      "milamala",
+      "baloma",
+      "sagali",
+      "baku",
+      "bwayma",
+      "malia-molu",
+      "vakuta-sinaketa"
+    ],
+    "passageIds": [
+      "p-v1-14",
+      "p-v1-20",
+      "p-ls-01",
+      "p-ls-07"
+    ]
+  }
+]

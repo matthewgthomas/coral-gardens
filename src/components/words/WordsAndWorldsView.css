@@ -1,0 +1,566 @@
+.cg-words-root {
+  --words-indigo-deep: #181e36;
+  --words-indigo: #242c4b;
+  --words-indigo-elevated: #2d375e;
+  --words-limestone: #f1e9d6;
+  --words-limestone-bright: #f8f3e6;
+  --words-gold: #e8c879;
+  --words-turquoise: #6fd0c9;
+  --words-leaf: #b6cb87;
+  --words-coral: #f3a18d;
+  --words-ink-light: #f1e9d6;
+  --words-ink-light-sub: #d2d9f0;
+  --words-ink-light-muted: #b3bee3;
+  --words-ink-dark: #102e32;
+  --words-ink-dark-body: #1f3336;
+  --words-ink-dark-sub: #47362e;
+  --words-border-dark: rgba(179, 190, 227, 0.25);
+  --words-border-paper: rgba(121, 86, 72, 0.28);
+
+  background:
+    radial-gradient(ellipse at 18% 12%, rgba(232, 200, 121, 0.1) 0%, transparent 46%),
+    radial-gradient(ellipse at 85% 24%, rgba(84, 185, 178, 0.12) 0%, transparent 48%),
+    linear-gradient(180deg, #1a213b 0%, #242c4b 54%, #181e36 100%);
+  color: var(--words-ink-light);
+  font-family: 'DM Sans Variable', 'DM Sans', system-ui, -apple-system, sans-serif;
+  min-height: calc(100vh - 64px);
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow-x: clip;
+  padding: clamp(1rem, 2.2vw, 1.85rem);
+}
+
+.cg-words-root *,
+.cg-words-root *::before,
+.cg-words-root *::after {
+  box-sizing: border-box;
+}
+
+.cg-words-root [hidden] {
+  display: none !important;
+}
+
+.cg-words-container {
+  max-width: 1380px;
+  margin: 0 auto;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* Perspective Header */
+.cg-words-header {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding-bottom: 1.1rem;
+  border-bottom: 1px solid var(--words-border-dark);
+}
+
+.cg-words-eyebrow {
+  font-size: 0.78rem;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--words-gold);
+  margin: 0 0 0.3rem 0;
+}
+
+.cg-words-title {
+  font-family: 'Fraunces Variable', 'Fraunces', Georgia, serif;
+  font-size: clamp(1.7rem, 2.9vw, 2.45rem);
+  font-weight: 600;
+  line-height: 1.14;
+  margin: 0 0 0.45rem 0;
+  color: var(--words-limestone);
+  text-wrap: balance;
+}
+
+.cg-words-subtitle {
+  font-family: 'Literata Variable', 'Literata', Georgia, serif;
+  font-size: 1rem;
+  line-height: 1.58;
+  color: var(--words-ink-light-sub);
+  max-width: 820px;
+  margin: 0;
+  text-wrap: pretty;
+}
+
+/* Primary 3-Mode Tablist */
+.cg-words-tablist {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.cg-words-tab {
+  appearance: none;
+  background: rgba(24, 30, 54, 0.86);
+  color: var(--words-ink-light-sub);
+  border: 1px solid var(--words-border-dark);
+  border-radius: 12px;
+  padding: 0.68rem 1.1rem;
+  font-family: 'Fraunces Variable', 'Fraunces', Georgia, serif;
+  font-size: 0.98rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.48rem;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+.cg-words-tab:hover {
+  background: var(--words-indigo-elevated);
+  border-color: var(--words-gold);
+  color: var(--words-limestone);
+}
+
+.cg-words-tab[aria-selected='true'] {
+  background: var(--words-gold);
+  color: #181e36;
+  border-color: var(--words-gold);
+}
+
+.cg-words-tab:focus-visible,
+.cg-words-pill:focus-visible,
+.cg-words-search-input:focus-visible,
+.cg-words-paper-btn:focus-visible,
+.cg-words-dark-btn:focus-visible,
+.cg-words-svg-node:focus-visible {
+  outline: 2px solid var(--words-gold);
+  outline-offset: 2px;
+}
+
+/* Lexicon Filter Bar */
+.cg-words-lex-toolbar {
+  background: rgba(24, 30, 54, 0.82);
+  border: 1px solid var(--words-border-dark);
+  border-radius: 16px;
+  padding: 0.95rem 1.1rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr);
+  gap: 0.9rem;
+  align-items: end;
+}
+
+.cg-words-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.36rem;
+  min-width: 0;
+}
+
+.cg-words-label {
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--words-ink-light-muted);
+}
+
+.cg-words-search-input {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  background: #14192e;
+  color: var(--words-limestone);
+  border: 1px solid var(--words-border-dark);
+  border-radius: 10px;
+  padding: 0.55rem 0.8rem;
+  font-family: inherit;
+  font-size: 0.9rem;
+}
+
+.cg-words-search-input::placeholder {
+  color: var(--words-ink-light-muted);
+}
+
+.cg-words-domain-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.cg-words-pill {
+  appearance: none;
+  background: rgba(20, 25, 46, 0.88);
+  color: var(--words-ink-light-sub);
+  border: 1px solid var(--words-border-dark);
+  border-radius: 999px;
+  padding: 0.38rem 0.76rem;
+  font-size: 0.81rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.cg-words-pill:hover {
+  border-color: var(--words-gold);
+  color: var(--words-limestone);
+}
+
+.cg-words-pill[aria-pressed='true'] {
+  background: rgba(232, 200, 121, 0.22);
+  color: var(--words-gold);
+  border-color: var(--words-gold);
+}
+
+/* Lexicon Folio Grid on Warm Limestone */
+.cg-words-lex-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.86rem;
+  color: var(--words-ink-light-sub);
+}
+
+.cg-words-lex-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr));
+  gap: 1.1rem;
+}
+
+.cg-words-lex-card {
+  background: linear-gradient(180deg, var(--words-limestone-bright) 0%, var(--words-limestone) 100%);
+  color: var(--words-ink-dark);
+  border: 1px solid var(--words-border-paper);
+  border-radius: 16px;
+  padding: 1.15rem 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  box-shadow: 0 12px 28px rgba(10, 14, 28, 0.32);
+  min-width: 0;
+}
+
+.cg-words-lex-card[data-selected='true'] {
+  border: 2px solid #c45c43;
+  box-shadow: 0 0 0 3px rgba(232, 200, 121, 0.42), 0 14px 30px rgba(10, 14, 28, 0.4);
+}
+
+.cg-words-lex-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.85rem;
+  align-items: start;
+}
+
+.cg-words-term {
+  font-family: 'Fraunces Variable', 'Fraunces', Georgia, serif;
+  font-size: 1.72rem;
+  font-style: italic;
+  font-weight: 700;
+  line-height: 1.12;
+  color: #181e36;
+  margin: 0 0 0.2rem 0;
+}
+
+.cg-words-spellings {
+  font-size: 0.79rem;
+  color: var(--words-ink-dark-sub);
+  margin: 0 0 0.35rem 0;
+}
+
+.cg-words-gloss {
+  font-family: 'Fraunces Variable', 'Fraunces', Georgia, serif;
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: var(--words-ink-dark);
+  margin: 0;
+}
+
+.cg-words-art-frame {
+  width: 74px;
+  height: 74px;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1px solid var(--words-border-paper);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.3rem;
+  flex-shrink: 0;
+}
+
+.cg-words-domain-tag {
+  display: inline-block;
+  padding: 0.16rem 0.56rem;
+  border-radius: 999px;
+  font-size: 0.73rem;
+  font-weight: 700;
+  background: rgba(36, 44, 75, 0.1);
+  color: #1d2542;
+  border: 1px solid rgba(36, 44, 75, 0.24);
+  margin-bottom: 0.35rem;
+}
+
+.cg-words-untranslatable {
+  background: rgba(121, 86, 72, 0.09);
+  border-left: 3px solid #6e4839;
+  border-radius: 8px;
+  padding: 0.6rem 0.75rem;
+  font-family: 'Literata Variable', 'Literata', Georgia, serif;
+  font-size: 0.86rem;
+  line-height: 1.52;
+  color: var(--words-ink-dark-body);
+}
+
+.cg-words-untranslatable strong {
+  color: #4a2e22;
+}
+
+.cg-words-prose-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.cg-words-prose-heading {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--words-ink-dark-sub);
+  margin: 0;
+}
+
+.cg-words-prose-text {
+  font-family: 'Literata Variable', 'Literata', Georgia, serif;
+  font-size: 0.87rem;
+  line-height: 1.54;
+  color: var(--words-ink-dark-body);
+  margin: 0;
+}
+
+.cg-words-card-footer {
+  margin-top: auto;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--words-border-paper);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.cg-words-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.38rem;
+}
+
+.cg-words-paper-btn {
+  appearance: none;
+  background: #ffffff;
+  color: #102e32;
+  border: 1px solid rgba(16, 46, 50, 0.34);
+  border-radius: 8px;
+  padding: 0.32rem 0.62rem;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.cg-words-paper-btn:hover {
+  background: #102e32;
+  color: #f1e9d6;
+  border-color: #102e32;
+}
+
+.cg-words-paper-btn-primary {
+  background: #181e36;
+  color: #f1e9d6;
+  border-color: #181e36;
+}
+
+.cg-words-paper-btn-primary:hover {
+  background: #2b355c;
+  color: #ffffff;
+}
+
+/* Words in Context Tab */
+.cg-words-context-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+}
+
+.cg-words-context-card {
+  background: rgba(24, 30, 54, 0.88);
+  border: 1px solid var(--words-border-dark);
+  border-radius: 18px;
+  padding: clamp(1rem, 2vw, 1.4rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.cg-words-section-title {
+  font-family: 'Fraunces Variable', 'Fraunces', Georgia, serif;
+  font-size: clamp(1.22rem, 2vw, 1.55rem);
+  color: var(--words-gold);
+  margin: 0 0 0.25rem 0;
+}
+
+.cg-words-section-lead {
+  font-family: 'Literata Variable', 'Literata', Georgia, serif;
+  font-size: 0.94rem;
+  line-height: 1.56;
+  color: var(--words-ink-light-sub);
+  margin: 0;
+  max-width: 860px;
+}
+
+.cg-words-transect-svg,
+.cg-words-constellation-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: radial-gradient(circle at 50% 45%, #263156 0%, #161c33 88%);
+  border: 1px solid var(--words-border-dark);
+  border-radius: 14px;
+}
+
+.cg-words-svg-node {
+  cursor: pointer;
+}
+
+.cg-words-station-detail {
+  background: var(--words-limestone);
+  color: var(--words-ink-dark);
+  border-radius: 14px;
+  padding: 1.05rem 1.2rem;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+.cg-words-yam-stages {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 0.9rem;
+}
+
+.cg-words-yam-card {
+  background: var(--words-limestone);
+  color: var(--words-ink-dark);
+  border: 1px solid var(--words-border-paper);
+  border-radius: 14px;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+/* Ethnography of Magic Tab */
+.cg-words-ethics-banner {
+  background: rgba(20, 25, 46, 0.95);
+  border: 1px solid rgba(232, 200, 121, 0.52);
+  border-left: 4px solid var(--words-gold);
+  border-radius: 14px;
+  padding: 1rem 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.cg-words-ethics-title {
+  font-family: 'Fraunces Variable', 'Fraunces', Georgia, serif;
+  font-size: 1.05rem;
+  color: var(--words-gold);
+  margin: 0;
+}
+
+.cg-words-ethics-text {
+  font-family: 'Literata Variable', 'Literata', Georgia, serif;
+  font-size: 0.9rem;
+  line-height: 1.56;
+  color: var(--words-ink-light-sub);
+  margin: 0;
+}
+
+.cg-words-magic-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  gap: 1.15rem;
+  align-items: start;
+}
+
+.cg-words-magic-inspector {
+  background: var(--words-limestone);
+  color: var(--words-ink-dark);
+  border: 1px solid var(--words-border-paper);
+  border-radius: 16px;
+  padding: 1.15rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.78rem;
+}
+
+.cg-words-dark-btn {
+  appearance: none;
+  background: rgba(36, 44, 75, 0.92);
+  color: var(--words-limestone);
+  border: 1px solid var(--words-border-dark);
+  border-radius: 8px;
+  padding: 0.38rem 0.72rem;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cg-words-dark-btn:hover {
+  border-color: var(--words-gold);
+  color: var(--words-gold);
+}
+
+.cg-words-constellation-filament {
+  stroke-dasharray: 6 5;
+  animation: cgWordsStarFlow 5s linear infinite;
+}
+
+@keyframes cgWordsStarFlow {
+  from {
+    stroke-dashoffset: 22;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (max-width: 1024px) {
+  .cg-words-lex-toolbar {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cg-words-magic-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .cg-words-station-detail {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cg-words-constellation-filament {
+    animation: none;
+  }
+
+  .cg-words-tab,
+  .cg-words-pill,
+  .cg-words-paper-btn {
+    transition: none;
+  }
+}

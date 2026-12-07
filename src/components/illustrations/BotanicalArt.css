@@ -1,0 +1,14 @@
+.cg-botanical-art {
+  display: inline-block;
+  vertical-align: middle;
+  flex-shrink: 0;
+  overflow: visible;
+  filter: drop-shadow(0 2px 6px rgba(16, 46, 50, 0.12));
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cg-botanical-art {
+    transition: none;
+  }
+}

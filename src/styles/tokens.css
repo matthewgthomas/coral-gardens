@@ -1,0 +1,130 @@
+:root {
+  /* SPEC Section 5.2 Core Palette */
+  --color-deep-lagoon: #102E32;
+  --color-reef-turquoise: #54B9B2;
+  --color-garden-green: #527B50;
+  --color-young-leaf: #B6CB87;
+  --color-coral-pink: #DD826D;
+  --color-volcanic-earth: #795648;
+  --color-warm-limestone: #F1E9D6;
+  --color-night-indigo: #242C4B;
+  --color-luminous-gold: #E8C879;
+
+  /* Convenient aliases for peer views */
+  --deep-lagoon: #102E32;
+  --reef-turquoise: #54B9B2;
+  --garden-green: #527B50;
+  --young-leaf: #B6CB87;
+  --coral-pink: #DD826D;
+  --volcanic-earth: #795648;
+  --warm-limestone: #F1E9D6;
+  --night-indigo: #242C4B;
+  --luminous-gold: #E8C879;
+
+  /* Extended Surface & WCAG 2.2 AA Accessible Ink Scale */
+  --lagoon-deepest: #0A1E21;
+  --lagoon-surface: #14383D;
+  --lagoon-elevated: #1A454B;
+  --lagoon-border: rgba(182, 203, 135, 0.22);
+  --lagoon-border-strong: rgba(84, 185, 178, 0.45);
+
+  --indigo-deepest: #191F36;
+  --indigo-surface: #2B3457;
+  --indigo-elevated: #343F69;
+  --indigo-border: rgba(232, 200, 121, 0.24);
+
+  --limestone-light: #F8F3E6;
+  --limestone-surface: #F1E9D6;
+  --limestone-muted: #E6DCC3;
+  --limestone-deep: #D8CCB0;
+  --limestone-border: rgba(16, 46, 50, 0.16);
+  --limestone-border-strong: rgba(16, 46, 50, 0.32);
+
+  /* Accessible text tokens on dark surfaces (Lagoon / Indigo) */
+  --ink-on-dark: #F4EFE2;
+  --ink-on-dark-secondary: #D4E0DC;
+  --ink-on-dark-muted: #AFC3C1;
+  --coral-on-dark: #F09C89;
+  --turquoise-on-dark: #6FD0C9;
+
+  /* Accessible text tokens on Warm Limestone (#F1E9D6) — all >= 5.4:1 contrast */
+  --ink-on-light: #13282B;
+  --ink-on-light-secondary: #2F4447;
+  --ink-on-light-muted: #4A5D5F;
+  --accent-reef-ink: #165955;
+  --accent-garden-ink: #2B512A;
+  --accent-coral-ink: #8C3926;
+  --accent-earth-ink: #5A3D31;
+  --accent-indigo-ink: #242C4B;
+  --accent-gold-ink: #684B10;
+
+  /* Typography —SPEC Section 5.3 */
+  --font-display: 'Fraunces Variable', 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-heading: var(--font-display);
+  --font-reading: 'Literata Variable', 'Literata', Georgia, Cambria, serif;
+  --font-serif: var(--font-reading);
+  --font-body: var(--font-reading);
+  --font-ui: 'DM Sans Variable', 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-sans: var(--font-ui);
+
+  /* Layout & Rhythm */
+  --nav-height: 60px;
+  --folio-width: 450px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+
+  /* Shadows */
+  --shadow-folio: -12px 0 38px rgba(7, 22, 25, 0.36);
+  --shadow-modal: 0 24px 64px rgba(7, 22, 25, 0.52);
+  --shadow-card: 0 8px 24px rgba(10, 30, 33, 0.18);
+
+  /* Motion */
+  --ease-organic: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 160ms;
+  --duration-normal: 280ms;
+  --duration-slow: 480ms;
+}
+
+/* Context-Aware Theme Environments */
+[data-atlas-theme='lagoon'] {
+  --theme-bg: var(--color-deep-lagoon);
+  --theme-surface: var(--lagoon-surface);
+  --theme-elevated: var(--lagoon-elevated);
+  --theme-text: var(--ink-on-dark);
+  --theme-text-secondary: var(--ink-on-dark-secondary);
+  --theme-text-muted: var(--ink-on-dark-muted);
+  --theme-border: var(--lagoon-border);
+  --theme-accent: var(--color-luminous-gold);
+}
+
+[data-atlas-theme='indigo'] {
+  --theme-bg: var(--color-night-indigo);
+  --theme-surface: var(--indigo-surface);
+  --theme-elevated: var(--indigo-elevated);
+  --theme-text: var(--ink-on-dark);
+  --theme-text-secondary: #D8DCF0;
+  --theme-text-muted: #B6BEDC;
+  --theme-border: var(--indigo-border);
+  --theme-accent: var(--color-luminous-gold);
+}
+
+[data-atlas-theme='limestone'] {
+  --theme-bg: var(--color-warm-limestone);
+  --theme-surface: var(--limestone-light);
+  --theme-elevated: #FFFFFF;
+  --theme-text: var(--ink-on-light);
+  --theme-text-secondary: var(--ink-on-light-secondary);
+  --theme-text-muted: var(--ink-on-light-muted);
+  --theme-border: var(--limestone-border);
+  --theme-accent: var(--accent-coral-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 1ms;
+    --duration-normal: 1ms;
+    --duration-slow: 1ms;
+  }
+}

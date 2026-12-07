@@ -1,0 +1,704 @@
+[
+  {
+    "id": "lex-taytu",
+    "term": "taytu",
+    "altSpellings": [
+      "taitu"
+    ],
+    "gloss": "Small staple yam (Dioscorea esculenta)",
+    "untranslatabilityNote": "English \"yam\" flattens dozens of named Kiriwinian cultivars and misses how taytu functions simultaneously as staple food, legal gift currency, and architectural display.",
+    "domain": "crops_growth",
+    "contextOfUse": "Spoken across planting counts, vine inspection, harvest grading under kalimomyo bowers, and urigubu basket tallies.",
+    "malinowskiInterpretation": "Treated in Vol. I Ch. I and Vol. II Part V Div. III as the material pivot around which Northern Kiriwinian lexical density and political economy revolve.",
+    "laterCommentary": "Gunter Senft notes that Kilivila speakers pair taytu with specific numeral classifiers reflecting tuber shape, heap arrangement, or basketfuls.",
+    "entityId": "taytu",
+    "passageIds": [
+      "p-v1-02",
+      "p-v2-03",
+      "p-v2-05",
+      "p-ls-05"
+    ],
+    "illustration": "taytu"
+  },
+  {
+    "id": "lex-kuvi",
+    "term": "kuvi",
+    "altSpellings": [
+      "kuvi yam"
+    ],
+    "gloss": "Large ceremonial yam (Dioscorea alata)",
+    "untranslatabilityNote": "Designates a distinct botanical and ceremonial class of giant, often branched tubers never confused with compact urigubu taytu.",
+    "domain": "crops_growth",
+    "contextOfUse": "Used when selecting deep humus pockets in early kaymugwa gardens or measuring prized specimen yams on wooden display frames.",
+    "malinowskiInterpretation": "Documented in Vol. II Part V Div. III for its exuberant varietal naming and competitive display value.",
+    "laterCommentary": "Annette Weiner highlights how monumental kuvi gifts operate in competitive exchanges (kayasa) alongside standard taytu obligations.",
+    "entityId": "kuvi",
+    "passageIds": [
+      "p-v1-02",
+      "p-v1-10",
+      "p-v2-05"
+    ],
+    "illustration": "kuvi"
+  },
+  {
+    "id": "lex-uri",
+    "term": "uri",
+    "altSpellings": [
+      "uli"
+    ],
+    "gloss": "Taro (Colocasia esculenta)",
+    "untranslatabilityNote": "Encompasses both the growing corm plant and its severed vegetative planting crown, tied to non-storable damp-soil cycles.",
+    "domain": "crops_growth",
+    "contextOfUse": "Heard in kaymugwa and tapopu taro plots, during isunapulo early harvest, and when preparing prestige mona taro puddings.",
+    "malinowskiInterpretation": "Contrasted with taytu in Vol. I Ch. IX to show how crop perishability shapes differing storage and ritual regimes.",
+    "laterCommentary": "Comparative Pacific agronomy underscores uri's older Austronesian ritual antiquity alongside Northern Kiriwina's intensive taytu specialization.",
+    "entityId": "uri",
+    "passageIds": [
+      "p-v1-10",
+      "p-v1-15",
+      "p-v2-05"
+    ],
+    "illustration": "uri"
+  },
+  {
+    "id": "lex-yagogu",
+    "term": "yagogu",
+    "altSpellings": [
+      "yaguma"
+    ],
+    "gloss": "Selected seed yams reserved for planting",
+    "untranslatabilityNote": "Not a separate botanical species, but a legal-temporal status conferred on whole taytu tubers set aside at harvest for next season's soil.",
+    "domain": "crops_growth",
+    "contextOfUse": "Used when sorting freshly unearthed harvest heaps and when carrying sprouted tubers out to baleko plots for sopu.",
+    "malinowskiInterpretation": "Highlighted in Vol. I Chs. III & V as proof of household economic foresight and strict conservation norms.",
+    "laterCommentary": "Illustrates how Kilivila classifies identical physical tubers differently according to social and seasonal trajectory.",
+    "entityId": "yagogu",
+    "passageIds": [
+      "p-v1-08",
+      "p-v1-11",
+      "p-v2-05"
+    ],
+    "illustration": "yagogu"
+  },
+  {
+    "id": "lex-odila",
+    "term": "odila",
+    "altSpellings": [
+      "low bush",
+      "fallow scrub"
+    ],
+    "gloss": "Uncut bush and regenerating fallow scrubland",
+    "untranslatabilityNote": "Unlike English \"wilderness\", odila denotes humanly tenured rotational fallow land resting between garden cycles.",
+    "domain": "land_space",
+    "contextOfUse": "Contrasted directly with buyagu (fenced garden) and baku/valu (village) when discussing paths, pole-cutting, and kayaku site selection.",
+    "malinowskiInterpretation": "Mapped in Vol. II Part V Div. I as the outer spatial ring of Kiriwinian agricultural geography.",
+    "laterCommentary": "Ecological anthropologists cite odila rotation as sophisticated coral-atoll soil fertility management.",
+    "entityId": "odila",
+    "passageIds": [
+      "p-v1-01",
+      "p-v2-04"
+    ],
+    "illustration": "rayboag"
+  },
+  {
+    "id": "lex-rayboag",
+    "term": "rayboag",
+    "altSpellings": [
+      "raiboag"
+    ],
+    "gloss": "Elevated coastal coral limestone ridge",
+    "untranslatabilityNote": "Names a specific uplifted coral-atoll landform combining razor-edged reef rock with deep, fertile black humus pockets.",
+    "domain": "land_space",
+    "contextOfUse": "Used when traversing coastal forest paths, gathering ritual herbs, or cultivating giant kuvi in deep rock crevices.",
+    "malinowskiInterpretation": "Introduced in Vol. I Ch. I to ground gardening vocabulary in Kiriwina's coral geology.",
+    "laterCommentary": "Senft documents how spatial deixis in Kilivila orients movement between sea, rayboag ridge, inland odila, and village.",
+    "entityId": "rayboag",
+    "passageIds": [
+      "p-v1-01",
+      "p-v2-04",
+      "p-ls-05"
+    ],
+    "illustration": "rayboag"
+  },
+  {
+    "id": "lex-kaboma",
+    "term": "kaboma",
+    "altSpellings": [
+      "kapopu"
+    ],
+    "gloss": "Tabooed uncut grove of lofty trees ringing a village",
+    "untranslatabilityNote": "Combines botanical shade, orchard utility, and customary prohibition against garden axe-clearing in a single spatial concept.",
+    "domain": "land_space",
+    "contextOfUse": "Marks the cool arboreal boundary entered as footpaths leave open sunlit gardens for village dwellings.",
+    "malinowskiInterpretation": "Analyzed in Vol. I Chs. I–II and Vol. II Part V Div. IV as the permanent counterpart to rotational odila scrub.",
+    "laterCommentary": "Provides crucial raw materials (banana, pandanus, coconut) supporting women's everyday and ceremonial production.",
+    "entityId": "kaboma",
+    "passageIds": [
+      "p-v1-01",
+      "p-v1-04",
+      "p-v2-04"
+    ],
+    "illustration": "kaboma"
+  },
+  {
+    "id": "lex-buyagu",
+    "term": "buyagu",
+    "altSpellings": [
+      "consecrated garden site"
+    ],
+    "gloss": "Collectively fenced and ritually inaugurated seasonal garden enclosure",
+    "untranslatabilityNote": "Malinowski's prime example in Vol. II Div. II of an untranslatable word: English \"garden\" misses shared fencing law and unified towosi jurisdiction.",
+    "domain": "land_space",
+    "contextOfUse": "Spoken from kayaku selection onward to designate the bounded tract inside the kali fence as opposed to unenclosed bush.",
+    "malinowskiInterpretation": "Defined institutionally in Vol. II pp. 14–18 through legal, spatial, and magical co-membership rather than botanical contents alone.",
+    "laterCommentary": "Remains a benchmark case in linguistic anthropology for institutional semantic analysis.",
+    "entityId": "buyagu",
+    "passageIds": [
+      "p-v1-05",
+      "p-v2-02",
+      "p-v2-04"
+    ],
+    "illustration": "baleko"
+  },
+  {
+    "id": "lex-baleko",
+    "term": "baleko",
+    "altSpellings": [
+      "baleku"
+    ],
+    "gloss": "Named individual garden plot parcel",
+    "untranslatabilityNote": "Refers both to a permanent named land subdivision on the coral plain and to an active household plot worked for the current season.",
+    "domain": "land_space",
+    "contextOfUse": "Counted aloud by name at the kayaku council and walked along stone boundary ridges inside the buyagu.",
+    "malinowskiInterpretation": "Used in Vol. I Ch. XI to dismantle colonial \"communal vs. private property\" clichés by showing layered tenure rights.",
+    "laterCommentary": "Edmund Leach emphasized how baleko allocation reveals flexible kinship negotiation beneath formal lineage charters.",
+    "entityId": "baleko",
+    "passageIds": [
+      "p-v1-05",
+      "p-v1-16",
+      "p-v2-04",
+      "p-ls-04"
+    ],
+    "illustration": "baleko"
+  },
+  {
+    "id": "lex-gubwatala",
+    "term": "gubwatala",
+    "altSpellings": [
+      "tula square"
+    ],
+    "gloss": "Rectangular subdivision square laid out with sticks inside a plot",
+    "untranslatabilityNote": "Unites practical work pacing (planting and weeding one square at a time) with aesthetic symmetry and corner ritual focus.",
+    "domain": "land_space",
+    "contextOfUse": "Laid out during koumwala clearing after burning and referenced throughout sopu planting and pwakova weeding.",
+    "malinowskiInterpretation": "Cited in Vol. I Ch. III as material evidence that Trobriand cultivators prize geometric order beyond bare subsistence.",
+    "laterCommentary": "Senft notes specific spatial classifiers triggered by stick-bounded subdivisions such as gubwatala.",
+    "entityId": "gubwatala",
+    "passageIds": [
+      "p-v1-07",
+      "p-v2-04",
+      "p-ls-05"
+    ],
+    "illustration": "baleko"
+  },
+  {
+    "id": "lex-tukulumwala",
+    "term": "tukulumwala",
+    "altSpellings": [
+      "tuwaga"
+    ],
+    "gloss": "Neatly piled boundary heaps of cleared coral limestone",
+    "untranslatabilityNote": "More than rubble piles, tukulumwala stand as durable physical proof of a gardener's thoroughness in clearing soil pockets.",
+    "domain": "land_space",
+    "contextOfUse": "Stacked along baleko edges and gubwatala corners during post-burn clearing.",
+    "malinowskiInterpretation": "Described in Vol. I Ch. III and Vol. II Part V Div. I within the aesthetic vocabulary of clean plot preparation.",
+    "laterCommentary": "Exemplifies micro-topographic soil engineering on shallow coral-island earths.",
+    "entityId": "tukulumwala",
+    "passageIds": [
+      "p-v1-07",
+      "p-v2-04"
+    ],
+    "illustration": "baleko"
+  },
+  {
+    "id": "lex-kaymata",
+    "term": "kaymata",
+    "altSpellings": [
+      "kaimata"
+    ],
+    "gloss": "Main seasonal gardens consecrated for urigubu yam production",
+    "untranslatabilityNote": "Signifies civic scale, full towosi ritual accompaniment, and affinal gift destiny—not simply planting date.",
+    "domain": "land_space",
+    "contextOfUse": "Contrasted with kaymugwa when distinguishing prestige gift plots from early domestic food plots.",
+    "malinowskiInterpretation": "Presented in Vol. I Ch. V and Vol. II Part V Div. XII as the institutional core of Northern Kiriwinian agriculture.",
+    "laterCommentary": "Highlights how land-use categories directly encode exchange obligations.",
+    "entityId": "kaymata",
+    "passageIds": [
+      "p-v1-10",
+      "p-v2-09"
+    ],
+    "illustration": "baleko"
+  },
+  {
+    "id": "lex-kaymugwa",
+    "term": "kaymugwa",
+    "altSpellings": [
+      "kaimugwa"
+    ],
+    "gloss": "Early mixed household gardens",
+    "untranslatabilityNote": "Pairs temporal priority (\"early\") with mixed polyculture (uri, kuvi, early taytu) and domestic consumption rights.",
+    "domain": "land_space",
+    "contextOfUse": "Planted ahead of main gardens near the village margin and harvested from isunapulo onward to feed the cultivator's own hearth.",
+    "malinowskiInterpretation": "Documented in Vol. I Chs. V & IX as practical seasonal buffering against pre-harvest scarcity.",
+    "laterCommentary": "Demonstrates everyday household autonomy alongside high-visibility urigubu gift agriculture.",
+    "entityId": "kaymugwa",
+    "passageIds": [
+      "p-v1-10",
+      "p-v1-15",
+      "p-v2-09"
+    ],
+    "illustration": "uri"
+  },
+  {
+    "id": "lex-baku",
+    "term": "baku",
+    "altSpellings": [
+      "central place"
+    ],
+    "gloss": "Swept central village ceremonial and storage plaza",
+    "untranslatabilityNote": "Simultaneously council chamber, storehouse gallery, dance ground, mortuary stage, and welcoming court for ancestral spirits.",
+    "domain": "land_space",
+    "contextOfUse": "Anchored at the centre of concentric villages like Omarakana for kayaku, urigubu displays, sagali, and milamala.",
+    "malinowskiInterpretation": "Mapped in Vol. I Fig. 2 as the spatial theatre where agricultural surplus becomes public political life.",
+    "laterCommentary": "Weiner showed how women's mortuary sagali temporarily claim the entire baku as an arena of matrilineal power.",
+    "entityId": "baku",
+    "passageIds": [
+      "p-v1-04",
+      "p-v1-14",
+      "p-ls-01"
+    ],
+    "illustration": "baku"
+  },
+  {
+    "id": "lex-kali",
+    "term": "kali",
+    "altSpellings": [
+      "garden palisade"
+    ],
+    "gloss": "Lashed wooden perimeter garden fence",
+    "untranslatabilityNote": "Carries immediate legal weight: an unfinished stretch of kali is a breach of neighbourly duty threatening the entire buyagu.",
+    "domain": "labour_tools",
+    "contextOfUse": "Built and inspected cooperatively during sopu planting as horizontal rails are lashed between paired stakes.",
+    "malinowskiInterpretation": "Used in Vol. I Ch. X and Vol. II Part IV to show pragmatic speech coordinating collective physical protection.",
+    "laterCommentary": "Illustrates commons governance where individual plots depend on shared perimeter infrastructure.",
+    "entityId": "kali",
+    "passageIds": [
+      "p-v1-08",
+      "p-v2-01",
+      "p-v2-07"
+    ],
+    "illustration": "kali"
+  },
+  {
+    "id": "lex-pisila",
+    "term": "pisila",
+    "altSpellings": [
+      "stile"
+    ],
+    "gloss": "Stepped wooden crossing built over the garden fence",
+    "untranslatabilityNote": "Marks both a practical pig-proof barrier and the ceremonial threshold crossed by harvest basket processions.",
+    "domain": "labour_tools",
+    "contextOfUse": "Crossed daily on garden footpaths and ceremonially when carrying filled peta baskets toward the village.",
+    "malinowskiInterpretation": "Catalogued in Vol. II Part V Div. VI among the structural fittings of the buyagu perimeter.",
+    "laterCommentary": "Spatial threshold linking bush paths to ordered cultivated space.",
+    "entityId": "pisila",
+    "passageIds": [
+      "p-v1-08",
+      "p-v2-07"
+    ],
+    "illustration": "kali"
+  },
+  {
+    "id": "lex-dayma",
+    "term": "dayma",
+    "altSpellings": [
+      "daima"
+    ],
+    "gloss": "Pointed hardwood digging stick",
+    "untranslatabilityNote": "Dismissed by early colonial observers as \"primitive\", yet uniquely adapted to prying soil pockets inside jagged coral limestone.",
+    "domain": "labour_tools",
+    "contextOfUse": "Wielded kneeling during sopu planting, weeding, and delicate kousisuwa yam lifting.",
+    "malinowskiInterpretation": "Analyzed in Vol. I Ch. III and Vol. II Part V Div. VI through embodied gesture and soil pragmatics.",
+    "laterCommentary": "Classic case in anthropology of technology showing ecological precision in minimalist wooden form.",
+    "entityId": "dayma",
+    "passageIds": [
+      "p-v1-08",
+      "p-v2-07"
+    ],
+    "illustration": "dayma"
+  },
+  {
+    "id": "lex-kema",
+    "term": "kema",
+    "altSpellings": [
+      "ligogu",
+      "beku"
+    ],
+    "gloss": "Hafted axe or adze used in clearing, pole-cutting, and inaugural rites",
+    "untranslatabilityNote": "Spans utilitarian trade-iron work axes and high-ranking polished greenstone wealth blades (beku) invoked in ritual.",
+    "domain": "labour_tools",
+    "contextOfUse": "Wrapped with herbs at yowota, swung in takaywa scrub felling, and used to dress kamkokola and bwayma timbers.",
+    "malinowskiInterpretation": "Documented in Vol. I Ch. II and Vol. II Part V Div. VI as the partner tool to the dayma.",
+    "laterCommentary": "Reflects early twentieth-century colonial trade transformations documented by Michael Young.",
+    "entityId": "kema",
+    "passageIds": [
+      "p-v1-06",
+      "p-v2-07",
+      "p-ls-06"
+    ],
+    "illustration": "kema"
+  },
+  {
+    "id": "lex-kavatam",
+    "term": "kavatam",
+    "altSpellings": [
+      "tamkwalu"
+    ],
+    "gloss": "Peeled wooden support pole for climbing yam vines",
+    "untranslatabilityNote": "Simultaneously agronomic trellis and aesthetic yardstick: extra-tall, straight kavatam proclaim a master gardener.",
+    "domain": "labour_tools",
+    "contextOfUse": "Cut in odila bush and set beside sprouting taytu mounds ahead of mid-season canopy growth.",
+    "malinowskiInterpretation": "Examined in Vol. I Ch. IV to show non-utilitarian pride infused into practical plant care.",
+    "laterCommentary": "Triggers wooden-pole classifier prefixes (kay-) in Kilivila grammar (Senft 1986).",
+    "entityId": "kavatam",
+    "passageIds": [
+      "p-v1-09",
+      "p-v2-07",
+      "p-ls-05"
+    ],
+    "illustration": "kavatam"
+  },
+  {
+    "id": "lex-kamkokola",
+    "term": "kamkokola",
+    "altSpellings": [
+      "corner prism"
+    ],
+    "gloss": "Monumental upright corner post braced by diagonal poles on a garden plot",
+    "untranslatabilityNote": "Has no Western agricultural equivalent—fusing boundary monument, giant vine support, and ritual altar for growth megwa.",
+    "domain": "labour_tools",
+    "contextOfUse": "Erected at the four corners of kaymata plots and consecrated by the towosi as vines surge upward.",
+    "malinowskiInterpretation": "Featured in Vol. I Ch. IV plates and diagrams as the visual signature of Kiriwinian garden magic.",
+    "laterCommentary": "Tambiah analyzed kamkokola rites as performative acts transferring structural firmness and height to climbing vines.",
+    "entityId": "kamkokola",
+    "passageIds": [
+      "p-v1-09",
+      "p-v2-07",
+      "p-ls-03"
+    ],
+    "illustration": "kamkokola"
+  },
+  {
+    "id": "lex-kalimomyo",
+    "term": "kalimomyo",
+    "altSpellings": [
+      "kalimomia"
+    ],
+    "gloss": "Conical latticework yam bower built on the harvested plot",
+    "untranslatabilityNote": "More than temporary field shade: an exhibition frame displaying cleaned urigubu cones to passing villagers.",
+    "domain": "labour_tools",
+    "contextOfUse": "Built during kousisuwa harvest on the baleko before yams are loaded into peta baskets.",
+    "malinowskiInterpretation": "Highlighted in Vol. I Ch. V to show how public aesthetic evaluation mediates production and exchange.",
+    "laterCommentary": "Demonstrates that visual display begins on the garden plot itself before reaching the village bwayma.",
+    "entityId": "kalimomyo",
+    "passageIds": [
+      "p-v1-11",
+      "p-v2-07"
+    ],
+    "illustration": "kalimomyo"
+  },
+  {
+    "id": "lex-peta",
+    "term": "peta",
+    "altSpellings": [
+      "vataga"
+    ],
+    "gloss": "Round plaited coconut-frond yam basket and unit of gift measure",
+    "untranslatabilityNote": "Functions simultaneously as physical container and standardized accounting measure for urigubu harvest gifts.",
+    "domain": "labour_tools",
+    "contextOfUse": "Filled from kalimomyo heaps and counted aloud as carriers file into the recipient's village.",
+    "malinowskiInterpretation": "Recorded in Vol. I Chs. V–VI as the quantitative unit of Trobriand harvest economics.",
+    "laterCommentary": "Senft notes dedicated basketful classifiers in Kilivila numeral expressions.",
+    "entityId": "peta",
+    "passageIds": [
+      "p-v1-11",
+      "p-v1-12",
+      "p-v2-07"
+    ],
+    "illustration": "peta"
+  },
+  {
+    "id": "lex-takaywa",
+    "term": "takaywa",
+    "altSpellings": [
+      "scrub cutting"
+    ],
+    "gloss": "Collective felling and clearing of fallow bush with axes",
+    "untranslatabilityNote": "Connotes synchronized, socially spirited opening of a consecrated tract rather than isolated land clearing.",
+    "domain": "labour_tools",
+    "contextOfUse": "Launched immediately after the towosi performs yowota on the chosen buyagu.",
+    "malinowskiInterpretation": "Described in Vol. I Ch. II as collective rhythm set in motion by inaugural magic.",
+    "laterCommentary": "Illustrates how shared timing reduces fire and pest risk across neighbouring plots.",
+    "entityId": "takaywa",
+    "passageIds": [
+      "p-v1-06",
+      "p-v2-07"
+    ],
+    "illustration": "kema"
+  },
+  {
+    "id": "lex-sopu",
+    "term": "sopu",
+    "altSpellings": [
+      "planting taytu"
+    ],
+    "gloss": "Planting whole taytu seed tubers into loosened coral-humus pockets",
+    "untranslatabilityNote": "Crop-specific verb restricted to bedding staple taytu—distinct from verbs for planting taro crowns or bananas.",
+    "domain": "labour_tools",
+    "contextOfUse": "Spoken and sung across gubwatala squares as men work kneeling with the dayma.",
+    "malinowskiInterpretation": "Cited in Vol. II Part IV Div. VII to show fine-grained verb specialization around culturally central acts.",
+    "laterCommentary": "Exemplifies action-centred lexical differentiation in Oceanic horticultural vocabularies.",
+    "entityId": "sopu",
+    "passageIds": [
+      "p-v1-08",
+      "p-v2-03",
+      "p-v2-05"
+    ],
+    "illustration": "dayma"
+  },
+  {
+    "id": "lex-pwakova",
+    "term": "pwakova",
+    "altSpellings": [
+      "weeding"
+    ],
+    "gloss": "Systematic hand-weeding of garden squares, primarily by women",
+    "untranslatabilityNote": "Encodes gendered agricultural expertise and reciprocal women's work parties (kammamalu) inside plot care.",
+    "domain": "labour_tools",
+    "contextOfUse": "Performed repeatedly across wet-season growth so young taytu vines remain completely clear of weeds.",
+    "malinowskiInterpretation": "Documented in Vol. I Ch. IV as essential practical labour never replaced by growth magic.",
+    "laterCommentary": "Foregrounds women's indispensable labour inside yam cultivation alongside their own doba economy.",
+    "entityId": "pwakova",
+    "passageIds": [
+      "p-v1-09",
+      "p-v1-19"
+    ],
+    "illustration": "baleko"
+  },
+  {
+    "id": "lex-kousisuwa",
+    "term": "kousisuwa",
+    "altSpellings": [
+      "tayoyuwa"
+    ],
+    "gloss": "Main excavation and harvesting of mature taytu yams",
+    "untranslatabilityNote": "Distinguished sharply from early first-fruits digging (isunapulo) by crop, scale, and immediate grading for urigubu.",
+    "domain": "labour_tools",
+    "contextOfUse": "Marks peak dry-season family work across kaymata plots as yellow vines come down.",
+    "malinowskiInterpretation": "Detailed in Vol. I Ch. V as the culmination of agronomic care and entry into ceremonial exchange.",
+    "laterCommentary": "Shows how harvest verbs encode social destination as well as physical digging.",
+    "entityId": "kousisuwa",
+    "passageIds": [
+      "p-v1-10",
+      "p-v1-11"
+    ],
+    "illustration": "kalimomyo"
+  },
+  {
+    "id": "lex-urigubu",
+    "term": "urigubu",
+    "altSpellings": [
+      "uligubu"
+    ],
+    "gloss": "Annual obligatory harvest gift of prime taytu yams to a married sister's household",
+    "untranslatabilityNote": "Translating urigubu as \"tribute\" or \"tax\" distorts matrilineal brother-sister guardianship and lifelong affinal reciprocity.",
+    "domain": "exchange_kinship",
+    "contextOfUse": "Governs plot planning at kayaku, conical grading at kalimomyo, basket carriage, and bwayma filling.",
+    "malinowskiInterpretation": "Analyzed in Vol. I Ch. VI and Vol. II Div. XII as the economic marriage contract of matrilineal Kiriwina and engine of chiefly finance.",
+    "laterCommentary": "Annette Weiner (1976, 1988) refined Malinowski's account by distinguishing sister-focused urigubu from intergenerational gifts and linking it to women's doba wealth.",
+    "entityId": "urigubu",
+    "passageIds": [
+      "p-v1-12",
+      "p-v2-02",
+      "p-v2-09",
+      "p-ls-02"
+    ],
+    "illustration": "urigubu"
+  },
+  {
+    "id": "lex-taytumwala",
+    "term": "taytumwala",
+    "altSpellings": [
+      "taitumwala"
+    ],
+    "gloss": "A cultivator's own retained share of harvested yams",
+    "untranslatabilityNote": "Defined relationally against urigubu: tubers grown for domestic consumption and seed rather than affinal presentation.",
+    "domain": "exchange_kinship",
+    "contextOfUse": "Sorted into secondary heaps at harvest and stored in enclosed domestic bwayma.",
+    "malinowskiInterpretation": "Contrasted with urigubu in Vol. II Part V Div. XII; flagged in Vol. I Appendix II for unweighed household ratios.",
+    "laterCommentary": "Clarifies how households balance outward gift prestige with domestic food security.",
+    "entityId": "taytumwala",
+    "passageIds": [
+      "p-v1-11",
+      "p-v1-21",
+      "p-v2-09"
+    ],
+    "illustration": "taytu"
+  },
+  {
+    "id": "lex-bwayma",
+    "term": "bwayma",
+    "altSpellings": [
+      "bwaima",
+      "liku"
+    ],
+    "gloss": "Raised round-log yam storehouse",
+    "untranslatabilityNote": "English \"granary\" or \"barn\" misses how open liku log walls display affinal alliances and chiefly rank on the central plaza.",
+    "domain": "exchange_kinship",
+    "contextOfUse": "Rings the village baku, receives urigubu processions, and undergoes post-harvest vilamalia rites.",
+    "malinowskiInterpretation": "Devoted an entire chapter (Vol. I Ch. VII) to its joinery, ventilation physics, and rank rules.",
+    "laterCommentary": "Stands alongside women's doba bundles as visible architectural proof of relational wealth.",
+    "entityId": "bwayma",
+    "passageIds": [
+      "p-v1-04",
+      "p-v1-13",
+      "p-ls-02"
+    ],
+    "illustration": "bwayma"
+  },
+  {
+    "id": "lex-dala",
+    "term": "dala",
+    "altSpellings": [
+      "veyola",
+      "matrilineal sub-clan"
+    ],
+    "gloss": "Localized matrilineal descent group sharing ancestral emergence, land title, and hereditary magic",
+    "untranslatabilityNote": "More specific than the four broad Trobriand clans: dala names the corporate lineage uniting blood, baloma spirits, soil, and megwa.",
+    "domain": "exchange_kinship",
+    "contextOfUse": "Invoked in land-tenure claims (tolipwaypwaya), urigubu obligations, towosi succession, and mortuary sagali.",
+    "malinowskiInterpretation": "Positioned in Vol. I Chs. XI–XII as the legal charter of territorial citizenship and ritual inheritance.",
+    "laterCommentary": "Weiner and Mosko deepened analysis of how dala identity is continually regenerated through doba and baloma relations.",
+    "entityId": "dala",
+    "passageIds": [
+      "p-v1-16",
+      "p-v1-17",
+      "p-ls-01",
+      "p-ls-07"
+    ],
+    "illustration": "dala"
+  },
+  {
+    "id": "lex-tokwaybagula",
+    "term": "tokwaybagula",
+    "altSpellings": [
+      "master gardener"
+    ],
+    "gloss": "Devoted, masterly cultivator admired for clean plots and generous harvests",
+    "untranslatabilityNote": "A moral and aesthetic civic title—never reducible to commercial output or private accumulation.",
+    "domain": "exchange_kinship",
+    "contextOfUse": "Bestowed in praise along garden paths and contrasted sharply with tonagowa (careless cultivator).",
+    "malinowskiInterpretation": "Celebrated in Vol. I Chs. I–III and Vol. II Part V Div. V to refute narrow utilitarian theories of labour.",
+    "laterCommentary": "Shows how honour in Trobriand society attaches to giving away excellence.",
+    "entityId": "tokwaybagula",
+    "passageIds": [
+      "p-v1-02",
+      "p-v1-07",
+      "p-v2-06"
+    ],
+    "illustration": "dayma"
+  },
+  {
+    "id": "lex-towosi",
+    "term": "towosi",
+    "altSpellings": [
+      "garden magician"
+    ],
+    "gloss": "Hereditary ritual specialist and organizational director of a community's garden cycle",
+    "untranslatabilityNote": "Denotes both the hereditary office-holder (such as Bagido'u in Omarakana) and the lineage's named system of garden magic.",
+    "domain": "magic_speech",
+    "contextOfUse": "Active from kayaku council and inaugural yowota through kamkokola growth rites to vilamalia storage magic.",
+    "malinowskiInterpretation": "Portrayed in Vol. I Ch. II as both ritual leader and practical agronomic pacesetter.",
+    "laterCommentary": "Tambiah and Mosko highlight the towosi's dual authority over performative speech and ancestral baloma relations.",
+    "entityId": "towosi",
+    "passageIds": [
+      "p-v1-05",
+      "p-v1-18",
+      "p-v2-08",
+      "p-ls-03"
+    ],
+    "illustration": "towosi"
+  },
+  {
+    "id": "lex-megwa",
+    "term": "megwa",
+    "altSpellings": [
+      "migwa"
+    ],
+    "gloss": "Hereditary system of ritual practice uniting words, substances, and practitioner taboos",
+    "untranslatabilityNote": "English \"magic\" risks trivializing or exoticizing a disciplined, lineage-owned legal and intellectual institution.",
+    "domain": "magic_speech",
+    "contextOfUse": "Distinguished explicitly by Kiriwinians from ordinary technical soil work while accompanying every major agricultural risk.",
+    "malinowskiInterpretation": "Interpreted functionally in Vol. I Ch. X as addressing unmastered natural hazards and organizing collective morale.",
+    "laterCommentary": "Presented in this atlas with strict respect for lineage ownership: structural context is explained while restricted spells are withheld.",
+    "entityId": "megwa",
+    "passageIds": [
+      "p-v1-19",
+      "p-v2-02",
+      "p-v2-11",
+      "p-ls-03"
+    ],
+    "illustration": "towosi"
+  },
+  {
+    "id": "lex-biga-megwa",
+    "term": "biga megwa",
+    "altSpellings": [
+      "sacred magical speech"
+    ],
+    "gloss": "Restricted register of hereditary ritual language",
+    "untranslatabilityNote": "Balances archaic, lineage-bound compounds (\"coefficient of weirdness\") with vivid agricultural verbs (\"coefficient of intelligibility\").",
+    "domain": "magic_speech",
+    "contextOfUse": "Intoned softly into herbs, axe wrappings, corner posts, or storehouse stones by an authorized towosi.",
+    "malinowskiInterpretation": "Centerpiece of Vol. II Part VI (\"An Ethnographic Theory of the Magical Word\").",
+    "laterCommentary": "Situated by Gunter Senft (2010) within Kilivila's indigenous metalinguistic taxonomy of speech registers; verbatim texts are not reproduced here.",
+    "entityId": "biga-megwa",
+    "passageIds": [
+      "p-v2-10",
+      "p-v2-11",
+      "p-ls-03",
+      "p-ls-05"
+    ],
+    "illustration": "towosi"
+  },
+  {
+    "id": "lex-vilamalia",
+    "term": "vilamalia",
+    "altSpellings": [
+      "prosperity magic"
+    ],
+    "gloss": "Post-harvest rite anchoring abundance in village storehouses and restraining wasteful appetite",
+    "untranslatabilityNote": "Built around vila (village) and malia (plenty/peaceful prosperity)—aimed at enduring fullness rather than sheer quantity.",
+    "domain": "magic_speech",
+    "contextOfUse": "Performed at bwayma foundations once urigubu yams are stacked inside liku bins, ahead of milamala.",
+    "malinowskiInterpretation": "Examined in Vol. I Ch. VII to illuminate the Trobriand moral contrast between malia plenty and molu hunger.",
+    "laterCommentary": "Tambiah cites vilamalia's heavy stones and tough herbs as classic material-verbal analogies of permanence.",
+    "entityId": "vilamalia",
+    "passageIds": [
+      "p-v1-14",
+      "p-v2-08",
+      "p-ls-03"
+    ],
+    "illustration": "vilamalia"
+  }
+]

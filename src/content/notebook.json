@@ -1,0 +1,109 @@
+[
+  {
+    "id": "essay-historical-context",
+    "slug": "historical-and-colonial-context",
+    "title": "Gardens in History: Kiriwina in 1915–1918",
+    "subtitle": "Situating Malinowski's ethnography within Australian-administered Papua and living Trobriand history.",
+    "category": "historical_context",
+    "paragraphs": [
+      "Bronisław Malinowski conducted the fieldwork behind Coral Gardens and Their Magic across two extended residences in the Trobriand Islands—primarily in Omarakana, Northern Kiriwina—between June 1915 and May 1916, and again from October 1917 to October 1918, publishing the two-volume monograph in London in 1935. The world documented in this atlas is therefore a specific historical moment in the early twentieth century, never a timeless \"ethnographic present\" and never a direct portrait of twenty-first-century Trobriand society.",
+      "During 1915–1918, Kiriwina formed part of the Australian-administered Territory of Papua. Resident Magistrates stationed at Losuia enforced colonial regulations, Methodist missions operated coastal schools, and European pearl-buyers and traders exchanged iron axe blades (kema), tobacco, and trade goods along the lagoon. Colonial bans on inter-village warfare and growing administrative and missionary pressure against chiefly polygyny were actively altering paramount chief To'uluwa's annual urigubu yam income even as Malinowski mapped Omarakana's storehouses.",
+      "Today, Trobriand Islanders (citizens of independent Papua New Guinea) continue to speak Kilivila, cultivate yams, debate land tenure, and innovate culturally across island villages and urban centres alike. Reading Coral Gardens historically honours both the brilliance of early twentieth-century Kiriwinian agronomy and the ongoing agency of living communities."
+    ],
+    "passageIds": [
+      "p-v1-20",
+      "p-ls-05",
+      "p-ls-06"
+    ]
+  },
+  {
+    "id": "essay-methodology",
+    "slug": "atlas-methodology",
+    "title": "How This Atlas Was Constructed",
+    "subtitle": "Translating two volumes of prose, diagrams, and lexical notes into an accountable relational graph.",
+    "category": "methodology",
+    "paragraphs": [
+      "Conventional printed books excel at linear argument yet struggle to show how a single object exists simultaneously in ecological, technical, legal, kinship, and linguistic worlds. To make those Simultaneous connections explorable without inventing facts, this atlas models verified material from Volumes I and II alongside key subsequent scholarship as an explicit knowledge graph of 56 entities, 118 typed relationships, and 40 source passages.",
+      "Every relationship in the graph uses a concrete ethnographic predicate—such as cultivates, gives to, has access to, precedes, takes place at, is interpreted as, or is disputed by—and cites at least one verified passage with printed page numbers and digital archive links (Polish Academy of Sciences RCIN and Yale eHRAF World Cultures).",
+      "Where visual design compresses geographical scale—such as bringing lagoon reef, coastal rayboag ridge, fallow odila scrub, fenced buyagu plots, sacred kaboma grove, and Omarakana's concentric baku into one interactive frame—the interface explicitly labels those syntheses as Illustrative Reconstructions rather than historical surveys."
+    ],
+    "passageIds": [
+      "p-v1-01",
+      "p-v1-04",
+      "p-v2-01",
+      "p-ls-08"
+    ]
+  },
+  {
+    "id": "essay-interpretation-layers",
+    "slug": "six-layers-of-interpretation",
+    "title": "How Do We Know What We Think We Know?",
+    "subtitle": "Distinguishing observation, community accounts, Malinowski's theory, later critique, reconstruction, and uncertainty.",
+    "category": "interpretation_layers",
+    "paragraphs": [
+      "An ethnographic monograph is not a transparent window onto unmediated fact; it braids together witnessed events, named interlocutors' explanations, the author's theoretical framework, and unmeasured silences. Throughout this atlas, every entity, edge, and passage carries one of six explicit evidentiary badges.",
+      "Documented accounts record practices, tools, architectures, and sequences witnessed in Kiriwina; Reported knowledge foregrounds traditions and explanations attributed to Trobriand specialists such as the towosi Bagido'u and lineage elders; Malinowski's interpretations mark his functionalist and pragmatic claims (such as the \"context of situation\" or anxiety-relief readings of magic).",
+      "Alongside these sit Later scholarship (reanalyses by Leach, Tambiah, Weiner, Senft, Young, and Mosko), Illustrative reconstructions (cartographic and narrative syntheses created for this atlas), and Uncertainty—honouring Malinowski's own remarkable Volume I Appendix II (\"Confessions of Ignorance and Failure\"), where he catalogued missing plot-lease censuses and unweighed household harvest shares."
+    ],
+    "passageIds": [
+      "p-v1-16",
+      "p-v1-18",
+      "p-v1-21",
+      "p-ls-04",
+      "p-ls-08"
+    ]
+  },
+  {
+    "id": "essay-later-scholarship",
+    "slug": "beyond-malinowski-later-voices",
+    "title": "Re-reading Coral Gardens: Gender, Speech, and Spirits",
+    "subtitle": "How seventy years of subsequent anthropology and linguistics transformed understandings of Kiriwinian life.",
+    "category": "later_scholarship",
+    "paragraphs": [
+      "Treating Malinowski seriously means refusing to treat him as infallible. Because his field documentation was extraordinarily rich, subsequent scholars could test, critique, and expand his conclusions—and those debates are wired directly into our Web of Relations via is_disputed_by and is_interpreted_as edges.",
+      "Annette B. Weiner's fieldwork in Kiriwina (1976, 1988) revealed that by focusing almost exclusively on men's yam gardens and bwayma storehouses, Malinowski missed women's autonomous sphere of banana-leaf bundles and fibrous skirts (doba), distributed in vast mortuary sagali to regenerate matrilineal dala identity across death—reframing why brothers labour to deliver urigubu yams to sisters' households.",
+      "Similarly, Stanley J. Tambiah (1968) challenged Malinowski's psychological reduction of magical speech, reinterpreting towosi rites as socially authoritative performative acts uniting metaphor with material contact; Gunter Senft (1986, 2010) modernized Kilivila grammatical and register analysis; and Mark Mosko (2017) re-examined how ancestral baloma spirits participate actively inside hereditary garden magic."
+    ],
+    "passageIds": [
+      "p-ls-01",
+      "p-ls-02",
+      "p-ls-03",
+      "p-ls-05",
+      "p-ls-07"
+    ]
+  },
+  {
+    "id": "essay-cultural-responsibility",
+    "slug": "cultural-stewardship-and-restricted-knowledge",
+    "title": "Cultural Responsibility & Why Magical Formulae Are Withheld",
+    "subtitle": "Respecting Trobriand matrilineal custodianship over hereditary ritual speech.",
+    "category": "cultural_responsibility",
+    "paragraphs": [
+      "As Malinowski himself documented in Volume I Chapter XII and Volume II Part VI, systems of Trobriand garden magic (megwa) and their spoken registers (biga megwa) are not public-domain folklore: they are hereditary legal prerogatives vested in specific matrilineal sub-clans (dala) and entrusted to authorized specialists (towosi).",
+      "Public availability of a 1935 printed volume or archival scan does not automatically confer ethical or cultural permission to republish, translate, animate, chant, or gamify restricted clan formulae. In strict keeping with Sections 12.3 and 17 of our project specification, this atlas never reproduces verbatim performance spells, never invents decorative Trobriand motifs, and eschews points, badges, or ritual simulations.",
+      "Instead, Words and Worlds explores the public institutional architecture of magic—how towosi rites pace collective labour, relate to land charters, and inspired linguistic theories of context and performativity—demonstrating that deep intellectual appreciation and cultural restraint strengthen one another."
+    ],
+    "passageIds": [
+      "p-v1-17",
+      "p-v2-10",
+      "p-v2-11"
+    ]
+  },
+  {
+    "id": "essay-corrections-process",
+    "slug": "editorial-review-and-corrections",
+    "title": "Living Scholarship: Community Review & Corrections Process",
+    "subtitle": "Keeping the corpus open to Trobriand scholars, cultural knowledge holders, and linguistic revision.",
+    "category": "corrections_process",
+    "paragraphs": [
+      "Every claim, Kilivila spelling, illustration, and relationship in this MVP is stored in human-readable, version-controlled JSON files decoupled from interface code and checked by automated schema, provenance, and cultural-restriction validators.",
+      "Before and beyond any wider institutional edition, this architecture is designed for funded, credited collaboration with Trobriand scholars, Kilivila speakers, and lineage representatives—enabling communities to review terminology, refine regional variations across Kiriwina, Vakuta, Sinaketa, and Kitava, flag culturally sensitive details, and author parallel contemporary perspectives.",
+      "Readers, researchers, and community members identifying orthographic improvements, citation refinements, or cultural concerns can submit structured revision notes directly against any entity ID or passage ID; verified updates are logged transparently so editorial accountability remains visible over time."
+    ],
+    "passageIds": [
+      "p-v1-21",
+      "p-ls-05",
+      "p-ls-08"
+    ]
+  }
+]

@@ -1,0 +1,2235 @@
+[
+  {
+    "id": "rel-001",
+    "source": "taytu",
+    "target": "baleko",
+    "type": "takes_place_at",
+    "label": "grown in named garden plot",
+    "explanation": "Staple taytu tubers are planted, tended, and harvested within named baleko parcels allocated for the season inside the consecrated garden enclosure.",
+    "layers": [
+      "growth",
+      "land"
+    ],
+    "passageIds": [
+      "p-v1-02",
+      "p-v1-08"
+    ],
+    "scope": "Omarakana & Northern Kiriwina (1915–1918)",
+    "evidenceCategory": "documented_account",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-002",
+    "source": "taytu",
+    "target": "urigubu",
+    "type": "is_associated_with",
+    "label": "embodies affinal harvest gift",
+    "explanation": "The choicest, unblemished taytu tubers harvested from kaymata plots are selected to fulfil a brother's annual urigubu obligation to his married sister's household.",
+    "layers": [
+      "exchange",
+      "people",
+      "growth"
+    ],
+    "passageIds": [
+      "p-v1-11",
+      "p-v1-12"
+    ],
+    "scope": "Northern Kiriwina (1915–1918)",
+    "evidenceCategory": "documented_account",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-003",
+    "source": "taytu",
+    "target": "bwayma",
+    "type": "takes_place_at",
+    "label": "stacked in open-log storehouse",
+    "explanation": "Cleaned taytu harvest gifts are stacked inside ventilated bwayma storehouses where golden tubers remain visible between horizontal logs around the village baku.",
+    "layers": [
+      "exchange",
+      "land",
+      "people"
+    ],
+    "passageIds": [
+      "p-v1-04",
+      "p-v1-13"
+    ],
+    "scope": "Omarakana & Kiriwina villages (1915–1918)",
+    "evidenceCategory": "documented_account",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-004",
+    "source": "taytu",
+    "target": "towosi",
+    "type": "is_associated_with",
+    "label": "paced by garden magician's rites",
+    "explanation": "Every developmental threshold of the taytu vine and underground tuber is accompanied by public towosi ceremonies that coordinate community labour.",
+    "layers": [
+      "magic",
+      "growth",
+      "people"
+    ],
+    "passageIds": [
+      "p-v1-06",
+      "p-v1-09"
+    ],
+    "scope": "Omarakana (1915–1918)",
+    "evidenceCategory": "documented_account",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-005",
+    "source": "taytu",
+    "target": "kavatam",
+    "type": "is_associated_with",
+    "label": "twines upward on support pole",
+    "explanation": "Emerging taytu shoots twine upward around slender peeled kavatam stakes that lift foliage into sunlight and display garden neatness.",
+    "layers": [
+      "growth",
+      "words"
+    ],
+    "passageIds": [
+      "p-v1-09",
+      "p-v2-05"
+    ],
+    "scope": "Kiriwina gardens (1915–1918)",
+    "evidenceCategory": "documented_account",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-006",
+    "source": "yagogu",
+    "target": "taytu",
+    "type": "precedes",
+    "label": "propagates next season's staple yam",
+    "explanation": "Whole, sound yagogu seed tubers saved from the previous harvest are bedded into coral-humus pockets to sprout into the new season's taytu crop.",
+    "layers": [
+      "growth"
+    ],
+    "passageIds": [
+      "p-v1-08",
+      "p-v1-11"
+    ],
+    "scope": "Kiriwina gardens (1915–1918)",
+    "evidenceCategory": "documented_account",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-007",
+    "source": "taytu",
+    "target": "taytumwala",
+    "type": "is_associated_with",
+    "label": "retains domestic household share",
+    "explanation": "Smaller or secondary taytu tubers are sorted into taytumwala heaps kept by the cultivator's own household for daily cooking and seed reserve.",
+    "layers": [
+      "exchange",
+      "growth",
+      "people"
+    ],
+    "passageIds": [
+      "p-v1-11",
+      "p-v2-09"
+    ],
+    "scope": "Kiriwina households (1915–1918)",
+    "evidenceCategory": "documented_account",
+    "reviewStatus": "verified",
+    "uncertaintyNote": "Exact quantitative ratios between taytumwala and urigubu across ordinary households were noted by Malinowski as unweighed in Appendix II."
+  },
+  {
+    "id": "rel-008",
+    "source": "sopu",
+    "target": "baleko",
+    "type": "takes_place_at",
+    "label": "beds seed yams across plot",
+    "explanation": "Sopu planting takes place pocket by pocket across the cleared humus of each baleko plot inside the fenced garden.",
+    "layers": [
+      "growth",
+      "land"
+    ],
+    "passageIds": [
+      "p-v1-08"
+    ],
+    "scope": "Omarakana & Northern Kiriwina (1915–1918)",
+    "evidenceCategory": "documented_account",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-009",
+    "source": "sopu",
+    "target": "kavatam",
+    "type": "precedes",
+    "label": "precedes staking of vine poles",
+    "explanation": "Once sopu planting beds the yagogu tubers and shoots break ground, gardeners cut and set upright kavatam poles to guide the climbing vines.",
+    "layers": [
+      "growth"
+    ],
+    "passageIds": [
+      "p-v1-08",
+      "p-v1-09"
+    ],
+    "scope": "Omarakana agricultural sequence (1915–1918)",
+    "evidenceCategory": "documented_account",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-010",
+    "source": "sopu",
+    "target": "kousisuwa",
+    "type": "precedes",
+    "label": "leads months later to main digging",
+    "explanation": "Careful sopu planting at the onset of the rains culminates months later, when foliage yellows, in the main kousisuwa harvest of mature taytu.",
+    "layers": [
+      "growth"
+    ],
+    "passageIds": [
+      "p-v1-08",
+      "p-v1-10"
+    ],
+    "scope": "Northern Kiriwina kaymata cycle (1915–1918)",
+    "evidenceCategory": "documented_account",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-011",
+    "source": "kavatam",
+    "target": "kousisuwa",
+    "type": "precedes",
+    "label": "guides vine canopy until harvest",
+    "explanation": "Tall kavatam poles support the taytu leaf canopy throughout tuber swelling until yellowing leaves signal readiness for kousisuwa digging.",
+    "layers": [
+      "growth"
+    ],
+    "passageIds": [
+      "p-v1-09",
+      "p-v1-10"
+    ],
+    "scope": "Kiriwina gardens (1915–1918)",
+    "evidenceCategory": "documented_account",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-012",
+    "source": "kousisuwa",
+    "target": "kalimomyo",
+    "type": "precedes",
+    "label": "fills conical garden yam bowers",
+    "explanation": "Tubers lifted and brushed clean during kousisuwa are immediately graded and stacked inside shaded kalimomyo bowers built on the baleko floor.",
+    "layers": [
+      "growth",
+      "exchange"
+    ],
+    "passageIds": [
+      "p-v1-11"
+    ],
+    "scope": "Omarakana & Northern Kiriwina (1915–1918)",
+    "evidenceCategory": "documented_account",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-013",
+    "source": "kousisuwa",
+    "target": "urigubu",
+    "type": "precedes",
+    "label": "yields graded affinal yam heaps",
+    "explanation": "Main kousisuwa harvesting sorts prime tubers from household stock so they can be measured into peta baskets for ceremonial urigubu delivery.",
+    "layers": [
+      "growth",
+      "exchange",
+      "people"
+    ],
+    "passageIds": [
+      "p-v1-11",
+      "p-v1-12"
+    ],
+    "scope": "Northern Kiriwina (1915–1918)",
+    "evidenceCategory": "documented_account",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-014",
+    "source": "urigubu",
+    "target": "sister-household",
+    "type": "gives_to",
+    "label": "provisions married sister's household",
+    "explanation": "Through urigubu, a matrilineal brother delivers the finest share of his kaymata yam harvest to the marital household of his sister.",
+    "layers": [
+      "exchange",
+      "people"
+    ],
+    "passageIds": [
+      "p-v1-12",
+      "p-ls-02"
+    ],
+    "scope": "Kiriwina matrilineal exchange (1915–1918)",
+    "evidenceCategory": "documented_account",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-015",
+    "source": "sister-household",
+    "target": "urigubu",
+    "type": "receives_from",
+    "label": "receives brother's harvest gift",
+    "explanation": "A married woman's virilocal household receives annual urigubu yam processions cultivated by her matrilineal brothers, honouring her lineage standing.",
+    "layers": [
+      "exchange",
+      "people"
+    ],
+    "passageIds": [
+      "p-v1-12",
+      "p-ls-01"
+    ],
+    "scope": "Kiriwina matrilineal exchange (1915–1918)",
+    "evidenceCategory": "documented_account",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-016",
+    "source": "sister-household",
+    "target": "bwayma",
+    "type": "has_access_to",
+    "label": "stores received gift yams in storehouse",
+    "explanation": "Urigubu yams delivered to a sister's marital household are stacked inside the household's village bwayma, where her husband presides over their preservation and feasting use.",
+    "layers": [
+      "exchange",
+      "people",
+      "land"
+    ],
+    "passageIds": [
+      "p-v1-12",
+      "p-v1-13"
+    ],
+    "scope": "Omarakana & Kiriwina villages (1915–1918)",
+    "evidenceCategory": "documented_account",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-017",
+    "source": "kalimomyo",
+    "target": "peta",
+    "type": "precedes",
+    "label": "measured into round carrying baskets",
+    "explanation": "After public display under the kalimomyo bower on the garden plot, urigubu yams are loaded into standardized peta baskets for noisy ceremonial carriage to the village.",
+    "layers": [
+      "exchange",
+      "people"
+    ],
+    "passageIds": [
+      "p-v1-11",
+      "p-v1-12"
+    ],
+    "scope": "Omarakana (1915–1918)",
+    "evidenceCategory": "documented_account",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-018",
+    "source": "peta",
+    "target": "bwayma",
+    "type": "precedes",
+    "label": "delivers counted loads to yam house",
+    "explanation": "Carriers bear filled peta baskets from the garden across the village baku, depositing conical heaps before stacking the tubers into bwayma compartments.",
+    "layers": [
+      "exchange",
+      "people"
+    ],
+    "passageIds": [
+      "p-v1-12",
+      "p-v1-13"
+    ],
+    "scope": "Omarakana (1915–1918)",
+    "evidenceCategory": "documented_account",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-019",
+    "source": "rayboag",
+    "target": "odila",
+    "type": "is_associated_with",
+    "label": "borders inland fallow scrub",
+    "explanation": "Rising above the coastal reef, the rugged limestone rayboag ridge transitions inland into the flat plain of regenerating odila bush and garden tracts.",
+    "layers": [
+      "land"
+    ],
+    "passageIds": [
+      "p-v1-01",
+      "p-v2-04"
+    ],
+    "scope": "Kiriwina island geomorphology",
+    "evidenceCategory": "documented_account",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-020",
+    "source": "odila",
+    "target": "buyagu",
+    "type": "precedes",
+    "label": "cleared to form fenced garden enclosure",
+    "explanation": "Each year at kayaku, a rested tract of fallow odila scrub is chosen, ritually inaugurated, felled, and fenced to become the community's consecrated buyagu.",
+    "layers": [
+      "land",
+      "growth"
+    ],
+    "passageIds": [
+      "p-v1-01",
+      "p-v1-05"
+    ],
+    "scope": "Kiriwina rotational bush-fallow agriculture",
+    "evidenceCategory": "documented_account",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-021",
+    "source": "kali",
+    "target": "buyagu",
+    "type": "takes_place_at",
+    "label": "encloses consecrated garden perimeter",
+    "explanation": "A continuous wooden kali palisade rings the entire buyagu tract, protecting every cultivator's plots inside from nocturnal bush pigs.",
+    "layers": [
+      "land",
+      "people",
+      "growth"
+    ],
+    "passageIds": [
+      "p-v1-08",
+      "p-v2-07"
+    ],
+    "scope": "Kiriwina gardens (1915–1918)",
+    "evidenceCategory": "documented_account",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-022",
+    "source": "pisila",
+    "target": "kali",
+    "type": "takes_place_at",
+    "label": "crosses perimeter garden fence",
+    "explanation": "Built directly into the kali palisade where footpaths enter the buyagu, the pisila stile lets basket-bearing villagers step over while keeping pigs out.",
+    "layers": [
+      "land",
+      "people"
+    ],
+    "passageIds": [
+      "p-v1-08",
+      "p-v2-07"
+    ],
+    "scope": "Kiriwina gardens (1915–1918)",
+    "evidenceCategory": "documented_account",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-023",
+    "source": "baleko",
+    "target": "buyagu",
+    "type": "takes_place_at",
+    "label": "subdivides enclosed garden tract",
+    "explanation": "Dozens of individually named baleko plots fit together inside the shared kali perimeter of a single seasonal buyagu.",
+    "layers": [
+      "land"
+    ],
+    "passageIds": [
+      "p-v1-05",
+      "p-v2-04"
+    ],
+    "scope": "Omarakana gardens (1915–1918)",
+    "evidenceCategory": "documented_account",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-024",
+    "source": "gubwatala",
+    "target": "baleko",
+    "type": "takes_place_at",
+    "label": "grids plot into planting squares",
+    "explanation": "Poles laid at right angles partition each cleared baleko into orderly rectangular gubwatala squares that pace planting and weeding.",
+    "layers": [
+      "land",
+      "growth",
+      "words"
+    ],
+    "passageIds": [
+      "p-v1-07",
+      "p-v2-04"
+    ],
+    "scope": "Omarakana gardens (1915–1918)",
+    "evidenceCategory": "documented_account",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-025",
+    "source": "tukulumwala",
+    "target": "baleko",
+    "type": "takes_place_at",
+    "label": "marks plot borders with cleared stone",
+    "explanation": "Surface limestone fragments gathered from the humus are stacked into neat tukulumwala heaps along baleko boundaries and square corners.",
+    "layers": [
+      "land",
+      "growth"
+    ],
+    "passageIds": [
+      "p-v1-07",
+      "p-v2-04"
+    ],
+    "scope": "Kiriwina coral-plain gardens (1915–1918)",
+    "evidenceCategory": "documented_account",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-026",
+    "source": "kamkokola",
+    "target": "baleko",
+    "type": "takes_place_at",
+    "label": "anchors four corners of plot",
+    "explanation": "Tall bark-stripped kamkokola posts braced by slanted poles rise at the four corners of a baleko, uniting architectural beauty with towosi growth rites.",
+    "layers": [
+      "magic",
+      "growth",
+      "land"
+    ],
+    "passageIds": [
+      "p-v1-09",
+      "p-v2-07"
+    ],
+    "scope": "Omarakana kaymata plots (1915–1918)",
+    "evidenceCategory": "documented_account",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-027",
+    "source": "kaboma",
+    "target": "omarakana",
+    "type": "takes_place_at",
+    "label": "encircles village in tabooed shade",
+    "explanation": "A protected ring of tall fruit trees and palms (kaboma) surrounds Omarakana, shielding roofs from wind and separating dwellings from open gardens.",
+    "layers": [
+      "land",
+      "magic"
+    ],
+    "passageIds": [
+      "p-v1-01",
+      "p-v1-04"
+    ],
+    "scope": "Omarakana & Kiriwina villages (1915–1918)",
+    "evidenceCategory": "documented_account",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-028",
+    "source": "baku",
+    "target": "omarakana",
+    "type": "takes_place_at",
+    "label": "forms concentric civic heart of village",
+    "explanation": "Swept coral earth at the centre of Omarakana forms the baku plaza where garden councils, harvest displays, dances, and spirit festivals unfold.",
+    "layers": [
+      "land",
+      "people",
+      "exchange"
+    ],
+    "passageIds": [
+      "p-v1-04"
+    ],
+    "scope": "Omarakana (1915–1918)",
+    "evidenceCategory": "documented_account",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-029",
+    "source": "bwayma",
+    "target": "baku",
+    "type": "takes_place_at",
+    "label": "rings central plaza in inner circle",
+    "explanation": "In Omarakana's concentric plan, bwayma yam houses form an inner ring directly facing the central baku forward of the outer circle of family dwellings.",
+    "layers": [
+      "land",
+      "exchange",
+      "people"
+    ],
+    "passageIds": [
+      "p-v1-04",
+      "p-v1-13"
+    ],
+    "scope": "Omarakana (Vol. I Fig. 2, 1915–1918)",
+    "evidenceCategory": "documented_account",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-030",
+    "source": "liku",
+    "target": "bwayma",
+    "type": "takes_place_at",
+    "label": "compartments log walls of storehouse",
+    "explanation": "Horizontal round logs and internal vertical bins (liku) structure major bwayma storehouses so stacked urigubu yams remain ventilated and publicly countable.",
+    "layers": [
+      "exchange",
+      "words"
+    ],
+    "passageIds": [
+      "p-v1-13",
+      "p-v2-07"
+    ],
+    "scope": "Omarakana chiefly & notable storehouses (1915–1918)",
+    "evidenceCategory": "documented_account",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-031",
+    "source": "kuvi",
+    "target": "kaymugwa",
+    "type": "takes_place_at",
+    "label": "cultivated in early mixed gardens",
+    "explanation": "Large ceremonial kuvi yams thrive in deeper humus pockets of early kaymugwa plots as well as selected hollows of the rayboag and main gardens.",
+    "layers": [
+      "growth",
+      "land"
+    ],
+    "passageIds": [
+      "p-v1-10",
+      "p-v2-05"
+    ],
+    "scope": "Kiriwina gardens (1915–1918)",
+    "evidenceCategory": "documented_account",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-032",
+    "source": "kuvi",
+    "target": "rayboag",
+    "type": "takes_place_at",
+    "label": "grows in deep coral-ridge humus pockets",
+    "explanation": "Deep, moisture-retentive humus pockets inside the coastal rayboag limestone allow individual kuvi tubers to reach dramatic ceremonial lengths.",
+    "layers": [
+      "growth",
+      "land"
+    ],
+    "passageIds": [
+      "p-v1-01",
+      "p-v1-15"
+    ],
+    "scope": "Kiriwina coastal ridge (1915–1918)",
+    "evidenceCategory": "documented_account",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-033",
+    "source": "uri",
+    "target": "kaymugwa",
+    "type": "takes_place_at",
+    "label": "planted in early damp-soil gardens",
+    "explanation": "Perishable uri taro corms are grown in early kaymugwa mixed gardens and damp depressions to feed households during lean months before main yam harvest.",
+    "layers": [
+      "growth",
+      "land"
+    ],
+    "passageIds": [
+      "p-v1-10",
+      "p-v1-15"
+    ],
+    "scope": "Kiriwina gardens (1915–1918)",
+    "evidenceCategory": "documented_account",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-034",
+    "source": "uri",
+    "target": "sagali",
+    "type": "gives_to",
+    "label": "supplies prestige taro dishes at feasts",
+    "explanation": "Harvested uri corms are cooked into rich coconut-cream taro puddings (mona) distributed alongside yams and pork at ceremonial sagali feasts.",
+    "layers": [
+      "exchange",
+      "growth"
+    ],
+    "passageIds": [
+      "p-v1-02",
+      "p-v1-14"
+    ],
+    "scope": "Kiriwina ceremonial feasts (1915–1918)",
+    "evidenceCategory": "documented_account",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-035",
+    "source": "kaymata",
+    "target": "buyagu",
+    "type": "is_associated_with",
+    "label": "constitutes main seasonal consecrated enclosure",
+    "explanation": "The grand annual kaymata yam gardens form the primary consecrated buyagu enclosure governed by the full sequence of towosi rites.",
+    "layers": [
+      "land",
+      "magic",
+      "exchange"
+    ],
+    "passageIds": [
+      "p-v1-10",
+      "p-v2-09"
+    ],
+    "scope": "Northern Kiriwina (1915–1918)",
+    "evidenceCategory": "documented_account",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-036",
+    "source": "kaymata",
+    "target": "urigubu",
+    "type": "gives_to",
+    "label": "produces prime yams for affinal gifts",
+    "explanation": "Kaymata plots are cultivated specifically to yield spotless taytu harvests for urigubu presentation rather than casual daily snacking.",
+    "layers": [
+      "exchange",
+      "growth",
+      "land"
+    ],
+    "passageIds": [
+      "p-v1-10",
+      "p-v1-12",
+      "p-v2-09"
+    ],
+    "scope": "Northern Kiriwina (1915–1918)",
+    "evidenceCategory": "documented_account",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-037",
+    "source": "kaymugwa",
+    "target": "taytumwala",
+    "type": "gives_to",
+    "label": "provisions cultivator's own household",
+    "explanation": "Early mixed kaymugwa plots ripen ahead of the main harvest and supply tubers, taro, and greens directly to the gardener's domestic household.",
+    "layers": [
+      "growth",
+      "people",
+      "exchange"
+    ],
+    "passageIds": [
+      "p-v1-10",
+      "p-v2-09"
+    ],
+    "scope": "Kiriwina households (1915–1918)",
+    "evidenceCategory": "documented_account",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-038",
+    "source": "kaymugwa",
+    "target": "kaymata",
+    "type": "precedes",
+    "label": "planted roughly two months before main gardens",
+    "explanation": "Cleared and planted ahead of the grand kaymata cycle, kaymugwa gardens stagger labour demands and bridge seasonal food scarcity.",
+    "layers": [
+      "growth",
+      "land"
+    ],
+    "passageIds": [
+      "p-v1-10"
+    ],
+    "scope": "Kiriwina agricultural calendar (1915–1918)",
+    "evidenceCategory": "documented_account",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-039",
+    "source": "tokwaybagula",
+    "target": "dayma",
+    "type": "cultivates",
+    "label": "works coral pockets with digging stick",
+    "explanation": "Kneeling on the cleared plot, a skilled tokwaybagula uses the fire-hardened wooden dayma to pry stones, loosen humus, bed yagogu, and lift mature tubers unbruised.",
+    "layers": [
+      "growth",
+      "people"
+    ],
+    "passageIds": [
+      "p-v1-08",
+      "p-v2-06",
+      "p-v2-07"
+    ],
+    "scope": "Kiriwina gardens (1915–1918)",
+    "evidenceCategory": "documented_account",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-040",
+    "source": "tokwaybagula",
+    "target": "baleko",
+    "type": "cultivates",
+    "label": "shapes geometric order across plot",
+    "explanation": "A tokwaybagula earns civic renown by clearing every stone, squaring gubwatala lines, and raising lush taytu canopies across his assigned baleko.",
+    "layers": [
+      "growth",
+      "people",
+      "land"
+    ],
+    "passageIds": [
+      "p-v1-07",
+      "p-v2-06"
+    ],
+    "scope": "Kiriwina moral economy of labour (1915–1918)",
+    "evidenceCategory": "documented_account",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-041",
+    "source": "tokwaybagula",
+    "target": "taytu",
+    "type": "cultivates",
+    "label": "tends staple yams for prestige and gift",
+    "explanation": "Devoted tokwaybagula gardeners invest pride and craftsmanship far beyond subsistence need so their harvested taytu heaps command admiration.",
+    "layers": [
+      "growth",
+      "people",
+      "exchange"
+    ],
+    "passageIds": [
+      "p-v1-02",
+      "p-v2-06"
+    ],
+    "scope": "Kiriwina (1915–1918)",
+    "evidenceCategory": "documented_account",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-042",
+    "source": "dayma",
+    "target": "sopu",
+    "type": "is_associated_with",
+    "label": "loosens humus beds for seed yams",
+    "explanation": "During sopu planting, the pointed dayma slips between buried coral ledges where a broad metal spade would jam or shatter.",
+    "layers": [
+      "growth",
+      "words"
+    ],
+    "passageIds": [
+      "p-v1-08",
+      "p-v2-07"
+    ],
+    "scope": "Kiriwina coral-atoll agronomy (1915–1918)",
+    "evidenceCategory": "documented_account",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-043",
+    "source": "dayma",
+    "target": "kousisuwa",
+    "type": "is_associated_with",
+    "label": "levers mature tubers cleanly at harvest",
+    "explanation": "At kousisuwa digging, careful levering with the wooden dayma lifts clusters of taytu without gashing skins needed for months of bwayma storage.",
+    "layers": [
+      "growth"
+    ],
+    "passageIds": [
+      "p-v1-10",
+      "p-v2-07"
+    ],
+    "scope": "Kiriwina gardens (1915–1918)",
+    "evidenceCategory": "documented_account",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-044",
+    "source": "kema",
+    "target": "takaywa",
+    "type": "is_associated_with",
+    "label": "fells fallow scrub and saplings",
+    "explanation": "Wielded collectively by men during takaywa, hafted kema axes slash undergrowth, fell fallow trees, and dress poles for fences and kamkokola.",
+    "layers": [
+      "growth",
+      "people"
+    ],
+    "passageIds": [
+      "p-v1-06",
+      "p-v2-07"
+    ],
+    "scope": "Kiriwina gardens (1915–1918)",
+    "evidenceCategory": "documented_account",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-045",
+    "source": "kema",
+    "target": "yowota",
+    "type": "is_associated_with",
+    "label": "wrapped with ritual herbs before clearing",
+    "explanation": "Before takaywa felling begins, cultivators lay their kema blades before the towosi during yowota to be bound with aromatic leaves.",
+    "layers": [
+      "magic",
+      "growth",
+      "people"
+    ],
+    "passageIds": [
+      "p-v1-06"
+    ],
+    "scope": "Omarakana inaugural rites (1915–1918)",
+    "evidenceCategory": "documented_account",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-046",
+    "source": "kayaku",
+    "target": "baku",
+    "type": "takes_place_at",
+    "label": "convenes on central village plaza",
+    "explanation": "Seated on the swept Omarakana baku, chief, garden magician, and cultivators hold the kayaku council to select the buyagu and count baleko.",
+    "layers": [
+      "people",
+      "land",
+      "words"
+    ],
+    "passageIds": [
+      "p-v1-05"
+    ],
+    "scope": "Omarakana (1915–1918)",
+    "evidenceCategory": "documented_account",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-047",
+    "source": "kayaku",
+    "target": "yowota",
+    "type": "precedes",
+    "label": "allocates plots prior to inaugural rite",
+    "explanation": "Deliberative plot allocation in the kayaku council sets the social and spatial plan that the towosi then ratifies on the ground through yowota.",
+    "layers": [
+      "people",
+      "magic",
+      "land"
+    ],
+    "passageIds": [
+      "p-v1-05",
+      "p-v1-06"
+    ],
+    "scope": "Omarakana seasonal cycle (1915–1918)",
+    "evidenceCategory": "documented_account",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-048",
+    "source": "yowota",
+    "target": "takaywa",
+    "type": "precedes",
+    "label": "authorizes collective cutting of scrub",
+    "explanation": "Only after the towosi strikes the soil at yowota may axes enter the fallow tract to begin collective takaywa clearing.",
+    "layers": [
+      "magic",
+      "growth",
+      "people"
+    ],
+    "passageIds": [
+      "p-v1-06"
+    ],
+    "scope": "Omarakana seasonal cycle (1915–1918)",
+    "evidenceCategory": "documented_account",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-049",
+    "source": "takaywa",
+    "target": "gabugabu",
+    "type": "precedes",
+    "label": "dries felled slash for seasonal burning",
+    "explanation": "Saplings and brushwood felled during takaywa dry under trade-wind sun for several weeks before controlled gabugabu firing sweeps the tract.",
+    "layers": [
+      "growth",
+      "land"
+    ],
+    "passageIds": [
+      "p-v1-06",
+      "p-v1-07"
+    ],
+    "scope": "Omarakana seasonal cycle (1915–1918)",
+    "evidenceCategory": "documented_account",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-050",
+    "source": "gabugabu",
+    "target": "gubwatala",
+    "type": "precedes",
+    "label": "clears ash floor for plot squaring",
+    "explanation": "Following gabugabu burning, gardeners sweep unburned sticks, pile coral stones into tukulumwala, and lay poles dividing each plot into gubwatala squares.",
+    "layers": [
+      "growth",
+      "land"
+    ],
+    "passageIds": [
+      "p-v1-07"
+    ],
+    "scope": "Omarakana seasonal cycle (1915–1918)",
+    "evidenceCategory": "documented_account",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-051",
+    "source": "gubwatala",
+    "target": "sopu",
+    "type": "precedes",
+    "label": "orders plot floor for yam planting",
+    "explanation": "Laying out neat gubwatala squares establishes the geometric grid within which gardeners kneel for sopu planting.",
+    "layers": [
+      "land",
+      "growth"
+    ],
+    "passageIds": [
+      "p-v1-07",
+      "p-v1-08"
+    ],
+    "scope": "Omarakana seasonal cycle (1915–1918)",
+    "evidenceCategory": "documented_account",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-052",
+    "source": "sopu",
+    "target": "pwakova",
+    "type": "precedes",
+    "label": "followed by sustained women's weeding",
+    "explanation": "As monsoon showers sprout both yagogu shoots and wild herbs after sopu, women organize systematic pwakova weeding across the squares.",
+    "layers": [
+      "growth",
+      "people"
+    ],
+    "passageIds": [
+      "p-v1-08",
+      "p-v1-09"
+    ],
+    "scope": "Kiriwina seasonal cycle (1915–1918)",
+    "evidenceCategory": "documented_account",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-053",
+    "source": "pwakova",
+    "target": "gubwatala",
+    "type": "takes_place_at",
+    "label": "clears weeds square by square",
+    "explanation": "Women performing pwakova work methodically from one gubwatala square to the next so tender climbing vines face zero root competition.",
+    "layers": [
+      "growth",
+      "people",
+      "land"
+    ],
+    "passageIds": [
+      "p-v1-09"
+    ],
+    "scope": "Kiriwina gardens (1915–1918)",
+    "evidenceCategory": "documented_account",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-054",
+    "source": "pwakova",
+    "target": "kamkokola",
+    "type": "precedes",
+    "label": "prepares clean plots before corner prisms",
+    "explanation": "Early weeding and kavatam staking ready the plots for the erection of monumental kamkokola corner structures and mid-season growth rites.",
+    "layers": [
+      "growth",
+      "magic"
+    ],
+    "passageIds": [
+      "p-v1-09"
+    ],
+    "scope": "Omarakana seasonal cycle (1915–1918)",
+    "evidenceCategory": "documented_account",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-055",
+    "source": "kamkokola",
+    "target": "isunapulo",
+    "type": "precedes",
+    "label": "anchors vine canopy ahead of early harvest",
+    "explanation": "Once vines drape the kamkokola and kavatam poles in dense foliage, attention turns to isunapulo rites opening early taro and kuvi digging.",
+    "layers": [
+      "magic",
+      "growth"
+    ],
+    "passageIds": [
+      "p-v1-09",
+      "p-v1-10"
+    ],
+    "scope": "Omarakana seasonal cycle (1915–1918)",
+    "evidenceCategory": "documented_account",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-056",
+    "source": "isunapulo",
+    "target": "uri",
+    "type": "is_associated_with",
+    "label": "lifts taboo on early taro corms",
+    "explanation": "Performing isunapulo authorizes households to harvest ripe uri taro and early kuvi yams from kaymugwa plots during the pre-harvest lean period.",
+    "layers": [
+      "magic",
+      "growth"
+    ],
+    "passageIds": [
+      "p-v1-10",
+      "p-v2-08"
+    ],
+    "scope": "Kiriwina seasonal cycle (1915–1918)",
+    "evidenceCategory": "documented_account",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-057",
+    "source": "isunapulo",
+    "target": "kousisuwa",
+    "type": "precedes",
+    "label": "bridges lean months before main yam digging",
+    "explanation": "Early relief inaugurated by isunapulo sustains families until kaymata vines yellow and the grand kousisuwa harvest of taytu begins.",
+    "layers": [
+      "magic",
+      "growth"
+    ],
+    "passageIds": [
+      "p-v1-10"
+    ],
+    "scope": "Kiriwina seasonal cycle (1915–1918)",
+    "evidenceCategory": "documented_account",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-058",
+    "source": "bwayma",
+    "target": "vilamalia",
+    "type": "precedes",
+    "label": "filled storehouses receive prosperity rites",
+    "explanation": "Immediately after urigubu processions fill the village bwayma, the towosi performs vilamalia over the liku foundations to make stored plenty endure.",
+    "layers": [
+      "exchange",
+      "magic"
+    ],
+    "passageIds": [
+      "p-v1-13",
+      "p-v1-14"
+    ],
+    "scope": "Omarakana post-harvest sequence (1915–1918)",
+    "evidenceCategory": "documented_account",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-059",
+    "source": "vilamalia",
+    "target": "milamala",
+    "type": "precedes",
+    "label": "opens festive month of ancestral return",
+    "explanation": "Anchoring abundance in the storehouses through vilamalia inaugurates the joyful lunar month of milamala dances, spirit offerings, and feasts.",
+    "layers": [
+      "magic",
+      "people",
+      "exchange"
+    ],
+    "passageIds": [
+      "p-v1-14"
+    ],
+    "scope": "Omarakana post-harvest sequence (1915–1918)",
+    "evidenceCategory": "documented_account",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-060",
+    "source": "milamala",
+    "target": "kayaku",
+    "type": "precedes",
+    "label": "closes harvest year before next council",
+    "explanation": "When milamala drums bid farewell to visiting baloma spirits, the ceremonial pause ends and elders convene the next kayaku council to renew the cycle.",
+    "layers": [
+      "magic",
+      "people"
+    ],
+    "passageIds": [
+      "p-v1-05",
+      "p-v1-14"
+    ],
+    "scope": "Kiriwina annual cycle (1915–1918)",
+    "evidenceCategory": "documented_account",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-061",
+    "source": "dala",
+    "target": "tolipwaypwaya",
+    "type": "has_access_to",
+    "label": "confers ancestral soil-citizenship",
+    "explanation": "Membership in the local matrilineal dala vests inalienable ancestral title in the tolipwaypwaya whose ancestress emerged on the village land.",
+    "layers": [
+      "people",
+      "land"
+    ],
+    "passageIds": [
+      "p-v1-16",
+      "p-v1-17"
+    ],
+    "scope": "Kiriwina matrilineal land law",
+    "evidenceCategory": "reported_knowledge",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-062",
+    "source": "tolipwaypwaya",
+    "target": "baleko",
+    "type": "has_access_to",
+    "label": "holds enduring root title to garden plots",
+    "explanation": "Tolipwaypwaya citizen-owners hold permanent lineage title over named baleko parcels, granting or leasing seasonal usufruct to kin and affines at kayaku.",
+    "layers": [
+      "land",
+      "people"
+    ],
+    "passageIds": [
+      "p-v1-16",
+      "p-v2-06"
+    ],
+    "scope": "Kiriwina land tenure (1915–1918)",
+    "evidenceCategory": "documented_account",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-063",
+    "source": "dala",
+    "target": "megwa",
+    "type": "has_access_to",
+    "label": "owns hereditary magical system",
+    "explanation": "Each localized system of towosi garden megwa belongs as hereditary property to a specific matrilineal dala chartered by ancestral emergence traditions.",
+    "layers": [
+      "magic",
+      "people"
+    ],
+    "passageIds": [
+      "p-v1-17",
+      "p-v2-11"
+    ],
+    "scope": "Kiriwina customary law",
+    "evidenceCategory": "reported_knowledge",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-064",
+    "source": "dala",
+    "target": "urigubu",
+    "type": "is_associated_with",
+    "label": "obligates brothers to provision sisters",
+    "explanation": "Because a married woman and her children remain members of her brother's matrilineal dala, customary law binds him to supply her household with annual urigubu yams.",
+    "layers": [
+      "people",
+      "exchange"
+    ],
+    "passageIds": [
+      "p-v1-12",
+      "p-ls-01"
+    ],
+    "scope": "Kiriwina matriliny & marriage",
+    "evidenceCategory": "documented_account",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-065",
+    "source": "guyau",
+    "target": "omarakana",
+    "type": "has_access_to",
+    "label": "presides at Tabalu seat in Omarakana",
+    "explanation": "The paramount guyau of the Tabalu sub-clan resides beside the central baku of Omarakana, coordinating village-wide kayaku councils and public feasts.",
+    "layers": [
+      "people",
+      "land",
+      "exchange"
+    ],
+    "passageIds": [
+      "p-v1-04",
+      "p-v1-05"
+    ],
+    "scope": "Omarakana (To'uluwa's chieftainship, 1915–1918)",
+    "evidenceCategory": "documented_account",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-066",
+    "source": "guyau",
+    "target": "kayaku",
+    "type": "is_associated_with",
+    "label": "convenes pre-season council with towosi",
+    "explanation": "At the start of the gardening year, the guyau joins the towosi on the baku to deliberate over fallow tracts and coordinate collective labour.",
+    "layers": [
+      "people",
+      "land"
+    ],
+    "passageIds": [
+      "p-v1-05"
+    ],
+    "scope": "Omarakana (1915–1918)",
+    "evidenceCategory": "documented_account",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-067",
+    "source": "guyau",
+    "target": "urigubu",
+    "type": "receives_from",
+    "label": "accumulates polygynous affinal yam stores",
+    "explanation": "Through customary polygynous marriages linking him to headmen's lineages across tributary villages, a high-ranking guyau receives vast annual urigubu deliveries.",
+    "layers": [
+      "exchange",
+      "people"
+    ],
+    "passageIds": [
+      "p-v1-12",
+      "p-v1-13"
+    ],
+    "scope": "Northern Kiriwina Tabalu chieftainship (1915–1918)",
+    "evidenceCategory": "documented_account",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-068",
+    "source": "guyau",
+    "target": "bwayma",
+    "type": "has_access_to",
+    "label": "displays open-log chiefly yam storehouse",
+    "explanation": "Only a ranking guyau or notable may erect towering, wide-gapped open-log bwayma on the central baku whose visible taytu proclaim political authority.",
+    "layers": [
+      "exchange",
+      "people",
+      "land"
+    ],
+    "passageIds": [
+      "p-v1-04",
+      "p-v1-13"
+    ],
+    "scope": "Omarakana (1915–1918)",
+    "evidenceCategory": "documented_account",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-069",
+    "source": "guyau",
+    "target": "sagali",
+    "type": "gives_to",
+    "label": "finances public feasts and redistributions",
+    "explanation": "Stored yams in the chief's bwayma are redistributed generously through sagali feasts, communal work payments, and ceremonial sponsorships.",
+    "layers": [
+      "exchange",
+      "people"
+    ],
+    "passageIds": [
+      "p-v1-13",
+      "p-v1-14"
+    ],
+    "scope": "Omarakana political economy (1915–1918)",
+    "evidenceCategory": "documented_account",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-070",
+    "source": "towosi",
+    "target": "kayaku",
+    "type": "is_associated_with",
+    "label": "guides plot count and ritual timing",
+    "explanation": "During kayaku, the hereditary towosi assesses ecological readiness and aligns individual plot assignments with the upcoming sequence of garden rites.",
+    "layers": [
+      "magic",
+      "people",
+      "land"
+    ],
+    "passageIds": [
+      "p-v1-05",
+      "p-v1-18"
+    ],
+    "scope": "Omarakana (Bagido'u, 1915–1918)",
+    "evidenceCategory": "documented_account",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-071",
+    "source": "towosi",
+    "target": "buyagu",
+    "type": "has_access_to",
+    "label": "exercises ritual jurisdiction over garden",
+    "explanation": "Across the entire seasonal life of the buyagu, the towosi regulates rest taboos, inaugurates each phase of work, and inspects showcase plots.",
+    "layers": [
+      "magic",
+      "land",
+      "people"
+    ],
+    "passageIds": [
+      "p-v1-05",
+      "p-v1-16",
+      "p-v1-18"
+    ],
+    "scope": "Omarakana (1915–1918)",
+    "evidenceCategory": "documented_account",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-072",
+    "source": "towosi",
+    "target": "yowota",
+    "type": "is_associated_with",
+    "label": "performs inaugural striking of the soil",
+    "explanation": "Leading men from the baku to the chosen tract, the towosi blesses kema axes and strikes the ground in yowota to open clearing.",
+    "layers": [
+      "magic",
+      "people"
+    ],
+    "passageIds": [
+      "p-v1-06",
+      "p-v2-08"
+    ],
+    "scope": "Omarakana (1915–1918)",
+    "evidenceCategory": "documented_account",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-073",
+    "source": "towosi",
+    "target": "kamkokola",
+    "type": "is_associated_with",
+    "label": "consecrates corner prisms for vine growth",
+    "explanation": "When kamkokola posts rise at plot corners, the towosi tucks ritual herbs and performs growth rites encouraging vines to climb and tubers to swell.",
+    "layers": [
+      "magic",
+      "growth"
+    ],
+    "passageIds": [
+      "p-v1-09",
+      "p-v2-08"
+    ],
+    "scope": "Omarakana (1915–1918)",
+    "evidenceCategory": "documented_account",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-074",
+    "source": "towosi",
+    "target": "vilamalia",
+    "type": "is_associated_with",
+    "label": "anchors enduring plenty in storehouses",
+    "explanation": "Acting as tovilamalia after harvest, the garden magician presses heavy stones and herbs into bwayma floors so stored yams endure without waste.",
+    "layers": [
+      "magic",
+      "exchange"
+    ],
+    "passageIds": [
+      "p-v1-14",
+      "p-v2-08"
+    ],
+    "scope": "Omarakana (1915–1918)",
+    "evidenceCategory": "documented_account",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-075",
+    "source": "baloma",
+    "target": "milamala",
+    "type": "takes_place_at",
+    "label": "returns to village plaza at harvest moon",
+    "explanation": "During the lunar month of milamala, ancestral baloma spirits travel from Tuma to Omarakana's baku to inspect filled storehouses and witness dances.",
+    "layers": [
+      "magic",
+      "people"
+    ],
+    "passageIds": [
+      "p-v1-14",
+      "p-ls-07"
+    ],
+    "scope": "Kiriwina cosmology",
+    "evidenceCategory": "reported_knowledge",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-076",
+    "source": "baloma",
+    "target": "dala",
+    "type": "is_associated_with",
+    "label": "regenerates matrilineal sub-clan continuity",
+    "explanation": "Deceased ancestors living as baloma on Tuma remain enduring members of their matrilineal dala, addressed in towosi charters and regenerating lineage life.",
+    "layers": [
+      "people",
+      "magic"
+    ],
+    "passageIds": [
+      "p-v1-17",
+      "p-ls-07"
+    ],
+    "scope": "Kiriwina matrilineal ontology",
+    "evidenceCategory": "reported_knowledge",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-077",
+    "source": "milamala",
+    "target": "baku",
+    "type": "takes_place_at",
+    "label": "fills central plaza with drums and food displays",
+    "explanation": "Nightly milamala dances, spirit food platforms, and festive gatherings centre on the swept baku encircled by freshly filled bwayma.",
+    "layers": [
+      "magic",
+      "people",
+      "exchange"
+    ],
+    "passageIds": [
+      "p-v1-04",
+      "p-v1-14"
+    ],
+    "scope": "Omarakana (1915–1918)",
+    "evidenceCategory": "documented_account",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-078",
+    "source": "sagali",
+    "target": "baku",
+    "type": "takes_place_at",
+    "label": "counts out wealth heaps on village plaza",
+    "explanation": "Major sagali distributions of yams, taro, pork, and women's doba bundles are measured and announced aloud across the central baku.",
+    "layers": [
+      "exchange",
+      "people",
+      "words"
+    ],
+    "passageIds": [
+      "p-v1-14",
+      "p-ls-01"
+    ],
+    "scope": "Kiriwina villages (1915–1980s)",
+    "evidenceCategory": "documented_account",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-079",
+    "source": "malia-molu",
+    "target": "bwayma",
+    "type": "is_associated_with",
+    "label": "measured visibly in full or empty storehouses",
+    "explanation": "Whether a year is remembered as blessed plenty (malia) or dreaded scarcity (molu) is read directly through the open liku logs of village bwayma.",
+    "layers": [
+      "words",
+      "exchange",
+      "growth"
+    ],
+    "passageIds": [
+      "p-v1-14",
+      "p-v1-20"
+    ],
+    "scope": "Kiriwina moral & ecological vocabulary",
+    "evidenceCategory": "documented_account",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-080",
+    "source": "vilamalia",
+    "target": "malia-molu",
+    "type": "is_associated_with",
+    "label": "seeks to anchor malia and ward off molu",
+    "explanation": "Vilamalia rites over filled storehouses express the Trobriand moral imperative to preserve malia abundance and prevent reckless consumption leading toward molu.",
+    "layers": [
+      "magic",
+      "words",
+      "exchange"
+    ],
+    "passageIds": [
+      "p-v1-14",
+      "p-v1-20"
+    ],
+    "scope": "Omarakana (1915–1918)",
+    "evidenceCategory": "documented_account",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-081",
+    "source": "towosi",
+    "target": "biga-megwa",
+    "type": "is_associated_with",
+    "label": "utters hereditary magical speech register",
+    "explanation": "Only the rightful towosi holds lineage authority to intone biga megwa softly into ritual herbs, tools, and garden structures.",
+    "layers": [
+      "words",
+      "magic",
+      "people"
+    ],
+    "passageIds": [
+      "p-v2-10",
+      "p-v2-11"
+    ],
+    "scope": "Kiriwina ritual law",
+    "evidenceCategory": "documented_account",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-082",
+    "source": "biga-megwa",
+    "target": "megwa",
+    "type": "is_associated_with",
+    "label": "forms verbal core of ritual practice",
+    "explanation": "Within Trobriand megwa, archaic rhythmic speech (biga megwa) works inseparably alongside material substances and practitioner taboos.",
+    "layers": [
+      "words",
+      "magic"
+    ],
+    "passageIds": [
+      "p-v2-08",
+      "p-v2-10",
+      "p-v2-11"
+    ],
+    "scope": "Coral Gardens Vol. II",
+    "evidenceCategory": "documented_account",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-083",
+    "source": "biga-megwa",
+    "target": "context-of-situation",
+    "type": "is_interpreted_as",
+    "label": "analyzed via coefficient of weirdness and intelligibility",
+    "explanation": "Malinowski interpreted biga megwa in Volume II as uniting sacred lexical alterity with vivid agricultural metaphors grounded in the context of situation.",
+    "layers": [
+      "words",
+      "magic"
+    ],
+    "passageIds": [
+      "p-v2-01",
+      "p-v2-10"
+    ],
+    "scope": "Malinowski Vol. II Part VI (1935)",
+    "evidenceCategory": "malinowski_interpretation",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-084",
+    "source": "kayaku",
+    "target": "context-of-situation",
+    "type": "is_interpreted_as",
+    "label": "exemplifies speech as cooperative action",
+    "explanation": "Council utterances counting baleko during kayaku served Malinowski as a prime example of words functioning pragmatically inside social action.",
+    "layers": [
+      "words",
+      "people"
+    ],
+    "passageIds": [
+      "p-v2-01"
+    ],
+    "scope": "Malinowski Vol. II Part IV (1935)",
+    "evidenceCategory": "malinowski_interpretation",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-085",
+    "source": "dayma",
+    "target": "context-of-situation",
+    "type": "is_described_by",
+    "label": "defined through embodied soil work, not glosses",
+    "explanation": "In Volume II, Malinowski showed that technical terms around wielding the dayma or fencing with kali gain precise meaning only within hands-on cooperative cultivation.",
+    "layers": [
+      "words",
+      "growth"
+    ],
+    "passageIds": [
+      "p-v2-01",
+      "p-v2-07"
+    ],
+    "scope": "Malinowski Vol. II Parts IV–V (1935)",
+    "evidenceCategory": "malinowski_interpretation",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-086",
+    "source": "buyagu",
+    "target": "context-of-situation",
+    "type": "is_described_by",
+    "label": "cited as untranslatable institutional concept",
+    "explanation": "Malinowski used buyagu, urigubu, and megwa to prove that key indigenous terms cannot be rendered by single English words outside Trobriand institutional life.",
+    "layers": [
+      "words",
+      "land"
+    ],
+    "passageIds": [
+      "p-v2-02",
+      "p-v2-04"
+    ],
+    "scope": "Malinowski Vol. II Part IV Division II (1935)",
+    "evidenceCategory": "malinowski_interpretation",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-087",
+    "source": "megwa",
+    "target": "malinowski-ethnographer",
+    "type": "is_interpreted_as",
+    "label": "interpreted as managing unmastered agricultural risk",
+    "explanation": "Malinowski argued functionally that Trobrianders never confuse megwa with soil skill; instead, magic addresses uncontrollable hazards of rain, pests, and morale.",
+    "layers": [
+      "magic",
+      "growth",
+      "people"
+    ],
+    "passageIds": [
+      "p-v1-19"
+    ],
+    "scope": "Malinowski functionalist thesis (1935)",
+    "evidenceCategory": "malinowski_interpretation",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-088",
+    "source": "baleko",
+    "target": "malinowski-ethnographer",
+    "type": "is_interpreted_as",
+    "label": "modeled as bundle of overlapping tenure claims",
+    "explanation": "Against colonial debates over \"communal vs. individual property\", Malinowski analyzed baleko rights as intersecting layers of dala citizenship, magic, rank, and labour.",
+    "layers": [
+      "land",
+      "people"
+    ],
+    "passageIds": [
+      "p-v1-16"
+    ],
+    "scope": "Malinowski Vol. I Chapter XI (1935)",
+    "evidenceCategory": "malinowski_interpretation",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-089",
+    "source": "urigubu",
+    "target": "doba-womens-wealth",
+    "type": "is_disputed_by",
+    "label": "reframed through women's banana-leaf wealth",
+    "explanation": "Annette Weiner disputed Malinowski's male-centred portrait of urigubu as unilateral \"tribute\", showing how men's yam gifts interlock with women's doba wealth in regenerating dala identity.",
+    "layers": [
+      "exchange",
+      "people",
+      "words"
+    ],
+    "passageIds": [
+      "p-ls-01",
+      "p-ls-02"
+    ],
+    "scope": "Weiner feminist reanalysis (1976, 1988)",
+    "evidenceCategory": "later_scholarship",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-090",
+    "source": "doba-womens-wealth",
+    "target": "sagali",
+    "type": "gives_to",
+    "label": "distributes thousands of banana-leaf bundles at mortuary feasts",
+    "explanation": "At women's mortuary sagali on the baku, massive distributions of doba skirts and banana-leaf bundles repay affinal care and reclaim matrilineal continuity.",
+    "layers": [
+      "exchange",
+      "people"
+    ],
+    "passageIds": [
+      "p-ls-01"
+    ],
+    "scope": "Kiriwina mortuary exchange (Weiner 1976)",
+    "evidenceCategory": "later_scholarship",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-091",
+    "source": "doba-womens-wealth",
+    "target": "dala",
+    "type": "is_associated_with",
+    "label": "regenerates timeless matrilineal sub-clan identity",
+    "explanation": "Whereas men's taytu harvests sustain living affinal households year to year, women's doba wealth reconstitutes pure dala personhood across death.",
+    "layers": [
+      "exchange",
+      "people"
+    ],
+    "passageIds": [
+      "p-ls-01",
+      "p-ls-02"
+    ],
+    "scope": "Weiner (1976, 1988)",
+    "evidenceCategory": "later_scholarship",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-092",
+    "source": "doba-womens-wealth",
+    "target": "sister-household",
+    "type": "is_associated_with",
+    "label": "links brother's yam labour to sister's mortuary wealth",
+    "explanation": "Urigubu yams placed in a sister's household bwayma obligate her husband to help finance her doba distributions during lineage mortuary ceremonies.",
+    "layers": [
+      "exchange",
+      "people"
+    ],
+    "passageIds": [
+      "p-ls-01",
+      "p-ls-02"
+    ],
+    "scope": "Weiner (1976, 1988)",
+    "evidenceCategory": "later_scholarship",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-093",
+    "source": "doba-womens-wealth",
+    "target": "malinowski-ethnographer",
+    "type": "is_disputed_by",
+    "label": "exposes gender blind spot in 1935 exchange model",
+    "explanation": "Weiner's ethnography demonstrated that Malinowski overlooked women's autonomous economic sphere by treating men's yam houses as the sole measure of wealth.",
+    "layers": [
+      "exchange",
+      "people"
+    ],
+    "passageIds": [
+      "p-ls-01"
+    ],
+    "scope": "Feminist anthropological critique (1976)",
+    "evidenceCategory": "later_scholarship",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-094",
+    "source": "megwa",
+    "target": "tambiah-performative",
+    "type": "is_interpreted_as",
+    "label": "reinterpreted as performative persuasive analogy",
+    "explanation": "Stanley Tambiah reinterpreted Trobriand garden megwa through speech-act theory: metaphors and material contact persuasively frame and pace technical cultivation.",
+    "layers": [
+      "magic",
+      "words"
+    ],
+    "passageIds": [
+      "p-ls-03"
+    ],
+    "scope": "Tambiah reanalysis (1968)",
+    "evidenceCategory": "later_scholarship",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-095",
+    "source": "biga-megwa",
+    "target": "tambiah-performative",
+    "type": "is_interpreted_as",
+    "label": "unites metaphor with metonymic ritual contact",
+    "explanation": "Tambiah showed how biga megwa pairs vivid verbal analogies of anchoring or lushness with physical rubbing of axes, kamkokola posts, and storehouse beams.",
+    "layers": [
+      "words",
+      "magic"
+    ],
+    "passageIds": [
+      "p-v2-10",
+      "p-ls-03"
+    ],
+    "scope": "Tambiah reanalysis (1968)",
+    "evidenceCategory": "later_scholarship",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-096",
+    "source": "malinowski-ethnographer",
+    "target": "tambiah-performative",
+    "type": "is_disputed_by",
+    "label": "critiqued for reducing ritual speech to anxiety relief",
+    "explanation": "Tambiah disputed Malinowski's claim that magical words stem primarily from individual emotional tension, emphasizing instead public performative convention.",
+    "layers": [
+      "magic",
+      "words"
+    ],
+    "passageIds": [
+      "p-v1-19",
+      "p-ls-03"
+    ],
+    "scope": "Tambiah (1968) vs. Malinowski (1935)",
+    "evidenceCategory": "later_scholarship",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-097",
+    "source": "megwa",
+    "target": "baloma",
+    "type": "is_disputed_by",
+    "label": "debated over ancestral spirit agency in garden rites",
+    "explanation": "Mark Mosko challenged Malinowski's sharp separation between human spell-mechanics and religion, arguing that towosi rites actively enlist ancestral baloma reciprocity.",
+    "layers": [
+      "magic",
+      "people"
+    ],
+    "passageIds": [
+      "p-ls-07"
+    ],
+    "scope": "Mosko (2017) reanalysis of Trobriand ontology",
+    "evidenceCategory": "later_scholarship",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-098",
+    "source": "biga-megwa",
+    "target": "context-of-situation",
+    "type": "is_disputed_by",
+    "label": "refined by modern Kilivila grammar and register studies",
+    "explanation": "Linguists Jack Berry and Gunter Senft affirmed Malinowski's pragmatic insight while correcting his phonology and situating biga megwa within a broader system of Kilivila speech registers and classifiers.",
+    "layers": [
+      "words"
+    ],
+    "passageIds": [
+      "p-ls-05"
+    ],
+    "scope": "Senft (1986, 2010) & Berry (1965)",
+    "evidenceCategory": "later_scholarship",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-099",
+    "source": "vakuta-sinaketa",
+    "target": "omarakana",
+    "type": "is_disputed_by",
+    "label": "contrasts lagoon/southern rhythms with northern plains",
+    "explanation": "Ecological conditions and Kula/fishing schedules in Vakuta and Sinaketa diverge from Omarakana's inland taytu regime, warning against a single uniform Trobriand calendar.",
+    "layers": [
+      "land",
+      "people",
+      "exchange"
+    ],
+    "passageIds": [
+      "p-v1-03",
+      "p-v1-15"
+    ],
+    "scope": "Archipelago-wide comparison (1915–1918)",
+    "evidenceCategory": "documented_account",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-100",
+    "source": "vakuta-sinaketa",
+    "target": "uri",
+    "type": "cultivates",
+    "label": "adapts damp pockets and stonier coral margins",
+    "explanation": "Southern and lagoon gardeners cultivate uri taro and mixed crops amid closer coral outcrops alongside fishing and shell-disc craft.",
+    "layers": [
+      "growth",
+      "land"
+    ],
+    "passageIds": [
+      "p-v1-03",
+      "p-v1-15"
+    ],
+    "scope": "Southern Kiriwina & Vakuta (1915–1918)",
+    "evidenceCategory": "documented_account",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-101",
+    "source": "vakuta-sinaketa",
+    "target": "rayboag",
+    "type": "has_access_to",
+    "label": "works stonier limestone ridges near lagoon",
+    "explanation": "In southern Kiriwina and Vakuta, elevated coral limestone encroaches more closely on garden land than on Omarakana's broad northern plain.",
+    "layers": [
+      "land",
+      "growth"
+    ],
+    "passageIds": [
+      "p-v1-15"
+    ],
+    "scope": "Southern Kiriwina & Vakuta (1915–1918)",
+    "evidenceCategory": "documented_account",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-102",
+    "source": "colonial-papua-1915",
+    "target": "omarakana",
+    "type": "is_associated_with",
+    "label": "frames 1915–1918 fieldwork under colonial rule",
+    "explanation": "Malinowski documented Omarakana inside the Australian-administered Territory of Papua, where magistrates, missions, and traders were actively reshaping island life.",
+    "layers": [
+      "people",
+      "land"
+    ],
+    "passageIds": [
+      "p-v1-20",
+      "p-ls-06"
+    ],
+    "scope": "Territory of Papua (1915–1918)",
+    "evidenceCategory": "later_scholarship",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-103",
+    "source": "colonial-papua-1915",
+    "target": "guyau",
+    "type": "is_associated_with",
+    "label": "curtailed chiefly warfare and polygynous tribute",
+    "explanation": "Colonial ordinances and missionary pressure restricted warfare and chiefly polygyny, visibly reducing To'uluwa's annual urigubu storehouse receipts during 1915–1918.",
+    "layers": [
+      "people",
+      "exchange"
+    ],
+    "passageIds": [
+      "p-v1-20",
+      "p-ls-06"
+    ],
+    "scope": "Omarakana under colonial administration (1915–1918)",
+    "evidenceCategory": "documented_account",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-104",
+    "source": "colonial-papua-1915",
+    "target": "kema",
+    "type": "is_associated_with",
+    "label": "replaced everyday stone adzes with trade-iron blades",
+    "explanation": "By 1915, European pearl traders and labour trade had made hafted iron blades standard for everyday takaywa clearing while polished greenstone beku remained ceremonial.",
+    "layers": [
+      "exchange",
+      "growth",
+      "people"
+    ],
+    "passageIds": [
+      "p-v1-06",
+      "p-ls-06"
+    ],
+    "scope": "Early twentieth-century Kiriwina material culture",
+    "evidenceCategory": "documented_account",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-105",
+    "source": "malinowski-ethnographer",
+    "target": "colonial-papua-1915",
+    "type": "takes_place_at",
+    "label": "conducted tent fieldwork inside colonial Papua",
+    "explanation": "Malinowski's celebrated participant observation in Omarakana unfolded within—and was enabled by—early twentieth-century British-Australian colonial infrastructure.",
+    "layers": [
+      "people"
+    ],
+    "passageIds": [
+      "p-ls-06"
+    ],
+    "scope": "Historical biography (Young 2004)",
+    "evidenceCategory": "later_scholarship",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-106",
+    "source": "malinowski-ethnographer",
+    "target": "omarakana",
+    "type": "takes_place_at",
+    "label": "pitched tent beside Omarakana baku",
+    "explanation": "Living in Omarakana during 1915–1916 and 1917–1918, Malinowski learned Kilivila and followed Bagido'u and neighbours across the full gardening cycle.",
+    "layers": [
+      "people",
+      "words"
+    ],
+    "passageIds": [
+      "p-v1-04",
+      "p-v1-18",
+      "p-ls-06"
+    ],
+    "scope": "Omarakana fieldwork (1915–1918)",
+    "evidenceCategory": "documented_account",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-107",
+    "source": "appendix-confessions",
+    "target": "baleko",
+    "type": "is_described_by",
+    "label": "flags missing multi-year plot-lease census",
+    "explanation": "In Volume I Appendix II, Malinowski openly recorded his failure to track multi-season baleko leasing rotations across consecutive years in Omarakana.",
+    "layers": [
+      "land"
+    ],
+    "passageIds": [
+      "p-v1-21",
+      "p-ls-04"
+    ],
+    "scope": "Vol. I Appendix II methodological audit (1935)",
+    "evidenceCategory": "uncertainty",
+    "reviewStatus": "verified",
+    "uncertaintyNote": "Multi-year lease turnover rates in 1915–1918 Omarakana cannot be reconstructed quantitatively from surviving field charts."
+  },
+  {
+    "id": "rel-108",
+    "source": "appendix-confessions",
+    "target": "taytumwala",
+    "type": "is_described_by",
+    "label": "notes unweighed household consumption vs. gift shares",
+    "explanation": "Malinowski acknowledged in Appendix II that he never systematically weighed ordinary households' retained taytumwala against outgoing urigubu baskets.",
+    "layers": [
+      "exchange",
+      "people"
+    ],
+    "passageIds": [
+      "p-v1-21"
+    ],
+    "scope": "Vol. I Appendix II methodological audit (1935)",
+    "evidenceCategory": "uncertainty",
+    "reviewStatus": "verified",
+    "uncertaintyNote": "Exact household-by-household weight proportions between taytumwala and urigubu remain an empirical estimate rather than a weighed census."
+  },
+  {
+    "id": "rel-109",
+    "source": "appendix-confessions",
+    "target": "malinowski-ethnographer",
+    "type": "is_associated_with",
+    "label": "models reflexive candour about archival gaps",
+    "explanation": "Edmund Leach highlighted Appendix II (\"Confessions of Ignorance and Failure\") as proof of Malinowski's unusual empirical honesty regarding limits of his field notes.",
+    "layers": [
+      "words",
+      "people"
+    ],
+    "passageIds": [
+      "p-v1-21",
+      "p-ls-04"
+    ],
+    "scope": "Coral Gardens Vol. I (1935; Leach 1965)",
+    "evidenceCategory": "uncertainty",
+    "reviewStatus": "verified",
+    "uncertaintyNote": "Reminds visitors that silence or simplification in a historical monograph does not imply absence in Trobriand life."
+  },
+  {
+    "id": "rel-110",
+    "source": "composite-garden-map",
+    "target": "omarakana",
+    "type": "is_interpreted_as",
+    "label": "synthesizes concentric village plan into atlas view",
+    "explanation": "The village_baku zone of The Living Garden adapts Malinowski's documented Figure 2 plan of Omarakana into an interactive schematic illustration.",
+    "layers": [
+      "land"
+    ],
+    "passageIds": [
+      "p-v1-04",
+      "p-ls-08"
+    ],
+    "scope": "Coral Gardens Atlas visual design",
+    "evidenceCategory": "illustrative_reconstruction",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-111",
+    "source": "composite-garden-map",
+    "target": "buyagu",
+    "type": "is_interpreted_as",
+    "label": "compresses reef-to-garden walk into single panorama",
+    "explanation": "To reveal spatial relationships at a glance, the atlas compresses kilometres of coral ridge, odila scrub, fenced buyagu, and village grove into one 1000×680 frame.",
+    "layers": [
+      "land",
+      "words"
+    ],
+    "passageIds": [
+      "p-v1-01",
+      "p-ls-08"
+    ],
+    "scope": "Coral Gardens Atlas visual design",
+    "evidenceCategory": "illustrative_reconstruction",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-112",
+    "source": "composite-garden-map",
+    "target": "rayboag",
+    "type": "is_interpreted_as",
+    "label": "renders coastal ridge beside inland plain schematically",
+    "explanation": "Placing the coastal rayboag ridge visibly adjacent to Omarakana's buyagu is an explicitly badged cartographic synthesis rather than a scale survey.",
+    "layers": [
+      "land"
+    ],
+    "passageIds": [
+      "p-v1-01",
+      "p-ls-08"
+    ],
+    "scope": "Coral Gardens Atlas visual design",
+    "evidenceCategory": "illustrative_reconstruction",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-113",
+    "source": "yagogu",
+    "target": "sopu",
+    "type": "is_associated_with",
+    "label": "bedded slanted into coral humus pockets",
+    "explanation": "During sopu planting, sprouted yagogu seed tubers are nestled into hand-loosened soil pockets to initiate the new vine cycle.",
+    "layers": [
+      "growth",
+      "people"
+    ],
+    "passageIds": [
+      "p-v1-08",
+      "p-v2-05"
+    ],
+    "scope": "Kiriwina gardens (1915–1918)",
+    "evidenceCategory": "documented_account",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-114",
+    "source": "tukulumwala",
+    "target": "gubwatala",
+    "type": "is_associated_with",
+    "label": "anchors corners of planting squares",
+    "explanation": "Cleared limestone fragments piled into tukulumwala heaps sit neatly at intersections of gubwatala squares, freeing soft earth for tubers.",
+    "layers": [
+      "land",
+      "growth"
+    ],
+    "passageIds": [
+      "p-v1-07",
+      "p-v2-04"
+    ],
+    "scope": "Omarakana gardens (1915–1918)",
+    "evidenceCategory": "documented_account",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-115",
+    "source": "pisila",
+    "target": "peta",
+    "type": "is_associated_with",
+    "label": "crossed by carriers bearing yam baskets",
+    "explanation": "During harvest carriage, file lines of villagers balance filled peta baskets over the stepped pisila stile from garden path to village road.",
+    "layers": [
+      "people",
+      "exchange",
+      "land"
+    ],
+    "passageIds": [
+      "p-v1-08",
+      "p-v1-12"
+    ],
+    "scope": "Omarakana (1915–1918)",
+    "evidenceCategory": "documented_account",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-116",
+    "source": "liku",
+    "target": "guyau",
+    "type": "is_associated_with",
+    "label": "displays chiefly rank through open log beams",
+    "explanation": "Wide-gapped liku beams in the paramount chief's bwayma make tributary urigubu harvests publicly visible across the Omarakana baku.",
+    "layers": [
+      "exchange",
+      "people"
+    ],
+    "passageIds": [
+      "p-v1-04",
+      "p-v1-13"
+    ],
+    "scope": "Omarakana (1915–1918)",
+    "evidenceCategory": "documented_account",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-117",
+    "source": "kaboma",
+    "target": "doba-womens-wealth",
+    "type": "is_associated_with",
+    "label": "shelters banana and pandanus trees for women's wealth",
+    "explanation": "Protected village groves (kaboma) and nearby compounds sustain the banana leaves and fibrous plants processed by women into doba bundles and skirts.",
+    "layers": [
+      "land",
+      "exchange",
+      "people"
+    ],
+    "passageIds": [
+      "p-v1-01",
+      "p-ls-01"
+    ],
+    "scope": "Kiriwina villages (1915–1980s)",
+    "evidenceCategory": "later_scholarship",
+    "reviewStatus": "verified"
+  }
+]

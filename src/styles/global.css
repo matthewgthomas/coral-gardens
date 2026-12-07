@@ -1,0 +1,263 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: clip;
+  background-color: var(--color-deep-lagoon);
+  color: var(--ink-on-dark);
+  font-family: var(--font-reading);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.22;
+  letter-spacing: -0.01em;
+  margin-top: 0;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+}
+
+/* Keyboard Focus Ring — WCAG 2.2 AA */
+:focus-visible {
+  outline: 2.5px solid var(--color-luminous-gold);
+  outline-offset: 2px;
+}
+
+[data-atlas-theme='limestone'] :focus-visible,
+.folio-surface :focus-visible {
+  outline: 2.5px solid var(--color-deep-lagoon);
+  outline-offset: 2px;
+}
+
+/* Skip Link */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 9999;
+  padding: 10px 18px;
+  background: var(--color-luminous-gold);
+  color: var(--color-deep-lagoon);
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: 0.9rem;
+  border-radius: var(--radius-pill);
+  text-decoration: none;
+  box-shadow: var(--shadow-modal);
+  transition: top var(--duration-fast) ease;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+/* Visually hidden helper for screen readers */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Subtle organic limestone/paper grain overlay */
+.folio-surface {
+  background-color: var(--color-warm-limestone);
+  background-image:
+    radial-gradient(rgba(121, 86, 72, 0.045) 1px, transparent 0),
+    radial-gradient(rgba(16, 46, 50, 0.03) 1px, transparent 0);
+  background-size: 24px 24px;
+  background-position: 0 0, 12px 12px;
+  color: var(--ink-on-light);
+}
+
+/* Kilivila term prominence — SPEC 5.3 */
+.kilivila-term {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 500;
+}
+
+/* Shell Layout */
+.atlas-shell {
+  min-height: 100vh;
+  max-width: 100vw;
+  overflow-x: clip;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--theme-bg, var(--color-deep-lagoon));
+  color: var(--theme-text, var(--ink-on-dark));
+  transition: background-color var(--duration-normal) var(--ease-organic),
+    color var(--duration-normal) var(--ease-organic);
+}
+
+.atlas-workspace {
+  position: relative;
+  flex: 1;
+  display: flex;
+  min-height: calc(100vh - var(--nav-height));
+}
+
+.atlas-main {
+  flex: 1;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: clip;
+  position: relative;
+}
+
+/* Evidence Category Badges — All 6 SPEC Section 13 Categories */
+.evidence-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.3;
+  border: 1px solid transparent;
+}
+
+.evidence-badge--documented_account {
+  background: rgba(43, 81, 42, 0.13);
+  color: #1F441E;
+  border-color: rgba(43, 81, 42, 0.34);
+}
+
+.evidence-badge--reported_knowledge {
+  background: rgba(22, 89, 85, 0.13);
+  color: #114A47;
+  border-color: rgba(22, 89, 85, 0.34);
+}
+
+.evidence-badge--malinowski_interpretation {
+  background: rgba(104, 75, 16, 0.14);
+  color: #543B08;
+  border-color: rgba(104, 75, 16, 0.36);
+}
+
+.evidence-badge--later_scholarship {
+  background: rgba(36, 44, 75, 0.13);
+  color: #1E2542;
+  border-color: rgba(36, 44, 75, 0.35);
+}
+
+.evidence-badge--illustrative_reconstruction {
+  background: rgba(140, 57, 38, 0.13);
+  color: #772E1D;
+  border-color: rgba(140, 57, 38, 0.36);
+}
+
+.evidence-badge--uncertainty {
+  background: rgba(90, 61, 49, 0.14);
+  color: #493026;
+  border-color: rgba(90, 61, 49, 0.38);
+}
+
+/* Dark-surface variants for evidence badges */
+.evidence-badge-dark.evidence-badge--documented_account {
+  background: rgba(182, 203, 135, 0.16);
+  color: #DCE9BE;
+  border-color: rgba(182, 203, 135, 0.42);
+}
+
+.evidence-badge-dark.evidence-badge--reported_knowledge {
+  background: rgba(84, 185, 178, 0.18);
+  color: #B9ECE8;
+  border-color: rgba(84, 185, 178, 0.45);
+}
+
+.evidence-badge-dark.evidence-badge--malinowski_interpretation {
+  background: rgba(232, 200, 121, 0.18);
+  color: #F5E1AE;
+  border-color: rgba(232, 200, 121, 0.45);
+}
+
+.evidence-badge-dark.evidence-badge--later_scholarship {
+  background: rgba(168, 180, 232, 0.18);
+  color: #DFE5FA;
+  border-color: rgba(168, 180, 232, 0.45);
+}
+
+.evidence-badge-dark.evidence-badge--illustrative_reconstruction {
+  background: rgba(221, 130, 109, 0.2);
+  color: #FAD0C6;
+  border-color: rgba(221, 130, 109, 0.48);
+}
+
+.evidence-badge-dark.evidence-badge--uncertainty {
+  background: rgba(210, 180, 165, 0.18);
+  color: #EFE0D8;
+  border-color: rgba(210, 180, 165, 0.42);
+}
+
+/* Native Dialog Base */
+dialog.atlas-dialog {
+  padding: 0;
+  border: 1px solid var(--limestone-border-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-modal);
+  max-width: min(680px, calc(100vw - 24px));
+  max-height: calc(100vh - 32px);
+  width: 100%;
+  background: var(--color-warm-limestone);
+  color: var(--ink-on-light);
+  overflow: hidden;
+}
+
+dialog.atlas-dialog::backdrop {
+  background: rgba(8, 22, 25, 0.72);
+  backdrop-filter: blur(4px);
+}
