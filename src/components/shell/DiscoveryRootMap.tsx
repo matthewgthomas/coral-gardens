@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import type { AtlasEntity } from '../../types/atlas';
 
 export interface DiscoveryRootMapProps {
@@ -26,6 +26,16 @@ export function DiscoveryRootMap({
 }: DiscoveryRootMapProps): JSX.Element {
   const [expanded, setExpanded] = useState(false);
   const [hoveredId, setHoveredId] = useState<string | null>(null);
+
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const closeMap = () => {
+    setExpanded(false);
+    triggerRef.current?.focus();
+  };
+  const revisit = (id: string) => {
+    closeMap();
+    onSelectEntity(id);
+  };
 
   const discoveredEntities = useMemo(
     () =>
@@ -66,36 +76,21 @@ export function DiscoveryRootMap({
   const activePreview = hoveredId ? entityMap.get(hoveredId) : null;
 
   return (
-    <div className="discovery-map" role="region" aria-label="Personal discovery root map">
-      {!expanded ? (
+    <div className="discovery-map" role="region" aria-label="Personal discovery root map"
+      onKeyDown={(e) => {
+        if (expanded && e.key === 'Escape') closeMap();
+      }}>
         <button
           type="button"
+          ref={triggerRef}
           className="discovery-map__trigger"
-          onClick={() => setExpanded(true)}
-          aria-expanded={false}
-          title="Open your personal organic root map of explored concepts"
+          onClick={() => setExpanded(!expanded)}
+          aria-expanded={expanded}
+          title="Revisit objects and words you have explored"
         >
-          <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
-            <path
-              d="M12 21 L12 11 M12 15 C9 13, 7 11, 5 8 M12 13 C15 11, 17 9, 19 6 M12 11 C10 8, 10 6, 11 4"
-              fill="none"
-              stroke="#E8C879"
-              strokeWidth="1.8"
-              strokeLinecap="round"
-            />
-            <circle cx="5" cy="8" r="2" fill="#DD826D" />
-            <circle cx="19" cy="6" r="2" fill="#54B9B2" />
-            <circle cx="11" cy="4" r="2" fill="#B6CB87" />
-          </svg>
-          <span>
-            {discoveredEntities.length === 0
-              ? 'Root map'
-              : `${discoveredEntities.length} ${
-                  discoveredEntities.length === 1 ? 'root' : 'roots'
-                } traced`}
-          </span>
+          Your trail
         </button>
-      ) : (
+      {expanded && (
         <div className="discovery-map__panel">
           <div className="discovery-map__header">
             <h2 className="discovery-map__title">Your Coral &amp; Root Map</h2>
@@ -119,7 +114,7 @@ export function DiscoveryRootMap({
               )}
               <button
                 type="button"
-                onClick={() => setExpanded(false)}
+                onClick={closeMap}
                 aria-label="Minimize discovery root map"
                 style={{
                   background: 'rgba(241, 233, 214, 0.12)',
@@ -187,7 +182,7 @@ export function DiscoveryRootMap({
                       tabIndex={0}
                       aria-label={`Return to ${node.entity.kilivila || node.entity.name}`}
                       style={{ cursor: 'pointer' }}
-                      onClick={() => onSelectEntity(node.entity.id)}
+                      onClick={() => revisit(node.entity.id)}
                       onMouseEnter={() => setHoveredId(node.entity.id)}
                       onMouseLeave={() => setHoveredId(null)}
                       onFocus={() => setHoveredId(node.entity.id)}
@@ -195,7 +190,7 @@ export function DiscoveryRootMap({
                       onKeyDown={(e) => {
                         if (e.key === 'Enter' || e.key === ' ') {
                           e.preventDefault();
-                          onSelectEntity(node.entity.id);
+                          revisit(node.entity.id);
                         }
                       }}
                     >
@@ -246,7 +241,7 @@ export function DiscoveryRootMap({
                     key={ent.id}
                     type="button"
                     className="discovery-map__chip"
-                    onClick={() => onSelectEntity(ent.id)}
+                    onClick={() => revisit(ent.id)}
                   >
                     {ent.kilivila ? (
                       <>

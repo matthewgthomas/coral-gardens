@@ -1,3 +1,6 @@
+import yamStudy from '../../assets/taytu.webp';
+import harvestBasket from '../../assets/harvest-basket.webp';
+import storehouse from '../../assets/yam-storehouse.webp';
 import { useEffect, useId, useMemo, useState } from 'react';
 import type { JSX, KeyboardEvent } from 'react';
 import type { AtlasViewProps, LexiconDomain } from '../../types/atlas';
@@ -21,6 +24,13 @@ const ALL_DOMAINS: LexiconDomain[] = [
 ];
 
 const MODE_ORDER: WordsMode[] = ['lexicon', 'context', 'magic'];
+
+const WORD_PLATES: Record<string, string> = {
+  taytu: yamStudy,
+  urigubu: harvestBasket,
+  peta: harvestBasket,
+  bwayma: storehouse,
+};
 
 export function WordsAndWorldsView(props: AtlasViewProps): JSX.Element {
   const {
@@ -106,15 +116,10 @@ export function WordsAndWorldsView(props: AtlasViewProps): JSX.Element {
       );
     });
 
-    // Place entry matching selectedEntityId first when unfiltered by query so context is immediate
-    return [...list].sort((a, b) => {
-      if (!q && selectedEntityId) {
-        if (a.entityId === selectedEntityId && b.entityId !== selectedEntityId) return -1;
-        if (b.entityId === selectedEntityId && a.entityId !== selectedEntityId) return 1;
-      }
-      return a.term.localeCompare(b.term);
-    });
-  }, [dataset.lexicon, domainFilter, searchQuery, selectedEntityId]);
+    return list.sort((a, b) => a.term.localeCompare(b.term));
+  }, [dataset.lexicon, domainFilter, searchQuery]);
+  const entry = filteredLexicon.find((item) => item.entityId === (selectedEntityId ?? 'taytu')) ?? filteredLexicon[0];
+  const wordPlate = entry && WORD_PLATES[entry.entityId];
 
   const activeStation =
     SPATIAL_CONTEXT_STATIONS.find((s) => s.id === activeStationId) ??
@@ -173,16 +178,11 @@ export function WordsAndWorldsView(props: AtlasViewProps): JSX.Element {
         {/* Header & Primary 3-Tab Navigation */}
         <header className="cg-words-header">
           <div>
-            <p className="cg-words-eyebrow">
-              Volume II: Language, Pragmatics &amp; Ritual · Perspective V
-            </p>
             <h1 id={`${uid}-title`} className="cg-words-title">
               Words and Worlds
             </h1>
             <p className="cg-words-subtitle">
-              In Trobriand gardening, speech is woven into soil, boundaries, obligations, and
-              ritual authority. Explore Kilivila terminology in its lived context of situation —
-              and examine how Malinowski and later scholars interpreted agricultural magic.
+              Kilivila words for the crops, places and exchanges of the garden.
             </p>
           </div>
 
@@ -243,183 +243,129 @@ export function WordsAndWorldsView(props: AtlasViewProps): JSX.Element {
         >
         {mode === 'lexicon' && (
           <>
-            <div className="cg-words-lex-toolbar">
-              <div className="cg-words-field">
-                <label htmlFor={`${uid}-lex-search`} className="cg-words-label">
-                  Search Kilivila Terms, Orthography, or English Glosses
-                </label>
-                <input
-                  id={`${uid}-lex-search`}
-                  type="search"
-                  className="cg-words-search-input"
-                  placeholder="Search taytu, urigubu, baleko, kamkokola, Senft, Weiner…"
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                />
-              </div>
+            <div className="word-controls">
+              <label>Find a word
+                <input type="search" placeholder="Kilivila or English" value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)} />
+              </label>
+              <label>Subject
+                <select value={domainFilter} onChange={(e) => setDomainFilter(e.target.value as LexiconDomain | 'all')}>
+                  <option value="all">All subjects</option>
+                  {ALL_DOMAINS.map((dom) => <option key={dom} value={dom}>{LEXICON_DOMAIN_META[dom].shortLabel} ({domainCounts[dom]})</option>)}
+                </select>
+              </label>
+              <label>Word index
+                <select value={entry?.entityId ?? ''} disabled={!entry}
+                  onChange={(e) => onSelectEntity(e.target.value, { openDrawer: false })}>
+                  {filteredLexicon.map((item) => <option key={item.id} value={item.entityId}>{item.term}</option>)}
+                </select>
+              </label>
+            </div>
+            {entry ? (
+              <article
+                key={entry.id}
+                className="cg-words-lex-card"
+                aria-label={`Kilivila term ${entry.term}`}
+              >
+                <div className="cg-words-lex-top">
+                  <div>
+                    <span className="cg-words-domain-tag">
+                      {LEXICON_DOMAIN_META[entry.domain].shortLabel}
+                    </span>
+                    <h2 className="cg-words-term">{entry.term}</h2>
+                    {entry.altSpellings.length > 0 && (
+                      <p className="cg-words-spellings">
+                        <strong>Alternative / modern spellings:</strong>{' '}
+                        {entry.altSpellings.join(', ')}
+                      </p>
+                    )}
+                    <p className="cg-words-gloss">{entry.gloss}</p>
+                  </div>
 
-              <div className="cg-words-field">
-                <span className="cg-words-label">Semantic Domain</span>
-                <div
-                  className="cg-words-domain-pills"
-                  role="group"
-                  aria-label="Filter lexicon by semantic domain"
-                >
-                  <button
-                    type="button"
-                    className="cg-words-pill"
-                    aria-pressed={domainFilter === 'all'}
-                    onClick={() => setDomainFilter('all')}
-                  >
-                    All ({dataset.lexicon.length})
-                  </button>
-                  {ALL_DOMAINS.map((dom) => (
+                  <div className="cg-words-art-frame">
+                    {wordPlate ? <img src={wordPlate} alt="" /> : <BotanicalArt name={entry.illustration} size={200} />}
+                  </div>
+                </div>
+
+                <div className="cg-words-untranslatable">
+                  <strong>Why a single English word falls short:</strong>{' '}
+                  {entry.untranslatabilityNote}
+                </div>
+
+                <div className="cg-words-prose-block">
+                  <h3 className="cg-words-prose-heading">Context of Use</h3>
+                  <p className="cg-words-prose-text">{entry.contextOfUse}</p>
+                </div>
+
+                <div className="cg-words-prose-block">
+                  <h3 className="cg-words-prose-heading">
+                    Malinowski’s Volume II Analysis
+                  </h3>
+                  <p className="cg-words-prose-text">
+                    {entry.malinowskiInterpretation}
+                  </p>
+                </div>
+
+                <div className="cg-words-prose-block">
+                  <h3 className="cg-words-prose-heading">
+                    Later Linguistic &amp; Anthropological Commentary
+                  </h3>
+                  <p className="cg-words-prose-text">{entry.laterCommentary}</p>
+                </div>
+
+                <footer className="cg-words-card-footer">
+                  <div className="cg-words-btn-row">
                     <button
-                      key={dom}
                       type="button"
-                      className="cg-words-pill"
-                      aria-pressed={domainFilter === dom}
+                      className="cg-words-paper-btn cg-words-paper-btn-primary"
                       onClick={() =>
-                        setDomainFilter(domainFilter === dom ? 'all' : dom)
+                        onSelectEntity(entry.entityId, { openDrawer: true })
                       }
                     >
-                      {LEXICON_DOMAIN_META[dom].shortLabel} ({domainCounts[dom]})
+                      Inspect Entity
                     </button>
-                  ))}
-                </div>
-              </div>
-            </div>
+                    <button
+                      type="button"
+                      className="cg-words-paper-btn"
+                      onClick={() =>
+                        onNavigate('garden', { entityId: entry.entityId })
+                      }
+                    >
+                      Locate in Garden
+                    </button>
+                    <button
+                      type="button"
+                      className="cg-words-paper-btn"
+                      onClick={() =>
+                        onNavigate('relations', { entityId: entry.entityId })
+                      }
+                    >
+                      Web of Relations
+                    </button>
+                  </div>
 
-            <div className="cg-words-lex-meta">
-              <span>
-                Showing <strong>{filteredLexicon.length}</strong> of{' '}
-                <strong>{dataset.lexicon.length}</strong> illustrated Kilivila entries.
-                Indigenous terminology holds primary typographic prominence alongside historical
-                and modern linguistic commentary.
-              </span>
-              {(searchQuery || domainFilter !== 'all') && (
-                <button
-                  type="button"
-                  className="cg-words-dark-btn"
-                  onClick={() => {
-                    setSearchQuery('');
-                    setDomainFilter('all');
-                  }}
-                >
-                  Clear lexicon filters
-                </button>
-              )}
-            </div>
-
-            <div className="cg-words-lex-grid">
-              {filteredLexicon.map((entry) => {
-                const isSelected = selectedEntityId === entry.entityId;
-                return (
-                  <article
-                    key={entry.id}
-                    className="cg-words-lex-card"
-                    data-selected={isSelected ? 'true' : 'false'}
-                    aria-label={`Kilivila term ${entry.term}`}
-                  >
-                    <div className="cg-words-lex-top">
-                      <div>
-                        <span className="cg-words-domain-tag">
-                          {LEXICON_DOMAIN_META[entry.domain].shortLabel}
-                        </span>
-                        <h2 className="cg-words-term">{entry.term}</h2>
-                        {entry.altSpellings.length > 0 && (
-                          <p className="cg-words-spellings">
-                            <strong>Alternative / modern spellings:</strong>{' '}
-                            {entry.altSpellings.join(', ')}
-                          </p>
-                        )}
-                        <p className="cg-words-gloss">{entry.gloss}</p>
-                      </div>
-
-                      <div className="cg-words-art-frame">
-                        <BotanicalArt name={entry.illustration} size={62} />
-                      </div>
-                    </div>
-
-                    <div className="cg-words-untranslatable">
-                      <strong>Why a single English word falls short:</strong>{' '}
-                      {entry.untranslatabilityNote}
-                    </div>
-
-                    <div className="cg-words-prose-block">
-                      <h3 className="cg-words-prose-heading">Context of Use</h3>
-                      <p className="cg-words-prose-text">{entry.contextOfUse}</p>
-                    </div>
-
-                    <div className="cg-words-prose-block">
-                      <h3 className="cg-words-prose-heading">
-                        Malinowski’s Volume II Analysis
-                      </h3>
-                      <p className="cg-words-prose-text">
-                        {entry.malinowskiInterpretation}
-                      </p>
-                    </div>
-
-                    <div className="cg-words-prose-block">
-                      <h3 className="cg-words-prose-heading">
-                        Later Linguistic &amp; Anthropological Commentary
-                      </h3>
-                      <p className="cg-words-prose-text">{entry.laterCommentary}</p>
-                    </div>
-
-                    <footer className="cg-words-card-footer">
-                      <div className="cg-words-btn-row">
+                  <div className="cg-words-btn-row">
+                    {entry.passageIds.map((pid) => {
+                      const p = passageMap.get(pid);
+                      return (
                         <button
-                          type="button"
-                          className="cg-words-paper-btn cg-words-paper-btn-primary"
-                          onClick={() =>
-                            onSelectEntity(entry.entityId, { openDrawer: true })
-                          }
-                        >
-                          Inspect Entity
-                        </button>
-                        <button
+                          key={pid}
                           type="button"
                           className="cg-words-paper-btn"
-                          onClick={() =>
-                            onNavigate('garden', { entityId: entry.entityId })
-                          }
+                          onClick={() => onInspectPassage(pid)}
                         >
-                          Locate in Garden
+                          {p
+                            ? `${p.volume ? `Vol. ${p.volume === 1 ? 'I' : 'II'}` : p.author} (${p.pages})`
+                            : pid}
                         </button>
-                        <button
-                          type="button"
-                          className="cg-words-paper-btn"
-                          onClick={() =>
-                            onNavigate('relations', { entityId: entry.entityId })
-                          }
-                        >
-                          Web of Relations
-                        </button>
-                      </div>
-
-                      <div className="cg-words-btn-row">
-                        {entry.passageIds.map((pid) => {
-                          const p = passageMap.get(pid);
-                          return (
-                            <button
-                              key={pid}
-                              type="button"
-                              className="cg-words-paper-btn"
-                              onClick={() => onInspectPassage(pid)}
-                            >
-                              {p
-                                ? `${p.volume ? `Vol. ${p.volume === 1 ? 'I' : 'II'}` : p.author} (${p.pages})`
-                                : pid}
-                            </button>
-                          );
-                        })}
-                      </div>
-                    </footer>
-                  </article>
-                );
-              })}
-            </div>
+                      );
+                    })}
+                  </div>
+                </footer>
+              </article>
+            ) : (
+              <p role="status">No words match these filters. <button className="cg-words-dark-btn" onClick={() => { setSearchQuery(''); setDomainFilter('all'); }}>Show all words</button></p>
+            )}
           </>
         )}
         </div>

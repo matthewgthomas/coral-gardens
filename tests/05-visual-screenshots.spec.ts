@@ -55,10 +55,7 @@ test.describe('5. Full-Window Visual Captures (1440x900)', () => {
         filename: '03-living-garden-layers.png',
         route: './garden/',
         prepare: async () => {
-          const dismissBtn = page.getByRole('button', { name: 'Dismiss', exact: true });
-          if (await dismissBtn.isVisible()) {
-            await dismissBtn.click();
-          }
+          await page.getByRole('button', { name: 'Map options' }).click();
           const layersGroup = page.getByRole('group', { name: /Toggle layers of meaning/i });
           for (const layerName of ['Land', 'Exchange', 'Magic']) {
             const btn = layersGroup.getByRole('button', { name: layerName, exact: true });

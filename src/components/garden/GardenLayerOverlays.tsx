@@ -5,7 +5,7 @@ import type {
   GardenHotspot,
   LayerId,
 } from '../../types/atlas';
-import { formatRelationshipVerb, LAYER_MAP } from './gardenConfig';
+import { LAYER_MAP } from './gardenConfig';
 
 export interface SpatialConnectionThread {
   relationship: AtlasRelationship;
@@ -462,7 +462,7 @@ export function GardenLayerOverlays({
                 fill="#E8C879"
                 fontSize="9.2"
                 fontStyle="italic"
-                fontFamily="'Fraunces', Georgia, serif"
+                fontFamily="var(--font-display)"
                 fontWeight="600"
               >
                 {w.term}
@@ -640,12 +640,8 @@ export function GardenLayerOverlays({
         const isLayerMatch =
           activeLayers.length === 0 || matchingLayers.length > 0;
 
-        const showFullLabel =
-          isSelected ||
-          isHovered ||
-          isConnectedPeer ||
-          isTaytuFirstDiscovery ||
-          (activeLayers.length > 0 && matchingLayers.length > 0);
+        const showFullLabel = isSelected || isHovered || isTaytuFirstDiscovery ||
+          hotspot.entityId === connectionThreads[0]?.toHotspot.entityId;
 
         const displayTitle = hotspot.kilivila
           ? `${hotspot.kilivila} · ${hotspot.label}`
@@ -796,7 +792,7 @@ export function GardenLayerOverlays({
             })}
 
             {/* Subtle compact Kilivila whisper when idle, or full plaque when active */}
-            {showFullLabel ? (
+            {showFullLabel && (
               <g
                 transform={`translate(${plaqueOffsetX}, ${plaqueY})`}
                 pointerEvents="none"
@@ -826,36 +822,11 @@ export function GardenLayerOverlays({
                     : displayTitle}
                 </text>
               </g>
-            ) : (
-              <g transform={`translate(0, ${placeAbove ? -15 : 19})`} pointerEvents="none">
-                <rect
-                  x="-32"
-                  y="-8"
-                  width="64"
-                  height="13"
-                  rx="6.5"
-                  fill="#102E32"
-                  fillOpacity="0.82"
-                />
-                <text
-                  x="0"
-                  y="1.2"
-                  textAnchor="middle"
-                  fill="#F1E9D6"
-                  fontSize="7.8"
-                  fontStyle="italic"
-                  fontFamily="'Fraunces', Georgia, serif"
-                >
-                  {(hotspot.kilivila ?? hotspot.label).slice(0, 13)}
-                </text>
-              </g>
             )}
           </g>
         );
       })}
 
-      {/* Keep unused import helper referenced cleanly if needed */}
-      {false && formatRelationshipVerb('cultivates')}
     </g>
   );
 }

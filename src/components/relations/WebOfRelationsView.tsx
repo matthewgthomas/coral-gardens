@@ -161,7 +161,7 @@ export function WebOfRelationsView(props: AtlasViewProps): JSX.Element {
   const [focusedId, setFocusedId] = useState<string>(defaultFocusId);
   const [hoveredNodeId, setHoveredNodeId] = useState<string | null>(null);
   const [hoveredEdgeId, setHoveredEdgeId] = useState<string | null>(null);
-  const [neighborhoodOnly, setNeighborhoodOnly] = useState<boolean>(false);
+  const [neighborhoodOnly, setNeighborhoodOnly] = useState<boolean>(true);
   const [expandedNodeIds, setExpandedNodeIds] = useState<Set<string>>(() => new Set());
 
   useEffect(() => {
@@ -174,14 +174,20 @@ export function WebOfRelationsView(props: AtlasViewProps): JSX.Element {
   const curatedPairs = useMemo(() => getCuratedPairs(dataset), [dataset]);
 
   const [pathStartId, setPathStartId] = useState<string>(() => {
+    if (selectedEntityId) return selectedEntityId;
     if (curatedPairs[0]) return curatedPairs[0].fromId;
     return dataset.entities[0]?.id ?? '';
   });
   const [pathEndId, setPathEndId] = useState<string>(() => {
+    if (selectedEntityId === 'urigubu') return 'sister-household';
+    if (selectedEntityId) {
+      const link = dataset.relationships.find((rel) => rel.source === selectedEntityId || rel.target === selectedEntityId);
+      if (link) return link.source === selectedEntityId ? link.target : link.source;
+    }
     if (curatedPairs[0]) return curatedPairs[0].toId;
     return dataset.entities[1]?.id ?? '';
   });
-  const [isPathIlluminated, setIsPathIlluminated] = useState<boolean>(false);
+  const [isPathIlluminated, setIsPathIlluminated] = useState(selectedEntityId === 'urigubu');
   const [selectedPathIndex, setSelectedPathIndex] = useState<number>(0);
 
   // Compare Two Concepts state
@@ -418,14 +424,11 @@ export function WebOfRelationsView(props: AtlasViewProps): JSX.Element {
         {/* Perspective Header */}
         <header className="cg-rel-header">
           <div className="cg-rel-title-group">
-            <p className="cg-rel-eyebrow">Coral Colony &amp; Root Network · Perspective IV</p>
             <h1 id={`${uid}-heading`} className="cg-rel-title">
               The Web of Relations
             </h1>
             <p className="cg-rel-subtitle">
-              How are people, places, crops, words, and obligations woven together? Trace
-              source-backed filaments across Malinowski’s 1935 ethnography and subsequent
-              scholarship.
+              Follow the connections around <em>{focusedEntity?.kilivila ?? focusedEntity?.name}</em>, or choose two things to connect.
             </p>
           </div>
 
@@ -449,7 +452,7 @@ export function WebOfRelationsView(props: AtlasViewProps): JSX.Element {
           </div>
         </header>
 
-        {/* Filter Ribbon */}
+        <details className="graph-options"><summary>Graph filters</summary>
         <div className="cg-rel-filters" role="region" aria-label="Knowledge graph filters">
           <div className="cg-rel-filter-group">
             <span className="cg-rel-filter-label">Filter by Layer of Meaning</span>
@@ -545,6 +548,8 @@ export function WebOfRelationsView(props: AtlasViewProps): JSX.Element {
             )}
           </div>
         </div>
+
+        </details>
 
         {/* Main Workbench */}
         {viewMode === 'graph' ? (

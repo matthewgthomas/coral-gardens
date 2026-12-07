@@ -1,5 +1,4 @@
 import type { AtlasEntity, PerspectiveId } from '../../types/atlas';
-import { PERSPECTIVE_BY_ID } from '../../lib/labels';
 import type { BreadcrumbStep } from '../../state/useDiscoveryState';
 
 export interface BreadcrumbTrailProps {
@@ -12,25 +11,13 @@ export interface BreadcrumbTrailProps {
 }
 
 export function BreadcrumbTrail({
-  activePerspective,
   breadcrumbs,
   selectedEntityId,
   entityMap,
   onSelectStep,
   onClear,
-}: BreadcrumbTrailProps): JSX.Element {
-  const meta = PERSPECTIVE_BY_ID[activePerspective];
-
-  if (breadcrumbs.length === 0) {
-    return (
-      <div className="breadcrumb-bar" role="region" aria-label="Perspective guiding question">
-        <div className="breadcrumb-bar__question">
-          <strong>{meta.title}:</strong>
-          <span>{meta.question}</span>
-        </div>
-      </div>
-    );
-  }
+}: BreadcrumbTrailProps): JSX.Element | null {
+  if (breadcrumbs.length < 2) return null;
 
   return (
     <nav className="breadcrumb-bar" aria-label="Discovery connection trail">

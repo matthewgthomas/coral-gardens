@@ -10,7 +10,6 @@ import type {
 import { BotanicalArt } from '../illustrations/BotanicalArt';
 import { JourneyStageScene } from './JourneyStageScene';
 import { MeaningConstellation } from './MeaningConstellation';
-import { VerticalSliceTrail } from './VerticalSliceTrail';
 import './YamJourneyView.css';
 
 const EVIDENCE_LABELS: Record<EvidenceCategory, string> = {
@@ -130,48 +129,10 @@ export function YamJourneyView(props: AtlasViewProps): JSX.Element {
   return (
     <section className="yj-root" aria-labelledby="yj-main-heading">
       <div className="yj-container">
-        {/* Editorial Monograph Header */}
         <header className="yj-header">
-          <div className="yj-header-main">
-            <div className="yj-eyebrow-row">
-              <span className="yj-eyebrow">
-                Perspective III · Flagship Guided Narrative
-              </span>
-              <span className="yj-framing-badge">
-                Illustrative Route · 5–8 Min Reading &amp; Inquiry
-              </span>
-            </div>
-            <h1 id="yj-main-heading" className="yj-title">
-              The Journey of a Yam
-            </h1>
-            <p className="yj-lead">
-              A yam is never merely a yam. Follow a single <em>taytu</em> tuber
-              through seven documented contexts in early twentieth-century
-              Kiriwina as it gathers botanical, legal, ritual, affinal, and
-              political meanings.
-            </p>
-          </div>
-
-          <aside
-            className="yj-editorial-note"
-            aria-label="Ethnographic framing note"
-          >
-            <strong>Editorial framing:</strong> This sequence traces documented
-            contexts from Malinowski&rsquo;s 1915–1918 fieldwork and subsequent
-            Trobriand scholarship. It does not claim every tuber follows one
-            uniform route, nor does it invent fictionalized dialogue or personal
-            motives.
-          </aside>
+          <h1 id="yj-main-heading" className="yj-title">The Journey of a Yam</h1>
+          <p className="yj-lead">Seven moments in the life of a harvest in early twentieth-century Kiriwina.</p>
         </header>
-
-        {/* Complete Vertical Slice Pathway Banner (SPEC Section 19) */}
-        <VerticalSliceTrail
-          dataset={dataset}
-          activeStageStep={activeStage.step}
-          onSelectEntity={onSelectEntity}
-          onNavigate={onNavigate}
-          onInspectPassage={onInspectPassage}
-        />
 
         {/* 7-Stage Stepping Navigation Bar */}
         <nav
@@ -196,11 +157,8 @@ export function YamJourneyView(props: AtlasViewProps): JSX.Element {
                     aria-current={isCurrent ? 'step' : undefined}
                     onClick={() => handleSelectStage(stage)}
                   >
-                    <span className="yj-stage-tab-step">Stage {stage.step}</span>
-                    <span className="yj-stage-tab-kilivila">
-                      {stage.kilivila}
-                    </span>
-                    <span className="yj-stage-tab-title">{stage.title}</span>
+                    <span className="yj-stage-tab-step">{stage.step}</span>
+                    {['Seed', 'Plot', 'Cultivation', 'Harvest', 'Gift', 'Storehouse', 'Feast'][idx]}
                   </button>
                 </li>
               );
@@ -208,11 +166,9 @@ export function YamJourneyView(props: AtlasViewProps): JSX.Element {
           </ol>
         </nav>
 
-        {/* Main Editorial Split Layout */}
-        <div className="yj-stage-layout">
-          {/* Left Column: Multi-Layered Scene + Inspection Prompts + Constellation */}
-          <div className="yj-visual-column">
+        <section className="journey-spread" aria-labelledby="yj-stage-heading">
             <JourneyStageScene
+              key={activeStage.id}
               stage={activeStage}
               activePromptIndex={activePromptIndex}
               activeBranchIndex={activeBranchIndex}
@@ -220,6 +176,28 @@ export function YamJourneyView(props: AtlasViewProps): JSX.Element {
               onSelectBranch={(idx) => setActiveBranchIndex(idx)}
             />
 
+          <div className="journey-caption">
+              <p className="yj-stage-kilivila">{activeStage.kilivila}</p>
+              <h2 id="yj-stage-heading" className="yj-stage-title">
+                {activeStage.title}
+              </h2>
+              {activeStage.slug !== 'gift-transfer' && <p className="yj-stage-subtitle">{activeStage.subtitle}</p>}
+
+              {activeStage.slug === 'gift-transfer' && (
+                <section className="gift-reading">
+                  <p>In Malinowski’s account, a grower set aside some of his finest yams for his married sister’s household. This gift was called <em>urigubu</em>.</p>
+                  <button className="source-link" onClick={() => onInspectPassage('p-v1-12')}>Read Malinowski’s account of the gift</button>
+                  <button className="source-link" onClick={() => onNavigate('notebook', { entityId: null })}>Compare Malinowski and Weiner</button>
+                </section>
+              )}
+
+          </div>
+        </section>
+
+        {/* Main Editorial Split Layout */}
+        <div className="yj-stage-layout">
+          {/* Left Column: Multi-Layered Scene + Inspection Prompts + Constellation */}
+          <div className="yj-visual-column">
             {/* Interactive Inspection Prompts (Hotspot Cards) */}
             {activeStage.inspectionPrompts.length > 0 && (
               <section
@@ -323,12 +301,6 @@ export function YamJourneyView(props: AtlasViewProps): JSX.Element {
                   </button>
                 )}
               </div>
-
-              <p className="yj-stage-kilivila">{activeStage.kilivila}</p>
-              <h2 id="yj-stage-heading" className="yj-stage-title">
-                {activeStage.title}
-              </h2>
-              <p className="yj-stage-subtitle">{activeStage.subtitle}</p>
 
               {/* Cross-Perspective Context Bridges */}
               <div className="yj-perspective-bridges">
@@ -617,7 +589,7 @@ export function YamJourneyView(props: AtlasViewProps): JSX.Element {
                         {passage.volume
                           ? `· Vol. ${passage.volume === 1 ? 'I' : 'II'}`
                           : ''}{' '}
-                        · {passage.chapter} · pp. {passage.pages}
+                        · {passage.chapter} · {passage.pages}
                       </span>
                       <span className="yj-passage-badge">
                         {EVIDENCE_LABELS[passage.evidenceCategory]}

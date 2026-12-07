@@ -1,6 +1,9 @@
-import { useId, type JSX } from 'react';
+import { useState, type JSX } from 'react';
 import type { JourneyBranch, JourneyStage } from '../../types/atlas';
-import { BotanicalArt } from '../illustrations/BotanicalArt';
+import yam from '../../assets/taytu.webp';
+import vine from '../../assets/taytu-plot.webp';
+import basket from '../../assets/harvest-basket.webp';
+import storehouse from '../../assets/yam-storehouse.webp';
 
 export interface JourneyStageSceneProps {
   stage: JourneyStage;
@@ -699,6 +702,13 @@ function renderStageDiagram(
   }
 }
 
+const DRAWN_STAGES: Record<string, { image: string; caption: string }> = {
+  'seed-yam': { image: yam, caption: 'A whole yam can be set aside for the next planting.' },
+  cultivation: { image: vine, caption: 'A kavatam pole supports the climbing vine above the planting mound.' },
+  'gift-transfer': { image: basket, caption: 'A peta basket holds yams ready to carry to another household.' },
+  'yam-house': { image: storehouse, caption: 'Harvested yams are stacked behind the open timbers of a bwayma.' },
+};
+
 export function JourneyStageScene({
   stage,
   activePromptIndex,
@@ -706,8 +716,26 @@ export function JourneyStageScene({
   onSelectPrompt,
   onSelectBranch,
 }: JourneyStageSceneProps): JSX.Element {
-  const uid = useId().replace(/:/g, '');
   const pinCoords = STAGE_PIN_COORDS[stage.step] ?? STAGE_PIN_COORDS[1];
+
+  const [wide, setWide] = useState(false);
+  const [imageFailed, setImageFailed] = useState(false);
+  const drawing = DRAWN_STAGES[stage.slug];
+  if (drawing && !imageFailed) {
+    const isStorehouse = stage.slug === 'yam-house';
+    return (
+      <figure className="journey-plate">
+        <div className="journey-plate-image" data-closeup={isStorehouse && !wide}>
+          <img src={drawing.image} alt={drawing.caption} onError={() => setImageFailed(true)} />
+        </div>
+        <figcaption>
+          <span>{drawing.caption}</span>
+          {isStorehouse && <button onClick={() => setWide(!wide)}>{wide ? 'Inspect the stored yams' : 'See the whole storehouse'}</button>}
+          <small>Interpretive illustration made with AI for the atlas.</small>
+        </figcaption>
+      </figure>
+    );
+  }
 
   return (
     <figure className="yj-scene-figure">
@@ -718,61 +746,6 @@ export function JourneyStageScene({
           role="group"
           aria-label={`Illustrated ethnographic diagram for Stage ${stage.step}: ${stage.title} (${stage.kilivila})`}
         >
-          <defs>
-            <linearGradient id={`${uid}-plate-bg`} x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stopColor="#FCF9F0" />
-              <stop offset="100%" stopColor="#EFE5CE" />
-            </linearGradient>
-          </defs>
-
-          {/* Outer Botanical Plate Frame */}
-          <rect
-            x="8"
-            y="8"
-            width="664"
-            height="394"
-            rx="16"
-            fill={`url(#${uid}-plate-bg)`}
-            stroke="#795648"
-            strokeOpacity="0.35"
-            strokeWidth="1.5"
-          />
-          <rect
-            x="18"
-            y="18"
-            width="644"
-            height="374"
-            rx="11"
-            fill="none"
-            stroke="#102E32"
-            strokeOpacity="0.14"
-            strokeWidth="1"
-          />
-
-          {/* Top-Left Plate Header */}
-          <g aria-hidden="true">
-            <rect
-              x="32"
-              y="30"
-              width="228"
-              height="24"
-              rx="12"
-              fill="#102E32"
-            />
-            <text
-              x="146"
-              y="46"
-              textAnchor="middle"
-              className="yj-plate-badge-text"
-              fill="#FAF6EB"
-            >
-              ILLUSTRATIVE RECONSTRUCTION
-            </text>
-            <text x="34" y="74" className="yj-plate-subtitle" fill="#4A352C">
-              Plate {stage.step} · {stage.kilivila}
-            </text>
-          </g>
-
           {/* Main Stage-Specific Cross-Section / Spatial Diagram */}
           {renderStageDiagram(
             stage.step,
@@ -848,19 +821,10 @@ export function JourneyStageScene({
           })}
         </svg>
 
-        {/* Botanical Specimen Medallion Overlay (top-right corner, clear of diagram) */}
-        <div className="yj-specimen-inset" aria-hidden="true">
-          <BotanicalArt name={stage.illustration} size={80} />
-          <span className="yj-specimen-caption">{stage.kilivila}</span>
-        </div>
       </div>
 
       <figcaption className="yj-scene-figcaption">
-        <span>
-          <strong>Schematic ethnographic plate:</strong> Select numbered pins (1–
-          {stage.inspectionPrompts.length}) on the illustration or the cards
-          below to examine documented material and social layers.
-        </span>
+        {stage.subtitle}
       </figcaption>
     </figure>
   );

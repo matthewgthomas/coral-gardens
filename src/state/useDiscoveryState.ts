@@ -13,12 +13,14 @@ interface StoredDiscoveryState {
   discoveredEntityIds: string[];
   breadcrumbs: BreadcrumbStep[];
   firstDiscoveryCompleted: boolean;
+  wholeGardenOpened: boolean;
 }
 
 const DEFAULT_STORED: StoredDiscoveryState = {
   discoveredEntityIds: [],
   breadcrumbs: [],
   firstDiscoveryCompleted: false,
+  wholeGardenOpened: false,
 };
 
 function readStoredState(): StoredDiscoveryState {
@@ -42,6 +44,7 @@ function readStoredState(): StoredDiscoveryState {
             .slice(-14)
         : [],
       firstDiscoveryCompleted: Boolean(parsed.firstDiscoveryCompleted),
+      wholeGardenOpened: Boolean(parsed.wholeGardenOpened),
     };
   } catch {
     return DEFAULT_STORED;
@@ -108,6 +111,10 @@ export function useDiscoveryState(validEntityIds: Set<string>) {
     );
   }, []);
 
+  const openWholeGarden = useCallback(() => {
+    setState((prev) => prev.wholeGardenOpened ? prev : { ...prev, wholeGardenOpened: true });
+  }, []);
+
   const clearBreadcrumbs = useCallback(() => {
     setState((prev) => ({
       ...prev,
@@ -120,6 +127,7 @@ export function useDiscoveryState(validEntityIds: Set<string>) {
       discoveredEntityIds: [],
       breadcrumbs: [],
       firstDiscoveryCompleted: false,
+      wholeGardenOpened: false,
     });
   }, []);
 
@@ -127,8 +135,10 @@ export function useDiscoveryState(validEntityIds: Set<string>) {
     discoveredEntityIds: state.discoveredEntityIds,
     breadcrumbs: state.breadcrumbs,
     firstDiscoveryCompleted: state.firstDiscoveryCompleted,
+    wholeGardenOpened: state.wholeGardenOpened,
     recordDiscovery,
     completeFirstDiscovery,
+    openWholeGarden,
     clearBreadcrumbs,
     resetDiscoveryMap,
   };

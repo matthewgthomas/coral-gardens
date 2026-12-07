@@ -255,7 +255,7 @@ export function BotanicalArt({
             fill="#4B382C"
             fontSize="8.5"
             fontStyle="italic"
-            fontFamily="'Fraunces', Georgia, serif"
+            fontFamily="var(--font-display)"
             opacity="0.78"
           >
             {meta.kilivila}

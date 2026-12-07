@@ -54,7 +54,7 @@ export function PassageModal({
           <header className="modal-card__header">
             <div>
               <p className="entity-folio__type-pill" style={{ margin: '0 0 4px' }}>
-                Source Passage Record · {passage.id}
+                Source record
               </p>
               <h2 id="passage-modal-title" className="modal-card__title">
                 {passage.author} ({passage.year}) —{' '}
@@ -90,7 +90,7 @@ export function PassageModal({
                 }}
               >
                 {passage.sourceTitle} ({passage.edition}) · {passage.part ? `${passage.part} · ` : ''}
-                pp. {passage.pages}
+                {passage.pages}
               </span>
               <span
                 style={{
@@ -114,7 +114,8 @@ export function PassageModal({
               <p className="entity-folio__summary">{passage.contextSummary}</p>
             </section>
 
-            <blockquote
+            <div
+              aria-label="Atlas paraphrase"
               style={{
                 margin: 0,
                 padding: '14px 18px',
@@ -127,8 +128,9 @@ export function PassageModal({
                 color: 'var(--ink-on-light)',
               }}
             >
-              {passage.excerpt}
-            </blockquote>
+              <strong>Atlas paraphrase</strong>
+              <p style={{ margin: '4px 0 0' }}>{passage.excerpt}</p>
+            </div>
 
             {passage.indigenousTerms.length > 0 && (
               <section>

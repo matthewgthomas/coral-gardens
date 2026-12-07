@@ -267,6 +267,7 @@ const buildResult = await esbuild.build({
     loader: 'tsx',
   },
   bundle: true,
+  loader: { '.webp': 'empty' },
   write: false,
   platform: 'node',
   format: 'cjs',
@@ -376,11 +377,10 @@ const entityMap = new Map(atlasDataset.entities.map((e) => [e.id, e]));
     }),
   );
   auditRenderedMarkup(arrivalHtml, 'ArrivalHero');
-  assert.match(arrivalHtml, /Coral Gardens &amp; Their Magic/);
-  assert.match(arrivalHtml, /Every garden contains a world\./);
-  assert.match(arrivalHtml, /Illustrative Reconstruction/);
-  assert.match(arrivalHtml, /Enter the garden/);
-  assert.match(arrivalHtml, /About this world/);
+  assert.match(arrivalHtml, /Coral Gardens/);
+  assert.match(arrivalHtml, /Dioscorea esculenta/);
+  assert.match(arrivalHtml, /Find it in the garden/);
+  assert.match(arrivalHtml, /Atlas index/);
   assert.match(arrivalHtml, /id="atlas-main"/);
 
   // TopNav across all 6 perspectives + sound off by default
@@ -425,7 +425,7 @@ const entityMap = new Map(atlasDataset.entities.map((e) => [e.id, e]));
     }),
   );
   auditRenderedMarkup(rootCollapsedHtml, 'DiscoveryRootMap(collapsed)');
-  assert.match(rootCollapsedHtml, /3 roots traced/);
+  assert.match(rootCollapsedHtml, /Your trail/);
 
   let boolIdx = 0;
   const rootExpandedHtml = renderWithOverrides(
@@ -458,7 +458,7 @@ const entityMap = new Map(atlasDataset.entities.map((e) => [e.id, e]));
       onClear: noop,
     }),
   );
-  auditRenderedMarkup(crumbEmptyHtml, 'BreadcrumbTrail(empty)');
+  assert.equal(crumbEmptyHtml, '', 'The trail appears after a connection is followed');
 
   const crumbTrailHtml = renderWithOverrides(
     React.createElement(H.BreadcrumbTrail, {
@@ -606,8 +606,8 @@ const entityMap = new Map(atlasDataset.entities.map((e) => [e.id, e]));
     ),
   );
   auditRenderedMarkup(fdStep1Html, 'LivingGardenView(FirstDiscovery Step 1)');
-  assert.match(fdStep1Html, /First Discovery · Step 1 of 2/);
-  assert.match(fdStep1Html, /Select taytu yam/);
+  assert.match(fdStep1Html, /Above and below ground/);
+  assert.match(fdStep1Html, /Where does the harvest go/);
 
   const fdStep2Html = renderWithOverrides(
     React.createElement(
@@ -616,8 +616,8 @@ const entityMap = new Map(atlasDataset.entities.map((e) => [e.id, e]));
     ),
   );
   auditRenderedMarkup(fdStep2Html, 'LivingGardenView(FirstDiscovery Step 2 taytu)');
-  assert.match(fdStep2Html, /First Discovery · Step 2 of 2/);
-  assert.match(fdStep2Html, /cg-fd-thread-chip/);
+  assert.match(fdStep2Html, /Follow the urigubu gift/);
+  assert.match(fdStep2Html, /Read Malinowski’s account/);
 
   // Selected hotspot spatial connection trails across all 20 hotspots
   for (const hs of atlasDataset.hotspots) {
@@ -647,7 +647,7 @@ const entityMap = new Map(atlasDataset.entities.map((e) => [e.id, e]));
 
   recordPass(
     '3A. The Living Garden',
-    'Verified all 5 seasonal states, 5 combinable layer combinations, First Discovery Step 1 & Step 2 glowing threads, all 20 hotspot connection trails, Split View, and Textual Landscape Explorer',
+    'Verified all 5 seasonal states, 5 combinable layer combinations, the yam study and its harvest routes, all 20 hotspot connection trails, Split View, and Textual Landscape Explorer',
   );
 
   // 4B. TurningYearView across all 10 Kiriwinian phases + Textual Chronology Table
@@ -688,22 +688,9 @@ const entityMap = new Map(atlasDataset.entities.map((e) => [e.id, e]));
       ),
     );
     auditRenderedMarkup(html, `YamJourneyView(stage=${stage.step}:${stage.slug})`);
-    // 8-stop Vertical Slice trail present on every stage
-    for (const stopLabel of [
-      'Yam',
-      'Garden plot',
-      'Cultivation',
-      'Agricultural calendar',
-      'Social obligation',
-      'Recipient',
-      'Yam house',
-      'Source passage',
-    ]) {
-      assert.ok(
-        html.includes(stopLabel),
-        `Stage ${stage.step} missing Vertical Slice stop "${stopLabel}"`,
-      );
-    }
+    assert.match(html, /Stages in The Journey of a Yam/);
+    assert.ok(html.includes(escapeReactHtml(stage.title)));
+    assert.equal((html.match(/aria-current="step"/g) ?? []).length, 1);
     if (stage.branches && stage.branches.length > 0) {
       for (const br of stage.branches) {
         assert.ok(
@@ -715,7 +702,7 @@ const entityMap = new Map(atlasDataset.entities.map((e) => [e.id, e]));
   }
   recordPass(
     '3C. The Journey of a Yam',
-    'Verified all 7 guided narrative stages, bespoke multi-layered SVG scenes, Stage 5 transfer branching pathways, Accumulating Meaning Constellation, and 8-stop Vertical Slice banner',
+    'Verified all 7 guided narrative stages, bespoke multi-layered SVG scenes, Stage 5 transfer branching pathways, Accumulating Meaning Constellation, and seven-stage contents',
   );
 
   // 4D. WebOfRelationsView: D3 coral layout, BFS Pathfinder, Comparator, and Textual Graph Explorer

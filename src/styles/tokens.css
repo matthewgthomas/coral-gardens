@@ -1,4 +1,9 @@
 :root {
+  --chalk: #E8EAE3;
+  --soil-ink: #302C28;
+  --yam-skin: #98775F;
+  --vine-green: #405D42;
+  --lagoon-blue: #315C70;
   /* SPEC Section 5.2 Core Palette */
   --color-deep-lagoon: #102E32;
   --color-reef-turquoise: #54B9B2;
@@ -6,7 +11,7 @@
   --color-young-leaf: #B6CB87;
   --color-coral-pink: #DD826D;
   --color-volcanic-earth: #795648;
-  --color-warm-limestone: #F1E9D6;
+  --color-warm-limestone: var(--chalk);
   --color-night-indigo: #242C4B;
   --color-luminous-gold: #E8C879;
 
@@ -33,8 +38,8 @@
   --indigo-elevated: #343F69;
   --indigo-border: rgba(232, 200, 121, 0.24);
 
-  --limestone-light: #F8F3E6;
-  --limestone-surface: #F1E9D6;
+  --limestone-light: #F4F5EE;
+  --limestone-surface: var(--chalk);
   --limestone-muted: #E6DCC3;
   --limestone-deep: #D8CCB0;
   --limestone-border: rgba(16, 46, 50, 0.16);
@@ -59,7 +64,7 @@
   --accent-gold-ink: #684B10;
 
   /* Typography —SPEC Section 5.3 */
-  --font-display: 'Fraunces Variable', 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-display: 'Literata Variable', 'Literata', Georgia, serif;
   --font-heading: var(--font-display);
   --font-reading: 'Literata Variable', 'Literata', Georgia, Cambria, serif;
   --font-serif: var(--font-reading);

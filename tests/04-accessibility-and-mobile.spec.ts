@@ -71,7 +71,7 @@ test.describe('4. WCAG 2.2 AA Accessibility, Textual Explorers, Reduced Motion &
 
     // 1. Living Garden Textual Landscape Explorer
     await page.goto('./garden/', { waitUntil: 'networkidle' });
-    await page.getByRole('button', { name: 'Textual Explorer', exact: true }).click();
+    await page.getByRole('button', { name: 'Explore as text', exact: true }).click();
     await expect(page.locator('body')).toContainText(/Omarakana|buyagu|baleko|taytu/i);
     const gardenAxe = await new AxeBuilder({ page }).withTags(WCAG_TAGS).analyze();
     expect(
@@ -85,7 +85,7 @@ test.describe('4. WCAG 2.2 AA Accessibility, Textual Explorers, Reduced Motion &
     await expect(page.locator('table.ty-chronology-table')).toBeVisible();
     const yearAxe = await new AxeBuilder({ page }).withTags(WCAG_TAGS).analyze();
     expect(
-      yearAxe.violations.map((v) => `${v.id}: ${v.help}`),
+      yearAxe.violations.map((v) => ({ id: v.id, elements: v.nodes.slice(0, 4).map((n) => n.failureSummary) })),
       'Turning Year Textual Chronology Table axe violations',
     ).toEqual([]);
 

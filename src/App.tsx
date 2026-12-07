@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { atlasDataset } from './content';
 import type { LayerId, PerspectiveId } from './types/atlas';
 import { PERSPECTIVE_BY_ID } from './lib/labels';
@@ -6,11 +6,9 @@ import { buildAtlasUrl, parseLocation } from './lib/router';
 import { useDiscoveryState } from './state/useDiscoveryState';
 import { ArrivalHero } from './components/shell/ArrivalHero';
 import { TopNav } from './components/shell/TopNav';
-import { BreadcrumbTrail } from './components/shell/BreadcrumbTrail';
 import { EntitySheet } from './components/shell/EntitySheet';
 import { PassageModal } from './components/shell/PassageModal';
 import { GlobalSearch } from './components/shell/GlobalSearch';
-import { DiscoveryRootMap } from './components/shell/DiscoveryRootMap';
 import { AboutWorldDialog } from './components/shell/AboutWorldDialog';
 import { LivingGardenView } from './components/garden/LivingGardenView';
 import { TurningYearView } from './components/year/TurningYearView';
@@ -19,7 +17,7 @@ import { WebOfRelationsView } from './components/relations/WebOfRelationsView';
 import { WordsAndWorldsView } from './components/words/WordsAndWorldsView';
 import { FieldNotebookView } from './components/notebook/FieldNotebookView';
 
-const DEFAULT_LAYERS: LayerId[] = ['growth'];
+const DEFAULT_LAYERS: LayerId[] = [];
 
 export function App(): JSX.Element {
   const validEntityIds = useMemo(
@@ -55,13 +53,14 @@ export function App(): JSX.Element {
 
   const {
     discoveredEntityIds,
-    breadcrumbs,
     firstDiscoveryCompleted,
+    wholeGardenOpened,
     recordDiscovery,
     completeFirstDiscovery,
-    clearBreadcrumbs,
-    resetDiscoveryMap,
+    openWholeGarden,
   } = useDiscoveryState(validEntityIds);
+
+  const hasSeenWholeGarden = firstDiscoveryCompleted || wholeGardenOpened;
 
   const [isArrival, setIsArrival] = useState<boolean>(initialRoute.isArrival);
   const [perspective, setPerspective] = useState<PerspectiveId>(
@@ -104,13 +103,22 @@ export function App(): JSX.Element {
   );
   const [firstDiscoveryActive, setFirstDiscoveryActive] = useState<boolean>(
     !initialRoute.isArrival &&
-      initialRoute.perspective === 'garden' &&
-      !initialRoute.entityId &&
-      !firstDiscoveryCompleted
+      initialRoute.perspective === 'garden' && !hasSeenWholeGarden &&
+      !initialRoute.drawerOpen && !initialRoute.seasonId &&
+      (!initialRoute.entityId || initialRoute.entityId === 'taytu')
   );
 
   const [searchOpen, setSearchOpen] = useState(false);
   const [aboutOpen, setAboutOpen] = useState(false);
+
+  const pageKey = isArrival ? 'arrival' : perspective + (activeJourneySlug ?? '');
+  const previousPage = useRef(pageKey);
+  useEffect(() => {
+    if (previousPage.current === pageKey) return;
+    previousPage.current = pageKey;
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    document.getElementById('atlas-main')?.focus({ preventScroll: true });
+  }, [pageKey]);
 
   // Record initial deep-linked entity into discovery history
   useEffect(() => {
@@ -162,6 +170,8 @@ export function App(): JSX.Element {
           ? parsed.entityId
           : null;
       setIsArrival(parsed.isArrival);
+      setFirstDiscoveryActive(!parsed.isArrival && parsed.perspective === 'garden' && !hasSeenWholeGarden &&
+        !parsed.drawerOpen && !parsed.seasonId && (!validEnt || validEnt === 'taytu'));
       setPerspective(parsed.perspective);
       setSelectedEntityId(validEnt);
       setDrawerOpen(Boolean(validEnt && parsed.drawerOpen));
@@ -182,7 +192,7 @@ export function App(): JSX.Element {
 
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
-  }, [validEntityIds, validSeasonIds, passageMap]);
+  }, [validEntityIds, validSeasonIds, passageMap, hasSeenWholeGarden]);
 
   // Global keyboard shortcuts: `/` or `Cmd/Ctrl + K` opens search
   useEffect(() => {
@@ -237,15 +247,18 @@ export function App(): JSX.Element {
   const handleEnterGarden = useCallback(() => {
     setIsArrival(false);
     setPerspective('garden');
-    setFirstDiscoveryActive(true);
+    setSelectedEntityId('taytu');
+    setDrawerOpen(false);
+    setFirstDiscoveryActive(!hasSeenWholeGarden);
+    recordDiscovery('taytu', 'garden');
     pushRouteUrl({
       isArrival: false,
       perspective: 'garden',
-      entityId: selectedEntityId,
-      drawerOpen,
+      entityId: 'taytu',
+      drawerOpen: false,
       seasonId: activeSeasonId,
     });
-  }, [selectedEntityId, drawerOpen, activeSeasonId, pushRouteUrl]);
+  }, [recordDiscovery, activeSeasonId, pushRouteUrl, hasSeenWholeGarden]);
 
   const handleReturnArrival = useCallback(() => {
     setIsArrival(true);
@@ -345,11 +358,13 @@ export function App(): JSX.Element {
       const keepDrawerOpen =
         Boolean(nextEntityId) &&
         (hasExplicitEntity
-          ? nextPerspective !== 'journey'
-          : drawerOpen && nextPerspective !== 'journey');
+          ? !['journey', 'relations', 'words'].includes(nextPerspective)
+          : drawerOpen && !['journey', 'relations', 'words'].includes(nextPerspective));
 
       setIsArrival(false);
       setPerspective(nextPerspective);
+      setHighlightedPassageId(null);
+      if (nextPerspective === 'garden') setFirstDiscoveryActive(false);
       setSelectedEntityId(nextEntityId);
       setDrawerOpen(keepDrawerOpen);
       setActiveSeasonId(nextSeason);
@@ -459,6 +474,7 @@ export function App(): JSX.Element {
       {isArrival ? (
         <ArrivalHero
           onEnterGarden={handleEnterGarden}
+          onOpenSource={() => handleInspectPassage('p-v1-02')}
           onOpenAbout={() => setAboutOpen(true)}
           onOpenSearch={() => setSearchOpen(true)}
           onSelectPerspective={(p) => handleNavigate(p)}
@@ -473,21 +489,11 @@ export function App(): JSX.Element {
             onOpenAbout={() => setAboutOpen(true)}
           />
 
-          <BreadcrumbTrail
-            activePerspective={perspective}
-            breadcrumbs={breadcrumbs}
-            selectedEntityId={selectedEntityId}
-            entityMap={entityMap}
-            onSelectStep={(entId, stepPerspective) => {
-              handleNavigate(stepPerspective, { entityId: entId });
-              setDrawerOpen(true);
-            }}
-            onClear={clearBreadcrumbs}
-          />
-
           <div className="atlas-workspace">
-            <main id="atlas-main" className="atlas-main">
-              {perspective === 'garden' && <LivingGardenView {...viewProps} />}
+            <main id="atlas-main" className="atlas-main" tabIndex={-1}>
+              {perspective === 'garden' && (
+                <LivingGardenView {...viewProps} onOpenWholeGarden={openWholeGarden} />
+              )}
               {perspective === 'year' && <TurningYearView {...viewProps} />}
               {perspective === 'journey' && <YamJourneyView {...viewProps} />}
               {perspective === 'relations' && <WebOfRelationsView {...viewProps} />}
@@ -522,15 +528,7 @@ export function App(): JSX.Element {
             />
           </div>
 
-          <DiscoveryRootMap
-            discoveredEntityIds={discoveredEntityIds}
-            selectedEntityId={selectedEntityId}
-            entityMap={entityMap}
-            onSelectEntity={(entId) =>
-              handleSelectEntity(entId, { openDrawer: true })
-            }
-            onReset={resetDiscoveryMap}
-          />
+
         </>
       )}
 

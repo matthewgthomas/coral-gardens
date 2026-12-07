@@ -854,3 +854,123 @@
     padding: 10px;
   }
 }
+
+.garden-map.cg-stage-frame {
+  --map-paper: #eef0e6;
+  --map-rule: #becabc;
+  color: #254239;
+  background: var(--map-paper);
+  border: 1px solid var(--map-rule);
+  border-radius: 7px;
+  box-shadow: 0 12px 32px #203b3712;
+}
+
+.garden-map__navigation {
+  display: grid;
+  gap: 0.6rem;
+  padding: 0.9rem 1rem 0.65rem;
+  background: #e4eadd;
+}
+
+.garden-map__navigation h2 {
+  margin: 0;
+  color: #234439;
+  font: 650 1.09rem/1.3 var(--font-ui);
+}
+
+.garden-map .cg-zone-pills {
+  gap: 0.4rem;
+}
+
+.garden-map .cg-zone-jump-btn,
+.garden-map__formats button {
+  min-height: 44px;
+  padding: 0.4rem 0.85rem;
+  color: #29453c;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  font: 625 0.85rem/1.2 var(--font-ui);
+  cursor: pointer;
+}
+
+.garden-map .cg-zone-jump-btn {
+  background: #f6f8f0;
+  border-color: #829789;
+}
+
+.garden-map .cg-zone-jump-btn:hover,
+.garden-map__formats button:hover {
+  background: #d7e4d3;
+}
+
+.garden-map .cg-zone-jump-btn[aria-pressed='true'] {
+  background: #254a3e;
+  border-color: #254a3e;
+  color: #f4f7ec;
+}
+
+.garden-map .cg-zone-jump-btn:focus-visible {
+  outline: 2px solid #315c70;
+  outline-offset: 2px;
+}
+
+.garden-map__formats {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 0.18rem;
+  padding: 0.55rem 1rem;
+  border-bottom: 1px solid var(--map-rule);
+}
+
+.garden-map__formats button[aria-pressed='true'] {
+  color: #234439;
+  background: #d8e4d3;
+  border-color: #a7bdab;
+}
+
+.garden-map .garden-map__caption {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.55rem 1.7rem;
+  background: none;
+  color: #344a40;
+  border: 0;
+  padding: 0.85rem 1rem;
+  font: 500 0.79rem/1.55 var(--font-ui);
+}
+
+.garden-map .cg-stage-season-pill {
+  display: block;
+  margin: 0 0 0.14rem;
+  color: #29493c;
+  font: 590 0.95rem/1.35 var(--font-reading);
+}
+
+.garden-map__caption > div {
+  max-width: 76ch;
+}
+
+.garden-map__credit {
+  flex: 0 1 21ch;
+  text-align: right;
+  color: #42594e;
+}
+
+.garden-map__notice {
+  margin: 0;
+  padding: 0.6rem 1rem;
+  background: #dfe8da;
+  color: #29453c;
+  font: 500 0.8rem/1.4 var(--font-ui);
+}
+
+@media (max-width: 700px) {
+  .garden-map__navigation, .garden-map__formats { padding-inline: 0.75rem; }
+  .garden-map .cg-zone-pills { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .garden-map .cg-zone-jump-btn:first-child { grid-column: 1 / -1; }
+  .garden-map .garden-map__caption { display: grid; padding: 0.65rem 0.75rem; }
+  .garden-map__credit { text-align: left; }
+}

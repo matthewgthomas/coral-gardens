@@ -6,6 +6,8 @@ import type {
   SourcePassage,
 } from '../../types/atlas';
 import { BotanicalArt } from '../illustrations/BotanicalArt';
+import { GardenBaseLandscape } from '../garden/GardenBaseLandscape';
+import { SEASONAL_PALETTES } from '../garden/gardenConfig';
 import { AgriculturalWheelSvg } from './AgriculturalWheelSvg';
 import {
   EVIDENCE_LABELS,
@@ -142,30 +144,17 @@ export function TurningYearView(props: AtlasViewProps): JSX.Element {
   }
 
   const stateMeta = VISUAL_STATE_META[activePhase.gardenVisualState];
-  const primaryIllustration =
-    phaseEntities[0]?.illustration ?? stateMeta.fallbackIllustration;
-
   return (
     <section className="ty-root" aria-labelledby="ty-main-heading">
       <div className="ty-container">
         {/* Top Editorial Header */}
         <header className="ty-header">
           <div className="ty-header-copy">
-            <div className="ty-eyebrow-row">
-              <span className="ty-eyebrow">Perspective II · Temporal Ethnography</span>
-              <span className="ty-reconstruction-pill">
-                Illustrative Reconstruction · Kiriwina 1915–1918
-              </span>
-            </div>
             <h1 id="ty-main-heading" className="ty-title">
               The Turning Year
             </h1>
             <p className="ty-lead">
-              How do practices, winds, ritual speech, and kinship obligations unfold
-              through time? In Malinowski&rsquo;s account of Kiriwina, time is reckoned
-              not by an abstract twelve-month Western grid, but by the living cadence
-              of the garden itself — from the <em>kayaku</em> council to filled{' '}
-              <em>bwayma</em> storehouses and the <em>Milamala</em> moon.
+              Follow a plot through clearing, planting and harvest in Malinowski’s account of Kiriwina.
             </p>
           </div>
 
@@ -201,125 +190,9 @@ export function TurningYearView(props: AtlasViewProps): JSX.Element {
               </button>
             </div>
 
-            <aside
-              className="ty-chronology-framing"
-              aria-label="Note on Kiriwinian agricultural chronology"
-            >
-              <strong>Source-specific chronology:</strong> Phases follow documented
-              ecological markers (monsoon vs. trade winds, reef spawning of the{' '}
-              <em>milamala</em> palolo worm, and <em>kaymata</em> main-garden stages)
-              rather than fixed January–December boundaries, which shift between
-              inland Omarakana and southern coastal districts.
-            </aside>
+
           </div>
         </header>
-
-        {/* Five Overlapping Temporal Rhythms Toggle Bar */}
-        <section
-          className="ty-rhythm-bar"
-          aria-labelledby="ty-rhythm-bar-heading"
-        >
-          <div className="ty-rhythm-bar-top">
-            <div>
-              <h2 id="ty-rhythm-bar-heading" className="ty-rhythm-bar-title">
-                Five Overlapping Temporal Rhythms
-              </h2>
-              <p className="ty-rhythm-bar-sub">
-                Toggle any combination of concentric rings to see how ecology,
-                collective labour, <em>towosi</em> rites, social life, and{' '}
-                <em>urigubu</em> exchange coordinate across the cycle.
-              </p>
-            </div>
-            <div
-              className="ty-rhythm-presets"
-              role="group"
-              aria-label="Rhythm combination presets"
-            >
-              {RHYTHM_PRESETS.map((preset) => {
-                const isExact =
-                  preset.rhythms.length === activeRhythms.length &&
-                  preset.rhythms.every((r) => activeRhythms.includes(r));
-                return (
-                  <button
-                    key={preset.id}
-                    type="button"
-                    className={
-                      isExact
-                        ? 'ty-preset-chip ty-preset-chip--active'
-                        : 'ty-preset-chip'
-                    }
-                    aria-pressed={isExact}
-                    onClick={() => setActiveRhythms(preset.rhythms)}
-                  >
-                    {preset.label}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          <div
-            className="ty-rhythm-toggles"
-            role="group"
-            aria-label="Toggle individual temporal rhythms"
-          >
-            {RHYTHM_ORDER.map((rhythmId) => {
-              const meta = RHYTHM_META[rhythmId];
-              const isOn = activeRhythms.includes(rhythmId);
-              return (
-                <button
-                  key={rhythmId}
-                  type="button"
-                  className={
-                    isOn
-                      ? 'ty-rhythm-toggle ty-rhythm-toggle--on'
-                      : 'ty-rhythm-toggle'
-                  }
-                  aria-pressed={isOn}
-                  onClick={() => toggleRhythm(rhythmId)}
-                  style={
-                    {
-                      '--rhythm-color': meta.stroke,
-                      '--rhythm-badge': meta.badgeOnDark,
-                    } as CSSProperties
-                  }
-                >
-                  <span className="ty-rhythm-dot" aria-hidden="true" />
-                  <span className="ty-rhythm-toggle-copy">
-                    <span className="ty-rhythm-toggle-name">{meta.label}</span>
-                    <span className="ty-rhythm-toggle-desc">{meta.question}</span>
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-        </section>
-
-        {/* Sequence Stepping Ribbon (Quick keyboard & touch access in both modes) */}
-        <nav
-          className="ty-phase-ribbon"
-          aria-label="Kiriwinian agricultural sequence"
-        >
-          {sortedPhases.map((phase) => {
-            const isCurrent = phase.id === activePhase.id;
-            return (
-              <button
-                key={phase.id}
-                type="button"
-                className={
-                  isCurrent
-                    ? 'ty-ribbon-step ty-ribbon-step--active'
-                    : 'ty-ribbon-step'
-                }
-                aria-current={isCurrent ? 'step' : undefined}
-                onClick={() => onSelectSeason(phase.id)}
-              >
-                <span className="ty-ribbon-num">{toRoman(phase.order)}</span>
-                <span className="ty-ribbon-kilivila">{phase.kilivila}</span>
-              </button>
-            );
-          })}
-        </nav>
 
         {viewMode === 'dial' ? (
           <div className="ty-workspace">
@@ -355,6 +228,31 @@ export function TurningYearView(props: AtlasViewProps): JSX.Element {
                   onSelectPhase={onSelectSeason}
                 />
 
+                {/* Sequence Stepping Ribbon (Quick keyboard & touch access in both modes) */}
+                <nav
+                  className="ty-phase-ribbon"
+                  aria-label="Kiriwinian agricultural sequence"
+                >
+                  {sortedPhases.map((phase) => {
+                    const isCurrent = phase.id === activePhase.id;
+                    return (
+                      <button
+                        key={phase.id}
+                        type="button"
+                        className={
+                          isCurrent
+                            ? 'ty-ribbon-step ty-ribbon-step--active'
+                            : 'ty-ribbon-step'
+                        }
+                        aria-current={isCurrent ? 'step' : undefined}
+                        onClick={() => onSelectSeason(phase.id)}
+                      >
+                        <span className="ty-ribbon-num">{toRoman(phase.order)}</span>
+                        <span className="ty-ribbon-kilivila">{phase.kilivila}</span>
+                      </button>
+                    );
+                  })}
+                </nav>
                 <div className="ty-dial-legend">
                   <div className="ty-dial-legend-rings">
                     <span className="ty-legend-caption">
@@ -412,11 +310,13 @@ export function TurningYearView(props: AtlasViewProps): JSX.Element {
                   <p className="ty-folio-english-name">{activePhase.name}</p>
                 </div>
 
-                <div className="ty-folio-emblem" aria-hidden="true">
-                  <BotanicalArt name={primaryIllustration} size={88} />
-                </div>
               </div>
-
+              <figure className="season-plate">
+                <svg viewBox="346 130 355 220" role="img" aria-label={stateMeta.botanicalNote}>
+                  <GardenBaseLandscape palette={SEASONAL_PALETTES[activePhase.gardenVisualState]} />
+                </svg>
+                <figcaption>{stateMeta.label} in the garden plot.</figcaption>
+              </figure>
               {/* Prominent Synchronization Actions */}
               <div className="ty-sync-actions">
                 <button
@@ -454,6 +354,88 @@ export function TurningYearView(props: AtlasViewProps): JSX.Element {
               </p>
 
               {/* Active Overlapping Temporal Rhythms */}
+              <details className="rhythm-fold"><summary>Choose rhythms on the wheel</summary>
+                {/* Five Overlapping Temporal Rhythms Toggle Bar */}
+                        <section
+                          className="ty-rhythm-bar"
+                          aria-labelledby="ty-rhythm-bar-heading"
+                        >
+                          <div className="ty-rhythm-bar-top">
+                            <div>
+                              <h2 id="ty-rhythm-bar-heading" className="ty-rhythm-bar-title">
+                                Five Overlapping Temporal Rhythms
+                              </h2>
+                              <p className="ty-rhythm-bar-sub">
+                                Toggle any combination of concentric rings to see how ecology,
+                                collective labour, <em>towosi</em> rites, social life, and{' '}
+                                <em>urigubu</em> exchange coordinate across the cycle.
+                              </p>
+                            </div>
+                            <div
+                              className="ty-rhythm-presets"
+                              role="group"
+                              aria-label="Rhythm combination presets"
+                            >
+                              {RHYTHM_PRESETS.map((preset) => {
+                                const isExact =
+                                  preset.rhythms.length === activeRhythms.length &&
+                                  preset.rhythms.every((r) => activeRhythms.includes(r));
+                                return (
+                                  <button
+                                    key={preset.id}
+                                    type="button"
+                                    className={
+                                      isExact
+                                        ? 'ty-preset-chip ty-preset-chip--active'
+                                        : 'ty-preset-chip'
+                                    }
+                                    aria-pressed={isExact}
+                                    onClick={() => setActiveRhythms(preset.rhythms)}
+                                  >
+                                    {preset.label}
+                                  </button>
+                                );
+                              })}
+                            </div>
+                          </div>
+
+                          <div
+                            className="ty-rhythm-toggles"
+                            role="group"
+                            aria-label="Toggle individual temporal rhythms"
+                          >
+                            {RHYTHM_ORDER.map((rhythmId) => {
+                              const meta = RHYTHM_META[rhythmId];
+                              const isOn = activeRhythms.includes(rhythmId);
+                              return (
+                                <button
+                                  key={rhythmId}
+                                  type="button"
+                                  className={
+                                    isOn
+                                      ? 'ty-rhythm-toggle ty-rhythm-toggle--on'
+                                      : 'ty-rhythm-toggle'
+                                  }
+                                  aria-pressed={isOn}
+                                  onClick={() => toggleRhythm(rhythmId)}
+                                  style={
+                                    {
+                                      '--rhythm-color': meta.stroke,
+                                      '--rhythm-badge': meta.badgeOnDark,
+                                    } as CSSProperties
+                                  }
+                                >
+                                  <span className="ty-rhythm-dot" aria-hidden="true" />
+                                  <span className="ty-rhythm-toggle-copy">
+                                    <span className="ty-rhythm-toggle-name">{meta.label}</span>
+                                    <span className="ty-rhythm-toggle-desc">{meta.question}</span>
+                                  </span>
+                                </button>
+                              );
+                            })}
+                          </div>
+                        </section>
+              </details>
               <section
                 className="ty-folio-section"
                 aria-labelledby="ty-folio-rhythms-heading"

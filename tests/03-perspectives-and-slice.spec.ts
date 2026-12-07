@@ -2,54 +2,31 @@ import { test, expect } from '@playwright/test';
 import { attachPageHealthMonitor } from './helpers/page-monitors';
 
 test.describe('3. Complete Vertical Slice & All 6 Perspectives', () => {
-  test('Arrival Hero -> About framing -> Enter garden -> First Discovery (taytu & glowing thread) -> Combinable Layers -> Discovery Root Map', async ({
-    page,
-  }) => {
+  test('Enlarged yam to garden, harvest gift, source, map layers and discovery history', async ({ page }) => {
     const monitor = attachPageHealthMonitor(page);
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('./', { waitUntil: 'networkidle' });
-
-    // Arrival Hero checks (SPEC Section 7)
-    await expect(
-      page.getByRole('heading', { name: /Coral Gardens\s*&\s*Their Magic/i }),
-    ).toBeVisible();
-    await expect(page.getByText(/Every garden contains a world\./i)).toBeVisible();
-    await expect(page.getByText(/Illustrative Reconstruction/i).first()).toBeVisible();
-
-    // Secondary CTA: About this world (historical/colonial framing)
-    await page.getByRole('button', { name: /About this world/i }).click();
-    const openDialog = page.locator('dialog[open]');
-    await expect(openDialog).toBeVisible();
-    await expect(openDialog).toContainText(/1915|1935|Malinowski/i);
+    await expect(page.getByRole('heading', { name: /Coral Gardens.*Their Magic/ })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Taytu' })).toBeInViewport();
+    const enter = page.getByRole('button', { name: 'Find it in the garden' });
+    await expect(enter).toBeInViewport();
+    await enter.focus();
+    await page.keyboard.press('Enter');
+    await expect(page.locator('.vine-plate img')).toBeInViewport();
+    const question = page.getByText('Where does the harvest go?', { exact: true });
+    await question.focus();
+    await page.keyboard.press('Enter');
+    await page.getByRole('button', { name: 'Follow the urigubu gift' }).click();
+    await expect(page).toHaveURL(/journey\/gift-transfer/);
+    await expect(page.getByRole('heading', { name: 'A brother’s harvest gift' })).toBeVisible();
+    await page.getByRole('button', { name: 'Read Malinowski’s account of the gift' }).click();
+    await expect(page.locator('dialog[open]')).toContainText('1935');
     await page.keyboard.press('Escape');
-    await expect(openDialog).toBeHidden();
-
-    // Primary CTA: Enter the garden
-    await page.getByRole('button', { name: /Enter the garden/i }).click();
-    await expect(page).toHaveURL(/\/coral-gardens\/garden\//);
-
-    // Optional ambient sound must be strictly OFF by default (SPEC 5.6)
-    const soundBtn = page.getByRole('button', {
-      name: /ambient lagoon water soundscape/i,
-    });
-    await expect(soundBtn).toHaveAttribute('aria-pressed', 'false');
-
-    // First Discovery Step 1 -> select taytu yam
-    await expect(page.getByText(/First Discovery · Step 1 of 2/i)).toBeVisible();
-    await page.getByRole('button', { name: /Select taytu yam/i }).click();
-
-    // Verify EntitySheet folio opens for taytu & Step 2 glowing threads appear
-    const folio = page.locator('aside.entity-folio');
-    await expect(folio).toBeVisible();
-    await expect(folio).toContainText(/taytu/i);
-    await expect(page.getByText(/First Discovery · Step 2 of 2/i)).toBeVisible();
-
-    // Follow a glowing relationship thread from taytu
-    const firstThreadChip = page.locator('.cg-fd-thread-chip').first();
-    await expect(firstThreadChip).toBeVisible();
-    await firstThreadChip.click();
-
-    // Close entity folio to inspect garden layers unobstructed
-    await page.getByRole('button', { name: /Close entity folio/i }).click();
+    await page.getByRole('button', { name: 'Compare Malinowski and Weiner' }).click();
+    await expect(page.getByRole('region', { name: 'Who receives the harvest?' }).getByRole('heading', { name: /Annette.*Weiner/ })).toBeVisible();
+    await page.getByRole('navigation', { name: 'Atlas perspectives' }).getByRole('button', { name: 'Garden', exact: true }).click();
+    await page.getByRole('button', { name: 'Map options' }).click();
 
     // Combinable Layers of Meaning: Land + People, then Growth + Magic (SPEC 8.3)
     const layersGroup = page.getByRole('group', { name: /Toggle layers of meaning/i });
@@ -103,6 +80,7 @@ test.describe('3. Complete Vertical Slice & All 6 Perspectives', () => {
     expect(yearText).toMatch(/Vakuta|Sinaketa/i);
 
     // Verify all 5 temporal rhythm toggles work
+    await page.getByText('Choose rhythms on the wheel', { exact: true }).click();
     const rhythmGroup = page.getByRole('group', { name: /Toggle individual temporal rhythms/i });
     const rhythmButtons = rhythmGroup.locator('button');
     expect(await rhythmButtons.count()).toBe(5);
@@ -129,29 +107,13 @@ test.describe('3. Complete Vertical Slice & All 6 Perspectives', () => {
     monitor.assertClean('Turning Year & Garden season sync');
   });
 
-  test('The Journey of a Yam: all 7 stages, Stage 5 branching pathways, and complete 8-stop Vertical Slice trail', async ({
+  test('The Journey of a Yam: all 7 stages, Stage 5 branching pathways, and each stage’s sources', async ({
     page,
   }) => {
     const monitor = attachPageHealthMonitor(page);
     await page.goto('./journey/', { waitUntil: 'networkidle' });
 
     await expect(page.getByRole('heading', { name: 'The Journey of a Yam' })).toBeVisible();
-
-    // Verify 8-stop Vertical Slice trail (Yam -> Garden plot -> Cultivation -> Agricultural calendar -> Social obligation -> Recipient -> Yam house -> Source passage)
-    const sliceStops = page.getByRole('list', { name: /Vertical slice pathway stops/i });
-    await expect(sliceStops).toBeVisible();
-    for (const stopLabel of [
-      'Yam',
-      'Garden plot',
-      'Cultivation',
-      'Agricultural calendar',
-      'Social obligation',
-      'Recipient',
-      'Yam house',
-      'Source passage',
-    ]) {
-      await expect(sliceStops).toContainText(stopLabel);
-    }
 
     // Step through all 7 stages
     const stageNav = page.getByRole('navigation', { name: /Stages in The Journey of a Yam/i });
@@ -169,9 +131,7 @@ test.describe('3. Complete Vertical Slice & All 6 Perspectives', () => {
       }
     }
 
-    // Activate Stop 8 (Source passage) on Vertical Slice trail and open source citation modal
-    await sliceStops.getByRole('button', { name: /Source passage/i }).click();
-    await page.getByRole('button', { name: /Inspect source passage/i }).click();
+    await page.getByRole('button', { name: /Inspect source passage/i }).first().click();
     const passageModal = page.locator('dialog[open]');
     await expect(passageModal).toBeVisible();
     await expect(passageModal).toContainText(/1935|Malinowski/i);
@@ -215,7 +175,12 @@ test.describe('3. Complete Vertical Slice & All 6 Perspectives', () => {
     await page.goto('./words/', { waitUntil: 'networkidle' });
 
     await expect(page.getByRole('heading', { name: 'Words and Worlds' })).toBeVisible();
-    expect(await page.locator('article.cg-words-lex-card').count()).toBeGreaterThanOrEqual(25);
+    expect(await page.getByLabel('Word index').locator('option').count()).toBeGreaterThanOrEqual(25);
+    await page.getByLabel('Word index').selectOption('urigubu');
+    await expect(page.locator('.cg-words-term').first()).toHaveText('urigubu');
+    await page.getByLabel('Find a word').fill('no-matching-word');
+    await expect(page.getByRole('status')).toContainText('No words match');
+    await page.getByRole('button', { name: 'Show all words' }).click();
     await expect(page.locator('body')).toContainText(/Why a single English word falls short/i);
 
     // Tab 2: Words in Context

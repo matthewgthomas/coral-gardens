@@ -127,7 +127,10 @@ export function GlobalSearch({
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               onKeyDown={(e) => {
-                if (e.key === 'ArrowDown') {
+                if (e.key === 'Escape') {
+                  e.preventDefault();
+                  onClose();
+                } else if (e.key === 'ArrowDown') {
                   e.preventDefault();
                   setActiveIndex((prev) =>
                     hits.length > 0 ? (prev + 1) % hits.length : 0

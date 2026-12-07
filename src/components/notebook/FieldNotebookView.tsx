@@ -312,19 +312,29 @@ export function FieldNotebookView(
       <div className="cg-nb-container">
         {/* Scholarly Archive Header */}
         <header className="cg-nb-header">
-          <p className="cg-nb-eyebrow">
-            Sources, Epistemology &amp; Cultural Accountability · Perspective VI
-          </p>
           <h1 id={`${uid}-title`} className="cg-nb-title">
             The Field Notebook
           </h1>
-          <p className="cg-nb-subtitle">
-            How do we know what we think we know? Every claim in this atlas traces back to
-            Bronisław Malinowski’s 1935 two-volume monograph or subsequent Trobriand
-            scholarship — separating primary observation from theoretical interpretation,
-            colonial context, and illustrative reconstruction.
-          </p>
         </header>
+        <section className="notebook-reading" aria-labelledby="gift-readings">
+          <h2 id="gift-readings">Who receives the harvest?</h2>
+          <div className="reading-pair">
+            {['p-v1-12', 'p-ls-02'].map((id) => {
+              const source = dataset.passages.find((item) => item.id === id);
+              if (!source) return null;
+              return (
+                <article key={id}>
+                  <h3>{source.author}<span>{source.year}</span></h3>
+                  <p>{id === 'p-v1-12'
+                    ? 'Malinowski described brothers carrying yams to their married sisters’ households. Following the baskets shows how a harvest brings two households together.'
+                    : 'Weiner followed what happened after the yams arrived. She traced the claims created through marriage and the part women’s wealth played in later exchanges.'}</p>
+                  <button className="source-link" onClick={() => onInspectPassage(id)}>Read the source<span className="sr-only"> by {source.author}</span></button>
+                  <cite>{source.sourceTitle}{source.volume ? ', vol. I' : ''}, {source.pages}</cite>
+                </article>
+              );
+            })}
+          </div>
+        </section>
 
         {/* Always-Visible Six Layers of Interpretation Key (SPEC Section 13) */}
         <section
