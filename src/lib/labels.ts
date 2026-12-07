@@ -48,7 +48,7 @@ export const PERSPECTIVES: PerspectiveMeta[] = [
     shortLabel: 'Words',
     title: 'Words and Worlds',
     question: 'How do language, ritual and action relate?',
-    theme: 'indigo',
+    theme: 'lagoon',
   },
   {
     id: 'notebook',

@@ -191,16 +191,44 @@ test.describe('3. Complete Vertical Slice & All 6 Perspectives', () => {
     await expect(page.getByRole('heading', { name: 'The Web of Relations' })).toBeVisible();
     await expect(page.locator('svg.cg-rel-svg')).toBeVisible();
 
+    const scope = page.getByRole('button', { name: 'Two steps out' });
+    await scope.click();
+    await page.getByText('Filters', { exact: true }).click();
+    await page.getByLabel('Relationship type').selectOption('is_disputed_by');
+    await expect(page.getByText('No direct connections match these filters.')).toBeVisible();
+    await page.getByRole('button', { name: 'Clear filters', exact: true }).click();
+    await expect(scope).toHaveAttribute('aria-pressed', 'true');
+    const directConnection = page.getByText('taytu grown in named garden plot baleko', { exact: true });
+    await directConnection.click();
+    await expect(page.getByRole('button', { name: 'Focus on baleko' })).toBeVisible();
+
+    await page.getByRole('button', { name: 'List', exact: true }).click();
+    await page.getByLabel('Search concepts').fill('bwayma');
+    await page.getByRole('list', { name: 'Concepts' }).getByRole('button', { name: /^bwayma/i }).click();
+    await expect(page.getByRole('heading', { name: 'bwayma', exact: true })).toBeVisible();
+    await expect(page).toHaveURL(/entity=bwayma.*folio=0/);
+    await page.getByRole('button', { name: 'Map', exact: true }).click();
+    await expect(page.locator('[data-entity-id="bwayma"]')).toHaveAttribute('aria-pressed', 'true');
+
     // Connect Two Things curated pair pathfinder
     const firstCuratedPair = page.locator('.cg-rel-pair-chip').first();
     await expect(firstCuratedPair).toBeVisible();
     await firstCuratedPair.click();
 
     await expect(page.locator('.cg-rel-filament-path-glow').first()).toBeVisible();
-    await expect(page.getByRole('list', { name: /Documented path steps/i })).toBeVisible();
+    const path = page.getByRole('list', { name: 'Documented path steps' });
+    await expect(path).toBeVisible();
+    await path.getByRole('button', { name: /Read source/i }).first().click();
+    await expect(page.locator('dialog[open]')).toBeVisible();
+    await page.keyboard.press('Escape');
     await expect(page.locator('.cg-rel-caution-box').first()).toContainText(
       /documented ethnographic associations/i,
     );
+
+    await page.getByLabel('From', { exact: true }).selectOption('taytu');
+    await page.getByLabel('To', { exact: true }).selectOption('taytu');
+    await page.getByRole('button', { name: 'Find path', exact: true }).click();
+    await expect(page.getByText('Choose two different concepts.', { exact: true })).toBeVisible();
 
     // Compare Two Concepts tab
     await page.getByRole('tab', { name: /Compare Two Concepts/i }).click();
@@ -217,18 +245,30 @@ test.describe('3. Complete Vertical Slice & All 6 Perspectives', () => {
     await page.goto('./words/', { waitUntil: 'networkidle' });
 
     await expect(page.getByRole('heading', { name: 'Words and Worlds' })).toBeVisible();
-    expect(await page.getByLabel('Word index').locator('option').count()).toBeGreaterThanOrEqual(25);
-    await page.getByLabel('Word index').selectOption('urigubu');
-    await expect(page.locator('.cg-words-term').first()).toHaveText('urigubu');
+    const index = page.getByRole('list', { name: 'Word index' });
+    expect(await index.getByRole('listitem').count()).toBeGreaterThanOrEqual(25);
+    await page.getByLabel('Find a word').fill('uligubu');
+    await expect(index.getByRole('button').first()).toContainText('urigubu');
+    await expect(page.getByRole('heading', { name: 'taytu', exact: true })).toBeVisible();
+    await index.getByRole('button', { name: /^urigubu/i }).click();
+    await expect(page.getByRole('heading', { name: 'urigubu', exact: true })).toBeVisible();
+    await expect(page).toHaveURL(/\/words\/\?entity=urigubu&folio=0/);
     await page.getByLabel('Find a word').fill('no-matching-word');
     await expect(page.getByRole('status')).toContainText('No words match');
+    await expect(page.getByRole('heading', { name: 'urigubu', exact: true })).toBeVisible();
     await page.getByRole('button', { name: 'Show all words' }).click();
     await expect(page.locator('body')).toContainText(/Why a single English word falls short/i);
 
     // Tab 2: Words in Context
     await page.getByRole('tab', { name: /Words in Context/i }).click();
-    await expect(page.locator('body')).toContainText(/baleko/i);
-    await expect(page.locator('body')).toContainText(/bwayma/i);
+    const placeChoices = page.getByRole('group', { name: 'Places in the transect' });
+    await placeChoices.getByRole('button', { name: 'odila', exact: true }).press('Enter');
+    const context = page.getByRole('article', { name: 'Context of use for odila' });
+    await context.getByRole('button', { name: 'Read lexicon entry' }).click();
+    const odila = page.getByRole('heading', { name: 'odila', exact: true });
+    await expect(odila).toBeFocused();
+    await page.goBack();
+    await expect(page.getByRole('heading', { name: 'urigubu', exact: true })).toBeVisible();
 
     // Tab 3: The Ethnography of Magic (with non-reproduction ethics note)
     await page.getByRole('tab', { name: /The Ethnography of Magic/i }).click();

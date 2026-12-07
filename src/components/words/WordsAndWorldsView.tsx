@@ -1,29 +1,23 @@
 import yamStudy from '../../assets/taytu.webp';
 import harvestBasket from '../../assets/harvest-basket.webp';
 import storehouse from '../../assets/yam-storehouse.webp';
-import { useEffect, useId, useMemo, useState } from 'react';
+import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import type { JSX, KeyboardEvent } from 'react';
-import type { AtlasViewProps, LexiconDomain } from '../../types/atlas';
+import type { AtlasViewProps, LexiconDomain, LexiconEntry } from '../../types/atlas';
 import { BotanicalArt } from '../illustrations/BotanicalArt';
 import {
-  LEXICON_DOMAIN_META,
-  MAGIC_CONSTELLATION_NODES,
-  SPATIAL_CONTEXT_STATIONS,
-  YAM_CLASSIFICATION_STAGES,
+  LEXICON_DOMAIN_META, MAGIC_CONSTELLATION_NODES, SPATIAL_CONTEXT_STATIONS, YAM_CLASSIFICATION_STAGES,
 } from './wordsData';
 import './WordsAndWorldsView.css';
 
-type WordsMode = 'lexicon' | 'context' | 'magic';
-
-const ALL_DOMAINS: LexiconDomain[] = [
-  'land_space',
-  'crops_growth',
-  'labour_tools',
-  'exchange_kinship',
-  'magic_speech',
-];
-
-const MODE_ORDER: WordsMode[] = ['lexicon', 'context', 'magic'];
+const MODE_LABELS = {
+  lexicon: 'The Garden Lexicon',
+  context: 'Words in Context',
+  magic: 'The Ethnography of Magic',
+} as const;
+type WordsMode = keyof typeof MODE_LABELS;
+const MODE_ORDER = Object.keys(MODE_LABELS) as WordsMode[];
+const ALL_DOMAINS = Object.keys(LEXICON_DOMAIN_META) as LexiconDomain[];
 
 const WORD_PLATES: Record<string, string> = {
   taytu: yamStudy,
@@ -32,344 +26,247 @@ const WORD_PLATES: Record<string, string> = {
   bwayma: storehouse,
 };
 
-export function WordsAndWorldsView(props: AtlasViewProps): JSX.Element {
-  const {
-    dataset,
-    selectedEntityId,
-    onSelectEntity,
-    onNavigate,
-    onInspectPassage,
-  } = props;
+const YAM_JOURNEY_STAGES: Record<string, string> = {
+  yagogu: 'seed-yam',
+  taytu: 'harvest',
+  urigubu: 'gift-transfer',
+  taytumwala: 'gift-transfer',
+};
 
+function normalizeSearch(text: string) {
+  return text.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase().trim();
+}
+
+function matchWord(entry: LexiconEntry, query: string) {
+  if (!query) return 1;
+  const spellings = [entry.term, ...entry.altSpellings].map(normalizeSearch);
+  if (spellings.includes(query)) return 5;
+  if (spellings.some((spelling) => spelling.startsWith(query))) return 4;
+  if (spellings.some((spelling) => spelling.includes(query))) return 3;
+  if (normalizeSearch(entry.gloss).includes(query)) return 2;
+  const notes = [entry.contextOfUse, entry.untranslatabilityNote, entry.malinowskiInterpretation, entry.laterCommentary];
+  return notes.some((note) => normalizeSearch(note).includes(query)) ? 1 : 0;
+}
+
+export function WordsAndWorldsView({
+  dataset, selectedEntityId, onSelectEntity, onNavigate, onInspectPassage,
+}: AtlasViewProps): JSX.Element {
   const uid = useId();
+  const entryHeadingRef = useRef<HTMLHeadingElement>(null);
+  const searchRef = useRef<HTMLInputElement>(null);
   const [mode, setMode] = useState<WordsMode>('lexicon');
-  const [searchQuery, setSearchQuery] = useState<string>('');
-  const [domainFilter, setDomainFilter] = useState<LexiconDomain | 'all'>('all');
+  const [searchQuery, setSearchQuery] = useState('');
+  const [domain, setDomain] = useState<LexiconDomain | 'all'>('all');
+  const [activeStationId, setActiveStationId] = useState('station-baleko');
+  const [activeConstellationId, setActiveConstellationId] = useState('mc-megwa');
 
-  // Words in Context state
-  const [activeStationId, setActiveStationId] = useState<string>(
-    SPATIAL_CONTEXT_STATIONS[3]?.id ?? 'station-baleko',
-  );
+  const entityMap = useMemo(() => new Map(dataset.entities.map((entity) => [entity.id, entity])), [dataset.entities]);
+  const passageMap = useMemo(() => new Map(dataset.passages.map((passage) => [passage.id, passage])), [dataset.passages]);
+  const lexiconByEntity = useMemo(() => new Map(dataset.lexicon.map((word) => [word.entityId, word])), [dataset.lexicon]);
 
-  // Ethnography of Magic constellation state
-  const [activeConstellationId, setActiveConstellationId] = useState<string>('mc-megwa');
-
-  const entityMap = useMemo(
-    () => new Map(dataset.entities.map((e) => [e.id, e])),
-    [dataset.entities],
-  );
-
-  const passageMap = useMemo(
-    () => new Map(dataset.passages.map((p) => [p.id, p])),
-    [dataset.passages],
-  );
-
-  const lexiconByEntity = useMemo(
-    () => new Map(dataset.lexicon.map((l) => [l.entityId, l])),
-    [dataset.lexicon],
-  );
-
-  // Sync incoming selectedEntityId with constellation or station when relevant
   useEffect(() => {
-    if (!selectedEntityId) return;
-    const matchStation = SPATIAL_CONTEXT_STATIONS.find(
-      (s) => s.entityId === selectedEntityId,
-    );
-    if (matchStation) {
-      setActiveStationId(matchStation.id);
-    }
-    const matchMagic = MAGIC_CONSTELLATION_NODES.find(
-      (n) => n.entityId === selectedEntityId,
-    );
-    if (matchMagic) {
-      setActiveConstellationId(matchMagic.id);
-    }
+    const station = SPATIAL_CONTEXT_STATIONS.find((item) => item.entityId === selectedEntityId);
+    const topic = MAGIC_CONSTELLATION_NODES.find((item) => item.entityId === selectedEntityId);
+    if (station) setActiveStationId(station.id);
+    if (topic) setActiveConstellationId(topic.id);
   }, [selectedEntityId]);
 
-  const domainCounts = useMemo(() => {
-    const counts: Record<LexiconDomain, number> = {
-      land_space: 0,
-      crops_growth: 0,
-      labour_tools: 0,
-      exchange_kinship: 0,
-      magic_speech: 0,
-    };
-    for (const entry of dataset.lexicon) {
-      counts[entry.domain] = (counts[entry.domain] ?? 0) + 1;
-    }
-    return counts;
-  }, [dataset.lexicon]);
+  const results = useMemo(() => {
+    const query = normalizeSearch(searchQuery);
+    return dataset.lexicon
+      .filter((entry) => domain === 'all' || entry.domain === domain)
+      .map((entry) => ({ entry, match: matchWord(entry, query) }))
+      .filter(({ match }) => match > 0)
+      .sort((a, b) => b.match - a.match || a.entry.term.localeCompare(b.entry.term))
+      .map(({ entry }) => entry);
+  }, [dataset.lexicon, domain, searchQuery]);
 
-  const filteredLexicon = useMemo(() => {
-    const q = searchQuery.trim().toLowerCase();
-    const list = dataset.lexicon.filter((entry) => {
-      if (domainFilter !== 'all' && entry.domain !== domainFilter) return false;
-      if (!q) return true;
-      return (
-        entry.term.toLowerCase().includes(q) ||
-        entry.altSpellings.some((s) => s.toLowerCase().includes(q)) ||
-        entry.gloss.toLowerCase().includes(q) ||
-        entry.untranslatabilityNote.toLowerCase().includes(q) ||
-        entry.contextOfUse.toLowerCase().includes(q) ||
-        entry.malinowskiInterpretation.toLowerCase().includes(q) ||
-        entry.laterCommentary.toLowerCase().includes(q)
-      );
-    });
-
-    return list.sort((a, b) => a.term.localeCompare(b.term));
-  }, [dataset.lexicon, domainFilter, searchQuery]);
-  const entry = filteredLexicon.find((item) => item.entityId === (selectedEntityId ?? 'taytu')) ?? filteredLexicon[0];
+  const linkedEntry = lexiconByEntity.get(selectedEntityId ?? '');
+  const entry = linkedEntry ?? lexiconByEntity.get('taytu') ?? dataset.lexicon[0];
   const wordPlate = entry && WORD_PLATES[entry.entityId];
+  const wordStation = SPATIAL_CONTEXT_STATIONS.find((item) => item.entityId === entry?.entityId);
+  const wordTopic = MAGIC_CONSTELLATION_NODES.find((item) => item.entityId === entry?.entityId);
 
-  const activeStation =
-    SPATIAL_CONTEXT_STATIONS.find((s) => s.id === activeStationId) ??
-    SPATIAL_CONTEXT_STATIONS[0];
-
-  const activeMagicNode =
-    MAGIC_CONSTELLATION_NODES.find((n) => n.id === activeConstellationId) ??
-    MAGIC_CONSTELLATION_NODES[0];
-
+  const activeStation = SPATIAL_CONTEXT_STATIONS.find((station) => station.id === activeStationId) ?? SPATIAL_CONTEXT_STATIONS[0];
+  const activeMagicNode = MAGIC_CONSTELLATION_NODES.find((node) => node.id === activeConstellationId) ?? MAGIC_CONSTELLATION_NODES[0];
   const magicCorpusEntity = entityMap.get(activeMagicNode.entityId);
-  const magicCorpusRelationships = useMemo(() => {
-    if (!magicCorpusEntity) return [];
-    return dataset.relationships.filter(
-      (r) => r.source === magicCorpusEntity.id || r.target === magicCorpusEntity.id,
-    );
-  }, [dataset.relationships, magicCorpusEntity]);
+  const magicCorpusRelationships = useMemo(() => magicCorpusEntity ? dataset.relationships.filter(
+    (relationship) => relationship.source === magicCorpusEntity.id || relationship.target === magicCorpusEntity.id,
+  ) : [], [dataset.relationships, magicCorpusEntity]);
 
-  // Build unique constellation edges
   const constellationLinks = useMemo(() => {
-    const nodeLookup = new Map(MAGIC_CONSTELLATION_NODES.map((n) => [n.id, n]));
-    const seen = new Set<string>();
-    const pairs: { id: string; a: (typeof MAGIC_CONSTELLATION_NODES)[0]; b: (typeof MAGIC_CONSTELLATION_NODES)[0] }[] = [];
-
+    const nodes = new Map(MAGIC_CONSTELLATION_NODES.map((node) => [node.id, node]));
+    const links = new Map<string, { a: typeof activeMagicNode; b: typeof activeMagicNode }>();
     for (const node of MAGIC_CONSTELLATION_NODES) {
       for (const targetId of node.connectedNodeIds) {
-        const target = nodeLookup.get(targetId);
-        if (!target) continue;
-        const key = [node.id, target.id].sort().join('::');
-        if (seen.has(key)) continue;
-        seen.add(key);
-        pairs.push({ id: key, a: node, b: target });
+        const target = nodes.get(targetId);
+        if (target) links.set([node.id, target.id].sort().join(':'), { a: node, b: target });
       }
     }
-    return pairs;
+    return [...links.entries()].map(([id, link]) => ({ id, ...link }));
   }, []);
 
-  const handleTabKeyDown = (e: KeyboardEvent<HTMLButtonElement>, current: WordsMode) => {
-    const idx = MODE_ORDER.indexOf(current);
-    let nextIdx = idx;
-    if (e.key === 'ArrowRight') nextIdx = (idx + 1) % MODE_ORDER.length;
-    else if (e.key === 'ArrowLeft')
-      nextIdx = (idx - 1 + MODE_ORDER.length) % MODE_ORDER.length;
-    else if (e.key === 'Home') nextIdx = 0;
-    else if (e.key === 'End') nextIdx = MODE_ORDER.length - 1;
+  function handleTabKeyDown(event: KeyboardEvent<HTMLButtonElement>, current: WordsMode) {
+    const index = MODE_ORDER.indexOf(current);
+    let nextIndex: number;
+    if (event.key === 'ArrowRight') nextIndex = (index + 1) % MODE_ORDER.length;
+    else if (event.key === 'ArrowLeft') nextIndex = (index - 1 + MODE_ORDER.length) % MODE_ORDER.length;
+    else if (event.key === 'Home') nextIndex = 0;
+    else if (event.key === 'End') nextIndex = MODE_ORDER.length - 1;
     else return;
 
-    e.preventDefault();
-    const nextMode = MODE_ORDER[nextIdx];
-    setMode(nextMode);
-    document.getElementById(`${uid}-tab-${nextMode}`)?.focus();
-  };
+    event.preventDefault();
+    const next = MODE_ORDER[nextIndex];
+    setMode(next);
+    document.getElementById(`${uid}-tab-${next}`)?.focus();
+  }
+
+  function readWord(id: string, focusEntry: boolean) {
+    onSelectEntity(id, { openDrawer: false });
+    setMode('lexicon');
+    if (focusEntry) requestAnimationFrame(() => entryHeadingRef.current?.focus());
+  }
+
+  function showContext() {
+    if (!wordStation) return;
+    setActiveStationId(wordStation.id);
+    setMode('context');
+    requestAnimationFrame(() => document.getElementById(`${uid}-tab-context`)?.focus());
+  }
+
+  function showMagic() {
+    if (!wordTopic) return;
+    setActiveConstellationId(wordTopic.id);
+    setMode('magic');
+    requestAnimationFrame(() => document.getElementById(`${uid}-tab-magic`)?.focus());
+  }
+
+  function citations(ids: string[]) {
+    return ids.map((id) => {
+      const passage = passageMap.get(id);
+      if (!passage) return null;
+      const reference = passage.volume ? `Vol. ${passage.volume === 1 ? 'I' : 'II'}` : passage.author;
+      return (
+        <button key={id} type="button" className="atlas-study__action" aria-label={`Read source, ${reference}, pages ${passage.pages}`}
+          onClick={() => onInspectPassage(id)}>{reference} ({passage.pages})</button>
+      );
+    });
+  }
 
   return (
-    <section className="cg-words-root" aria-labelledby={`${uid}-title`}>
-      <div className="cg-words-container">
-        {/* Header & Primary 3-Tab Navigation */}
-        <header className="cg-words-header">
+    <section className="atlas-study cg-words-root" aria-labelledby={`${uid}-title`}>
+      <div className="atlas-study__container">
+        <header className="atlas-study__header">
           <div>
-            <h1 id={`${uid}-title`} className="cg-words-title">
-              Words and Worlds
-            </h1>
-            <p className="cg-words-subtitle">
-              Kilivila words for the crops, places and exchanges of the garden.
-            </p>
+            <h1 id={`${uid}-title`} className="atlas-study__title">Words and Worlds</h1>
+            <p className="atlas-study__lead">Kilivila words for the crops, places and exchanges of the garden.</p>
           </div>
-
-          <div
-            className="cg-words-tablist"
-            role="tablist"
-            aria-label="Words and Worlds sections"
-          >
-            <button
-              type="button"
-              role="tab"
-              id={`${uid}-tab-lexicon`}
-              className="cg-words-tab"
-              aria-selected={mode === 'lexicon'}
-              aria-controls={`${uid}-panel-lexicon`}
-              tabIndex={mode === 'lexicon' ? 0 : -1}
-              onClick={() => setMode('lexicon')}
-              onKeyDown={(e) => handleTabKeyDown(e, 'lexicon')}
-            >
-              The Garden Lexicon ({dataset.lexicon.length})
-            </button>
-            <button
-              type="button"
-              role="tab"
-              id={`${uid}-tab-context`}
-              className="cg-words-tab"
-              aria-selected={mode === 'context'}
-              aria-controls={`${uid}-panel-context`}
-              tabIndex={mode === 'context' ? 0 : -1}
-              onClick={() => setMode('context')}
-              onKeyDown={(e) => handleTabKeyDown(e, 'context')}
-            >
-              Words in Context
-            </button>
-            <button
-              type="button"
-              role="tab"
-              id={`${uid}-tab-magic`}
-              className="cg-words-tab"
-              aria-selected={mode === 'magic'}
-              aria-controls={`${uid}-panel-magic`}
-              tabIndex={mode === 'magic' ? 0 : -1}
-              onClick={() => setMode('magic')}
-              onKeyDown={(e) => handleTabKeyDown(e, 'magic')}
-            >
-              The Ethnography of Magic
-            </button>
+          <div className="atlas-study__actions" role="tablist" aria-label="Words and Worlds sections">
+            {MODE_ORDER.map((tab) => (
+              <button key={tab} type="button" role="tab" id={`${uid}-tab-${tab}`} className="atlas-study__tab"
+                aria-selected={mode === tab} aria-controls={`${uid}-panel-${tab}`} tabIndex={mode === tab ? 0 : -1}
+                onClick={() => setMode(tab)} onKeyDown={(event) => handleTabKeyDown(event, tab)}>
+                {MODE_LABELS[tab]}
+              </button>
+            ))}
           </div>
         </header>
 
-        {/* TAB 1: THE GARDEN LEXICON */}
-        <div
-          role="tabpanel"
-          id={`${uid}-panel-lexicon`}
-          aria-labelledby={`${uid}-tab-lexicon`}
-          hidden={mode !== 'lexicon'}
-          className="cg-words-context-stack"
-        >
-        {mode === 'lexicon' && (
-          <>
-            <div className="word-controls">
-              <label>Find a word
-                <input type="search" placeholder="Kilivila or English" value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)} />
+        <div role="tabpanel" id={`${uid}-panel-lexicon`} aria-labelledby={`${uid}-tab-lexicon`}
+          hidden={mode !== 'lexicon'} className="cg-words-lexicon">
+          <section className="cg-words-index" aria-labelledby={`${uid}-index`}>
+            <h2 id={`${uid}-index`}>Word index</h2>
+            <div className="cg-words-controls">
+              <label className="atlas-study__field">Find a word
+                <input ref={searchRef} type="search" placeholder="Kilivila or English" value={searchQuery}
+                  onChange={(event) => setSearchQuery(event.target.value)} />
               </label>
-              <label>Subject
-                <select value={domainFilter} onChange={(e) => setDomainFilter(e.target.value as LexiconDomain | 'all')}>
+              <label className="atlas-study__field">Subject
+                <select value={domain} onChange={(event) => setDomain(event.target.value as LexiconDomain | 'all')}>
                   <option value="all">All subjects</option>
-                  {ALL_DOMAINS.map((dom) => <option key={dom} value={dom}>{LEXICON_DOMAIN_META[dom].shortLabel} ({domainCounts[dom]})</option>)}
-                </select>
-              </label>
-              <label>Word index
-                <select value={entry?.entityId ?? ''} disabled={!entry}
-                  onChange={(e) => onSelectEntity(e.target.value, { openDrawer: false })}>
-                  {filteredLexicon.map((item) => <option key={item.id} value={item.entityId}>{item.term}</option>)}
+                  {ALL_DOMAINS.map((item) => <option key={item} value={item}>{LEXICON_DOMAIN_META[item].shortLabel}</option>)}
                 </select>
               </label>
             </div>
-            {entry ? (
-              <article
-                key={entry.id}
-                className="cg-words-lex-card"
-                aria-label={`Kilivila term ${entry.term}`}
-              >
-                <div className="cg-words-lex-top">
-                  <div>
-                    <span className="cg-words-domain-tag">
-                      {LEXICON_DOMAIN_META[entry.domain].shortLabel}
-                    </span>
-                    <h2 className="cg-words-term">{entry.term}</h2>
-                    {entry.altSpellings.length > 0 && (
-                      <p className="cg-words-spellings">
-                        <strong>Alternative / modern spellings:</strong>{' '}
-                        {entry.altSpellings.join(', ')}
-                      </p>
-                    )}
-                    <p className="cg-words-gloss">{entry.gloss}</p>
-                  </div>
-
-                  <div className="cg-words-art-frame">
-                    {wordPlate ? <img src={wordPlate} alt="" /> : <BotanicalArt name={entry.illustration} size={200} />}
-                  </div>
-                </div>
-
-                <div className="cg-words-untranslatable">
-                  <strong>Why a single English word falls short:</strong>{' '}
-                  {entry.untranslatabilityNote}
-                </div>
-
-                <div className="cg-words-prose-block">
-                  <h3 className="cg-words-prose-heading">Context of Use</h3>
-                  <p className="cg-words-prose-text">{entry.contextOfUse}</p>
-                </div>
-
-                <div className="cg-words-prose-block">
-                  <h3 className="cg-words-prose-heading">
-                    Malinowski’s Volume II Analysis
-                  </h3>
-                  <p className="cg-words-prose-text">
-                    {entry.malinowskiInterpretation}
-                  </p>
-                </div>
-
-                <div className="cg-words-prose-block">
-                  <h3 className="cg-words-prose-heading">
-                    Later Linguistic &amp; Anthropological Commentary
-                  </h3>
-                  <p className="cg-words-prose-text">{entry.laterCommentary}</p>
-                </div>
-
-                <footer className="cg-words-card-footer">
-                  <div className="cg-words-btn-row">
-                    <button
-                      type="button"
-                      className="cg-words-paper-btn cg-words-paper-btn-primary"
-                      onClick={() =>
-                        onSelectEntity(entry.entityId, { openDrawer: true })
-                      }
-                    >
-                      Inspect Entity
+            <div className="cg-words-results">
+              <p role="status" className="atlas-study__status">
+                {results.length ? `${results.length} ${results.length === 1 ? 'word' : 'words'}` : 'No words match.'}
+              </p>
+              {(searchQuery || domain !== 'all') && (
+                <button type="button" className="atlas-study__action" onClick={() => {
+                  setSearchQuery('');
+                  setDomain('all');
+                  searchRef.current?.focus();
+                }}>Show all words</button>
+              )}
+            </div>
+            {results.length > 0 && (
+              <ul role="list" aria-label="Word index" className="cg-words-index-list">
+                {results.map((word) => (
+                  <li key={word.id}>
+                    <button type="button" aria-pressed={word.entityId === entry?.entityId}
+                      onClick={() => readWord(word.entityId, window.matchMedia('(max-width: 780px)').matches)}>
+                      <strong>{word.term}</strong><span>{word.gloss}</span>
                     </button>
-                    <button
-                      type="button"
-                      className="cg-words-paper-btn"
-                      onClick={() =>
-                        onNavigate('garden', { entityId: entry.entityId })
-                      }
-                    >
-                      Locate in Garden
-                    </button>
-                    <button
-                      type="button"
-                      className="cg-words-paper-btn"
-                      onClick={() =>
-                        onNavigate('relations', { entityId: entry.entityId })
-                      }
-                    >
-                      Web of Relations
-                    </button>
-                  </div>
-
-                  <div className="cg-words-btn-row">
-                    {entry.passageIds.map((pid) => {
-                      const p = passageMap.get(pid);
-                      return (
-                        <button
-                          key={pid}
-                          type="button"
-                          className="cg-words-paper-btn"
-                          onClick={() => onInspectPassage(pid)}
-                        >
-                          {p
-                            ? `${p.volume ? `Vol. ${p.volume === 1 ? 'I' : 'II'}` : p.author} (${p.pages})`
-                            : pid}
-                        </button>
-                      );
-                    })}
-                  </div>
-                </footer>
-              </article>
-            ) : (
-              <p role="status">No words match these filters. <button className="cg-words-dark-btn" onClick={() => { setSearchQuery(''); setDomainFilter('all'); }}>Show all words</button></p>
+                  </li>
+                ))}
+              </ul>
             )}
-          </>
-        )}
-        </div>
+          </section>
 
+          {entry && (
+            <article key={entry.id} className="cg-words-lex-card" aria-labelledby={`${uid}-entry`}>
+              {selectedEntityId && !linkedEntry && (
+                <p className="atlas-study__status">The index has no entry for {entityMap.get(selectedEntityId)?.name ?? 'this concept'}.</p>
+              )}
+              <div className="cg-words-lex-top">
+                <div>
+                  <p className="cg-words-domain-tag">{LEXICON_DOMAIN_META[entry.domain].shortLabel}</p>
+                  <h2 id={`${uid}-entry`} ref={entryHeadingRef} tabIndex={-1} className="cg-words-term">{entry.term}</h2>
+                  <p className="cg-words-gloss">{entry.gloss}</p>
+                  {entry.altSpellings.length > 0 && (
+                    <p className="cg-words-spellings">Also spelled {entry.altSpellings.join(', ')}.</p>
+                  )}
+                  <button type="button" className="atlas-study__action cg-words-back" onClick={() => searchRef.current?.focus()}>
+                    Back to word index
+                  </button>
+                </div>
+                <div className="cg-words-art-frame">
+                  {wordPlate ? <img src={wordPlate} alt="" /> : <BotanicalArt name={entry.illustration} size={210} />}
+                </div>
+              </div>
+              <div className="cg-words-prose-block">
+                <h3 className="cg-words-prose-heading">Context of use</h3>
+                <p className="cg-words-prose-text">{entry.contextOfUse}</p>
+              </div>
+              <p className="cg-words-untranslatable"><strong>Why a single English word falls short</strong><br />{entry.untranslatabilityNote}</p>
+              <div className="cg-words-sources">
+                <h3 className="cg-words-prose-heading">Sources</h3>
+                <div className="atlas-study__actions">{citations(entry.passageIds)}</div>
+              </div>
+              <div className="cg-words-commentary">
+                <details>
+                  <summary>Malinowski’s Volume II analysis</summary>
+                  <p className="cg-words-prose-text">{entry.malinowskiInterpretation}</p>
+                </details>
+                <details>
+                  <summary>Later linguistic and anthropological commentary</summary>
+                  <p className="cg-words-prose-text">{entry.laterCommentary}</p>
+                </details>
+              </div>
+              <footer className="atlas-study__actions">
+                {wordStation && <button type="button" className="atlas-study__action" onClick={showContext}>See this word in context</button>}
+                {wordTopic && <button type="button" className="atlas-study__action" onClick={showMagic}>Explore this topic in magic</button>}
+                <button type="button" className="atlas-study__action" onClick={() => onNavigate('relations', { entityId: entry.entityId })}>View connections</button>
+                {dataset.hotspots.some((item) => item.entityId === entry.entityId) && (
+                  <button type="button" className="atlas-study__action" onClick={() => onNavigate('garden', { entityId: entry.entityId })}>View in the Garden</button>
+                )}
+                <button type="button" className="atlas-study__action"
+                  onClick={() => onSelectEntity(entry.entityId, { openDrawer: true })}>Open folio</button>
+              </footer>
+            </article>
+          )}
+        </div>
         {/* TAB 2: WORDS IN CONTEXT */}
         <div
           role="tabpanel"
@@ -387,14 +284,14 @@ export function WordsAndWorldsView(props: AtlasViewProps): JSX.Element {
             >
               <div>
                 <h2 id={`${uid}-spatial-heading`} className="cg-words-section-title">
-                  Spatial Words Across the Coral Island: From Fallow Bush to Yam House
+                  From fallow bush to yam house
                 </h2>
                 <p className="cg-words-section-lead">
                   In Volume II, Malinowski argued that Kilivila spatial terms cannot be grasped
                   from a detached dictionary: moving from uncultivated <em>odila</em> across the{' '}
                   <em>kali</em> fence into a consecrated <em>buyagu</em> and its named{' '}
                   <em>baleko</em> plots transforms how people speak, walk, work, and invoke
-                  authority. Select any station along the transect below.
+                  authority. Choose a place along the transect to follow these distinctions.
                 </p>
               </div>
 
@@ -402,15 +299,15 @@ export function WordsAndWorldsView(props: AtlasViewProps): JSX.Element {
                 <svg
                   className="cg-words-transect-svg"
                   viewBox="0 0 980 280"
-                  role="group"
+                  role="img"
                   aria-label="Cross-section from odila bush through buyagu and baleko to village bwayma"
                 >
                   {/* Stylized island profile & enclosure lines */}
                   <g aria-hidden="true">
                     <path
                       d="M 20 225 Q 110 205 215 168 Q 305 182 420 198 L 760 198 Q 855 184 960 192 L 960 265 L 20 265 Z"
-                      fill="#1D2B44"
-                      stroke="#54B9B2"
+                      fill="#dce4d5"
+                      stroke="#315C70"
                       strokeOpacity="0.35"
                       strokeWidth="1.5"
                     />
@@ -418,7 +315,7 @@ export function WordsAndWorldsView(props: AtlasViewProps): JSX.Element {
                     <path
                       d="M 95 195 C 165 140, 225 135, 375 175 C 455 195, 525 190, 685 155 C 770 138, 825 140, 865 145"
                       fill="none"
-                      stroke="#E8C879"
+                      stroke="#886315"
                       strokeWidth="2"
                       strokeDasharray="5 5"
                       strokeOpacity="0.65"
@@ -429,7 +326,7 @@ export function WordsAndWorldsView(props: AtlasViewProps): JSX.Element {
                       y1="145"
                       x2="315"
                       y2="215"
-                      stroke="#B6CB87"
+                      stroke="#405D42"
                       strokeWidth="2.5"
                       strokeDasharray="3 3"
                     />
@@ -437,7 +334,7 @@ export function WordsAndWorldsView(props: AtlasViewProps): JSX.Element {
                       x="315"
                       y="135"
                       textAnchor="middle"
-                      fill="#B6CB87"
+                      fill="#405D42"
                       fontSize="10"
                     >
                       kali boundary
@@ -451,35 +348,26 @@ export function WordsAndWorldsView(props: AtlasViewProps): JSX.Element {
                         key={station.id}
                         className="cg-words-svg-node"
                         transform={`translate(${station.x}, ${station.y})`}
-                        role="button"
-                        tabIndex={0}
-                        aria-label={`${station.term}: ${station.english}`}
                         onClick={() => setActiveStationId(station.id)}
-                        onKeyDown={(e) => {
-                          if (e.key === 'Enter' || e.key === ' ') {
-                            e.preventDefault();
-                            setActiveStationId(station.id);
-                          }
-                        }}
                       >
                         {isActive && (
                           <circle
                             r="26"
                             fill="none"
-                            stroke="#E8C879"
+                            stroke="#886315"
                             strokeWidth="2.2"
                             strokeOpacity="0.9"
                           />
                         )}
                         <circle
                           r="18"
-                          fill={isActive ? '#E8C879' : '#242C4B'}
-                          stroke={isActive ? '#181E36' : '#6FD0C9'}
+                          fill={isActive ? '#e6d8b0' : '#F4F5EE'}
+                          stroke={isActive ? '#302C28' : '#315C70'}
                           strokeWidth="2"
                         />
                         <circle
                           r="5"
-                          fill={isActive ? '#181E36' : '#E8C879'}
+                          fill={isActive ? '#302C28' : '#886315'}
                         />
                         <g transform="translate(0, -30)">
                           <rect
@@ -488,15 +376,15 @@ export function WordsAndWorldsView(props: AtlasViewProps): JSX.Element {
                             width={station.term.length * 8 + 24}
                             height="22"
                             rx="8"
-                            fill={isActive ? '#E8C879' : '#14192E'}
-                            stroke="#E8C879"
+                            fill={isActive ? '#e6d8b0' : '#F4F5EE'}
+                            stroke="#886315"
                             strokeOpacity={isActive ? 1 : 0.45}
                           />
                           <text
                             x="0"
                             y="2"
                             textAnchor="middle"
-                            fill={isActive ? '#181E36' : '#F1E9D6'}
+                            fill="#302C28"
                             fontSize="11.5"
                             fontWeight="700"
                             fontStyle="italic"
@@ -508,7 +396,7 @@ export function WordsAndWorldsView(props: AtlasViewProps): JSX.Element {
                           x="0"
                           y="38"
                           textAnchor="middle"
-                          fill="#D2D9F0"
+                          fill="#515a50"
                           fontSize="10"
                         >
                           {station.zoneTag}
@@ -517,6 +405,14 @@ export function WordsAndWorldsView(props: AtlasViewProps): JSX.Element {
                     );
                   })}
                 </svg>
+              </div>
+              <div className="cg-words-diagram-options atlas-study__actions" role="group" aria-label="Places in the transect">
+                {SPATIAL_CONTEXT_STATIONS.map((station) => (
+                  <button key={station.id} type="button" className="atlas-study__tab"
+                    aria-pressed={station.id === activeStation.id} onClick={() => setActiveStationId(station.id)}>
+                    {station.term}
+                  </button>
+                ))}
               </div>
 
               {/* Active Spatial Station Utterance Detail */}
@@ -528,7 +424,7 @@ export function WordsAndWorldsView(props: AtlasViewProps): JSX.Element {
                   <div className="cg-words-art-frame">
                     <BotanicalArt name={activeStation.illustration} size={62} />
                   </div>
-                  <div className="cg-words-prose-block" style={{ gap: '0.5rem' }}>
+                  <div className="cg-words-prose-block">
                     <div>
                       <span className="cg-words-domain-tag">{activeStation.zoneTag}</span>
                       <h3 className="cg-words-term" style={{ fontSize: '1.45rem' }}>
@@ -560,10 +456,14 @@ export function WordsAndWorldsView(props: AtlasViewProps): JSX.Element {
                       </p>
                     )}
 
-                    <div className="cg-words-btn-row" style={{ marginTop: '0.25rem' }}>
+                    <div className="atlas-study__actions">
+                      {lexiconByEntity.has(activeStation.entityId) && (
+                        <button type="button" className="atlas-study__action"
+                          onClick={() => readWord(activeStation.entityId, true)}>Read lexicon entry</button>
+                      )}
                       <button
                         type="button"
-                        className="cg-words-paper-btn cg-words-paper-btn-primary"
+                        className="atlas-study__action"
                         onClick={() =>
                           onNavigate('garden', { entityId: activeStation.entityId })
                         }
@@ -572,7 +472,7 @@ export function WordsAndWorldsView(props: AtlasViewProps): JSX.Element {
                       </button>
                       <button
                         type="button"
-                        className="cg-words-paper-btn"
+                        className="atlas-study__action"
                         onClick={() =>
                           onSelectEntity(activeStation.entityId, { openDrawer: true })
                         }
@@ -592,7 +492,7 @@ export function WordsAndWorldsView(props: AtlasViewProps): JSX.Element {
             >
               <div>
                 <h2 id={`${uid}-yam-words-heading`} className="cg-words-section-title">
-                  One Tuber, Many Social Realities: How Language Follows the Yam
+                  How language follows the yam
                 </h2>
                 <p className="cg-words-section-lead">
                   English speakers say “yam” across seed bin, garden plot, harvest basket, and
@@ -619,19 +519,23 @@ export function WordsAndWorldsView(props: AtlasViewProps): JSX.Element {
                     <p className="cg-words-prose-text">{stage.situation}</p>
                     <div className="cg-words-untranslatable">{stage.contrastNote}</div>
 
-                    <div className="cg-words-btn-row" style={{ marginTop: 'auto' }}>
+                    <div className="atlas-study__actions">
+                      {lexiconByEntity.has(stage.entityId) && (
+                        <button type="button" className="atlas-study__action"
+                          onClick={() => readWord(stage.entityId, true)}>Read lexicon entry</button>
+                      )}
                       <button
                         type="button"
-                        className="cg-words-paper-btn cg-words-paper-btn-primary"
+                        className="atlas-study__action"
                         onClick={() =>
-                          onNavigate('journey', { entityId: stage.entityId })
+                          onNavigate('journey', { entityId: stage.entityId, journeySlug: YAM_JOURNEY_STAGES[stage.entityId] })
                         }
                       >
                         Follow in Journey of a Yam
                       </button>
                       <button
                         type="button"
-                        className="cg-words-paper-btn"
+                        className="atlas-study__action"
                         onClick={() =>
                           onSelectEntity(stage.entityId, { openDrawer: true })
                         }
@@ -663,8 +567,7 @@ export function WordsAndWorldsView(props: AtlasViewProps): JSX.Element {
               aria-label="Cultural responsibility notice on restricted ritual formulae"
             >
               <h2 className="cg-words-ethics-title">
-                Cultural Responsibility &amp; Why Magical Formulae Are Not Reproduced as
-                Executable Texts
+                Custodianship of ritual knowledge
               </h2>
               <p className="cg-words-ethics-text">
                 In Trobriand society, agricultural magical formulae (<em>megwa</em>) are not
@@ -688,10 +591,10 @@ export function WordsAndWorldsView(props: AtlasViewProps): JSX.Element {
               >
                 <div>
                   <h2 className="cg-words-section-title">
-                    The Constellation of Ritual, Speech, Authority, and Skill
+                    Ritual, speech, authority and skill
                   </h2>
                   <p className="cg-words-section-lead">
-                    Select any illuminated node to inspect how hereditary authority (
+                    Choose a topic to see how hereditary authority (
                     <em>towosi</em>), matrilineal charter (<em>dala</em>), empirical agronomic
                     labour, sacred speech registers, and later critiques by Stanley Tambiah and
                     Annette Weiner connect.
@@ -701,7 +604,7 @@ export function WordsAndWorldsView(props: AtlasViewProps): JSX.Element {
                 <svg
                   className="cg-words-constellation-svg"
                   viewBox="0 0 960 520"
-                  role="group"
+                  role="img"
                   aria-label="Constellation linking megwa, towosi, dala, context of situation, practical labour, and later scholarship"
                 >
                   <g aria-hidden="true">
@@ -710,7 +613,7 @@ export function WordsAndWorldsView(props: AtlasViewProps): JSX.Element {
                       cy="255"
                       r="195"
                       fill="none"
-                      stroke="#E8C879"
+                      stroke="#886315"
                       strokeOpacity="0.14"
                       strokeDasharray="3 9"
                     />
@@ -719,7 +622,7 @@ export function WordsAndWorldsView(props: AtlasViewProps): JSX.Element {
                       cy="255"
                       r="112"
                       fill="none"
-                      stroke="#6FD0C9"
+                      stroke="#315C70"
                       strokeOpacity="0.14"
                       strokeDasharray="2 7"
                     />
@@ -739,10 +642,8 @@ export function WordsAndWorldsView(props: AtlasViewProps): JSX.Element {
                           key={link.id}
                           d={d}
                           fill="none"
-                          className={
-                            touchesActive ? 'cg-words-constellation-filament' : undefined
-                          }
-                          stroke={touchesActive ? '#E8C879' : '#6FD0C9'}
+                          strokeDasharray={touchesActive ? undefined : "4 5"}
+                          stroke={touchesActive ? '#886315' : '#315C70'}
                           strokeWidth={touchesActive ? 2.6 : 1.2}
                           strokeOpacity={touchesActive ? 0.92 : 0.25}
                         />
@@ -754,6 +655,7 @@ export function WordsAndWorldsView(props: AtlasViewProps): JSX.Element {
                   <g>
                     {MAGIC_CONSTELLATION_NODES.map((node) => {
                       const isActive = node.id === activeMagicNode.id;
+                      const ink = `color-mix(in srgb, ${node.accent} 44%, var(--soil-ink))`;
                       const isLinked =
                         activeMagicNode.connectedNodeIds.includes(node.id) ||
                         node.connectedNodeIds.includes(activeMagicNode.id);
@@ -763,35 +665,26 @@ export function WordsAndWorldsView(props: AtlasViewProps): JSX.Element {
                           key={node.id}
                           className="cg-words-svg-node"
                           transform={`translate(${node.x}, ${node.y})`}
-                          role="button"
-                          tabIndex={0}
-                          aria-label={`${node.title} (${node.roleTag})`}
                           onClick={() => setActiveConstellationId(node.id)}
-                          onKeyDown={(e) => {
-                            if (e.key === 'Enter' || e.key === ' ') {
-                              e.preventDefault();
-                              setActiveConstellationId(node.id);
-                            }
-                          }}
                         >
                           {isActive && (
                             <circle
                               r="30"
                               fill="none"
-                              stroke="#E8C879"
+                              stroke="#886315"
                               strokeWidth="2.2"
                               strokeOpacity="0.9"
                             />
                           )}
                           <circle
                             r="20"
-                            fill={isActive ? '#E8C879' : '#181E36'}
-                            stroke={isActive ? '#181E36' : node.accent}
+                            fill={isActive ? '#e6d8b0' : '#F4F5EE'}
+                            stroke={isActive ? '#302C28' : ink}
                             strokeWidth={isActive || isLinked ? 2.4 : 1.5}
                           />
                           <path
                             d="M 0 -7 L 2 -2 L 7 0 L 2 2 L 0 7 L -2 2 L -7 0 L -2 -2 Z"
-                            fill={isActive ? '#181E36' : node.accent}
+                            fill={isActive ? '#302C28' : ink}
                           />
                           <g transform="translate(0, 34)">
                             <rect
@@ -800,14 +693,14 @@ export function WordsAndWorldsView(props: AtlasViewProps): JSX.Element {
                               width={node.title.length * 6.8 + 20}
                               height="19"
                               rx="7"
-                              fill="#12172B"
+                              fill="#F4F5EE"
                               fillOpacity="0.92"
                             />
                             <text
                               x="0"
                               y="2"
                               textAnchor="middle"
-                              fill={isActive ? '#E8C879' : '#F1E9D6'}
+                              fill={isActive ? '#684b10' : '#302C28'}
                               fontSize="10.8"
                               fontWeight={isActive ? '700' : '600'}
                             >
@@ -819,6 +712,14 @@ export function WordsAndWorldsView(props: AtlasViewProps): JSX.Element {
                     })}
                   </g>
                 </svg>
+                <div className="cg-words-diagram-options atlas-study__actions" role="group" aria-label="Topics in garden magic">
+                  {MAGIC_CONSTELLATION_NODES.map((node) => (
+                    <button key={node.id} type="button" className="atlas-study__tab"
+                      aria-pressed={node.id === activeMagicNode.id} onClick={() => setActiveConstellationId(node.id)}>
+                      {node.kilivila ?? node.title}
+                    </button>
+                  ))}
+                </div>
               </div>
 
               {/* Active Constellation Inspector */}
@@ -862,12 +763,16 @@ export function WordsAndWorldsView(props: AtlasViewProps): JSX.Element {
                 )}
 
                 <footer className="cg-words-card-footer">
-                  <div className="cg-words-btn-row">
+                  <div className="atlas-study__actions">
+                    {lexiconByEntity.has(activeMagicNode.entityId) && (
+                      <button type="button" className="atlas-study__action"
+                        onClick={() => readWord(activeMagicNode.entityId, true)}>Read lexicon entry</button>
+                    )}
                     {magicCorpusEntity && (
                       <>
                         <button
                           type="button"
-                          className="cg-words-paper-btn cg-words-paper-btn-primary"
+                          className="atlas-study__action"
                           onClick={() =>
                             onSelectEntity(magicCorpusEntity.id, { openDrawer: true })
                           }
@@ -876,7 +781,7 @@ export function WordsAndWorldsView(props: AtlasViewProps): JSX.Element {
                         </button>
                         <button
                           type="button"
-                          className="cg-words-paper-btn"
+                          className="atlas-study__action"
                           onClick={() =>
                             onNavigate('relations', { entityId: magicCorpusEntity.id })
                           }
@@ -888,22 +793,8 @@ export function WordsAndWorldsView(props: AtlasViewProps): JSX.Element {
                   </div>
 
                   {magicCorpusEntity && magicCorpusEntity.passageIds.length > 0 && (
-                    <div className="cg-words-btn-row">
-                      {magicCorpusEntity.passageIds.map((pid) => {
-                        const p = passageMap.get(pid);
-                        return (
-                          <button
-                            key={pid}
-                            type="button"
-                            className="cg-words-paper-btn"
-                            onClick={() => onInspectPassage(pid)}
-                          >
-                            {p
-                              ? `${p.volume ? `Vol. ${p.volume === 1 ? 'I' : 'II'}` : p.author} (${p.pages})`
-                              : pid}
-                          </button>
-                        );
-                      })}
+                    <div className="atlas-study__actions">
+                      {citations(magicCorpusEntity.passageIds)}
                     </div>
                   )}
                 </footer>

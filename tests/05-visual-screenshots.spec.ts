@@ -89,6 +89,9 @@ test.describe('5. Full-Window Visual Captures (1440x900)', () => {
           const firstPair = page.locator('.cg-rel-pair-chip').first();
           if ((await firstPair.count()) > 0) {
             await firstPair.click();
+            await page.getByRole('button', { name: 'Show path on map' }).click();
+            await expect(page.getByRole('region', { name: 'Relationship explorer' })).toBeFocused();
+            await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
           }
         },
       },

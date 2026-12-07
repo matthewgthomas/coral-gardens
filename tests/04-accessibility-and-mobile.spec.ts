@@ -63,33 +63,61 @@ test.describe('4. WCAG 2.2 AA Accessibility, Textual Explorers, Reduced Motion &
     });
   }
 
-  test('Accessible textual explorer equivalents pass WCAG 2.2 AA for Garden and Relations', async ({
-    page,
-  }) => {
+  test('Garden text view passes the WCAG 2.2 AA audit', async ({ page }) => {
     const monitor = attachPageHealthMonitor(page);
-    await page.setViewportSize({ width: 1440, height: 900 });
-
-    // 1. Living Garden Textual Landscape Explorer
-    await page.goto('./garden/', { waitUntil: 'networkidle' });
+    await page.goto('./garden/');
     await page.getByRole('button', { name: 'Explore as text', exact: true }).click();
     await expect(page.locator('body')).toContainText(/Omarakana|buyagu|baleko|taytu/i);
-    const gardenAxe = await new AxeBuilder({ page }).withTags(WCAG_TAGS).analyze();
-    expect(
-      gardenAxe.violations.map((v) => `${v.id}: ${v.help}`),
-      'Garden Textual Explorer axe violations',
-    ).toEqual([]);
+    const results = await new AxeBuilder({ page }).withTags(WCAG_TAGS).analyze();
+    expect(results.violations.map((violation) => violation.id)).toEqual([]);
+    monitor.assertClean('Garden text view');
+  });
 
-    // 2. Web of Relations Textual Graph Explorer
-    await page.goto('./relations/', { waitUntil: 'networkidle' });
-    await page.getByRole('button', { name: 'Textual Graph Explorer', exact: true }).click();
-    await expect(page.locator('body')).toContainText(/taytu/i);
-    const relAxe = await new AxeBuilder({ page }).withTags(WCAG_TAGS).analyze();
-    expect(
-      relAxe.violations.map((v) => `${v.id}: ${v.help}`),
-      'Web of Relations Textual Graph Explorer axe violations',
-    ).toEqual([]);
+  test('Relations List view passes the WCAG 2.2 AA audit', async ({ page }) => {
+    const monitor = attachPageHealthMonitor(page);
+    await page.goto('./relations/');
+    await page.getByRole('button', { name: 'List', exact: true }).click();
+    await expect(page.getByRole('list', { name: 'Concepts' })).toBeVisible();
+    const results = await new AxeBuilder({ page }).withTags(WCAG_TAGS).analyze();
+    expect(results.violations.map((violation) => violation.id)).toEqual([]);
+    monitor.assertClean('Relations List view');
+  });
 
-    monitor.assertClean('Textual explorers');
+  for (const section of ['Words in Context', 'The Ethnography of Magic']) {
+    test(`Words and Worlds fits 320px and passes the WCAG 2.2 AA audit in ${section}`, async ({ page }) => {
+      const monitor = attachPageHealthMonitor(page);
+      await page.setViewportSize({ width: 320, height: 844 });
+      await page.goto('./words/');
+      await page.getByRole('tab', { name: section, exact: true }).click();
+      await expect(page.getByRole('tabpanel', { name: section })).toBeVisible();
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+      expect(overflow).toBeLessThanOrEqual(2);
+      const results = await new AxeBuilder({ page }).withTags(WCAG_TAGS).analyze();
+      expect(results.violations.map((violation) => violation.id)).toEqual([]);
+      monitor.assertClean(section);
+    });
+  }
+
+  test('Words and Worlds supports deep links and keyboard selection at 320px', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 844 });
+    await page.goto('./words/?entity=urigubu&folio=0');
+    await expect(page.getByRole('heading', { name: 'urigubu', exact: true })).toBeVisible();
+    await page.getByRole('list', { name: 'Word index' }).getByRole('button', { name: /^baleko/i }).press('Enter');
+    await expect(page.getByRole('heading', { name: 'baleko', exact: true })).toBeFocused();
+    await page.getByRole('button', { name: 'Back to word index' }).press('Enter');
+    await expect(page.getByRole('searchbox', { name: 'Find a word' })).toBeFocused();
+  });
+
+  test('Relations fits the linked map at 320px with reduced motion', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 844 });
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('./relations/?entity=urigubu&folio=0');
+    const map = page.getByRole('group', { name: 'Interactive map of garden relationships' });
+    await expect(map).toBeInViewport();
+    await expect(map.locator('[data-entity-id="urigubu"]')).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.getByRole('list', { name: 'Documented path steps' })).toBeVisible();
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    expect(overflow).toBeLessThanOrEqual(2);
   });
 
   test('Turning Year desktop chronology table passes the axe audit', async ({ page }) => {

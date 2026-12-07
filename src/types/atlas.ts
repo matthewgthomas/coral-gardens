@@ -271,7 +271,7 @@ export interface AtlasViewProps {
   activeJourneySlug?: string;
   discoveredEntityIds: string[];
   firstDiscoveryActive?: boolean;
-  onSelectEntity: (entityId: string | null, opts?: { openDrawer?: boolean }) => void;
+  onSelectEntity: (entityId: string | null, opts?: { openDrawer?: boolean; viaRelationLabel?: string }) => void;
   onNavigate: (
     perspective: PerspectiveId,
     opts?: { entityId?: string | null; seasonId?: string; journeySlug?: string }
