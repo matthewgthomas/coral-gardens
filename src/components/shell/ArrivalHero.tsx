@@ -1,5 +1,6 @@
+import type { MouseEvent, ReactNode } from 'react';
+import { buildAtlasUrl } from '../../lib/router';
 import { PERSPECTIVES } from '../../lib/labels';
-import type { PerspectiveId } from '../../types/atlas';
 import yamStudy from '../../assets/taytu.webp';
 
 interface ArrivalHeroProps {
@@ -7,22 +8,23 @@ interface ArrivalHeroProps {
   onOpenAbout: () => void;
   onOpenSearch: () => void;
   onOpenSource: () => void;
-  onSelectPerspective: (perspective: PerspectiveId) => void;
+  onFollowLink: (event: MouseEvent<HTMLAnchorElement>) => void;
+  discoveryMap: ReactNode;
 }
 
 export function ArrivalHero({
-  onEnterGarden, onOpenAbout, onOpenSearch, onOpenSource, onSelectPerspective,
+  onEnterGarden, onOpenAbout, onOpenSearch, onOpenSource, onFollowLink, discoveryMap,
 }: ArrivalHeroProps): JSX.Element {
   return (
     <div className="arrival">
       <header className="arrival-mast">
         <h1>Coral Gardens <span>&amp; Their Magic</span></h1>
         <div className="arrival-tools">
-          <details className="arrival-index">
+          <details className="arrival-index" id="atlas-index">
             <summary>Atlas index</summary>
             <nav aria-label="Atlas index">
               {PERSPECTIVES.map((item) => (
-                <button key={item.id} onClick={() => onSelectPerspective(item.id)}>{item.title}</button>
+                <a key={item.id} href={buildAtlasUrl({ perspective: item.id, mode: item.id === 'garden' ? 'map' : undefined })} onClick={onFollowLink}>{item.title}</a>
               ))}
               <button onClick={onOpenAbout}>About this atlas</button>
             </nav>
@@ -41,11 +43,20 @@ export function ArrivalHero({
         <div className="specimen-caption">
           <h2>Taytu</h2>
           <p>A staple yam of Kiriwina.</p>
-          <button className="garden-entry" onClick={onEnterGarden}>Find it in the garden</button>
+          <p className="arrival-intro">Explore gardening, kinship, and exchange in early twentieth-century Kiriwina through Malinowski’s 1935 account and later readings.</p>
+          <div className="arrival-entry-actions">
+            <button className="garden-entry" onClick={onEnterGarden}>Find it in the garden</button>
+            <button className="arrival-browse" type="button" onClick={() => {
+              const index = document.getElementById('atlas-index') as HTMLDetailsElement;
+              index.open = true;
+              index.querySelector('summary')?.focus();
+            }}>Browse the atlas</button>
+          </div>
         </div>
         <p className="specimen-name" lang="la">Dioscorea esculenta</p>
       </main>
       <footer className="arrival-colophon">
+        {discoveryMap}
         <div><strong>Kiriwina, Trobriand Islands</strong><button onClick={onOpenSource}>Malinowski’s 1935 account</button></div>
         <details>
           <summary>About the illustration</summary>

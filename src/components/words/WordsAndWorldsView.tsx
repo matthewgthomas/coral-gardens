@@ -1,3 +1,4 @@
+import { normalizeSearch } from '../../lib/search';
 import yamStudy from '../../assets/taytu.webp';
 import harvestBasket from '../../assets/harvest-basket.webp';
 import storehouse from '../../assets/yam-storehouse.webp';
@@ -33,10 +34,6 @@ const YAM_JOURNEY_STAGES: Record<string, string> = {
   taytumwala: 'gift-transfer',
 };
 
-function normalizeSearch(text: string) {
-  return text.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase().trim();
-}
-
 function matchWord(entry: LexiconEntry, query: string) {
   if (!query) return 1;
   const spellings = [entry.term, ...entry.altSpellings].map(normalizeSearch);
@@ -49,27 +46,19 @@ function matchWord(entry: LexiconEntry, query: string) {
 }
 
 export function WordsAndWorldsView({
-  dataset, selectedEntityId, onSelectEntity, onNavigate, onInspectPassage,
+  dataset, selectedEntityId, activeViewMode, wordQuery, onViewMode, onSelectEntity, onNavigate, onInspectPassage,
 }: AtlasViewProps): JSX.Element {
   const uid = useId();
   const entryHeadingRef = useRef<HTMLHeadingElement>(null);
   const searchRef = useRef<HTMLInputElement>(null);
-  const [mode, setMode] = useState<WordsMode>('lexicon');
-  const [searchQuery, setSearchQuery] = useState('');
+  const mode: WordsMode = activeViewMode === 'context' || activeViewMode === 'magic' ? activeViewMode : 'lexicon';
+  const [searchQuery, setSearchQuery] = useState(wordQuery ?? '');
+  useEffect(() => { setSearchQuery(wordQuery ?? ''); }, [wordQuery]);
   const [domain, setDomain] = useState<LexiconDomain | 'all'>('all');
-  const [activeStationId, setActiveStationId] = useState('station-baleko');
-  const [activeConstellationId, setActiveConstellationId] = useState('mc-megwa');
 
   const entityMap = useMemo(() => new Map(dataset.entities.map((entity) => [entity.id, entity])), [dataset.entities]);
   const passageMap = useMemo(() => new Map(dataset.passages.map((passage) => [passage.id, passage])), [dataset.passages]);
   const lexiconByEntity = useMemo(() => new Map(dataset.lexicon.map((word) => [word.entityId, word])), [dataset.lexicon]);
-
-  useEffect(() => {
-    const station = SPATIAL_CONTEXT_STATIONS.find((item) => item.entityId === selectedEntityId);
-    const topic = MAGIC_CONSTELLATION_NODES.find((item) => item.entityId === selectedEntityId);
-    if (station) setActiveStationId(station.id);
-    if (topic) setActiveConstellationId(topic.id);
-  }, [selectedEntityId]);
 
   const results = useMemo(() => {
     const query = normalizeSearch(searchQuery);
@@ -82,13 +71,13 @@ export function WordsAndWorldsView({
   }, [dataset.lexicon, domain, searchQuery]);
 
   const linkedEntry = lexiconByEntity.get(selectedEntityId ?? '');
-  const entry = linkedEntry ?? lexiconByEntity.get('taytu') ?? dataset.lexicon[0];
+  const entry = selectedEntityId || wordQuery ? linkedEntry : lexiconByEntity.get('taytu') ?? dataset.lexicon[0];
   const wordPlate = entry && WORD_PLATES[entry.entityId];
   const wordStation = SPATIAL_CONTEXT_STATIONS.find((item) => item.entityId === entry?.entityId);
   const wordTopic = MAGIC_CONSTELLATION_NODES.find((item) => item.entityId === entry?.entityId);
 
-  const activeStation = SPATIAL_CONTEXT_STATIONS.find((station) => station.id === activeStationId) ?? SPATIAL_CONTEXT_STATIONS[0];
-  const activeMagicNode = MAGIC_CONSTELLATION_NODES.find((node) => node.id === activeConstellationId) ?? MAGIC_CONSTELLATION_NODES[0];
+  const activeStation = SPATIAL_CONTEXT_STATIONS.find((station) => station.entityId === selectedEntityId) ?? SPATIAL_CONTEXT_STATIONS[0];
+  const activeMagicNode = MAGIC_CONSTELLATION_NODES.find((node) => node.entityId === selectedEntityId) ?? MAGIC_CONSTELLATION_NODES[0];
   const magicCorpusEntity = entityMap.get(activeMagicNode.entityId);
   const magicCorpusRelationships = useMemo(() => magicCorpusEntity ? dataset.relationships.filter(
     (relationship) => relationship.source === magicCorpusEntity.id || relationship.target === magicCorpusEntity.id,
@@ -117,27 +106,25 @@ export function WordsAndWorldsView({
 
     event.preventDefault();
     const next = MODE_ORDER[nextIndex];
-    setMode(next);
+    onViewMode(next);
     document.getElementById(`${uid}-tab-${next}`)?.focus();
   }
 
   function readWord(id: string, focusEntry: boolean) {
-    onSelectEntity(id, { openDrawer: false });
-    setMode('lexicon');
+    if (mode === 'lexicon') onSelectEntity(id, { openDrawer: false });
+    else onNavigate('words', { entityId: id });
     if (focusEntry) requestAnimationFrame(() => entryHeadingRef.current?.focus());
   }
 
   function showContext() {
     if (!wordStation) return;
-    setActiveStationId(wordStation.id);
-    setMode('context');
+    onNavigate('words', { entityId: wordStation.entityId, mode: 'context' });
     requestAnimationFrame(() => document.getElementById(`${uid}-tab-context`)?.focus());
   }
 
   function showMagic() {
     if (!wordTopic) return;
-    setActiveConstellationId(wordTopic.id);
-    setMode('magic');
+    onNavigate('words', { entityId: wordTopic.entityId, mode: 'magic' });
     requestAnimationFrame(() => document.getElementById(`${uid}-tab-magic`)?.focus());
   }
 
@@ -153,6 +140,100 @@ export function WordsAndWorldsView({
     });
   }
 
+  const wordIndex = (
+    <section key="index" className="cg-words-index" aria-labelledby={`${uid}-index`}>
+      <h2 id={`${uid}-index`}>Word index</h2>
+      <div className="cg-words-controls">
+        <label className="atlas-study__field">Find a word
+          <input ref={searchRef} type="search" placeholder="Kilivila or English" value={searchQuery}
+            onChange={(event) => setSearchQuery(event.target.value)} />
+        </label>
+        <label className="atlas-study__field">Subject
+          <select value={domain} onChange={(event) => setDomain(event.target.value as LexiconDomain | 'all')}>
+            <option value="all">All subjects</option>
+            {ALL_DOMAINS.map((item) => <option key={item} value={item}>{LEXICON_DOMAIN_META[item].shortLabel}</option>)}
+          </select>
+        </label>
+      </div>
+      <div className="cg-words-results">
+        <p role="status" className="atlas-study__status">
+          {results.length ? `${results.length} ${results.length === 1 ? 'word' : 'words'}` : 'No words match.'}
+        </p>
+        {(searchQuery || domain !== 'all') && (
+          <button type="button" className="atlas-study__action" onClick={() => {
+            if (wordQuery) onNavigate('words', { entityId: selectedEntityId });
+            setSearchQuery('');
+            setDomain('all');
+            searchRef.current?.focus();
+          }}>Show all words</button>
+        )}
+      </div>
+      {results.length > 0 && (
+        <ul role="list" aria-label="Word index" className="cg-words-index-list">
+          {results.map((word) => (
+            <li key={word.id}>
+              <button type="button" aria-pressed={word.entityId === entry?.entityId}
+                onClick={() => readWord(word.entityId, window.matchMedia('(max-width: 780px)').matches)}>
+                <strong>{word.term}</strong><span>{word.gloss}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+  );
+  const wordCard = entry ? (
+    <article key={entry.id} className="cg-words-lex-card" aria-labelledby={`${uid}-entry`}>
+      <div className="cg-words-lex-top">
+        <div>
+          <p className="cg-words-domain-tag">{LEXICON_DOMAIN_META[entry.domain].shortLabel}</p>
+          <h2 id={`${uid}-entry`} ref={entryHeadingRef} tabIndex={-1} className="cg-words-term">{entry.term}</h2>
+          <p className="cg-words-gloss">{entry.gloss}</p>
+          {entry.altSpellings.length > 0 && (
+            <p className="cg-words-spellings">Also spelled {entry.altSpellings.join(', ')}.</p>
+          )}
+          {wordStation && <button type="button" className="atlas-study__action" onClick={showContext}>See this word in context</button>}
+          <button type="button" className="atlas-study__action cg-words-back" onClick={() => searchRef.current?.focus()}>
+            Back to word index
+          </button>
+        </div>
+        <div className="cg-words-art-frame">
+          {wordPlate ? <img src={wordPlate} alt="" /> : <BotanicalArt name={entry.illustration} size={210} />}
+        </div>
+      </div>
+      <div className="cg-words-prose-block">
+        <h3 className="cg-words-prose-heading">Context of use</h3>
+        <p className="cg-words-prose-text">{entry.contextOfUse}</p>
+      </div>
+      <p className="cg-words-untranslatable"><strong>Why a single English word falls short</strong><br />{entry.untranslatabilityNote}</p>
+      <div className="cg-words-sources">
+        <h3 className="cg-words-prose-heading">Sources</h3>
+        <div className="atlas-study__actions">{citations(entry.passageIds)}</div>
+      </div>
+      <div className="cg-words-commentary">
+        <details>
+          <summary>Malinowski’s Volume II analysis</summary>
+          <p className="cg-words-prose-text">{entry.malinowskiInterpretation}</p>
+        </details>
+        <details>
+          <summary>Later linguistic and anthropological commentary</summary>
+          <p className="cg-words-prose-text">{entry.laterCommentary}</p>
+        </details>
+      </div>
+      <footer className="atlas-study__actions">
+        {wordTopic && <button type="button" className="atlas-study__action" onClick={showMagic}>Explore this topic in magic</button>}
+        <button type="button" className="atlas-study__action" onClick={() => onNavigate('relations', { entityId: entry.entityId })}>View connections</button>
+        {dataset.hotspots.some((item) => item.entityId === entry.entityId) && (
+          <button type="button" className="atlas-study__action" onClick={() => onNavigate('garden', { entityId: entry.entityId })}>View in the Garden</button>
+        )}
+        <button type="button" className="atlas-study__action"
+          onClick={() => onSelectEntity(entry.entityId, { openDrawer: true })}>Open folio</button>
+      </footer>
+    </article>
+  ) : selectedEntityId ? (
+    <p key="no-entry" className="atlas-study__status">Explore related words in the index for {entityMap.get(selectedEntityId)?.name ?? 'this concept'}.</p>
+  ) : null;
+
   return (
     <section className="atlas-study cg-words-root" aria-labelledby={`${uid}-title`}>
       <div className="atlas-study__container">
@@ -165,7 +246,7 @@ export function WordsAndWorldsView({
             {MODE_ORDER.map((tab) => (
               <button key={tab} type="button" role="tab" id={`${uid}-tab-${tab}`} className="atlas-study__tab"
                 aria-selected={mode === tab} aria-controls={`${uid}-panel-${tab}`} tabIndex={mode === tab ? 0 : -1}
-                onClick={() => setMode(tab)} onKeyDown={(event) => handleTabKeyDown(event, tab)}>
+                onClick={() => onViewMode(tab)} onKeyDown={(event) => handleTabKeyDown(event, tab)}>
                 {MODE_LABELS[tab]}
               </button>
             ))}
@@ -174,98 +255,7 @@ export function WordsAndWorldsView({
 
         <div role="tabpanel" id={`${uid}-panel-lexicon`} aria-labelledby={`${uid}-tab-lexicon`}
           hidden={mode !== 'lexicon'} className="cg-words-lexicon">
-          <section className="cg-words-index" aria-labelledby={`${uid}-index`}>
-            <h2 id={`${uid}-index`}>Word index</h2>
-            <div className="cg-words-controls">
-              <label className="atlas-study__field">Find a word
-                <input ref={searchRef} type="search" placeholder="Kilivila or English" value={searchQuery}
-                  onChange={(event) => setSearchQuery(event.target.value)} />
-              </label>
-              <label className="atlas-study__field">Subject
-                <select value={domain} onChange={(event) => setDomain(event.target.value as LexiconDomain | 'all')}>
-                  <option value="all">All subjects</option>
-                  {ALL_DOMAINS.map((item) => <option key={item} value={item}>{LEXICON_DOMAIN_META[item].shortLabel}</option>)}
-                </select>
-              </label>
-            </div>
-            <div className="cg-words-results">
-              <p role="status" className="atlas-study__status">
-                {results.length ? `${results.length} ${results.length === 1 ? 'word' : 'words'}` : 'No words match.'}
-              </p>
-              {(searchQuery || domain !== 'all') && (
-                <button type="button" className="atlas-study__action" onClick={() => {
-                  setSearchQuery('');
-                  setDomain('all');
-                  searchRef.current?.focus();
-                }}>Show all words</button>
-              )}
-            </div>
-            {results.length > 0 && (
-              <ul role="list" aria-label="Word index" className="cg-words-index-list">
-                {results.map((word) => (
-                  <li key={word.id}>
-                    <button type="button" aria-pressed={word.entityId === entry?.entityId}
-                      onClick={() => readWord(word.entityId, window.matchMedia('(max-width: 780px)').matches)}>
-                      <strong>{word.term}</strong><span>{word.gloss}</span>
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </section>
-
-          {entry && (
-            <article key={entry.id} className="cg-words-lex-card" aria-labelledby={`${uid}-entry`}>
-              {selectedEntityId && !linkedEntry && (
-                <p className="atlas-study__status">The index has no entry for {entityMap.get(selectedEntityId)?.name ?? 'this concept'}.</p>
-              )}
-              <div className="cg-words-lex-top">
-                <div>
-                  <p className="cg-words-domain-tag">{LEXICON_DOMAIN_META[entry.domain].shortLabel}</p>
-                  <h2 id={`${uid}-entry`} ref={entryHeadingRef} tabIndex={-1} className="cg-words-term">{entry.term}</h2>
-                  <p className="cg-words-gloss">{entry.gloss}</p>
-                  {entry.altSpellings.length > 0 && (
-                    <p className="cg-words-spellings">Also spelled {entry.altSpellings.join(', ')}.</p>
-                  )}
-                  <button type="button" className="atlas-study__action cg-words-back" onClick={() => searchRef.current?.focus()}>
-                    Back to word index
-                  </button>
-                </div>
-                <div className="cg-words-art-frame">
-                  {wordPlate ? <img src={wordPlate} alt="" /> : <BotanicalArt name={entry.illustration} size={210} />}
-                </div>
-              </div>
-              <div className="cg-words-prose-block">
-                <h3 className="cg-words-prose-heading">Context of use</h3>
-                <p className="cg-words-prose-text">{entry.contextOfUse}</p>
-              </div>
-              <p className="cg-words-untranslatable"><strong>Why a single English word falls short</strong><br />{entry.untranslatabilityNote}</p>
-              <div className="cg-words-sources">
-                <h3 className="cg-words-prose-heading">Sources</h3>
-                <div className="atlas-study__actions">{citations(entry.passageIds)}</div>
-              </div>
-              <div className="cg-words-commentary">
-                <details>
-                  <summary>Malinowski’s Volume II analysis</summary>
-                  <p className="cg-words-prose-text">{entry.malinowskiInterpretation}</p>
-                </details>
-                <details>
-                  <summary>Later linguistic and anthropological commentary</summary>
-                  <p className="cg-words-prose-text">{entry.laterCommentary}</p>
-                </details>
-              </div>
-              <footer className="atlas-study__actions">
-                {wordStation && <button type="button" className="atlas-study__action" onClick={showContext}>See this word in context</button>}
-                {wordTopic && <button type="button" className="atlas-study__action" onClick={showMagic}>Explore this topic in magic</button>}
-                <button type="button" className="atlas-study__action" onClick={() => onNavigate('relations', { entityId: entry.entityId })}>View connections</button>
-                {dataset.hotspots.some((item) => item.entityId === entry.entityId) && (
-                  <button type="button" className="atlas-study__action" onClick={() => onNavigate('garden', { entityId: entry.entityId })}>View in the Garden</button>
-                )}
-                <button type="button" className="atlas-study__action"
-                  onClick={() => onSelectEntity(entry.entityId, { openDrawer: true })}>Open folio</button>
-              </footer>
-            </article>
-          )}
+          {linkedEntry ? [wordCard, wordIndex] : [wordIndex, wordCard]}
         </div>
         {/* TAB 2: WORDS IN CONTEXT */}
         <div
@@ -348,7 +338,7 @@ export function WordsAndWorldsView({
                         key={station.id}
                         className="cg-words-svg-node"
                         transform={`translate(${station.x}, ${station.y})`}
-                        onClick={() => setActiveStationId(station.id)}
+                        onClick={() => onNavigate('words', { entityId: station.entityId, mode: 'context' })}
                       >
                         {isActive && (
                           <circle
@@ -409,7 +399,7 @@ export function WordsAndWorldsView({
               <div className="cg-words-diagram-options atlas-study__actions" role="group" aria-label="Places in the transect">
                 {SPATIAL_CONTEXT_STATIONS.map((station) => (
                   <button key={station.id} type="button" className="atlas-study__tab"
-                    aria-pressed={station.id === activeStation.id} onClick={() => setActiveStationId(station.id)}>
+                    aria-pressed={station.id === activeStation.id} onClick={() => onNavigate('words', { entityId: station.entityId, mode: 'context' })}>
                     {station.term}
                   </button>
                 ))}
@@ -665,7 +655,7 @@ export function WordsAndWorldsView({
                           key={node.id}
                           className="cg-words-svg-node"
                           transform={`translate(${node.x}, ${node.y})`}
-                          onClick={() => setActiveConstellationId(node.id)}
+                          onClick={() => onNavigate('words', { entityId: node.entityId, mode: 'magic' })}
                         >
                           {isActive && (
                             <circle
@@ -715,7 +705,7 @@ export function WordsAndWorldsView({
                 <div className="cg-words-diagram-options atlas-study__actions" role="group" aria-label="Topics in garden magic">
                   {MAGIC_CONSTELLATION_NODES.map((node) => (
                     <button key={node.id} type="button" className="atlas-study__tab"
-                      aria-pressed={node.id === activeMagicNode.id} onClick={() => setActiveConstellationId(node.id)}>
+                      aria-pressed={node.id === activeMagicNode.id} onClick={() => onNavigate('words', { entityId: node.entityId, mode: 'magic' })}>
                       {node.kilivila ?? node.title}
                     </button>
                   ))}

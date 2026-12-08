@@ -1,5 +1,8 @@
-import { useMemo, useRef, useState } from 'react';
-import type { AtlasEntity } from '../../types/atlas';
+import { useMemo, useRef, useState, type MouseEvent } from 'react';
+import type { AtlasDataset, AtlasEntity } from '../../types/atlas';
+
+import { getNormalizedBase, parseLocation } from '../../lib/router';
+import { PERSPECTIVE_BY_ID } from '../../lib/labels';
 
 export interface DiscoveryRootMapProps {
   discoveredEntityIds: string[];
@@ -7,6 +10,10 @@ export interface DiscoveryRootMapProps {
   entityMap: Map<string, AtlasEntity>;
   onSelectEntity: (entityId: string) => void;
   onReset: () => void;
+  dataset: AtlasDataset;
+  recentStops: string[];
+  sharedStops: string[];
+  onFollowLink: (event: MouseEvent<HTMLAnchorElement>) => void;
 }
 
 interface BranchNode {
@@ -17,14 +24,57 @@ interface BranchNode {
   parentY: number;
 }
 
+function describeStop(href: string, dataset: AtlasDataset, entities: Map<string, AtlasEntity>) {
+  const base = getNormalizedBase();
+  const url = new URL(href, window.location.origin);
+  if (url.origin !== window.location.origin || !url.pathname.startsWith(base) || url.pathname === base) return null;
+  const route = parseLocation(url.pathname, url.search);
+  url.searchParams.delete('stop');
+  const entity = route.entityId && entities.get(route.entityId);
+  const stage = dataset.journey.find(item => item.slug === route.journeySlug);
+  const branch = stage?.branches?.find(item => item.id === route.branchId);
+  const passage = dataset.passages.find(item => item.id === route.passageId);
+  const phase = dataset.calendar.find(item => item.id === route.seasonId);
+  const title = PERSPECTIVE_BY_ID[route.perspective].title;
+  const label = passage?.chapter ?? branch?.title ?? stage?.title
+    ?? (entity ? (entity.kilivila ?? entity.name) : null) ?? phase?.kilivila
+    ?? (route.section === 'readings' ? 'Who receives the harvest?' : null) ?? title;
+  return { href: url.pathname + url.search, label, title };
+}
+
 export function DiscoveryRootMap({
   discoveredEntityIds,
   selectedEntityId,
   entityMap,
   onSelectEntity,
   onReset,
+  dataset, recentStops, sharedStops, onFollowLink,
 }: DiscoveryRootMapProps): JSX.Element {
-  const [expanded, setExpanded] = useState(false);
+  const [expanded, setExpanded] = useState(sharedStops.length > 0);
+  const [shareHref, setShareHref] = useState('');
+  const [copied, setCopied] = useState(false);
+  const stops = (sharedStops.length ? sharedStops : recentStops).flatMap(href => {
+    try {
+      const stop = describeStop(href, dataset, entityMap);
+      return stop ? [stop] : [];
+    } catch {
+      return [];
+    }
+  });
+
+  async function shareTrail() {
+    const last = stops.at(-1);
+    if (!last) return;
+    const url = new URL(last.href, window.location.origin);
+    for (const stop of stops) url.searchParams.append('stop', stop.href);
+    setShareHref(url.href);
+    try {
+      await navigator.clipboard.writeText(url.href);
+      setCopied(true);
+    } catch {
+      setCopied(false);
+    }
+  }
   const [hoveredId, setHoveredId] = useState<string | null>(null);
 
   const triggerRef = useRef<HTMLButtonElement>(null);
@@ -86,9 +136,10 @@ export function DiscoveryRootMap({
           className="discovery-map__trigger"
           onClick={() => setExpanded(!expanded)}
           aria-expanded={expanded}
+          aria-label="Your trail"
           title="Revisit objects and words you have explored"
         >
-          Your trail
+          <span><span className="discovery-map__your">Your </span>trail</span>
         </button>
       {expanded && (
         <div className="discovery-map__panel">
@@ -131,6 +182,27 @@ export function DiscoveryRootMap({
             </div>
           </div>
 
+          {stops.length > 0 && (
+            <section className="discovery-stops" aria-label={sharedStops.length ? 'Shared trail stops' : 'Recent trail stops'}>
+              <ol>
+                {stops.map((stop, index) => (
+                  <li key={`${index}-${stop.href}`}>
+                    <a href={stop.href} onClick={event => {
+                      onFollowLink(event);
+                      if (event.defaultPrevented) closeMap();
+                    }}>{stop.label}</a>
+                    {stop.title !== stop.label && <small>{stop.title}</small>}
+                  </li>
+                ))}
+              </ol>
+              <button type="button" onClick={shareTrail}>Share this trail</button>
+              {shareHref && (
+                <label>{copied ? 'Trail link copied' : 'Copy this trail link'}
+                  <input readOnly value={shareHref} onFocus={event => event.currentTarget.select()} />
+                </label>
+              )}
+            </section>
+          )}
           <p className="discovery-map__note">
             A personal trace of concepts you have explored—select any branch to return.
           </p>

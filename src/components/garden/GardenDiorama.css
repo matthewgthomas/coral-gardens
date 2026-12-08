@@ -43,13 +43,23 @@
   outline-offset: -3px;
 }
 
-.garden-diorama__loading {
+.garden-diorama__preview {
   position: absolute;
   inset: 0;
-  display: grid;
-  place-items: center;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.garden-diorama__loading {
+  position: absolute;
+  inset: auto auto .75rem .75rem;
+  padding: .5rem .75rem;
+  background: #f6f4e9;
+  border-radius: 3px;
   margin: 0;
   color: #203b37;
+  pointer-events: none;
   font: 500 1rem/1.4 var(--font-ui);
 }
 

@@ -1085,3 +1085,6 @@
     animation-duration: 0.01ms !important;
   }
 }
+
+.yj-basket-recipients dt { font-weight: 700; }
+.yj-basket-recipients dd { margin: 0 0 .5rem; }

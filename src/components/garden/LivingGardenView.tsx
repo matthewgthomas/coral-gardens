@@ -31,6 +31,7 @@ import {
 import { TextualLandscapeExplorer } from './TextualLandscapeExplorer';
 import './LivingGardenView.css';
 import vineStudy from '../../assets/taytu-plot.webp';
+import basketStudy from '../../assets/harvest-basket.webp';
 
 type GardenViewMode = 'study' | 'map' | 'split' | 'textual';
 
@@ -80,15 +81,18 @@ export function LivingGardenView(props: LivingGardenViewProps): JSX.Element {
     onSelectEntity,
     onNavigate,
     onToggleLayer,
+    onClearLayers,
+    activeViewMode,
+    onViewMode,
     onSelectSeason,
     onInspectPassage,
     onCompleteFirstDiscovery,
     onOpenWholeGarden,
   } = props;
 
-  const [viewMode, setViewMode] = useState<GardenViewMode>(
-    firstDiscoveryActive ? 'study' : 'map'
-  );
+  const viewMode: GardenViewMode = activeViewMode === 'study' || activeViewMode === 'map' ||
+    activeViewMode === 'textual' || activeViewMode === 'split'
+    ? activeViewMode : firstDiscoveryActive ? 'study' : 'map';
   const [optionsOpen, setOptionsOpen] = useState(false);
   const [renderer, setRenderer] = useState<'3d' | 'illustrated'>('3d');
   const [webglFailed, setWebglFailed] = useState(false);
@@ -246,6 +250,17 @@ export function LivingGardenView(props: LivingGardenViewProps): JSX.Element {
   ]);
 
   const handleSelectFromGarden = (id: string) => onSelectEntity(id, { openDrawer: true });
+  const handleSelectLandmark = (id: string) => {
+    const phone = window.matchMedia('(max-width: 700px)').matches;
+    onSelectEntity(id, { openDrawer: !phone });
+    if (phone) requestAnimationFrame(() => document.getElementById('garden-landmark-heading')?.focus());
+  };
+  const selectedHotspot = selectedEntityId ? hotspotByEntityId.get(selectedEntityId) : null;
+  const nearbyHotspots = selectedHotspot
+    ? sortedHotspots.filter(hotspot => hotspot.zone === selectedHotspot.zone && hotspot.entityId !== selectedEntityId)
+      .sort((a, b) => Math.hypot(a.x - selectedHotspot.x, a.y - selectedHotspot.y)
+        - Math.hypot(b.x - selectedHotspot.x, b.y - selectedHotspot.y)).slice(0, 4)
+    : [];
 
   // Zoom & Zone preset controls
   const handleZoomBy = useCallback((delta: number) => {
@@ -366,33 +381,27 @@ export function LivingGardenView(props: LivingGardenViewProps): JSX.Element {
     [sortedHotspots.length]
   );
 
-  const handleClearAllLayers = useCallback(() => {
-    for (const l of activeLayers) {
-      onToggleLayer(l);
-    }
-  }, [activeLayers, onToggleLayer]);
-
   return (
     <div className="cg-living-garden">
       <header className="garden-head">
         <h1>The Living Garden</h1>
-        <div className="garden-tools">
-          <button type="button" onClick={() => {
-            setViewMode(viewMode === 'study' ? 'map' : 'study');
-            setOptionsOpen(false);
-          }}>{viewMode === 'study' ? 'Whole garden' : 'Yam study'}</button>
-          <button type="button" aria-expanded={optionsOpen} aria-controls="garden-options"
-            onClick={() => {
-              if (!optionsOpen && viewMode === 'study') setViewMode('map');
-              setOptionsOpen(!optionsOpen);
-            }}>Map options</button>
-          <button type="button" onClick={() => {
-            setOptionsOpen(false);
-            setViewMode(viewMode === 'textual' ? 'map' : 'textual');
-          }}>{viewMode === 'textual' ? 'Show map' : 'Explore as text'}</button>
+        <div className="garden-tools" role="group" aria-label="Garden view">
+          <button type="button" aria-pressed={viewMode === 'study'} onClick={() => onViewMode('study')}>Yam study</button>
+          <button type="button" aria-pressed={isMapVisible} onClick={() => onViewMode('map')}>Whole garden</button>
+          <button type="button" aria-pressed={viewMode === 'textual'} onClick={() => onViewMode('textual')}>Explore as text</button>
         </div>
       </header>
-      <div className="garden-options" id="garden-options" hidden={!optionsOpen}>
+      {viewMode !== 'study' && (
+        <div className="garden-map-controls">
+          <button type="button" aria-expanded={optionsOpen} aria-controls="garden-options"
+            onClick={() => setOptionsOpen(!optionsOpen)}>Map options</button>
+          {activePhase && <span>{activePhase.kilivila}</span>}
+          <button type="button" onClick={() => onNavigate('year', { mode: 'compare', seasonId: activeSeasonId })}>
+            Compare planting and harvest
+          </button>
+        </div>
+      )}
+      <div className="garden-options" id="garden-options" hidden={viewMode === 'study' || !optionsOpen}>
           {activePhase && (
             <div className="cg-season-control">
               <label htmlFor="cg-garden-season-select" className="cg-season-label">
@@ -449,7 +458,7 @@ export function LivingGardenView(props: LivingGardenViewProps): JSX.Element {
             <button
               type="button"
               className="cg-layer-reset-btn"
-              onClick={handleClearAllLayers}
+              onClick={onClearLayers}
             >
               Clear layers
             </button>
@@ -465,7 +474,7 @@ export function LivingGardenView(props: LivingGardenViewProps): JSX.Element {
       </section>
 
         <button type="button" className="cg-viewmode-btn" aria-pressed={viewMode === 'split'}
-          onClick={() => setViewMode(viewMode === 'split' ? 'map' : 'split')}>Map and text together</button>
+          onClick={() => onViewMode(viewMode === 'split' ? 'map' : 'split')}>Map and text together</button>
         <details><summary>How this landscape was reconstructed</summary>
         <div
           className="cg-reconstruction-drawer"
@@ -514,6 +523,10 @@ export function LivingGardenView(props: LivingGardenViewProps): JSX.Element {
                 <li><button onClick={() => handleSelectFromGarden('taytumwala')}>Taytumwala</button><span>Food for the household.</span></li>
                 <li><button onClick={() => onNavigate('journey', { journeySlug: 'gift-transfer', entityId: 'urigubu' })}>Follow the urigubu gift</button><span>Yams for a married sister’s household.</span></li>
               </ul>
+              <figure className="garden-basket">
+                <img src={basketStudy} alt="An illustrated peta basket filled with taytu yams" loading="lazy" />
+                <figcaption>Follow the basket from the plot to the households and storehouses that receive the harvest.</figcaption>
+              </figure>
               <button className="source-link" onClick={() => onInspectPassage('p-v1-12')}>Read Malinowski’s account of the gift</button>
             </details>
           </div>
@@ -572,7 +585,7 @@ export function LivingGardenView(props: LivingGardenViewProps): JSX.Element {
               palette={seasonalPalette}
               threads={spatialConnectionThreads}
               zoneRequest={zoneRequest}
-              onSelectHotspot={handleSelectFromGarden}
+              onSelectHotspot={handleSelectLandmark}
               onFocusZone={handleJumpZone}
               onFailure={handleDioramaFailure}
             />
@@ -638,7 +651,7 @@ export function LivingGardenView(props: LivingGardenViewProps): JSX.Element {
                       firstDiscoveryActive={!selectedEntityId}
                       connectionThreads={spatialConnectionThreads}
                       onHoverHotspot={setHoveredHotspotId}
-                      onSelectHotspot={handleSelectFromGarden}
+                      onSelectHotspot={handleSelectLandmark}
                       onFocusStepHotspot={handleFocusStepHotspot}
                       registerHotspotRef={registerHotspotRef}
                     />
@@ -650,6 +663,22 @@ export function LivingGardenView(props: LivingGardenViewProps): JSX.Element {
           )}
           {webglFailed && (
             <p className="garden-map__notice" role="status">3D is unavailable. You can explore the illustrated map with the same season and layers.</p>
+          )}
+          {selectedHotspot && (
+            <section className="garden-landmark" aria-labelledby="garden-landmark-heading">
+              <h3 id="garden-landmark-heading" tabIndex={-1}>{selectedHotspot.kilivila ?? selectedHotspot.label}</h3>
+              <p>{selectedHotspot.caption}</p>
+              <button type="button" onClick={() => handleSelectFromGarden(selectedHotspot.entityId)}>Open folio</button>
+              {nearbyHotspots.length > 0 && (
+                <ul aria-label="Nearby landmarks">
+                  {nearbyHotspots.map(hotspot => <li key={hotspot.id}>
+                    <button type="button" onClick={() => handleSelectLandmark(hotspot.entityId)}>
+                      {hotspot.kilivila ?? hotspot.label}
+                    </button>
+                  </li>)}
+                </ul>
+              )}
+            </section>
           )}
           <footer className="cg-stage-footer garden-map__caption">
             <div>

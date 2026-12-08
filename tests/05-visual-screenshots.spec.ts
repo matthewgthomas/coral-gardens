@@ -53,7 +53,7 @@ test.describe('5. Full-Window Visual Captures (1440x900)', () => {
       },
       {
         filename: '03-living-garden-layers.png',
-        route: './garden/',
+        route: './garden/?view=map',
         prepare: async () => {
           await page.getByRole('button', { name: 'Map options' }).click();
           const layersGroup = page.getByRole('group', { name: /Toggle layers of meaning/i });

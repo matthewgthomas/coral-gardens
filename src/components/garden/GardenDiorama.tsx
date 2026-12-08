@@ -3,6 +3,7 @@ import type { GardenHotspot, GardenZone, LayerId } from '../../types/atlas';
 import type { SpatialConnectionThread } from './GardenLayerOverlays';
 import type { createDiorama, ProjectedPoint } from './dioramaEngine';
 import { LAYER_MAP, type SeasonalPalette } from './gardenConfig';
+import { GardenIllustratedLandscape } from './GardenIllustratedLandscape';
 import './GardenDiorama.css';
 
 interface GardenDioramaProps {
@@ -54,9 +55,12 @@ export function GardenDiorama(props: GardenDioramaProps) {
       if (!viewport) return;
       const { activeLayers: layers, hotspots: points, selectedEntityId: selected, threads: relationships } = current.current;
       const width = viewport.clientWidth;
-      const spacing = width < 560 ? 27 : 23;
+      const spacing = (markerRefs.current[0]?.offsetWidth ?? 26) + 2;
       const connected = new Set(relationships.map((thread) => thread.toHotspot.entityId));
       const visible: ProjectedPoint[] = [];
+      // Diagonally separated pins can still overlap their square click targets.
+      const hasRoom = (point: ProjectedPoint) => point.visible && !visible.some(other =>
+        Math.abs(point.x - other.x) < spacing && Math.abs(point.y - other.y) < spacing);
       const priority = (index: number) => {
         const spot = points[index];
         if (spot.entityId === selected || markerRefs.current[index] === document.activeElement) return 6;
@@ -68,13 +72,12 @@ export function GardenDiorama(props: GardenDioramaProps) {
       for (const index of ordered) {
         const point = markers[index];
         if (!point) continue;
-        const show = point.visible && !visible.some((other) => Math.hypot(point.x - other.x, point.y - other.y) < spacing);
+        const show = hasRoom(point);
         if (show) visible.push(point);
         positionButton(markerRefs.current[index], point, show, width);
       }
       for (const [index, samples] of links.entries()) {
-        const available = samples.find((point) => point.visible
-          && !visible.some((other) => Math.hypot(point.x - other.x, point.y - other.y) < spacing));
+        const available = samples.find(hasRoom);
         const point = available ?? samples[0];
         if (!point) continue;
         const show = Boolean(available);
@@ -166,7 +169,14 @@ export function GardenDiorama(props: GardenDioramaProps) {
           aria-label="Orbit the 3D garden"
           aria-describedby="garden-diorama-instructions"
         />
-        {loading && <p className="garden-diorama__loading" role="status">Opening the 3D garden…</p>}
+        {loading && (
+          <>
+            <svg className="garden-diorama__preview" viewBox="0 0 1000 680" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <GardenIllustratedLandscape season={palette.state} />
+            </svg>
+            <p className="garden-diorama__loading" role="status">Opening the 3D garden…</p>
+          </>
+        )}
         <div className="garden-diorama__markers" role="group" aria-label="Garden landmarks">
           {hotspots.map((hotspot, index) => {
             const selected = selectedEntityId === hotspot.entityId;

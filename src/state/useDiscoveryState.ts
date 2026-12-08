@@ -12,6 +12,7 @@ export interface BreadcrumbStep {
 interface StoredDiscoveryState {
   discoveredEntityIds: string[];
   breadcrumbs: BreadcrumbStep[];
+  recentStops: string[];
   firstDiscoveryCompleted: boolean;
   wholeGardenOpened: boolean;
 }
@@ -19,6 +20,7 @@ interface StoredDiscoveryState {
 const DEFAULT_STORED: StoredDiscoveryState = {
   discoveredEntityIds: [],
   breadcrumbs: [],
+  recentStops: [],
   firstDiscoveryCompleted: false,
   wholeGardenOpened: false,
 };
@@ -42,6 +44,9 @@ function readStoredState(): StoredDiscoveryState {
                 typeof b.perspective === 'string'
             )
             .slice(-14)
+        : [],
+      recentStops: Array.isArray(parsed.recentStops)
+        ? parsed.recentStops.filter(stop => typeof stop === 'string').slice(-6)
         : [],
       firstDiscoveryCompleted: Boolean(parsed.firstDiscoveryCompleted),
       wholeGardenOpened: Boolean(parsed.wholeGardenOpened),
@@ -103,6 +108,13 @@ export function useDiscoveryState(validEntityIds: Set<string>) {
     [validEntityIds]
   );
 
+  const recordStop = useCallback((href: string) => {
+    setState(prev => prev.recentStops.at(-1) === href ? prev : {
+      ...prev,
+      recentStops: [...prev.recentStops.filter(stop => stop !== href), href].slice(-6),
+    });
+  }, []);
+
   const completeFirstDiscovery = useCallback(() => {
     setState((prev) =>
       prev.firstDiscoveryCompleted
@@ -126,6 +138,7 @@ export function useDiscoveryState(validEntityIds: Set<string>) {
     setState({
       discoveredEntityIds: [],
       breadcrumbs: [],
+      recentStops: [],
       firstDiscoveryCompleted: false,
       wholeGardenOpened: false,
     });
@@ -134,6 +147,8 @@ export function useDiscoveryState(validEntityIds: Set<string>) {
   return {
     discoveredEntityIds: state.discoveredEntityIds,
     breadcrumbs: state.breadcrumbs,
+    recentStops: state.recentStops,
+    recordStop,
     firstDiscoveryCompleted: state.firstDiscoveryCompleted,
     wholeGardenOpened: state.wholeGardenOpened,
     recordDiscovery,

@@ -38,6 +38,10 @@ export interface AtlasSearchEngine {
   featured: AtlasSearchHit[];
 }
 
+export function normalizeSearch(text: string) {
+  return text.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase().trim();
+}
+
 export function createAtlasSearch(dataset: AtlasDataset): AtlasSearchEngine {
   const docs: SearchIndexedDoc[] = [];
 

@@ -6,7 +6,6 @@ import { AgriculturalWheelSvg } from './AgriculturalWheelSvg';
 import { EVIDENCE_LABELS, RHYTHM_META, RHYTHM_ORDER, VISUAL_STATE_META } from './yearMeta';
 import './TurningYearView.css';
 
-type YearViewMode = 'dial' | 'chronology';
 
 const RHYTHM_PRESETS: { label: string; rhythms: RhythmId[] }[] = [
   { label: 'Labour and ritual', rhythms: ['labour', 'ritual'] },
@@ -39,13 +38,15 @@ export function TurningYearView({
   dataset,
   selectedEntityId,
   activeSeasonId,
+  activeViewMode,
+  onViewMode,
   onSelectEntity,
   onNavigate,
   onSelectSeason,
   onInspectPassage,
 }: AtlasViewProps): JSX.Element {
   const [activeRhythms, setActiveRhythms] = useState<RhythmId[]>(RHYTHM_ORDER);
-  const [viewMode, setViewMode] = useState<YearViewMode>('dial');
+  const viewMode = activeViewMode === 'chronology' || activeViewMode === 'compare' ? activeViewMode : 'dial';
   const phases = useMemo(
     () => [...dataset.calendar].sort((first, second) => first.order - second.order),
     [dataset.calendar],
@@ -70,6 +71,13 @@ export function TurningYearView({
     );
   }
 
+  const milestones = [
+    { label: 'Start at clearing', phase: phases.find(phase => phase.id === 'phase-takaywa-gabugabu') },
+    { label: 'Planting', phase: phases.find(phase => phase.id === 'phase-sopu-kali') },
+    { label: 'Growth', phase: phases.find(phase => phase.gardenVisualState === 'growing') },
+    { label: 'Harvest', phase: phases.find(phase => phase.id === 'phase-kousisuwa') },
+  ];
+  const plotPhases = [milestones[1].phase, milestones[3].phase].filter((phase): phase is CalendarPhase => Boolean(phase));
   const state = VISUAL_STATE_META[activePhase.gardenVisualState];
   const matchingJourneyStage = dataset.journey.find((stage) => stage.calendarPhaseId === activePhase.id);
   const allRhythmsVisible = activeRhythms.length === RHYTHM_ORDER.length;
@@ -174,16 +182,63 @@ export function TurningYearView({
             </p>
           </div>
           <div className="ty-mode-switch" role="group" aria-label="Calendar view">
-            <button type="button" className="ty-text-action" aria-pressed={viewMode === 'dial'} onClick={() => setViewMode('dial')}>
+            <button type="button" className="ty-text-action" aria-pressed={viewMode === 'dial'} onClick={() => onViewMode('dial')}>
               Wheel
             </button>
-            <button type="button" className="ty-text-action" aria-pressed={viewMode === 'chronology'} onClick={() => setViewMode('chronology')}>
+            <button type="button" className="ty-text-action" aria-pressed={viewMode === 'chronology'} onClick={() => onViewMode('chronology')}>
               Chronology
+            </button>
+            <button type="button" className="ty-text-action" aria-pressed={viewMode === 'compare'} onClick={() => onViewMode('compare')}>
+              Compare a plot
             </button>
           </div>
         </header>
 
-        {viewMode === 'dial' ? (
+        <div className="ty-milestones" aria-label="Key moments in the garden year">
+          {milestones.map(({ label, phase }) => phase && (
+            <button key={phase.id} type="button" className="ty-text-action"
+              aria-current={activePhase.id === phase.id ? 'step' : undefined}
+              onClick={() => {
+                if (viewMode === 'compare') onNavigate('year', { seasonId: phase.id, mode: 'dial' });
+                else onSelectSeason(phase.id);
+              }}>{label}</button>
+          ))}
+        </div>
+
+        {viewMode === 'compare' ? (
+          <section className="ty-plot-comparison" aria-labelledby="ty-plot-title">
+            <h2 id="ty-plot-title">The same <i>baleko</i> at planting and harvest</h2>
+            <p>Both illustrations frame the same plot. The planting and harvest accounts describe tasks and obligations across Kiriwinian gardens.</p>
+            <div className="ty-plot-grid">
+              {plotPhases.map(phase => (
+                <article key={phase.id}>
+                  <svg viewBox="361 219 234 187" role="img"
+                    aria-label={phase.gardenVisualState === 'planting' ? 'Illustrative plot with bare planting rows' : 'The same illustrative plot at harvest'}>
+                    <GardenIllustratedLandscape season={phase.gardenVisualState} />
+                  </svg>
+                  <h3>{phase.kilivila}</h3>
+                  <p>{phase.name}</p>
+                  <dl>
+                    <dt>What changes in the plot</dt><dd>{phase.rhythms.ecological}</dd>
+                    <dt>Work</dt><dd>{phase.rhythms.labour}</dd>
+                    <dt>Obligations and exchange</dt><dd>{phase.rhythms.exchange}</dd>
+                  </dl>
+                  <div className="ty-actions">
+                    <button type="button" className="ty-text-action" onClick={() => onNavigate('year', { seasonId: phase.id, mode: 'dial' })}>
+                      View on the wheel
+                    </button>
+                    {phase.passageIds.map(id => {
+                      const source = passageMap.get(id);
+                      return source && <button key={id} type="button" className="ty-text-action" onClick={() => onInspectPassage(id)}>
+                        Read source ({source.pages})
+                      </button>;
+                    })}
+                  </div>
+                </article>
+              ))}
+            </div>
+          </section>
+        ) : viewMode === 'dial' ? (
           <>
             <div className="ty-workspace">
               <section className="ty-phase-overview" aria-labelledby="ty-active-phase-heading">

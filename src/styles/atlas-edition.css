@@ -30,7 +30,8 @@
   position: absolute; right: 0; top: calc(100% - 4px); width: min(20rem, 100%);
   display: grid; background: #f7f8f2; padding: .8rem 1.25rem; box-shadow: 0 8px 28px #302c281a; border: 1px solid #bdc4b6;
 }
-.arrival-index nav button { text-align: left; }
+.arrival-index nav :is(a, button) { text-align: left; }
+.arrival-index nav a { padding: .65rem .2rem; color: var(--soil-ink); }
 .arrival button:hover, .arrival summary:hover { text-decoration: underline; text-underline-offset: .24em; }
 .arrival :focus-visible, .garden-study :focus-visible { outline: 3px solid var(--lagoon-blue); outline-offset: 3px; }
 .specimen {
@@ -44,8 +45,8 @@
 .specimen-caption p { margin: 0; font: 400 clamp(1.15rem, 1.75vw, 1.7rem)/1.5 var(--font-reading); letter-spacing: -.025em; }
 .garden-entry { margin-top: 2.3rem; background: var(--vine-green); color: #fff; border: 0; border-radius: 3px; padding: .92rem 1.45rem; font: 550 1rem/1.45 var(--font-ui); }
 .specimen-name { position: absolute; bottom: 2%; right: var(--margin); color: #55584e; font: italic .95rem var(--font-reading); }
-.arrival-colophon { align-items: baseline; border-top: 1px solid #b5bcb0; padding-block: .8rem; font: .82rem var(--font-ui); color: #4c5048; }
-.arrival-colophon > div { display: flex; align-items: baseline; gap: 1.4rem; }
+.arrival-colophon { position: relative; align-items: baseline; border-top: 1px solid #b5bcb0; padding-block: .8rem; font: .82rem var(--font-ui); color: #4c5048; }
+.arrival-colophon > div:not(.discovery-map) { display: flex; align-items: baseline; gap: 1.4rem; }
 .arrival-colophon strong { font-weight: 550; }
 .arrival-colophon button, .arrival-colophon summary { font-size: .82rem; text-decoration: underline; text-underline-offset: .22em; }
 .arrival-colophon details { max-width: 27rem; }
@@ -59,13 +60,13 @@
   .arrival-tools { gap: .45rem; }
   .arrival-index summary { white-space: nowrap; }
   .specimen { display: flex; flex-direction: column; justify-content: center; align-items: stretch; padding: 0 var(--margin) 2rem; min-height: 0; }
-  .specimen-image { position: relative; inset: auto; height: clamp(190px, 43svh, 420px); margin: 0 -1.25rem; flex: 0 0 auto; }
+  .specimen-image { position: relative; inset: auto; height: clamp(170px, 35svh, 350px); margin: 0 -1.25rem; flex: 0 0 auto; }
   .specimen-caption { padding: 0; }
   .specimen-caption h2 { font-size: clamp(4.6rem, 19vw, 7rem); margin-bottom: .5rem; }
   .garden-entry { margin-top: 1.2rem; }
   .specimen-name { display: none; }
   .arrival-colophon { display: block; padding-block: .6rem; }
-  .arrival-colophon > div { justify-content: space-between; gap: .7rem; flex-wrap: wrap; }
+  .arrival-colophon > div:not(.discovery-map) { justify-content: space-between; gap: .7rem; flex-wrap: wrap; }
   .arrival-colophon summary { min-height: 36px; }
 }
 .cg-living-garden {
@@ -261,3 +262,55 @@
 }
 
 .atlas-study__status { color: var(--study-muted); font: 500 .87rem/1.5 var(--font-ui); }
+
+.specimen-caption .arrival-intro { margin-top: .65rem; max-width: min(36vw, 38ch); font: 1rem/1.6 var(--font-reading); letter-spacing: normal; }
+.arrival-entry-actions { display: flex; align-items: baseline; flex-wrap: wrap; gap: .55rem 1rem; }
+.arrival-browse { border: 0; background: transparent; color: var(--lagoon-blue); min-height: 44px; font: 550 .95rem var(--font-ui); text-decoration: underline; text-underline-offset: .25em; }
+.arrival-colophon .discovery-map__trigger { text-decoration: underline; border-radius: 0; box-shadow: none; }
+.arrival .discovery-map__panel button { color: inherit; }
+.garden-tools button[aria-pressed="true"] { color: var(--soil-ink); font-weight: 750; text-decoration-thickness: 2px; }
+.garden-map-controls { display: flex; align-items: center; flex-wrap: wrap; gap: .25rem 1rem; font: 550 .9rem var(--font-ui); }
+.garden-map-controls button, .garden-landmark button {
+  min-height: 40px; border: 0; padding: .25rem 0; color: var(--lagoon-blue);
+  background: transparent; text-decoration: underline; text-underline-offset: .24em;
+}
+.garden-landmark { padding: .7rem 1rem; background: var(--limestone-light); color: var(--soil-ink); }
+.garden-landmark h3, .garden-landmark p { margin: .2rem 0; }
+.garden-landmark ul { display: flex; flex-wrap: wrap; gap: .25rem 1rem; list-style: none; padding: 0; margin: 0; }
+.garden-basket { margin: .75rem 0 .25rem; display: grid; grid-template-columns: minmax(80px, 33%) 1fr; gap: .75rem; align-items: center; }
+.garden-basket img { width: 100%; mix-blend-mode: multiply; }
+.garden-basket figcaption { font: .9rem/1.5 var(--font-reading); }
+.yj-root .journey-spread { grid-template-areas: "plate caption"; }
+.journey-spread .journey-caption { grid-area: caption; }
+.journey-spread > figure { grid-area: plate; }
+.yj-next-in-caption {
+  min-height: 44px; margin-top: .75rem; padding: .55rem .8rem;
+  color: white; background: var(--vine-green); border: 1px solid transparent; border-radius: 3px;
+  font: 600 .92rem/1.5 var(--font-ui); text-align: left;
+}
+.journey-caption .yj-branch-selector { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .4rem; margin-top: .75rem; }
+.journey-caption .yj-branch-tab { min-height: 44px; padding: .4rem .55rem; }
+.journey-caption .yj-branch-tab[aria-pressed="true"] { background: var(--vine-green); color: #fff; }
+.cg-nb-header { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .25rem 1rem; }
+.cg-nb-header .source-link { min-height: 44px; font: 600 .96rem var(--font-ui); }
+.cg-nb-excerpt > p { margin: .45em 0 0; }
+#gift-readings, .cg-nb-toolbar input, .cg-rel-tools h2, #garden-landmark-heading { scroll-margin-top: 8rem; }
+.yj-header .yj-title, .cg-nb-header .cg-nb-title {
+  font: 450 clamp(2.05rem, 3.9vw, 4rem)/1.15 var(--font-display);
+  letter-spacing: -.055em;
+  color: var(--soil-ink);
+}
+@media (max-width: 700px) {
+  .specimen-caption .arrival-intro { max-width: 40ch; }
+  .arrival-entry-actions .garden-entry { margin-top: .85rem; }
+  .yj-root .journey-spread { grid-template-areas: "caption" "plate"; }
+  .garden-map .cg-hotspot-node:not(.is-selected) .cg-landmark-plaque,
+  .garden-map .garden-diorama__marker:not([aria-pressed="true"]) .garden-diorama__label,
+  .garden-map .garden-diorama__thread .garden-diorama__label { display: none; }
+}
+@media (max-width: 360px) {
+  .top-nav .discovery-map__your { display: none; }
+  .top-nav .discovery-map__trigger { text-transform: capitalize; }
+  .top-nav .top-nav__brand-title { font-size: .9rem; }
+  .top-nav .top-nav__actions { gap: 4px; }
+}

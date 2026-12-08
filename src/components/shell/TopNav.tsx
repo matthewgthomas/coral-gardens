@@ -1,13 +1,14 @@
-import { useState, type ReactNode } from 'react';
+import { useState, useRef, useEffect, type ReactNode, type MouseEvent } from 'react';
 import type { PerspectiveId } from '../../types/atlas';
-import { PERSPECTIVES } from '../../lib/labels';
+import { PERSPECTIVES, PERSPECTIVE_BY_ID } from '../../lib/labels';
 import { ambientAudio } from '../../lib/ambientAudio';
+
+import { buildAtlasUrl } from '../../lib/router';
 
 export interface TopNavProps {
   discoveryMap?: ReactNode;
   activePerspective: PerspectiveId;
-  onSelectPerspective: (perspective: PerspectiveId) => void;
-  onReturnArrival: () => void;
+  onFollowLink: (event: MouseEvent<HTMLAnchorElement>) => void;
   onOpenSearch: () => void;
   onOpenAbout: () => void;
 }
@@ -15,12 +16,19 @@ export interface TopNavProps {
 export function TopNav({
   discoveryMap,
   activePerspective,
-  onSelectPerspective,
-  onReturnArrival,
+  onFollowLink,
   onOpenSearch,
   onOpenAbout,
 }: TopNavProps): JSX.Element {
-  const [soundPlaying, setSoundPlaying] = useState(false);
+  const [soundPlaying, setSoundPlaying] = useState(() => ambientAudio.isPlaying());
+  const menu = useRef<HTMLDetailsElement>(null);
+  useEffect(() => {
+    const desktop = window.matchMedia('(min-width: 1061px)');
+    const sync = () => { if (menu.current) menu.current.open = desktop.matches; };
+    sync();
+    desktop.addEventListener('change', sync);
+    return () => desktop.removeEventListener('change', sync);
+  }, []);
 
   const handleToggleSound = async () => {
     const next = await ambientAudio.toggle();
@@ -29,32 +37,37 @@ export function TopNav({
 
   return (
     <header className="top-nav">
-      <button
-        type="button"
-        className="top-nav__brand"
-        onClick={onReturnArrival}
-        title="Return to the yam study"
-      >
+      <a className="top-nav__brand" href={buildAtlasUrl({ isArrival: true, perspective: 'garden' })}
+        onClick={onFollowLink} title="Return to the yam study">
         <span className="top-nav__brand-title">Coral Gardens</span>
-      </button>
+      </a>
 
-      <nav className="top-nav__perspectives" aria-label="Atlas perspectives">
-        {PERSPECTIVES.map((item) => {
-          const isActive = item.id === activePerspective;
-          return (
-            <button
-              key={item.id}
-              type="button"
+      <details className="top-nav__destination" ref={menu} onKeyDown={event => {
+        if (event.key === 'Escape' && menu.current?.open && !window.matchMedia('(min-width: 1061px)').matches) {
+          menu.current.open = false;
+          menu.current.querySelector('summary')?.focus();
+        }
+      }}>
+        <summary>Atlas <span>{PERSPECTIVE_BY_ID[activePerspective].shortLabel}</span></summary>
+        <nav className="top-nav__perspectives" aria-label="Atlas perspectives">
+          {PERSPECTIVES.map(item => (
+            <a key={item.id}
+              href={buildAtlasUrl({ perspective: item.id, mode: item.id === 'garden' ? 'map' : undefined })}
               className="top-nav__tab"
-              aria-current={isActive ? 'page' : undefined}
-              onClick={() => onSelectPerspective(item.id)}
-              title={`${item.title} — ${item.question}`}
-            >
-              <span>{item.shortLabel}</span>
-            </button>
-          );
-        })}
-      </nav>
+              aria-current={item.id === activePerspective ? 'page' : undefined}
+              onClick={event => {
+                onFollowLink(event);
+                if (event.defaultPrevented && menu.current?.querySelector('summary')?.getClientRects().length) {
+                  if (item.id === activePerspective) menu.current.querySelector('summary')?.focus();
+                  menu.current.open = false;
+                }
+              }}
+              title={item.title}>
+              {item.shortLabel}
+            </a>
+          ))}
+        </nav>
+      </details>
 
       <div className="top-nav__actions">
         {discoveryMap}

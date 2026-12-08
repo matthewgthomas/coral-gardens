@@ -68,13 +68,13 @@ test.describe('2. GitHub Pages Subpath Build & Deep Linking (/coral-gardens/)', 
     const topPerspectivesNav = page.getByRole('navigation', { name: 'Atlas perspectives' });
 
     // Navigate via persistent top navigation to Year, then Relations, then Words
-    await topPerspectivesNav.getByRole('button', { name: 'Year', exact: true }).click();
+    await topPerspectivesNav.getByRole('link', { name: 'Year', exact: true }).click();
     await expect(page).toHaveURL(/\/coral-gardens\/year\//);
 
-    await topPerspectivesNav.getByRole('button', { name: 'Relations', exact: true }).click();
+    await topPerspectivesNav.getByRole('link', { name: 'Relations', exact: true }).click();
     await expect(page).toHaveURL(/\/coral-gardens\/relations\//);
 
-    await topPerspectivesNav.getByRole('button', { name: 'Words', exact: true }).click();
+    await topPerspectivesNav.getByRole('link', { name: 'Words', exact: true }).click();
     await expect(page).toHaveURL(/\/coral-gardens\/words\//);
 
     // Browser Back -> Relations

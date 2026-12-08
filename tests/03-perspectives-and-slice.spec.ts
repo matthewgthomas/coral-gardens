@@ -25,7 +25,8 @@ test.describe('3. Complete Vertical Slice & All 6 Perspectives', () => {
     await page.keyboard.press('Escape');
     await page.getByRole('button', { name: 'Compare Malinowski and Weiner' }).click();
     await expect(page.getByRole('region', { name: 'Who receives the harvest?' }).getByRole('heading', { name: /Annette.*Weiner/ })).toBeVisible();
-    await page.getByRole('navigation', { name: 'Atlas perspectives' }).getByRole('button', { name: 'Garden', exact: true }).click();
+    await page.locator('.top-nav__destination summary').click();
+    await page.getByRole('navigation', { name: 'Atlas perspectives' }).getByRole('link', { name: 'Garden', exact: true }).click();
     await page.getByRole('button', { name: 'Map options' }).click();
 
     // Combinable Layers of Meaning: Land + People, then Growth + Magic (SPEC 8.3)
@@ -268,7 +269,7 @@ test.describe('3. Complete Vertical Slice & All 6 Perspectives', () => {
     const odila = page.getByRole('heading', { name: 'odila', exact: true });
     await expect(odila).toBeFocused();
     await page.goBack();
-    await expect(page.getByRole('heading', { name: 'urigubu', exact: true })).toBeVisible();
+    await expect(page.getByRole('article', { name: 'Context of use for odila' })).toBeVisible();
 
     // Tab 3: The Ethnography of Magic (with non-reproduction ethics note)
     await page.getByRole('tab', { name: /The Ethnography of Magic/i }).click();
@@ -278,6 +279,39 @@ test.describe('3. Complete Vertical Slice & All 6 Perspectives', () => {
     expect(magicText).toMatch(/restricted|formula|permission|executable/i);
 
     monitor.assertClean('Words and Worlds');
+  });
+
+  test('keeps a shared harvest pathway and links a citation to its exact term', async ({ page }) => {
+    await page.goto('./journey/gift-transfer/');
+    const choices = page.getByRole('group', { name: 'Documented yam transfer pathways' });
+    await choices.getByRole('button', { name: 'Chiefly tribute' }).click();
+    await expect(page).toHaveURL(/branch=branch-chiefly-tribute/);
+    await page.reload();
+    await expect(choices.getByRole('button', { name: 'Chiefly tribute' })).toHaveAttribute('aria-pressed', 'true');
+    await page.getByRole('button', { name: 'Follow the basket into a storehouse' }).click();
+    await expect(page).toHaveURL(/yam-house.*branch=branch-chiefly-tribute/);
+    await expect(page.getByText('The Tabalu chief’s central storehouse', { exact: true })).toBeVisible();
+
+    await page.goto('./notebook/?passage=p-v1-12');
+    const citation = page.locator('#notebook-passage-p-v1-12');
+    await expect(citation.getByText('Atlas paraphrase', { exact: true })).toBeVisible();
+    await citation.locator('[aria-label="Attested Kilivila terms"]').getByRole('button', { name: 'urigubu' }).click();
+    await expect(page.getByRole('heading', { name: 'urigubu', exact: true })).toBeVisible();
+    await expect(page.locator('.entity-folio')).toHaveCount(0);
+  });
+
+  test('restores the default Garden phase and layers on Back', async ({ page }) => {
+    await page.goto('./garden/?view=map');
+    await page.getByRole('button', { name: 'Map options' }).click();
+    const season = page.locator('#cg-garden-season-select');
+    const land = page.getByRole('group', { name: /Toggle layers/ }).getByRole('button', { name: 'Land', exact: true });
+    await season.selectOption('phase-kousisuwa');
+    await land.click();
+    await expect(page).toHaveURL(/layers=land/);
+    await page.goBack();
+    await expect(land).toHaveAttribute('aria-pressed', 'false');
+    await page.goBack();
+    await expect(season).toHaveValue('phase-kavatam-pwakova');
   });
 
   test('The Field Notebook (Source Passages + 6 Layers of Interpretation) & Global Search (/ and Cmd+K)', async ({

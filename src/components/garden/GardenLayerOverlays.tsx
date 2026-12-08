@@ -785,6 +785,7 @@ export function GardenLayerOverlays({
             {/* Show the place name when it is active or in focus. */}
             {showFullLabel && (
               <g
+                className="cg-landmark-plaque"
                 transform={`translate(${plaqueOffsetX}, ${plaqueY})`}
                 pointerEvents="none"
               >

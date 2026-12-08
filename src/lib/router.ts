@@ -28,6 +28,11 @@ export interface AtlasRouteState {
   passageId: string | null;
   layers: LayerId[] | null;
   isCanonicalEntityRoute: boolean;
+  branchId?: string;
+  mode?: string;
+  wordQuery?: string;
+  section?: 'readings' | 'sources';
+  trail?: string[];
 }
 
 export function getNormalizedBase(rawBase?: string): string {
@@ -67,112 +72,38 @@ export function parseLocation(
   rawBase?: string
 ): AtlasRouteState {
   const relPath = stripBasePath(pathname, rawBase);
-  const segments = relPath.split('/').filter(Boolean).map(decodeURIComponent);
+  const segments = relPath.split('/').filter(Boolean);
   const params = new URLSearchParams(search || '');
 
-  const queryEntity = params.get('entity')?.trim() || null;
-  const querySeason = params.get('season')?.trim() || null;
-  const queryPassage = params.get('passage')?.trim() || null;
-  const rawLayers = params.get('layers');
-  const parsedLayers = rawLayers
-    ? rawLayers
-        .split(',')
-        .map((s) => s.trim() as LayerId)
-        .filter((l) => VALID_LAYERS.has(l))
-    : null;
-
-  // Root arrival route: `/` or `/coral-gardens/`
-  if (segments.length === 0) {
-    if (queryEntity) {
-      return {
-        isArrival: false,
-        perspective: 'garden',
-        entityId: queryEntity,
-        drawerOpen: true,
-        seasonId: querySeason,
-        journeySlug: undefined,
-        passageId: queryPassage,
-        layers: parsedLayers && parsedLayers.length > 0 ? parsedLayers : null,
-        isCanonicalEntityRoute: false,
-      };
-    }
-    return {
-      isArrival: true,
-      perspective: 'garden',
-      entityId: null,
-      drawerOpen: false,
-      seasonId: querySeason,
-      journeySlug: undefined,
-      passageId: queryPassage,
-      layers: parsedLayers && parsedLayers.length > 0 ? parsedLayers : null,
-      isCanonicalEntityRoute: false,
-    };
+  const [first, second] = segments;
+  const canonical = first === 'entity' && Boolean(second);
+  const requestedPerspective = (canonical ? params.get('from') : first) as PerspectiveId;
+  const perspective = VALID_PERSPECTIVES.has(requestedPerspective) ? requestedPerspective : 'garden';
+  let segmentId: string | undefined;
+  try {
+    segmentId = second && decodeURIComponent(second);
+  } catch {
+    segmentId = undefined;
   }
-
-  // Canonical entity route: `/entity/<id>/`
-  if (segments[0] === 'entity' && segments[1]) {
-    const targetPerspectiveRaw = params.get('from') as PerspectiveId | null;
-    const perspective: PerspectiveId =
-      targetPerspectiveRaw && VALID_PERSPECTIVES.has(targetPerspectiveRaw)
-        ? targetPerspectiveRaw
-        : 'garden';
-
-    return {
-      isArrival: false,
-      perspective,
-      entityId: segments[1],
-      drawerOpen: true,
-      seasonId: querySeason,
-      journeySlug: undefined,
-      passageId: queryPassage,
-      layers: parsedLayers && parsedLayers.length > 0 ? parsedLayers : null,
-      isCanonicalEntityRoute: true,
-    };
-  }
-
-  // Journey stage route: `/journey/<slug>/`
-  if (segments[0] === 'journey') {
-    const journeySlug = segments[1] || undefined;
-    return {
-      isArrival: false,
-      perspective: 'journey',
-      entityId: queryEntity,
-      drawerOpen: Boolean(queryEntity && params.get('folio') !== '0'),
-      seasonId: querySeason,
-      journeySlug,
-      passageId: queryPassage,
-      layers: parsedLayers && parsedLayers.length > 0 ? parsedLayers : null,
-      isCanonicalEntityRoute: false,
-    };
-  }
-
-  // Perspective route: `/garden/`, `/year/`, `/relations/`, `/words/`, `/notebook/`
-  const first = segments[0] as PerspectiveId;
-  if (VALID_PERSPECTIVES.has(first)) {
-    return {
-      isArrival: false,
-      perspective: first,
-      entityId: queryEntity,
-      drawerOpen: Boolean(queryEntity && params.get('folio') !== '0'),
-      seasonId: querySeason,
-      journeySlug: undefined,
-      passageId: queryPassage,
-      layers: parsedLayers && parsedLayers.length > 0 ? parsedLayers : null,
-      isCanonicalEntityRoute: false,
-    };
-  }
-
-  // Unknown subpath gracefully falls back to The Living Garden
+  const entityId = canonical ? segmentId || null : params.get('entity')?.trim() || null;
+  const layers = [...new Set((params.get('layers') ?? '').split(',').map(layer => layer.trim() as LayerId))]
+    .filter(layer => VALID_LAYERS.has(layer));
+  const section = params.get('section');
   return {
-    isArrival: false,
-    perspective: 'garden',
-    entityId: queryEntity,
-    drawerOpen: Boolean(queryEntity),
-    seasonId: querySeason,
-    journeySlug: undefined,
-    passageId: queryPassage,
-    layers: parsedLayers && parsedLayers.length > 0 ? parsedLayers : null,
-    isCanonicalEntityRoute: false,
+    isArrival: !first && !entityId,
+    perspective,
+    entityId,
+    drawerOpen: Boolean(entityId && (!first || canonical || params.get('folio') !== '0')),
+    seasonId: params.get('season')?.trim() || null,
+    journeySlug: first === 'journey' && segmentId ? segmentId : undefined,
+    passageId: params.get('passage')?.trim() || null,
+    layers: layers.length ? layers : null,
+    isCanonicalEntityRoute: canonical,
+    branchId: params.get('branch') || undefined,
+    mode: params.get('view') || undefined,
+    wordQuery: params.get('word') || undefined,
+    section: section === 'readings' || section === 'sources' ? section : undefined,
+    trail: params.getAll('stop').slice(0, 6),
   };
 }
 
@@ -186,16 +117,18 @@ export interface BuildUrlInput {
   journeySlug?: string;
   passageId?: string | null;
   useCanonicalEntityPath?: boolean;
+  layers?: LayerId[] | null;
+  branchId?: string;
+  mode?: string;
+  wordQuery?: string;
+  section?: 'readings' | 'sources';
+  trail?: string[];
 }
 
 export function buildAtlasUrl(input: BuildUrlInput, rawBase?: string): string {
   const base = getNormalizedBase(rawBase);
 
-  if (input.isArrival) {
-    return base;
-  }
-
-  let subPath = `${input.perspective}/`;
+  let subPath = input.isArrival ? '' : `${input.perspective}/`;
 
   if (input.useCanonicalEntityPath && input.entityId) {
     subPath = `entity/${encodeURIComponent(input.entityId)}/`;
@@ -220,6 +153,12 @@ export function buildAtlasUrl(input: BuildUrlInput, rawBase?: string): string {
     params.set('passage', input.passageId);
   }
 
+  if (input.layers?.length) params.set('layers', input.layers.join(','));
+  if (input.branchId) params.set('branch', input.branchId);
+  if (input.mode) params.set('view', input.mode);
+  if (input.wordQuery) params.set('word', input.wordQuery);
+  if (input.section) params.set('section', input.section);
+  for (const stop of input.trail ?? []) params.append('stop', stop);
   const qs = params.toString();
   return `${base}${subPath}${qs ? `?${qs}` : ''}`;
 }

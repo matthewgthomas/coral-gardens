@@ -263,20 +263,38 @@ export interface AtlasDataset {
   bibliography: BibliographyItem[];
 }
 
+export interface AtlasNavigationOptions {
+  entityId?: string | null;
+  seasonId?: string;
+  journeySlug?: string;
+  branchId?: string;
+  mode?: string;
+  wordQuery?: string;
+  passageId?: string;
+  section?: 'readings' | 'sources';
+}
+
 export interface AtlasViewProps {
   dataset: AtlasDataset;
   selectedEntityId: string | null;
   activeLayers: LayerId[];
   activeSeasonId: string;
   activeJourneySlug?: string;
+  activeBranchId?: string;
+  activeViewMode?: string;
+  wordQuery?: string;
+  notebookSection?: 'readings' | 'sources';
   discoveredEntityIds: string[];
   firstDiscoveryActive?: boolean;
   onSelectEntity: (entityId: string | null, opts?: { openDrawer?: boolean; viaRelationLabel?: string }) => void;
   onNavigate: (
     perspective: PerspectiveId,
-    opts?: { entityId?: string | null; seasonId?: string; journeySlug?: string }
+    opts?: AtlasNavigationOptions
   ) => void;
   onToggleLayer: (layer: LayerId) => void;
+  onClearLayers: () => void;
+  onViewMode: (mode: string) => void;
+  onSelectBranch: (branchId: string) => void;
   onSelectSeason: (seasonId: string) => void;
   onInspectPassage: (passageId: string) => void;
   onCompleteFirstDiscovery?: () => void;

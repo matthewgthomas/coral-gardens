@@ -176,3 +176,8 @@
   .cg-words-constellation-svg text { display: none; }
   .cg-words-svg-node rect { display: none; }
 }
+
+@media (min-width: 781px) {
+  .cg-words-index { grid-column: 1; grid-row: 1; }
+  .cg-words-lex-card { grid-column: 2; grid-row: 1; }
+}

@@ -113,7 +113,8 @@ test.describe('4. WCAG 2.2 AA Accessibility, Textual Explorers, Reduced Motion &
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('./relations/?entity=urigubu&folio=0');
     const map = page.getByRole('group', { name: 'Interactive map of garden relationships' });
-    await expect(map).toBeInViewport();
+    await expect(page.getByRole('heading', { name: 'urigubu', exact: true })).toBeInViewport();
+    await expect(map).toBeVisible();
     await expect(map.locator('[data-entity-id="urigubu"]')).toHaveAttribute('aria-pressed', 'true');
     await expect(page.getByRole('list', { name: 'Documented path steps' })).toBeVisible();
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
@@ -148,6 +149,26 @@ test.describe('4. WCAG 2.2 AA Accessibility, Textual Explorers, Reduced Motion &
     expect(results.violations.map((violation) => violation.id)).toEqual([]);
   });
 
+  test('all perspectives are reachable and keyboard focus stays inside the mobile folio', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 844 });
+    await page.goto('./relations/');
+    await page.locator('.top-nav__destination summary').press('Enter');
+    const navigation = page.getByRole('navigation', { name: 'Atlas perspectives' });
+    await expect(navigation.getByRole('link')).toHaveCount(6);
+    await expect(navigation.getByRole('link', { name: 'Notebook' })).toBeInViewport();
+    await page.locator('.top-nav__destination summary').press('Escape');
+
+    const trigger = page.getByRole('button', { name: 'Open folio' });
+    await trigger.press('Enter');
+    const folio = page.getByRole('dialog', { name: /Ethnographic folio/ });
+    await expect(folio.getByRole('button', { name: 'Close entity folio' })).toBeFocused();
+    await page.keyboard.press('Tab');
+    expect(await page.evaluate(() => document.activeElement?.closest('.entity-folio-dialog') !== null)).toBe(true);
+    await page.keyboard.press('Escape');
+    await expect(folio).toHaveCount(0);
+    await expect(trigger).toBeFocused();
+  });
+
   test('Keyboard navigation and prefers-reduced-motion: reduce are respected', async ({ page }) => {
     const monitor = attachPageHealthMonitor(page);
     await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -162,7 +183,7 @@ test.describe('4. WCAG 2.2 AA Accessibility, Textual Explorers, Reduced Motion &
 
     await page.keyboard.press('Tab');
     const secondTag = await page.evaluate(() => document.activeElement?.tagName || 'BODY');
-    expect(secondTag).toBe('BUTTON');
+    expect(secondTag).toBe('A');
 
     // Verify CSS media query reduced-motion applies cleanly
     const matchesReducedMotion = await page.evaluate(

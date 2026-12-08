@@ -1,7 +1,8 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type {
   AtlasDataset,
   AtlasEntity,
+  AtlasNavigationOptions,
   EvidenceCategory,
   PerspectiveId,
 } from '../../types/atlas';
@@ -11,7 +12,6 @@ import {
   LAYER_META,
   RELATIONSHIP_TYPE_LABELS,
 } from '../../lib/labels';
-import { buildEntityCanonicalUrl } from '../../lib/router';
 import { BotanicalArt } from '../illustrations/BotanicalArt';
 
 export interface EntitySheetProps {
@@ -23,7 +23,7 @@ export interface EntitySheetProps {
   onFollowEntity: (entityId: string, viaRelationLabel?: string) => void;
   onNavigate: (
     perspective: PerspectiveId,
-    opts?: { entityId?: string | null; seasonId?: string; journeySlug?: string }
+    opts?: AtlasNavigationOptions
   ) => void;
   onInspectPassage: (passageId: string) => void;
 }
@@ -47,15 +47,40 @@ export function EntitySheet({
   onNavigate,
   onInspectPassage,
 }: EntitySheetProps): JSX.Element | null {
-  const [copiedLink, setCopiedLink] = useState(false);
+  const [linkStatus, setLinkStatus] = useState<'copied' | 'manual' | null>(null);
+  const [mobile, setMobile] = useState(() => window.matchMedia('(max-width: 960px)').matches);
+  const dialogRef = useRef<HTMLDialogElement>(null);
+
+  useEffect(() => {
+    const query = window.matchMedia('(max-width: 960px)');
+    const sync = () => setMobile(query.matches);
+    query.addEventListener('change', sync);
+    return () => query.removeEventListener('change', sync);
+  }, []);
+
+  useLayoutEffect(() => {
+    const dialog = dialogRef.current;
+    if (!open || !mobile || !dialog) return;
+    const trigger = document.activeElement;
+    dialog.showModal();
+    dialog.querySelector<HTMLElement>('.entity-folio__close')?.focus();
+    return () => {
+      dialog.close();
+      if (trigger instanceof HTMLElement && trigger !== document.body) {
+        requestAnimationFrame(() => {
+          if (trigger.isConnected && !document.querySelector('dialog[open]')) trigger.focus();
+        });
+      }
+    };
+  }, [open, mobile]);
   const [showAllEvidenceKey, setShowAllEvidenceKey] = useState(false);
 
   useEffect(() => {
-    setCopiedLink(false);
-  }, [entity?.id]);
+    setLinkStatus(null);
+  }, [entity?.id, activePerspective, open]);
 
   useEffect(() => {
-    if (!open || !entity) return;
+    if (!open || !entity || mobile) return;
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         const openDialog = document.querySelector('dialog[open]');
@@ -66,7 +91,7 @@ export function EntitySheet({
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [open, entity, onClose]);
+  }, [open, entity, onClose, mobile]);
 
   if (!open || !entity) return null;
 
@@ -83,29 +108,17 @@ export function EntitySheet({
 
   const evidenceInfo = EVIDENCE_META[entity.evidenceCategory];
 
+  const lexiconEntry = dataset.lexicon.find(entry => entry.entityId === entity.id);
   const handleCopyLink = async () => {
-    const canonicalPath = buildEntityCanonicalUrl(entity.id);
-    const fullUrl =
-      typeof window !== 'undefined'
-        ? new URL(canonicalPath, window.location.origin).toString()
-        : canonicalPath;
     try {
-      await navigator.clipboard.writeText(fullUrl);
-      setCopiedLink(true);
-      setTimeout(() => setCopiedLink(false), 2200);
+      await navigator.clipboard.writeText(window.location.href);
+      setLinkStatus('copied');
     } catch {
-      setCopiedLink(true);
-      setTimeout(() => setCopiedLink(false), 2200);
+      setLinkStatus('manual');
     }
   };
 
-  return (
-    <>
-      <div
-        className="entity-folio-backdrop"
-        aria-hidden="true"
-        onClick={onClose}
-      />
+  const folio = (
       <aside
         className="entity-folio folio-surface"
         aria-label={`Ethnographic folio: ${entity.name}`}
@@ -121,11 +134,11 @@ export function EntitySheet({
               onClick={handleCopyLink}
               aria-label={`Copy shareable link for ${entity.name}`}
             >
-              <span>{copiedLink ? 'Copied' : 'Share link'}</span>
+              <span>{linkStatus === 'copied' ? 'Copied' : 'Share link'}</span>
             </button>
             <button
               type="button"
-              className="entity-folio__icon-btn"
+              className="entity-folio__icon-btn entity-folio__close"
               onClick={onClose}
               aria-label="Close entity folio"
             >
@@ -134,6 +147,11 @@ export function EntitySheet({
           </div>
         </div>
 
+        {linkStatus === 'manual' && (
+          <label className="entity-folio__share-field">Copy this link
+            <input readOnly value={window.location.href} onFocus={event => event.currentTarget.select()} />
+          </label>
+        )}
         <div className="entity-folio__body">
           {/* Kilivila & English Title Block */}
           <div className="entity-folio__title-block">
@@ -332,9 +350,11 @@ export function EntitySheet({
                 <button
                   type="button"
                   className="entity-folio__jump-btn"
-                  onClick={() => onNavigate('words', { entityId: entity.id })}
+                  onClick={() => onNavigate('words', lexiconEntry
+                    ? { entityId: lexiconEntry.entityId }
+                    : { wordQuery: entity.kilivila ?? entity.name })}
                 >
-                  Words
+                  {lexiconEntry ? 'Read the lexicon entry' : 'Search the lexicon'}
                 </button>
               )}
               {activePerspective !== 'notebook' && (
@@ -430,6 +450,13 @@ export function EntitySheet({
           )}
         </div>
       </aside>
-    </>
   );
+
+  return mobile ? (
+    <dialog ref={dialogRef} className="entity-folio-dialog" aria-label={`Ethnographic folio: ${entity.name}`}
+      onCancel={event => { event.preventDefault(); onClose(); }}
+      onClick={event => { if (event.target === event.currentTarget) onClose(); }}>
+      {folio}
+    </dialog>
+  ) : folio;
 }

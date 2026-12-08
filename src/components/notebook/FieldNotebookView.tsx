@@ -1,3 +1,4 @@
+import { normalizeSearch } from '../../lib/search';
 import { useEffect, useId, useMemo, useState } from 'react';
 import type { JSX, KeyboardEvent } from 'react';
 import type {
@@ -97,6 +98,7 @@ export function FieldNotebookView(
     dataset,
     selectedEntityId,
     highlightedPassageId,
+    notebookSection,
     onSelectEntity,
     onNavigate,
     onInspectPassage,
@@ -133,10 +135,25 @@ export function FieldNotebookView(
     [dataset.entities],
   );
 
+  useEffect(() => {
+    if (!notebookSection || highlightedPassageId) return;
+    if (notebookSection === 'sources') setActiveTab('passages');
+    const frame = requestAnimationFrame(() => {
+      document.getElementById(notebookSection === 'sources' ? `${uid}-passage-search` : 'gift-readings')?.focus();
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [notebookSection, highlightedPassageId, uid]);
+
+  const glossary = useMemo(() => new Map([
+    ...dataset.lexicon.flatMap(entry =>
+      entry.altSpellings.map(spelling => [normalizeSearch(spelling), entry.entityId] as const)),
+    ...dataset.lexicon.map(entry => [normalizeSearch(entry.term), entry.entityId] as const),
+  ]), [dataset.lexicon]);
+
   // Sync incoming highlightedPassageId prop
   useEffect(() => {
+    setLocalHighlightId(highlightedPassageId ?? null);
     if (!highlightedPassageId) return;
-    setLocalHighlightId(highlightedPassageId);
     setActiveTab('passages');
     setPassageQuery('');
     setVolumeFilter('all');
@@ -315,9 +332,13 @@ export function FieldNotebookView(
           <h1 id={`${uid}-title`} className="cg-nb-title">
             The Field Notebook
           </h1>
+          <button type="button" className="source-link" onClick={() => {
+            setActiveTab('passages');
+            requestAnimationFrame(() => document.getElementById(`${uid}-passage-search`)?.focus());
+          }}>Search sources</button>
         </header>
         <section className="notebook-reading" aria-labelledby="gift-readings">
-          <h2 id="gift-readings">Who receives the harvest?</h2>
+          <h2 id="gift-readings" tabIndex={-1}>Who receives the harvest?</h2>
           <div className="reading-pair">
             {['p-v1-12', 'p-ls-02'].map((id) => {
               const source = dataset.passages.find((item) => item.id === id);
@@ -592,7 +613,10 @@ export function FieldNotebookView(
                     </div>
                   </div>
 
-                  <blockquote className="cg-nb-excerpt">{passage.excerpt}</blockquote>
+                  <div className="cg-nb-excerpt">
+                    <strong>Atlas paraphrase</strong>
+                    <p>{passage.excerpt}</p>
+                  </div>
 
                   <p className="cg-nb-prose">
                     <strong>Contextual summary:</strong> {passage.contextSummary}
@@ -605,7 +629,10 @@ export function FieldNotebookView(
                           key={term}
                           type="button"
                           className="cg-nb-btn"
-                          onClick={() => onNavigate('words')}
+                          onClick={() => {
+                            const id = glossary.get(normalizeSearch(term));
+                            onNavigate('words', id ? { entityId: id } : { wordQuery: term });
+                          }}
                         >
                           <em>{term}</em>
                         </button>

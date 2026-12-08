@@ -174,6 +174,30 @@ export function WebOfRelationsView({
     );
   }
 
+  function directTies(edges: AtlasRelationship[]) {
+    return (
+      <ul className="cg-rel-connections">
+        {edges.map((relationship) => {
+          const otherId = relationship.source === focusedId ? relationship.target : relationship.source;
+          return (
+            <li key={relationship.id}>
+              <details>
+                <summary>
+                  {term(entityMap.get(relationship.source))} <span>{relationship.label}</span> {term(entityMap.get(relationship.target))}
+                </summary>
+                {connectionDetails(relationship)}
+                <button type="button" className="atlas-study__action" onClick={() => onSelectEntity(otherId, {
+                  openDrawer: false,
+                  viaRelationLabel: relationship.source === focusedId ? relationship.label : RELATIONSHIP_META[relationship.type].inverseLabel,
+                })}>Focus on {term(entityMap.get(otherId))}</button>
+              </details>
+            </li>
+          );
+                    })}
+                  </ul>
+    );
+  }
+
   const phase = focusedEntity && dataset.calendar.find((item) => item.entityIds.includes(focusedEntity.id));
   const hasGardenContext = dataset.hotspots.some((item) => item.entityId === focusedId);
   const hasWord = dataset.lexicon.some((word) => word.entityId === focusedId);
@@ -195,6 +219,42 @@ export function WebOfRelationsView({
         <section ref={explorerRef} tabIndex={-1} className="cg-rel-explorer" aria-labelledby={`${uid}-explorer`}>
           <h2 id={`${uid}-explorer`} className="sr-only">Relationship explorer</h2>
           <div className="cg-rel-workbench">
+            {focusedEntity && (
+              <article className="cg-rel-inspector" aria-labelledby={`${uid}-concept`}>
+                <div className="cg-rel-concept">
+                  <div>
+                    <h2 id={`${uid}-concept`}>{term(focusedEntity)}</h2>
+                    {focusedEntity.kilivila && <p className="cg-rel-concept-name">{focusedEntity.name}</p>}
+                  </div>
+                  <div className="cg-rel-concept-art"><BotanicalArt name={focusedEntity.illustration} size={92} /></div>
+                </div>
+                <p className="cg-rel-concept-summary">{focusedEntity.summary}</p>
+                <div className="atlas-study__actions">
+                  <button type="button" className="atlas-study__action" onClick={() => onSelectEntity(focusedId, { openDrawer: true })}>Open folio</button>
+                  <button type="button" className="atlas-study__action" onClick={startPathHere}>Start a path here</button>
+                  <button type="button" className="atlas-study__action" onClick={() => {
+                    setRailTab('compare');
+                    pathHeadingRef.current?.focus();
+                  }}>Compare concepts</button>
+                  {hasGardenContext && <button type="button" className="atlas-study__action" onClick={() => onNavigate('garden', { entityId: focusedId })}>View in the Garden</button>}
+                  {phase && <button type="button" className="atlas-study__action" onClick={() => onNavigate('year', { entityId: focusedId, seasonId: phase.id })}>View in the Turning Year</button>}
+                  {hasWord && <button type="button" className="atlas-study__action" onClick={() => onNavigate('words', { entityId: focusedId })}>Read the lexicon entry</button>}
+                </div>
+                <h3 className="cg-rel-section-title">Direct connections <span>({focusedConnections.length})</span></h3>
+                {focusedConnections.length ? (
+                  <>
+                    {directTies(focusedConnections.slice(0, 3))}
+                    {focusedConnections.length > 3 && (
+                      <details className="cg-rel-more-connections">
+                        <summary>Show {focusedConnections.length - 3} more connections</summary>
+                        {directTies(focusedConnections.slice(3))}
+                      </details>
+                    )}
+                  </>
+                ) : <p className="atlas-study__status">{filtersActive ? 'No direct connections match these filters.' : 'No direct connections are recorded for this concept.'}</p>}
+              </article>
+            )}
+
             <div className="cg-rel-browser">
               <div className="cg-rel-toolbar">
                 {viewMode === 'graph' ? (
@@ -271,47 +331,6 @@ export function WebOfRelationsView({
               )}
             </div>
 
-            {focusedEntity && (
-              <article className="cg-rel-inspector" aria-labelledby={`${uid}-concept`}>
-                <div className="cg-rel-concept">
-                  <div>
-                    <h2 id={`${uid}-concept`}>{term(focusedEntity)}</h2>
-                    {focusedEntity.kilivila && <p className="cg-rel-concept-name">{focusedEntity.name}</p>}
-                  </div>
-                  <div className="cg-rel-concept-art"><BotanicalArt name={focusedEntity.illustration} size={92} /></div>
-                </div>
-                <p className="cg-rel-concept-summary">{focusedEntity.summary}</p>
-                <div className="atlas-study__actions">
-                  <button type="button" className="atlas-study__action" onClick={() => onSelectEntity(focusedId, { openDrawer: true })}>Open folio</button>
-                  <button type="button" className="atlas-study__action" onClick={startPathHere}>Start a path here</button>
-                  {hasGardenContext && <button type="button" className="atlas-study__action" onClick={() => onNavigate('garden', { entityId: focusedId })}>View in the Garden</button>}
-                  {phase && <button type="button" className="atlas-study__action" onClick={() => onNavigate('year', { entityId: focusedId, seasonId: phase.id })}>View in the Turning Year</button>}
-                  {hasWord && <button type="button" className="atlas-study__action" onClick={() => onNavigate('words', { entityId: focusedId })}>Read the lexicon entry</button>}
-                </div>
-                <h3 className="cg-rel-section-title">Direct connections <span>({focusedConnections.length})</span></h3>
-                {focusedConnections.length ? (
-                  <ul className="cg-rel-connections">
-                    {focusedConnections.map((relationship) => {
-                      const otherId = relationship.source === focusedId ? relationship.target : relationship.source;
-                      return (
-                        <li key={relationship.id}>
-                          <details>
-                            <summary>
-                              {term(entityMap.get(relationship.source))} <span>{relationship.label}</span> {term(entityMap.get(relationship.target))}
-                            </summary>
-                            {connectionDetails(relationship)}
-                            <button type="button" className="atlas-study__action" onClick={() => onSelectEntity(otherId, {
-                              openDrawer: false,
-                              viaRelationLabel: relationship.source === focusedId ? relationship.label : RELATIONSHIP_META[relationship.type].inverseLabel,
-                            })}>Focus on {term(entityMap.get(otherId))}</button>
-                          </details>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                ) : <p className="atlas-study__status">{filtersActive ? 'No direct connections match these filters.' : 'No direct connections are recorded for this concept.'}</p>}
-              </article>
-            )}
           </div>
         </section>
 

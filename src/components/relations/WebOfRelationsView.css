@@ -3,11 +3,15 @@
 .cg-rel-workbench {
   display: grid;
   grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  grid-template-areas: "browser inspector";
   align-items: start;
   gap: clamp(1.5rem, 4.2vw, 4.75rem);
 }
 
 .cg-rel-browser, .cg-rel-inspector { min-width: 0; }
+.cg-rel-browser { grid-area: browser; }
+.cg-rel-inspector { grid-area: inspector; }
+.cg-rel-more-connections > summary { cursor: pointer; padding-block: .65rem; }
 
 .cg-rel-toolbar {
   display: flex;
@@ -179,7 +183,7 @@
 .cg-rel-comparison p { margin-block: .4rem; }
 
 @media (max-width: 790px) {
-  .cg-rel-workbench { grid-template-columns: minmax(0, 1fr); }
+  .cg-rel-workbench { grid-template-columns: minmax(0, 1fr); grid-template-areas: "inspector" "browser"; }
   .cg-rel-index { max-height: 18rem; }
   .cg-rel-svg { height: clamp(270px, 42svh, 400px); }
 }
