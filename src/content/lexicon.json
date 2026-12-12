@@ -661,6 +661,20 @@
     "illustration": "towosi"
   },
   {
+    "id": "lex-baloma",
+    "term": "baloma",
+    "altSpellings": ["balom"],
+    "gloss": "Spirit of a deceased person",
+    "untranslatabilityNote": "Mosko also records baloma in the sense of a living person's soul. In the atlas's garden and harvest accounts, the term refers to the spirit after death and its continuing ties to living kin.",
+    "domain": "magic_speech",
+    "contextOfUse": "In Malinowski's Kiriwina account, baloma return from Tuma to their home villages during milamala, where people welcome them with offerings. The towosi also invokes ancestral baloma in hereditary garden spells.",
+    "malinowskiInterpretation": "In his 1916 essay, Malinowski recorded the invocation of ancestors in garden spells and attributed the spells' efficacy chiefly to the words themselves.",
+    "laterCommentary": "Mark Mosko argues that garden rites enlist ancestral spirits through reciprocal obligations between the living and the dead of the same dala, or matrilineal descent group.",
+    "entityId": "baloma",
+    "passageIds": ["p-1916-baloma", "p-v1-14", "p-ls-07"],
+    "illustration": "milamala"
+  },
+  {
     "id": "lex-biga-megwa",
     "term": "biga megwa",
     "altSpellings": [

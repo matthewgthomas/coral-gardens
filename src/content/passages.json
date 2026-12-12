@@ -608,6 +608,25 @@
     "editorialNotes": "Explains our ethical boundary directly from Trobriand concepts of lineage custody (SPEC Sections 12.3 & 17)."
   },
   {
+    "id": "p-1916-baloma",
+    "sourceTitle": "Baloma; the Spirits of the Dead in the Trobriand Islands",
+    "edition": "Journal of the Royal Anthropological Institute of Great Britain and Ireland, Vol. 46",
+    "author": "Bronisław Malinowski",
+    "year": 1916,
+    "volume": null,
+    "part": "Journal article",
+    "chapter": "Sections I, IV and V",
+    "pages": "pp. 353–430",
+    "scanUrl": "https://www.jstor.org/stable/2843398",
+    "excerpt": "In Malinowski's account of Kiriwina, the spirit of the dead goes to Tuma. At milamala, people prepare to welcome the spirits back to their villages. Garden magicians also name ancestral spirits in spells, and Malinowski locates the force of those spells chiefly in their words.",
+    "contextSummary": "Section I gives baloma and balom as forms of the term. Sections IV and V describe the harvest festival and the place of ancestral spirits in magic.",
+    "indigenousTerms": ["baloma", "milamala"],
+    "evidenceCategory": "documented_account",
+    "ocrVerified": true,
+    "permissionsNote": "Paraphrase checked against the digitized text. Restricted formulae are omitted.",
+    "editorialNotes": "Supports the gloss, spelling variant and historical context for baloma in the garden lexicon."
+  },
+  {
     "id": "p-ls-01",
     "sourceTitle": "Women of Value, Men of Renown: New Perspectives in Trobriand Exchange",
     "edition": "University of Texas Press edition",

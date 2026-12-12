@@ -278,6 +278,12 @@ test.describe('3. Complete Vertical Slice & All 6 Perspectives', () => {
     expect(magicText).toMatch(/Tambiah|Weiner/i);
     expect(magicText).toMatch(/restricted|formula|permission|executable/i);
 
+    await page.getByRole('button', { name: 'Read about baloma' }).click();
+    await expect(page.getByRole('heading', { name: 'baloma', exact: true })).toBeFocused();
+    await expect(page.getByRole('article', { name: 'baloma', exact: true })).toContainText('Spirit of a deceased person');
+    await page.getByLabel('Find a word').fill('balom');
+    await expect(index.getByRole('button').first()).toContainText('baloma');
+
     monitor.assertClean('Words and Worlds');
   });
 

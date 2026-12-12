@@ -212,7 +212,7 @@ export function WordsAndWorldsView({
       </div>
       <div className="cg-words-commentary">
         <details>
-          <summary>Malinowski’s Volume II analysis</summary>
+          <summary>Malinowski’s interpretation</summary>
           <p className="cg-words-prose-text">{entry.malinowskiInterpretation}</p>
         </details>
         <details>
@@ -757,6 +757,10 @@ export function WordsAndWorldsView({
                     {lexiconByEntity.has(activeMagicNode.entityId) && (
                       <button type="button" className="atlas-study__action"
                         onClick={() => readWord(activeMagicNode.entityId, true)}>Read lexicon entry</button>
+                    )}
+                    {activeMagicNode.entityId === 'megwa' && lexiconByEntity.has('baloma') && (
+                      <button type="button" className="atlas-study__action"
+                        onClick={() => readWord('baloma', true)}>Read about <em>baloma</em></button>
                     )}
                     {magicCorpusEntity && (
                       <>
