@@ -209,17 +209,15 @@
 }
 
 .entity-folio {
+  position: fixed;
+  inset: var(--nav-height) 0 0 auto;
+  z-index: 40;
   width: var(--folio-width);
   max-width: 100%;
-  flex-shrink: 0;
   border-left: 2px solid rgba(16, 46, 50, 0.24);
   box-shadow: var(--shadow-folio);
   display: flex;
   flex-direction: column;
-  max-height: calc(100vh - var(--nav-height));
-  position: sticky;
-  top: var(--nav-height);
-  z-index: 40;
   overflow-y: auto;
 }
 
@@ -286,7 +284,6 @@
   }
 
   .entity-folio {
-    position: fixed;
     left: 0;
     right: 0;
     bottom: 0;

@@ -130,8 +130,12 @@ test.describe('3. Complete Vertical Slice & All 6 Perspectives', () => {
     await expect(page.getByRole('dialog')).toContainText('Atlas paraphrase');
     await page.keyboard.press('Escape');
     await expect(page.getByRole('dialog')).toHaveCount(0);
+    const main = page.getByRole('main');
+    const mainWidth = await main.evaluate(element => element.getBoundingClientRect().width);
     await page.getByRole('button', { name: 'Vakuta & Sinaketa', exact: true }).click();
-    await expect(page.locator('aside.entity-folio')).toContainText('Vakuta');
+    const folio = page.locator('aside.entity-folio');
+    await expect(folio).toContainText('Vakuta');
+    expect(await main.evaluate(element => element.getBoundingClientRect().width)).toBe(mainWidth);
 
     await page.goto('./year/?season=phase-kousisuwa');
     await page.getByRole('button', { name: 'Follow this stage in the Yam Journey' }).click();
