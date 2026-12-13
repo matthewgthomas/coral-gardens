@@ -198,22 +198,81 @@
   box-shadow: 0 0 0 1px #f9efcd;
 }
 
+.garden-diorama__toolbar,
 .garden-diorama__camera {
-  position: absolute;
-  z-index: 3;
-  right: 0.7rem;
-  bottom: 0.7rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.75rem;
+}
+
+.garden-diorama__toolbar {
+  padding: 0.15rem 1rem 0.55rem;
+  background: #f3eedf;
+}
+
+.garden-diorama__toolbar .cg-zoom-controls {
+  box-shadow: none;
+}
+
+.garden-diorama__toolbar .cg-zoom-btn {
+  min-width: 62px;
+  padding-inline: 0.75rem;
+}
+
+.garden-diorama__toolbar .cg-zoom-btn[aria-pressed='true'],
+.garden-diorama__toolbar .cg-zoom-btn[aria-pressed='true']:hover,
+.garden-diorama__mode-button {
+  background: #254a3e;
+  color: #f6f8ed;
+}
+
+.garden-diorama__mode-button {
+  min-height: 36px;
+  padding: 0.35rem 0.8rem;
+  border: 1px solid #254a3e;
+  border-radius: 3px;
+  cursor: pointer;
+  font: 650 0.83rem/1.2 var(--font-ui);
+}
+
+.garden-diorama__mode-button:hover {
+  background: #336054;
+}
+
+.garden-diorama__camera {
+  justify-content: space-between;
+  padding: 0.55rem 1rem 0;
 }
 
 .garden-diorama__camera .cg-zoom-btn {
-  min-width: 38px;
-  min-height: 38px;
-  padding-inline: 0.7rem;
+  min-width: 40px;
+  min-height: 40px;
+  padding-inline: 0.65rem;
   font-weight: 600;
 }
 
-.garden-diorama__camera .cg-zoom-btn[aria-label^='Zoom'] {
+.garden-diorama__camera .cg-zoom-btn[aria-label^='Zoom'],
+.garden-diorama__camera .garden-diorama__direction {
   font-size: 1.1rem;
+}
+
+.garden-diorama__mode-button:focus-visible {
+  outline: 2px solid #315c70;
+  outline-offset: 2px;
+}
+
+.garden-diorama[data-view='walk'] canvas {
+  filter: none;
+}
+
+.garden-diorama[data-view='walk'] .garden-diorama__instructions {
+  display: grid;
+}
+
+.garden-diorama[data-view='walk'] .garden-diorama__direction {
+  touch-action: none;
+  user-select: none;
 }
 
 .garden-diorama__instructions {
@@ -235,17 +294,18 @@
   .garden-diorama__pointer-help { display: none; }
   .garden-diorama__touch-help { display: inline; }
   .garden-diorama__marker, .garden-diorama__thread { width: 29px; height: 29px; }
+  .garden-diorama__toolbar .cg-zoom-btn,
+  .garden-diorama__mode-button,
   .garden-diorama__camera .cg-zoom-btn { min-width: 44px; min-height: 44px; }
 }
 
 @media (max-width: 700px) {
   .garden-diorama__viewport { height: clamp(224px, 65vw, 420px); }
-  .garden-diorama__camera {
-    position: static;
-    width: fit-content;
-    margin: 0.55rem auto 0;
-  }
+  .garden-diorama__toolbar,
+  .garden-diorama__camera { padding-inline: 0.75rem; }
+  .garden-diorama__camera { justify-content: center; }
   .garden-diorama__camera .cg-zoom-btn { padding-inline: 0.55rem; }
+  .garden-diorama[data-view='walk'] .garden-diorama__viewport { height: clamp(245px, 76vw, 425px); }
   .garden-diorama__pin { width: 12px; height: 12px; }
   .garden-diorama__instructions { padding-inline: 0.75rem; }
 }

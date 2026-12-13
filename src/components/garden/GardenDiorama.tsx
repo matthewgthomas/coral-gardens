@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react';
 import type { AtlasEntity, GardenHotspot, GardenZone, LayerId } from '../../types/atlas';
 import { renderInSituSpotGlyph, type SpatialConnectionThread } from './GardenLayerOverlays';
-import type { createDiorama, ProjectedPoint } from './dioramaEngine';
+import type { createDiorama, Direction, MapTool, ProjectedPoint } from './dioramaEngine';
+import type { WalkAction, WalkPerspective } from './gardenWalk';
 import { LAYER_MAP, type SeasonalPalette } from './gardenConfig';
 import { GardenIllustratedLandscape } from './GardenIllustratedLandscape';
 import './GardenDiorama.css';
@@ -22,6 +23,13 @@ interface GardenDioramaProps {
 
 const OVERVIEW_LANDMARKS = new Set(['composite-garden-map', 'rayboag', 'taytu', 'bwayma', 'baku']);
 
+const directionButtons: { direction: Direction; symbol: string; action: WalkAction; walkLabel: string }[] = [
+  { direction: 'left', symbol: '←', action: 'turnLeft', walkLabel: 'Turn left' },
+  { direction: 'up', symbol: '↑', action: 'forward', walkLabel: 'Walk forward' },
+  { direction: 'down', symbol: '↓', action: 'back', walkLabel: 'Walk backward' },
+  { direction: 'right', symbol: '→', action: 'turnRight', walkLabel: 'Turn right' },
+];
+
 function positionButton(button: HTMLButtonElement | null, point: ProjectedPoint, show: boolean, width: number) {
   if (!button) return;
   button.style.setProperty('--anchor-x', `${point.x}px`);
@@ -41,7 +49,20 @@ export function GardenDiorama(props: GardenDioramaProps) {
   const current = useRef(props);
   const [loading, setLoading] = useState(true);
   const [markersShown, setMarkersShown] = useState(true);
+  const [mapTool, setMapTool] = useState<MapTool>('orbit');
+  const [perspective, setPerspective] = useState<WalkPerspective | null>(null);
   current.current = props;
+
+  function changePerspective(next: WalkPerspective | null) {
+    setPerspective(next);
+    engineRef.current?.setPerspective(next);
+    canvasRef.current?.focus({ preventScroll: true });
+  }
+
+  function changeMapTool(next: MapTool) {
+    setMapTool(next);
+    engineRef.current?.setMapTool(next);
+  }
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -112,6 +133,7 @@ export function GardenDiorama(props: GardenDioramaProps) {
         engineRef.current = initialize({
           canvas, viewport, context, plates, onFrame, onFailure: showFallback,
           onReset: () => current.current.onFocusZone('all'),
+          onExitWalk: () => changePerspective(null),
           hotspots: options.hotspots,
           palette: options.palette,
           layers: options.activeLayers,
@@ -160,17 +182,57 @@ export function GardenDiorama(props: GardenDioramaProps) {
   const linked = new Set(threads.map((thread) => thread.toHotspot.entityId));
 
   return (
-    <div className="garden-diorama" data-season={palette.state} data-ready={!loading}>
+    <div className="garden-diorama" data-season={palette.state} data-ready={!loading} data-view={perspective ? 'walk' : 'map'}>
+      {!loading && (
+        <div className="garden-diorama__toolbar">
+          {perspective ? (
+            <>
+              <button type="button" className="garden-diorama__mode-button" onClick={() => changePerspective(null)}>
+                Back to map
+              </button>
+              <div className="cg-zoom-controls" role="group" aria-label="Walking perspective">
+                <button type="button" className="cg-zoom-btn" aria-pressed={perspective === 'villager'} onClick={() => changePerspective('villager')}>Villager</button>
+                <button type="button" className="cg-zoom-btn" aria-pressed={perspective === 'towosi'} onClick={() => changePerspective('towosi')}>Towosi</button>
+              </div>
+            </>
+          ) : (
+            <>
+              <div className="cg-zoom-controls" role="group" aria-label="Drag tool">
+                <button type="button" className="cg-zoom-btn" aria-pressed={mapTool === 'pan'} onClick={() => changeMapTool('pan')}>Pan</button>
+                <button type="button" className="cg-zoom-btn" aria-pressed={mapTool === 'orbit'} onClick={() => changeMapTool('orbit')}>Orbit</button>
+              </div>
+              <button type="button" className="garden-diorama__mode-button" onClick={() => changePerspective('villager')}>
+                Walk through the garden
+              </button>
+            </>
+          )}
+        </div>
+      )}
       <p id="garden-diorama-instructions" className="garden-diorama__instructions">
-        <span className="garden-diorama__pointer-help">Drag to rotate. Click the scene to use the arrow keys or scroll to zoom.</span>
-        <span className="garden-diorama__touch-help">Drag to rotate. Pinch to zoom.</span>
-        <span>{markersShown ? 'Select a marker to explore a landmark.' : 'Show markers to explore landmarks.'}</span>
+        {perspective ? (
+          <>
+            <span>{perspective === 'towosi'
+              ? 'Start among the yam plots, where the towosi oversaw the timing of garden work and rites.'
+              : 'Start on the baku, the village plaza ringed by yam storehouses.'}</span>
+            <span className="garden-diorama__pointer-help">Drag to look. Use the arrow keys to walk and turn, or W, A, S and D to move. Esc returns to the map.</span>
+            <span className="garden-diorama__touch-help">Drag to look. Hold the arrows below to walk and turn.</span>
+          </>
+        ) : (
+          <>
+            <span className="garden-diorama__pointer-help">
+              {mapTool === 'pan' ? 'Drag to pan.' : 'Drag to orbit.'} Shift-drag switches tools. Click the map to use the scroll wheel or arrow keys.
+            </span>
+            <span className="garden-diorama__touch-help">
+              {mapTool === 'pan' ? 'Drag to pan.' : 'Drag to orbit.'} Pinch to zoom or drag with two fingers to pan.
+            </span>
+          </>
+        )}
       </p>
       <div className="garden-diorama__viewport" ref={viewportRef} aria-busy={loading}>
         <canvas
           ref={canvasRef}
           tabIndex={loading ? -1 : 0}
-          aria-label="Orbit the 3D garden"
+          aria-label={perspective ? 'Walk through the 3D garden' : mapTool === 'pan' ? 'Pan the 3D garden' : 'Orbit the 3D garden'}
           aria-describedby="garden-diorama-instructions"
         />
         {loading && (
@@ -218,7 +280,7 @@ export function GardenDiorama(props: GardenDioramaProps) {
               </button>
             );
           })}
-          {threads.map((thread, index) => (
+          {!perspective && threads.map((thread, index) => (
             <button
               key={thread.relationship.id}
               ref={(node) => { threadRefs.current[index] = node; }}
@@ -235,13 +297,48 @@ export function GardenDiorama(props: GardenDioramaProps) {
         </div>
       </div>
       {!loading && (
-        <div className="garden-diorama__camera cg-zoom-controls" role="group" aria-label="3D camera controls">
-          <button type="button" className="cg-zoom-btn" onClick={() => setMarkersShown(!markersShown)}>
-            {markersShown ? 'Hide markers' : 'Show markers'}
-          </button>
-          <button type="button" className="cg-zoom-btn" aria-label="Zoom out" onClick={() => engineRef.current?.zoom(1.25)}>−</button>
-          <button type="button" className="cg-zoom-btn" aria-label="Reset 3D view" onClick={() => props.onFocusZone('all')}>Reset</button>
-          <button type="button" className="cg-zoom-btn" aria-label="Zoom in" onClick={() => engineRef.current?.zoom(0.8)}>+</button>
+        <div className="garden-diorama__camera">
+          <div className="cg-zoom-controls" role="group" aria-label={perspective ? 'Walk and turn' : mapTool === 'pan' ? 'Pan the map' : 'Orbit the map'}>
+            {directionButtons.map(({ direction, symbol, action, walkLabel }) => {
+              const label = perspective ? walkLabel : `${mapTool === 'pan' ? 'Pan' : 'Orbit'} ${direction}`;
+              return (
+                <button
+                  key={direction}
+                  type="button"
+                  className="cg-zoom-btn garden-diorama__direction"
+                  aria-label={label}
+                  title={label}
+                  onPointerDown={(event) => {
+                    if (!perspective || event.button !== 0) return;
+                    event.currentTarget.focus({ preventScroll: true });
+                    event.currentTarget.setPointerCapture(event.pointerId);
+                    engineRef.current?.holdWalk(`pointer-${event.pointerId}`, action);
+                  }}
+                  onLostPointerCapture={(event) => engineRef.current?.releaseWalk(`pointer-${event.pointerId}`)}
+                  onClick={(event) => {
+                    if (!perspective) engineRef.current?.nudgeMap(direction);
+                    else if (event.detail === 0) engineRef.current?.stepWalk(action);
+                  }}
+                >
+                  {symbol}
+                </button>
+              );
+            })}
+          </div>
+          <div className="cg-zoom-controls" role="group" aria-label="3D camera controls">
+            <button type="button" className="cg-zoom-btn" onClick={() => setMarkersShown(!markersShown)}>
+              {markersShown ? 'Hide markers' : 'Show markers'}
+            </button>
+            {perspective ? (
+              <button type="button" className="cg-zoom-btn" onClick={() => changePerspective(perspective)}>Restart walk</button>
+            ) : (
+              <>
+                <button type="button" className="cg-zoom-btn" aria-label="Zoom out" onClick={() => engineRef.current?.zoom(1.25)}>−</button>
+                <button type="button" className="cg-zoom-btn" aria-label="Reset 3D view" onClick={() => props.onFocusZone('all')}>Reset</button>
+                <button type="button" className="cg-zoom-btn" aria-label="Zoom in" onClick={() => engineRef.current?.zoom(0.8)}>+</button>
+              </>
+            )}
+          </div>
         </div>
       )}
     </div>

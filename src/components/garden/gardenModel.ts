@@ -19,9 +19,23 @@ const PLOTS = [
 ];
 const VILLAGE: Point = [36, 1];
 const STOREHOUSE: Point = [34.4, -5.4];
-const FENCE_X = -15.1;
-const STILE: Point = [FENCE_X, 12.8];
-const PATH: Point[] = [[-34, 10], [-30, 8], [-25, 8], [-19, 11], [-15, 12], [-9, 3], [0, 3], [10, 3], [19, 3], [23, 5], [28, 5], [36, 1]];
+const FENCE = { west: -15.1, east: 19, north: -16.9, south: 17 };
+const STILES: Point[] = [[FENCE.west, 12.8], [FENCE.east, 3]];
+const PATH: Point[] = [[-34, 10], [-30, 8], [-25, 8], [-19, 11], STILES[0], [-9, 3], [0, 3], [10, 3], STILES[1], [23, 5], [28, 5], [36, 1]];
+
+function villageRing(count: number, radius: Point, offset: number) {
+  return Array.from({ length: count }, (_, i) => {
+    const angle = (i + offset) * 2 * Math.PI / count;
+    return {
+      x: VILLAGE[0] + Math.sin(angle) * radius[0],
+      z: VILLAGE[1] + Math.cos(angle) * radius[1],
+      angle: angle + Math.PI,
+    };
+  });
+}
+const dwellings = villageRing(12, [10.1, 13.05], 0.45).filter(({ x, z }) => x >= 29 || Math.abs(z - 5) >= 3.5);
+const yamHouses = villageRing(8, [5.15, 6.75], 0.4);
+const mainStorehouse = { x: 36, z: -1.3, angle: -0.44 };
 
 function coast(z: number): number {
   return -34 + Math.sin(z * 0.18) * 1.2 + Math.sin(z * 0.43) * 0.55 + 0.28 * Math.sin(z * 1.35);
@@ -36,12 +50,42 @@ export function landHeight(x: number, z: number): number {
   return shelf * (terrace + ridge * (2.7 + 0.48 * Math.cos(z * 0.47))) - 0.17;
 }
 
+// Walk along the paths and around the buildings, with the two stiles crossing the fence.
+export function canWalkAt(x: number, z: number) {
+  if (z < -25.8 || z > 25.8 || x < coast(z) + 0.65 || x > 49.3) return false;
+
+  const nearVerticalFence = z >= FENCE.north && z <= FENCE.south
+    && (Math.abs(x - FENCE.west) < 0.34 || Math.abs(x - FENCE.east) < 0.34);
+  const nearHorizontalFence = x >= FENCE.west && x <= FENCE.east
+    && (Math.abs(z - FENCE.north) < 0.34 || Math.abs(z - FENCE.south) < 0.34);
+  if (nearHorizontalFence || (nearVerticalFence && !STILES.some(([sx, sz]) =>
+    Math.abs(x - sx) < 0.34 && Math.abs(z - sz) < 0.57))) return false;
+  if (PLOTS.some(([left, back, right, front]) =>
+    x > left + 0.12 && x < right - 0.12 && z > back + 0.12 && z < front - 0.12)) return false;
+
+  return !villageFootprints.some(([px, pz, radius]) => Math.hypot(px - x, pz - z) < radius);
+}
+
+const villageFootprints = [
+  ...dwellings.map(({ x, z }) => [x, z, 1.62]),
+  ...yamHouses.map(({ x, z }) => [x, z, 1.46]),
+  [mainStorehouse.x, mainStorehouse.z, 2.03],
+];
+
+export function walkSurfaceHeight(x: number, z: number) {
+  let elevation = landHeight(x, z);
+  for (const [sx, sz] of STILES) {
+    if (Math.abs(z - sz) < 0.57) elevation += Math.max(0, 1.22 - Math.abs(x - sx) * 1.07);
+  }
+  return elevation;
+}
+
 export function hotspotAnchor(hotspot: GardenHotspot): THREE.Vector3 {
   const siteAnchors: Record<string, Point> = {
     baku: VILLAGE,
     bwayma: STOREHOUSE,
-    kali: [FENCE_X, -0.4],
-    pisila: STILE,
+    kali: [FENCE.west, -0.4],
+    pisila: STILES[0],
   };
   const [x, z] = siteAnchors[hotspot.entityId] ?? [(hotspot.x - 500) / 10, (hotspot.y - 340) / 10];
   const elevation: Record<string, number> = {
@@ -499,7 +543,8 @@ function gardens(items: Batches, palette: SeasonalPalette) {
 }
 
 function timberAndStones(items: Batches, random: () => number) {
-  const fence = [[FENCE_X, -16.9], [19, -16.9], [19, 17], [FENCE_X, 17], [FENCE_X, -16.9]];
+  const { west, east, north, south } = FENCE;
+  const fence = [[west, north], [east, north], [east, south], [west, south], [west, north]];
   for (let i = 1; i < fence.length; i++) {
     const [x0, z0] = fence[i - 1];
     const [x1, z1] = fence[i];
@@ -533,13 +578,15 @@ function timberAndStones(items: Batches, random: () => number) {
     items.add('stone', [x, landHeight(x, z) + random() * 0.41, z],
       [0.33, 0.23, 0.24], varied('#c9beb0', random), [0.3, random() * Math.PI, 0.37]);
   }
-  const [stileX, stileZ] = STILE;
-  const y = landHeight(stileX, stileZ);
-  for (const side of [-1, 1]) {
-    for (let step = 1; step <= 3; step++) {
-      items.add('cube', [stileX + side * (1.25 - step * 0.34), y + step * 0.36, stileZ],
-        [0.42, 0.13, 0.97], '#b59667');
+  for (const [stileX, stileZ] of STILES) {
+    const y = landHeight(stileX, stileZ);
+    for (const side of [-1, 1]) {
+      for (let step = 1; step <= 3; step++) {
+        items.add('cube', [stileX + side * (1.25 - step * 0.34), y + step * 0.36, stileZ],
+          [0.42, 0.13, 1.14], '#b59667');
+      }
     }
+    items.add('cube', [stileX, y + 1.24, stileZ], [0.46, 0.13, 1.14], '#b59667');
   }
   const stickX = 9.4;
   const stickZ = 5.6;
@@ -591,12 +638,8 @@ export function createLandscape(art: GardenArt) {
   ]) palm(items, x, z, tall, random);
 
   timberAndStones(items, random);
-  for (let i = 0; i < 12; i++) {
-    const angle = (i + 0.45) * Math.PI / 6;
-    const x = VILLAGE[0] + Math.sin(angle) * 10.1;
-    const z = VILLAGE[1] + Math.cos(angle) * 13.05;
-    if (x < 29 && Math.abs(z - 5) < 3.5) continue;
-    house(items, x, z, angle + Math.PI, 1.02 + random() * 0.28, false);
+  for (const { x, z, angle } of dwellings) {
+    house(items, x, z, angle, 1.02 + random() * 0.28, false);
   }
   group.add(makeTerrain(art), lagoon(art), items.finish(art));
   return group;
@@ -606,13 +649,10 @@ export function createSeason(palette: SeasonalPalette, art: GardenArt) {
   const items = batches();
   const random = randomFrom(15);
   gardens(items, palette);
-  for (let i = 0; i < 8; i++) {
-    const angle = (i + 0.4) * Math.PI / 4;
-    const x = VILLAGE[0] + Math.sin(angle) * 5.15;
-    const z = VILLAGE[1] + Math.cos(angle) * 6.75;
-    house(items, x, z, angle + Math.PI, 0.98, true, palette.bwaymaFullness);
+  for (const { x, z, angle } of yamHouses) {
+    house(items, x, z, angle, 0.98, true, palette.bwaymaFullness);
   }
-  house(items, 36, -1.3, -0.44, 1.48, true, palette.bwaymaFullness);
+  house(items, mainStorehouse.x, mainStorehouse.z, mainStorehouse.angle, 1.48, true, palette.bwaymaFullness);
 
   for (const [x, z] of [[15.4, -2.4], [16.1, 0.6]]) {
     if (!palette.showKalimomyoHeaps) continue;
