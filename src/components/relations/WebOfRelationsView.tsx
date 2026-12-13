@@ -1,7 +1,8 @@
 import { useId, useMemo, useRef, useState } from 'react';
 import type { JSX, KeyboardEvent } from 'react';
 import type { AtlasEntity, AtlasRelationship, AtlasViewProps, EvidenceCategory, LayerId, RelationshipType } from '../../types/atlas';
-import { BotanicalArt } from '../illustrations/BotanicalArt';
+import { subjectArt } from '../illustrations/plates';
+import { landscapeAnchors } from '../../lib/focus';
 import {
   EVIDENCE_META, ENTITY_TYPE_META, LAYER_META, RELATIONSHIP_META,
   compareConcepts, computeCoralGraphLayout, findDocumentedPaths, getCuratedPairs,
@@ -20,7 +21,7 @@ function includesEntity(relationship: AtlasRelationship, id: string) {
 }
 
 export function WebOfRelationsView({
-  dataset, selectedEntityId, onSelectEntity, onNavigate, onInspectPassage,
+  dataset, selectedEntityId, relatedId, onSelectEntity, onNavigate, onInspectPassage,
 }: AtlasViewProps): JSX.Element {
   const uid = useId();
   const explorerRef = useRef<HTMLElement>(null);
@@ -49,12 +50,13 @@ export function WebOfRelationsView({
 
   const [pathStartId, setPathStartId] = useState(focusedId);
   const [pathEndId, setPathEndId] = useState(() => {
+    if (relatedId && relatedId !== focusedId && entityMap.has(relatedId)) return relatedId;
     if (focusedId === 'urigubu' && entityMap.has('sister-household')) return 'sister-household';
     const link = relationships.find((relationship) => includesEntity(relationship, focusedId));
     if (link) return link.source === focusedId ? link.target : link.source;
     return sortedEntities.find((entity) => entity.id !== focusedId)?.id ?? '';
   });
-  const [pathRequested, setPathRequested] = useState(selectedEntityId === 'urigubu');
+  const [pathRequested, setPathRequested] = useState(Boolean(relatedId) || selectedEntityId === 'urigubu');
   const [selectedPathIndex, setSelectedPathIndex] = useState(0);
   const [compareIdA, setCompareIdA] = useState(entityMap.has('urigubu') ? 'urigubu' : sortedEntities[0]?.id ?? '');
   const [compareIdB, setCompareIdB] = useState(entityMap.has('doba-womens-wealth') ? 'doba-womens-wealth' : sortedEntities[1]?.id ?? '');
@@ -156,7 +158,7 @@ export function WebOfRelationsView({
       const reference = passage.volume ? `Vol. ${passage.volume === 1 ? 'I' : 'II'}` : passage.author;
       return (
         <button key={id} type="button" className="atlas-study__action" onClick={() => onInspectPassage(id)}
-          aria-label={`Read source, ${reference}, pages ${passage.pages}`}>
+          aria-label={`Read source, ${reference}, ${passage.pages}`}>
           {reference} ({passage.pages})
         </button>
       );
@@ -168,7 +170,7 @@ export function WebOfRelationsView({
       <>
         <p>{relationship.explanation}</p>
         {relationship.uncertaintyNote && <p>{relationship.uncertaintyNote}</p>}
-        <div className="cg-rel-evidence">{EVIDENCE_META[relationship.evidenceCategory].label}</div>
+
         <div className="atlas-study__actions">{citations(relationship.passageIds)}</div>
       </>
     );
@@ -199,7 +201,7 @@ export function WebOfRelationsView({
   }
 
   const phase = focusedEntity && dataset.calendar.find((item) => item.entityIds.includes(focusedEntity.id));
-  const hasGardenContext = dataset.hotspots.some((item) => item.entityId === focusedId);
+  const hasGardenContext = landscapeAnchors[focusedId] || dataset.hotspots.some((item) => item.entityId === focusedId);
   const hasWord = dataset.lexicon.some((word) => word.entityId === focusedId);
 
   return (
@@ -208,7 +210,7 @@ export function WebOfRelationsView({
         <header className="atlas-study__header">
           <div>
             <h1 id={`${uid}-heading`} className="atlas-study__title">The Web of Relations</h1>
-            <p className="atlas-study__lead">Follow the ties among the plants, people, places and obligations of the garden.</p>
+
           </div>
           <div className="atlas-study__actions" role="group" aria-label="Explorer view">
             <button type="button" className="atlas-study__tab" aria-pressed={viewMode === 'graph'} onClick={() => setViewMode('graph')}>Map</button>
@@ -226,7 +228,7 @@ export function WebOfRelationsView({
                     <h2 id={`${uid}-concept`}>{term(focusedEntity)}</h2>
                     {focusedEntity.kilivila && <p className="cg-rel-concept-name">{focusedEntity.name}</p>}
                   </div>
-                  <div className="cg-rel-concept-art"><BotanicalArt name={focusedEntity.illustration} size={92} /></div>
+                  {subjectArt[focusedId] && <img className="cg-rel-concept-art" src={subjectArt[focusedId]} alt=""/>}
                 </div>
                 <p className="cg-rel-concept-summary">{focusedEntity.summary}</p>
                 <div className="atlas-study__actions">

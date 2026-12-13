@@ -41,7 +41,8 @@
     "year": 1916,
     "title": "Baloma; the Spirits of the Dead in the Trobriand Islands",
     "publication": "Journal of the Royal Anthropological Institute of Great Britain and Ireland, 46, pp. 353–430",
-    "roleInAtlas": "Foundational source on ancestral baloma spirits, Tuma, matrilineal continuity, and the annual milamala harvest return."
+    "roleInAtlas": "Foundational source on ancestral baloma spirits, Tuma, matrilineal continuity, and the annual milamala harvest return.",
+    "url": "https://www.jstor.org/stable/2843398"
   },
   {
     "id": "bib-malinowski-1922",
@@ -97,7 +98,8 @@
     "year": 1988,
     "title": "The Trobrianders of Papua New Guinea",
     "publication": "New York: Holt, Rinehart and Winston",
-    "roleInAtlas": "Clarifies the politics of urigubu yam transfers, brother-sister lifelong reciprocity, and historical transformations in twentieth-century Kiriwina."
+    "roleInAtlas": "Clarifies the politics of urigubu yam transfers, brother-sister lifelong reciprocity, and historical transformations in twentieth-century Kiriwina.",
+    "url": "https://books.google.com/books?id=Ucq0AAAAIAAJ"
   },
   {
     "id": "bib-senft-1986",
@@ -125,10 +127,11 @@
   },
   {
     "id": "bib-mosko-2017",
-    "authors": "Mark S. Mosko",
+    "authors": "Mark S. Mosko with Tabalu Pulayasi Daniel, Molubabeba Daniel, Pakalaki Tokulupai and Yogaru Vincent",
     "year": 2017,
     "title": "Ways of Baloma: Rethinking Magic and Kinship from the Trobriands",
     "publication": "Chicago: HAU Books / University of Chicago Press",
-    "roleInAtlas": "Contemporary reanalysis of relational personhood, ancestral baloma agency, and hereditary towosi efficacy."
+    "roleInAtlas": "Contemporary reanalysis of relational personhood, ancestral baloma agency, and hereditary towosi efficacy.",
+    "url": "https://press.uchicago.edu/ucp/books/book/distributed/W/bo27544335.html"
   }
 ]

@@ -33,3 +33,20 @@ The edits preserve the panorama’s framing, graphite and watercolour treatment,
 - [Resting and clearing plots](garden-plots-resting.webp). Remove the vines and climbing poles from all six beds. Show bare turned earth, stubble, irregular mounds, limestone fragments, and patches of ashy soil.
 - [Planting plots](garden-plots-planting.webp). Retain the gridded rows of delicate wooden poles. Show dark planting mounds and sparse shoots with heart-shaped leaves emerging at the bases of some poles.
 - [Harvest plots](garden-plots-harvest.webp). Show remaining foliage in yellow olive and bronze, empty stakes, and disturbed earth. Place conical twig-lattice bowers over short brown yams in the right-middle and both lower beds.
+
+## Journey studies
+
+
+OpenAI ImageGen, built-in tool. All three are interpretive illustrations. The feast plate is a still life, not a reconstruction of a particular event. Each used the existing yam vine and basket as references.
+
+### [named-plot](named-plot.jpg)
+
+> Scientific-educational illustration for the digital ethnographic atlas Coral Gardens. Use the supplied vine and basket as references for materials, scale and style. A new standalone plate on untextured pure white paper, 3:2 horizontal composition, subject fills most of the frame with feathered graphite edges and ample breathing room, tiny natural cast shadows. Natural history graphite hatching, exquisite detail and translucent watercolour in umber, limestone and leaf green. No people, labels, arrows, border, text, decorative motifs or invented ceremonial details. A three-quarter overhead view of a single small rectangular Kiriwina yam plot just after clearing. Allow us to see the geometry of four squares divided by straight slender wooden poles laid flat on dark earth, small porous pale coral stone heaps along the edge, a few bare stakes and a little scrub behind. At the near corner a handful of small mounds of soil. A physical study of a patch of land, no diagrams.
+
+### [harvest-bower](harvest-bower.jpg)
+
+> Scientific-educational illustration for the digital ethnographic atlas Coral Gardens. Use the supplied vine and basket as references for materials, scale and style. A new standalone plate on untextured pure white paper, 3:2 horizontal composition, subject fills most of the frame with feathered graphite edges and ample breathing room, tiny natural cast shadows. Natural history graphite hatching, exquisite detail and translucent watercolour in umber, limestone and leaf green. No people, labels, arrows, border, text, decorative motifs or invented ceremonial details. One conical heap of many dozens of short oval brown lesser yams (the tubers in the basket reference) neatly stacked on earth inside a low open lattice of slender sticks with a light palm-leaf shade, a handful of freshly dug tubers lie loose alongside on the ground in front. A few thin bare stakes with yellowing yam foliage recede to one side. No basket. A near ground-level view showing fine detail of the pile.
+
+### [feast](feast.jpg)
+
+> Scientific-educational illustration for the digital ethnographic atlas Coral Gardens. Use the supplied vine and basket as references for materials, scale and style. A new standalone plate on untextured pure white paper, 3:2 horizontal composition, subject fills most of the frame with feathered graphite edges and ample breathing room, tiny natural cast shadows. Natural history graphite hatching, exquisite detail and translucent watercolour in umber, limestone and leaf green. No people, labels, arrows, border, text, decorative motifs or invented ceremonial details. A still life evoking the sharing of a harvest through the objects left on the ground. Near left, a low, almost empty plaited basket like the reference, tilted to show its empty interior. On the right a few short oval brown lesser yams and a broad fresh green leaf with several pieces of cooked, peeled, creamy-white yam. A single small whole yam at the front with a sprouting tip. The leaf, basket and tubers form one closely grouped horizontal composition. No utensils, no plates, no additional foods.

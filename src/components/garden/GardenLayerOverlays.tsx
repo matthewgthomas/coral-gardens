@@ -25,6 +25,7 @@ interface GardenLayerOverlaysProps {
   connectionThreads: SpatialConnectionThread[];
   onHoverHotspot: (hotspotId: string | null) => void;
   onSelectHotspot: (entityId: string, viaThread?: boolean) => void;
+  onTrace: (otherId:string) => void;
   onFocusStepHotspot: (currentIndex: number, delta: number) => void;
   registerHotspotRef: (index: number, el: SVGGElement | null) => void;
 }
@@ -35,7 +36,7 @@ function buildOrganicCurve(
   x2: number,
   y2: number,
   index: number
-): { path: string; midX: number; midY: number } {
+): string {
   const dx = x2 - x1;
   const dy = y2 - y1;
   const dist = Math.hypot(dx, dy) || 1;
@@ -43,22 +44,10 @@ function buildOrganicCurve(
   const bendMag = Math.min(62, Math.max(24, dist * 0.18)) * bendSign;
   const nx = -dy / dist;
   const ny = dx / dist;
-  const t = index % 3 === 0 ? 0.5 : index % 3 === 1 ? 0.43 : 0.57;
   const cx = (x1 + x2) / 2 + nx * bendMag;
   const cy = Math.max(46, Math.min(626, (y1 + y2) / 2 + ny * bendMag - 14));
 
-  // Quadratic Bezier point at parameter t
-  const oneMinusT = 1 - t;
-  const midX =
-    oneMinusT * oneMinusT * x1 + 2 * oneMinusT * t * cx + t * t * x2;
-  const midY =
-    oneMinusT * oneMinusT * y1 + 2 * oneMinusT * t * cy + t * t * y2;
-
-  return {
-    path: `M ${x1} ${y1} Q ${cx} ${cy} ${x2} ${y2}`,
-    midX: Math.max(76, Math.min(924, midX)),
-    midY: Math.max(36, Math.min(628, midY)),
-  };
+  return `M ${x1} ${y1} Q ${cx} ${cy} ${x2} ${y2}`;
 }
 
 function renderInSituSpotGlyph(entity: AtlasEntity | undefined): JSX.Element {
@@ -140,7 +129,7 @@ export function GardenLayerOverlays({
   firstDiscoveryActive,
   connectionThreads,
   onHoverHotspot,
-  onSelectHotspot,
+  onSelectHotspot, onTrace,
   onFocusStepHotspot,
   registerHotspotRef,
 }: GardenLayerOverlaysProps): JSX.Element {
@@ -532,90 +521,24 @@ export function GardenLayerOverlays({
       {connectionThreads.length > 0 && (
         <g className="cg-connection-threads">
           {connectionThreads.map((thread, idx) => {
-            const { path, midX, midY } = buildOrganicCurve(
-              thread.fromHotspot.x,
-              thread.fromHotspot.y,
-              thread.toHotspot.x,
-              thread.toHotspot.y,
-              idx
-            );
-            const pillText = `${thread.verbLabel} → ${
-              thread.toHotspot.kilivila ?? thread.toHotspot.label
-            }`;
-            const pillWidth = Math.min(188, Math.max(88, pillText.length * 5.6 + 18));
-
+            const { fromHotspot: from, toHotspot: to, relationship } = thread;
+            const curve = buildOrganicCurve(from.x, from.y, to.x, to.y, idx);
+            const label = 'Trace in Relations · ' + relationship.label;
             return (
-              <g key={thread.relationship.id} className="cg-thread-group">
-                {/* Soft outer root glow */}
-                <path
-                  d={path}
-                  fill="none"
-                  stroke="#E8C879"
-                  strokeOpacity="0.34"
-                  strokeWidth="5.5"
-                  strokeLinecap="round"
-                />
-                {/* Fine coral-pink / gold root filament */}
-                <path
-                  d={path}
-                  fill="none"
-                  stroke={firstDiscoveryActive ? '#DD826D' : '#E8C879'}
-                  strokeWidth="2.2"
-                  strokeDasharray="6 4"
-                  strokeLinecap="round"
-                  className="cg-thread-filament"
-                />
-                {/* Clickable relationship verb badge along thread */}
-                <g
-                  role="button"
-                  tabIndex={0}
-                  aria-label={`Follow relationship: ${thread.fromHotspot.label} ${thread.verbLabel} ${thread.toHotspot.label}`}
-                  transform={`translate(${midX}, ${midY})`}
-                  className="cg-thread-pill"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    onSelectHotspot(thread.toHotspot.entityId, true);
-                  }}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter' || e.key === ' ') {
-                      e.preventDefault();
-                      e.stopPropagation();
-                      onSelectHotspot(thread.toHotspot.entityId, true);
-                    }
-                  }}
-                >
-                  {/* Minimum 24px accessible target cushion */}
-                  <rect
-                    x={-pillWidth / 2}
-                    y="-15"
-                    width={pillWidth}
-                    height="30"
-                    rx="15"
-                    fill="transparent"
-                  />
-                  <rect
-                    x={-pillWidth / 2}
-                    y="-10"
-                    width={pillWidth}
-                    height="20"
-                    rx="10"
-                    fill="#102E32"
-                    fillOpacity="0.95"
-                    stroke={firstDiscoveryActive ? '#DD826D' : '#E8C879'}
-                    strokeWidth="1.2"
-                  />
-                  <text
-                    x="0"
-                    y="3.2"
-                    textAnchor="middle"
-                    fill="#F4EFE2"
-                    fontSize="8.4"
-                    fontFamily="'DM Sans', system-ui, sans-serif"
-                    fontWeight="600"
-                  >
-                    {pillText.length > 31 ? `${pillText.slice(0, 29)}…` : pillText}
-                  </text>
-                </g>
+              <g key={relationship.id} className="cg-thread-group" role="button" tabIndex={0}
+                aria-label={label}
+                onClick={event => { event.stopPropagation(); onTrace(to.entityId); }}
+                onKeyDown={event => {
+                  if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    event.stopPropagation();
+                    onTrace(to.entityId);
+                  }
+                }}>
+                <title>{label}</title>
+                <path d={curve} fill="none" stroke="transparent" strokeWidth="16"/>
+                <path d={curve} fill="none" stroke="#283829" strokeOpacity=".75" strokeWidth="4" />
+                <path d={curve} fill="none" stroke="#ffe4a0" strokeWidth="2" strokeLinecap="round" className="cg-thread-filament"/>
               </g>
             );
           })}

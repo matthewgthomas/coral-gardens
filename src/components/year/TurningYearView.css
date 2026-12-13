@@ -532,7 +532,7 @@
 @container (max-width: 46rem) {
   .ty-workspace {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: 'phase' 'wheel' 'plate';
+    grid-template-areas: 'wheel' 'phase' 'plate';
     grid-template-rows: auto;
     gap: 1.15rem;
     margin-top: 1rem;
@@ -568,4 +568,15 @@
 .ty-plot-grid dd { margin-inline: 0; }
 @media (max-width: 600px) {
   .ty-plot-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+@container (max-width:46rem) {
+  .ty-workspace {display:flex;flex-direction:column;align-items:stretch;gap:.6rem;margin-top:.5rem}
+  .ty-phase-overview,.ty-wheel-study {display:contents}
+  .ty-phase-heading {order:-3;margin-top:0}
+  .ty-wheel-study > :first-child {order:-2;align-self:center;max-width:min(100%,24rem)}
+  .ty-phase-controls {order:-1}
+  .ty-milestones {margin:.25rem 0;gap:.5rem; flex-wrap:nowrap;overflow:auto}
+  .ty-milestones button {flex:none}
+  .ty-header {gap:.2rem;padding-bottom:.35rem}
 }

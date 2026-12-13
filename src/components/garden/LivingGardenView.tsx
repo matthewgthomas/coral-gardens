@@ -14,7 +14,8 @@ import type {
   GardenHotspot,
   GardenZone,
 } from '../../types/atlas';
-import { BotanicalArt } from '../illustrations/BotanicalArt';
+import { HarvestStudy } from '../journey/YamJourneyView';
+import { landscapeAnchors } from '../../lib/focus';
 import { GardenDiorama } from './GardenDiorama';
 import { GardenIllustratedLandscape } from './GardenIllustratedLandscape';
 import {
@@ -31,7 +32,7 @@ import {
 import { TextualLandscapeExplorer } from './TextualLandscapeExplorer';
 import './LivingGardenView.css';
 import vineStudy from '../../assets/taytu-plot.webp';
-import basketStudy from '../../assets/harvest-basket.webp';
+
 
 type GardenViewMode = 'study' | 'map' | 'split' | 'textual';
 
@@ -94,7 +95,8 @@ export function LivingGardenView(props: LivingGardenViewProps): JSX.Element {
     activeViewMode === 'textual' || activeViewMode === 'split'
     ? activeViewMode : firstDiscoveryActive ? 'study' : 'map';
   const [optionsOpen, setOptionsOpen] = useState(false);
-  const [renderer, setRenderer] = useState<'3d' | 'illustrated'>('3d');
+  const [renderer, setRenderer] = useState<'3d' | 'illustrated'>('illustrated');
+  const [harvestOpen, setHarvestOpen] = useState(() => ['yagogu','taytumwala','urigubu'].includes(selectedEntityId ?? ''));
   const [webglFailed, setWebglFailed] = useState(false);
   const [zoneRequest, setZoneRequest] = useState<{ id: GardenZone | 'all' }>({ id: 'all' });
   const isMapVisible = viewMode === 'map' || viewMode === 'split';
@@ -214,11 +216,14 @@ export function LivingGardenView(props: LivingGardenViewProps): JSX.Element {
     });
   }, [dataset.relationships, selectedEntityId, hotspotByEntityId]);
 
+  const landscapeId = selectedEntityId && !hotspotByEntityId.has(selectedEntityId)
+    ? landscapeAnchors[selectedEntityId] ?? null : selectedEntityId;
+
   // Spatial Bezier connection threads drawn directly across the SVG landscape
   const spatialConnectionThreads = useMemo((): SpatialConnectionThread[] => {
     const anchorId = selectedEntityId;
-    if (!anchorId) return [];
-    const fromHotspot = hotspotByEntityId.get(anchorId);
+    if (!anchorId || !landscapeId) return [];
+    const fromHotspot = hotspotByEntityId.get(landscapeId);
     if (!fromHotspot) return [];
 
     const threads: SpatialConnectionThread[] = [];
@@ -226,7 +231,7 @@ export function LivingGardenView(props: LivingGardenViewProps): JSX.Element {
 
     for (const rel of activeEntityRelationships) {
       const peerId = rel.source === anchorId ? rel.target : rel.source;
-      if (seenPeers.has(peerId)) continue;
+      if (peerId === landscapeId || seenPeers.has(peerId)) continue;
       const toHotspot = hotspotByEntityId.get(peerId);
       if (!toHotspot) continue;
       seenPeers.add(peerId);
@@ -243,21 +248,22 @@ export function LivingGardenView(props: LivingGardenViewProps): JSX.Element {
       Math.hypot(thread.toHotspot.x - fromHotspot.x, thread.toHotspot.y - fromHotspot.y);
     return threads.sort((a, b) => distance(a) - distance(b)).slice(0, 6);
   }, [
-    selectedEntityId,
+    selectedEntityId, landscapeId,
     hotspotByEntityId,
     activeEntityRelationships,
     entityMap,
   ]);
 
   const handleSelectFromGarden = (id: string) => onSelectEntity(id, { openDrawer: true });
+  const traceConnection = (relatedId: string) => onNavigate('relations', {entityId: selectedEntityId, relatedId});
   const handleSelectLandmark = (id: string) => {
     const phone = window.matchMedia('(max-width: 700px)').matches;
     onSelectEntity(id, { openDrawer: !phone });
     if (phone) requestAnimationFrame(() => document.getElementById('garden-landmark-heading')?.focus());
   };
-  const selectedHotspot = selectedEntityId ? hotspotByEntityId.get(selectedEntityId) : null;
+  const selectedHotspot = landscapeId ? hotspotByEntityId.get(landscapeId) : null;
   const nearbyHotspots = selectedHotspot
-    ? sortedHotspots.filter(hotspot => hotspot.zone === selectedHotspot.zone && hotspot.entityId !== selectedEntityId)
+    ? sortedHotspots.filter(hotspot => hotspot.zone === selectedHotspot.zone && hotspot.entityId !== landscapeId)
       .sort((a, b) => Math.hypot(a.x - selectedHotspot.x, a.y - selectedHotspot.y)
         - Math.hypot(b.x - selectedHotspot.x, b.y - selectedHotspot.y)).slice(0, 4)
     : [];
@@ -396,9 +402,7 @@ export function LivingGardenView(props: LivingGardenViewProps): JSX.Element {
           <button type="button" aria-expanded={optionsOpen} aria-controls="garden-options"
             onClick={() => setOptionsOpen(!optionsOpen)}>Map options</button>
           {activePhase && <span>{activePhase.kilivila}</span>}
-          <button type="button" onClick={() => onNavigate('year', { mode: 'compare', seasonId: activeSeasonId })}>
-            Compare planting and harvest
-          </button>
+
         </div>
       )}
       <div className="garden-options" id="garden-options" hidden={viewMode === 'study' || !optionsOpen}>
@@ -473,6 +477,9 @@ export function LivingGardenView(props: LivingGardenViewProps): JSX.Element {
         </div>
       </section>
 
+        <button type="button" className="cg-viewmode-btn" onClick={() => onNavigate('year', {
+          mode:'compare', seasonId:activeSeasonId, entityId:selectedEntityId,
+        })}>Compare planting and harvest</button>
         <button type="button" className="cg-viewmode-btn" aria-pressed={viewMode === 'split'}
           onClick={() => onViewMode(viewMode === 'split' ? 'map' : 'split')}>Map and text together</button>
         <details><summary>How this landscape was reconstructed</summary>
@@ -480,28 +487,10 @@ export function LivingGardenView(props: LivingGardenViewProps): JSX.Element {
           className="cg-reconstruction-drawer"
           aria-label="Cartographic and historical basis"
         >
-          <div>
-            <strong>Documented Ethnographic Layout (1915–1918):</strong>{' '}
-            Omarakana’s concentric inner ring of open-log{' '}
-            <em className="kilivila-term">bwayma</em> yam storehouses, outer
-            ring of family dwellings, central{' '}
-            <em className="kilivila-term">baku</em> plaza, and fenced{' '}
-            <em className="kilivila-term">buyagu</em> plot subdivisions (
-            <em className="kilivila-term">baleko</em>,{' '}
-            <em className="kilivila-term">gubwatala</em>,{' '}
-            <em className="kilivila-term">kamkokola</em>) follow Malinowski’s
-            1935 plans and diagrams (Vol. I, Figs. 2–5).
-          </div>
-          <div>
-            <strong>Schematic Artistic Synthesis:</strong> To let visitors trace
-            connections across ecological and social zones in one frame, this
-            panorama compresses the western coral lagoon,{' '}
-            <em className="kilivila-term">rayboag</em> ridge,{' '}
-            <em className="kilivila-term">odila</em> bush,{' '}
-            <em className="kilivila-term">buyagu</em> gardens, and Omarakana
-            into an illustrative cross-section—depicting early 20th-century
-            colonial Papua, not a simulation of contemporary Trobriand life.
-          </div>
+          <p>In Malinowski’s plans of Omarakana, the open plaza is surrounded by yam houses, with dwellings further out. Beyond the village, fences and poles divide the gardens.</p>
+          <p>We drew the lagoon, ridge, scrub and village closer together so a reader could follow the paths between them. The positions of the plots are illustrative.</p>
+          <button className="cg-viewmode-btn" onClick={() => onInspectPassage('p-ls-08')}>Read the map note</button>
+          <button className="cg-viewmode-btn" onClick={() => onNavigate('notebook',{passageId:'p-v1-22',entityId:'vakuta-sinaketa'})}>How did southern gardens differ?</button>
         </div>
         </details>
       </div>
@@ -514,22 +503,21 @@ export function LivingGardenView(props: LivingGardenViewProps): JSX.Element {
           <div className="vine-reading">
             <h2>Above and below ground</h2>
             <p>The vine climbs a <button onClick={() => handleSelectFromGarden('kavatam')}>kavatam</button>, a wooden pole. Under the soil grows <button onClick={() => handleSelectFromGarden('taytu')}>taytu</button>, the small staple yam.</p>
-            <details className="harvest-fold" onToggle={(e) => {
-              if (e.currentTarget.open) onCompleteFirstDiscovery?.();
-            }}>
-              <summary>Where does the harvest go?</summary>
-              <ul>
-                <li><button onClick={() => handleSelectFromGarden('yagogu')}>Yagogu</button><span>Seed for the next planting.</span></li>
-                <li><button onClick={() => handleSelectFromGarden('taytumwala')}>Taytumwala</button><span>Food for the household.</span></li>
-                <li><button onClick={() => onNavigate('journey', { journeySlug: 'gift-transfer', entityId: 'urigubu' })}>Follow the urigubu gift</button><span>Yams for a married sister’s household.</span></li>
-              </ul>
-              <figure className="garden-basket">
-                <img src={basketStudy} alt="An illustrated peta basket filled with taytu yams" loading="lazy" />
-                <figcaption>Follow the basket from the plot to the households and storehouses that receive the harvest.</figcaption>
-              </figure>
-              <button className="source-link" onClick={() => onInspectPassage('p-v1-12')}>Read Malinowski’s account of the gift</button>
-            </details>
+            <button className="study-question" aria-expanded={harvestOpen} onClick={() => {
+              if (!harvestOpen) {
+                onCompleteFirstDiscovery?.();
+                requestAnimationFrame(() => {
+                  const reading = document.getElementById('garden-harvest');
+                  reading?.focus({preventScroll:true});
+                  reading?.scrollIntoView({block:'start'});
+                });
+              }
+              setHarvestOpen(!harvestOpen);
+            }}>Where does the harvest go?</button>
           </div>
+          {harvestOpen && <div id="garden-harvest" tabIndex={-1}>
+            <HarvestStudy {...props}/>
+          </div>}
         </section>
       )}
 
@@ -581,12 +569,13 @@ export function LivingGardenView(props: LivingGardenViewProps): JSX.Element {
             <GardenDiorama
               hotspots={sortedHotspots}
               activeLayers={activeLayers}
-              selectedEntityId={selectedEntityId}
+              selectedEntityId={landscapeId}
               palette={seasonalPalette}
               threads={spatialConnectionThreads}
               zoneRequest={zoneRequest}
               onSelectHotspot={handleSelectLandmark}
               onFocusZone={handleJumpZone}
+              onTrace={traceConnection}
               onFailure={handleDioramaFailure}
             />
           ) : (
@@ -646,12 +635,13 @@ export function LivingGardenView(props: LivingGardenViewProps): JSX.Element {
                       hotspots={sortedHotspots}
                       entityMap={entityMap}
                       activeLayers={activeLayers}
-                      selectedEntityId={selectedEntityId}
+                      selectedEntityId={landscapeId}
                       hoveredHotspotId={hoveredHotspotId}
                       firstDiscoveryActive={!selectedEntityId}
                       connectionThreads={spatialConnectionThreads}
                       onHoverHotspot={setHoveredHotspotId}
                       onSelectHotspot={handleSelectLandmark}
+                      onTrace={traceConnection}
                       onFocusStepHotspot={handleFocusStepHotspot}
                       registerHotspotRef={registerHotspotRef}
                     />
@@ -664,11 +654,13 @@ export function LivingGardenView(props: LivingGardenViewProps): JSX.Element {
           {webglFailed && (
             <p className="garden-map__notice" role="status">3D is unavailable. You can explore the illustrated map with the same season and layers.</p>
           )}
-          {selectedHotspot && (
+          {selectedEntity && (
             <section className="garden-landmark" aria-labelledby="garden-landmark-heading">
-              <h3 id="garden-landmark-heading" tabIndex={-1}>{selectedHotspot.kilivila ?? selectedHotspot.label}</h3>
-              <p>{selectedHotspot.caption}</p>
-              <button type="button" onClick={() => handleSelectFromGarden(selectedHotspot.entityId)}>Open folio</button>
+              <h3 id="garden-landmark-heading" tabIndex={-1}>{selectedEntity.kilivila ?? selectedEntity.name}</h3>
+              <p>{landscapeId === selectedEntity.id && selectedHotspot ? selectedHotspot.caption : selectedEntity.summary}</p>
+              <button type="button" onClick={() => handleSelectFromGarden(selectedEntity.id)}>Open folio</button>
+              <button type="button" onClick={() => onNavigate('relations', {entityId:selectedEntity.id})}>Trace connections</button>
+              {selectedHotspot && landscapeId !== selectedEntity.id && <p>Shown here at <button onClick={() => handleSelectLandmark(selectedHotspot.entityId)}>{selectedHotspot.kilivila ?? selectedHotspot.label}</button></p>}
               {nearbyHotspots.length > 0 && (
                 <ul aria-label="Nearby landmarks">
                   {nearbyHotspots.map(hotspot => <li key={hotspot.id}>
@@ -688,6 +680,7 @@ export function LivingGardenView(props: LivingGardenViewProps): JSX.Element {
                   : seasonalPalette.badgeLabel}
               </span>
               <span>{seasonalPalette.landscapeNote}</span>
+              <button className="source-link" onClick={() => onNavigate('year', {seasonId:activeSeasonId, entityId:selectedEntityId})}>See this season</button>
             </div>
             <span className="garden-map__credit">
               Interpretive reconstruction of Kiriwina and Omarakana
@@ -697,63 +690,6 @@ export function LivingGardenView(props: LivingGardenViewProps): JSX.Element {
         </section>
       )}
 
-      {/* ================================================================= */}
-      {/* ACTIVE ENTITY CONNECTION TRAIL BAR (SPATIAL + CONCEPTUAL EDGES)   */}
-      {/* ================================================================= */}
-      {viewMode !== 'study' && selectedEntity && activeEntityRelationships.length > 0 && (
-        <section
-          className="cg-selected-trail-bar"
-          aria-label={`Connection threads from ${selectedEntity.name}`}
-        >
-          <div className="cg-selected-lead">
-            <BotanicalArt name={selectedEntity.illustration} size={54} />
-            <div className="cg-selected-meta">
-              <h2>
-                {selectedEntity.kilivila && (
-                  <span className="kilivila-term cg-kilivila-lead">
-                    {selectedEntity.kilivila}
-                  </span>
-                )}
-                <span>{selectedEntity.name}</span>
-              </h2>
-              <p>Follow a documented relationship thread:</p>
-            </div>
-          </div>
-
-          <div className="cg-selected-threads">
-            {activeEntityRelationships.slice(0, 6).map((rel) => {
-              const isOutgoing = rel.source === selectedEntity.id;
-              const peerId = isOutgoing ? rel.target : rel.source;
-              const peer = entityMap.get(peerId);
-              const verb = formatRelationshipVerb(rel.type, rel.label);
-              return (
-                <button
-                  key={rel.id}
-                  type="button"
-                  className="cg-trail-edge-btn"
-                  onClick={() => handleSelectFromGarden(peerId)}
-                >
-                  {isOutgoing ? `${verb} →` : `← ${verb}`}{' '}
-                  <strong>{peer?.kilivila ?? peer?.name ?? peerId}</strong>
-                </button>
-              );
-            })}
-            <button
-              type="button"
-              className="cg-year-jump-btn"
-              onClick={() =>
-                onNavigate('relations', { entityId: selectedEntity.id })
-              }
-            >
-              Trace in Web of Relations →
-            </button>
-          </div>
-        </section>
-      )}
-
-      {/* ================================================================= */}
-      {/* ACCESSIBLE TEXTUAL LANDSCAPE EXPLORER (SPLIT OR FULL VIEW)        */}
-      {/* ================================================================= */}
       {(viewMode === 'textual' || viewMode === 'split') && (
         <TextualLandscapeExplorer
           hotspots={sortedHotspots}

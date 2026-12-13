@@ -134,7 +134,7 @@
     "scope": "Kiriwina households (1915–1918)",
     "evidenceCategory": "documented_account",
     "reviewStatus": "verified",
-    "uncertaintyNote": "Exact quantitative ratios between taytumwala and urigubu across ordinary households were noted by Malinowski as unweighed in Appendix II."
+    "uncertaintyNote": "The archive as presented here cannot tell us how much of the crop a typical household kept."
   },
   {
     "id": "rel-008",
@@ -1507,7 +1507,7 @@
     ],
     "passageIds": [
       "p-v1-14",
-      "p-v1-20"
+      "p-v1-10"
     ],
     "scope": "Kiriwina moral & ecological vocabulary",
     "evidenceCategory": "documented_account",
@@ -1527,7 +1527,7 @@
     ],
     "passageIds": [
       "p-v1-14",
-      "p-v1-20"
+      "p-v1-10"
     ],
     "scope": "Omarakana (1915–1918)",
     "evidenceCategory": "documented_account",
@@ -1691,7 +1691,7 @@
     "target": "doba-womens-wealth",
     "type": "is_disputed_by",
     "label": "reframed through women's banana-leaf wealth",
-    "explanation": "Annette Weiner disputed Malinowski's male-centred portrait of urigubu as unilateral \"tribute\", showing how men's yam gifts interlock with women's doba wealth in regenerating dala identity.",
+    "explanation": "Weiner connected yam gifts to the wealth women distributed at mortuary gatherings. Malinowski had himself revised his early description of chiefly gifts as tribute.",
     "layers": [
       "exchange",
       "people",
@@ -1951,7 +1951,7 @@
     "source": "colonial-papua-1915",
     "target": "guyau",
     "type": "is_associated_with",
-    "label": "curtailed chiefly warfare and polygynous tribute",
+    "label": "changed the conditions of chiefly marriage and exchange",
     "explanation": "Colonial ordinances and missionary pressure restricted warfare and chiefly polygyny, visibly reducing To'uluwa's annual urigubu storehouse receipts during 1915–1918.",
     "layers": [
       "people",
@@ -2027,8 +2027,8 @@
     "source": "appendix-confessions",
     "target": "baleko",
     "type": "is_described_by",
-    "label": "flags missing multi-year plot-lease census",
-    "explanation": "In Volume I Appendix II, Malinowski openly recorded his failure to track multi-season baleko leasing rotations across consecutive years in Omarakana.",
+    "label": "invites questions about who worked a plot over time",
+    "explanation": "Malinowski described gaps in his quantitative observations. Reading a plot map with that in mind, we can ask whose work a single season leaves out.",
     "layers": [
       "land"
     ],
@@ -2039,15 +2039,15 @@
     "scope": "Vol. I Appendix II methodological audit (1935)",
     "evidenceCategory": "uncertainty",
     "reviewStatus": "verified",
-    "uncertaintyNote": "Multi-year lease turnover rates in 1915–1918 Omarakana cannot be reconstructed quantitatively from surviving field charts."
+    "uncertaintyNote": "A single plan does not establish a pattern over several years."
   },
   {
     "id": "rel-108",
     "source": "appendix-confessions",
     "target": "taytumwala",
     "type": "is_described_by",
-    "label": "notes unweighed household consumption vs. gift shares",
-    "explanation": "Malinowski acknowledged in Appendix II that he never systematically weighed ordinary households' retained taytumwala against outgoing urigubu baskets.",
+    "label": "raises a question about household shares",
+    "explanation": "The appendix invites us to ask how a household divided its crop between meals, seed and gifts. This is a question we bring to the source.",
     "layers": [
       "exchange",
       "people"
@@ -2058,7 +2058,7 @@
     "scope": "Vol. I Appendix II methodological audit (1935)",
     "evidenceCategory": "uncertainty",
     "reviewStatus": "verified",
-    "uncertaintyNote": "Exact household-by-household weight proportions between taytumwala and urigubu remain an empirical estimate rather than a weighed census."
+    "uncertaintyNote": "The atlas cannot establish what share each household kept or gave away."
   },
   {
     "id": "rel-109",
@@ -2086,7 +2086,7 @@
     "target": "omarakana",
     "type": "is_interpreted_as",
     "label": "synthesizes concentric village plan into atlas view",
-    "explanation": "The village_baku zone of The Living Garden adapts Malinowski's documented Figure 2 plan of Omarakana into an interactive schematic illustration.",
+    "explanation": "The village in the garden map adapts Malinowski's documented Figure 2 plan of Omarakana into an interactive schematic illustration.",
     "layers": [
       "land"
     ],

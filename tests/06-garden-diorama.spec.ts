@@ -2,7 +2,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 import { attachPageHealthMonitor } from './helpers/page-monitors';
 
-test.use({ launchOptions: { args: ['--enable-unsafe-swiftshader'] } });
+test.use({ launchOptions: { executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE, args: ['--enable-unsafe-swiftshader'] } });
 
 test.describe('The Living Garden diorama', () => {
   test.describe.configure({ timeout: 150_000 });
@@ -19,6 +19,9 @@ test.describe('The Living Garden diorama', () => {
     expect(threeRequests).toHaveLength(0);
 
     await page.getByRole('button', { name: 'Whole garden', exact: true }).click();
+    await expect(page.locator('.cg-garden-svg')).toBeVisible();
+    expect(threeRequests).toHaveLength(0);
+    await page.getByRole('button',{name:'3D garden'}).click();
     const diorama = page.locator('.garden-diorama[data-ready="true"]');
     await expect(diorama).toBeVisible({ timeout: 40_000 });
     expect(threeRequests.length).toBeGreaterThan(0);
@@ -53,13 +56,14 @@ test.describe('The Living Garden diorama', () => {
     await expect(layers.getByRole('button', { name: 'Growth', exact: true })).toHaveAttribute('aria-pressed', 'true');
 
     await page.goto('./garden/');
-    await expect(page.locator('.garden-diorama')).toBeVisible();
+    await expect(page.locator('.cg-garden-svg')).toBeVisible();
     monitor.assertClean('The garden diorama and atlas controls');
   });
 
   test('keeps the 3D map accessible on a phone-sized viewport', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('./garden/?season=phase-kavatam-pwakova');
+    await page.getByRole('button',{name:'3D garden'}).click();
     await expect(page.locator('.garden-diorama[data-ready="true"]')).toBeVisible({ timeout: 40_000 });
     const zones = page.getByRole('group', { name: 'Choose a place to explore' });
     const yamPlots = zones.getByRole('button', { name: 'Yam plots', exact: true });
@@ -94,6 +98,7 @@ test.describe('The Living Garden diorama', () => {
       });
     });
     await page.goto('./garden/?season=phase-kousisuwa');
+    await page.getByRole('button',{name:'3D garden'}).click();
     await expect(page.getByText('3D is unavailable.', { exact: false })).toBeVisible();
     await expect(page.locator('.cg-garden-svg')).toBeVisible();
     await expect(page.locator('#cg-garden-season-select')).toHaveValue('phase-kousisuwa');
@@ -105,6 +110,7 @@ test.describe('The Living Garden diorama', () => {
 
   test('falls back after the active context is lost', async ({ page }) => {
     await page.goto('./garden/?season=phase-sopu-kali');
+    await page.getByRole('button',{name:'3D garden'}).click();
     const canvas = page.locator('.garden-diorama[data-ready="true"] canvas');
     await expect(canvas).toBeVisible({ timeout: 40_000 });
     const contextLost = await canvas.evaluate((element: HTMLCanvasElement) => {

@@ -8,15 +8,15 @@ This document defines the structured data model powering **Coral Gardens & Their
 
 All six perspectives of the atlas—**The Living Garden**, **The Turning Year**, **The Journey of a Yam**, **The Web of Relations**, **Words and Worlds**, and **The Field Notebook**—read from one unified, static, version-controlled dataset exported as `atlasDataset` from `src/content/index.ts` and typed against `src/types/atlas.ts`.
 
-| File | Collection Key | Purpose | MVP Count |
+| File | Collection Key | Purpose | Count |
 |---|---|---|---:|
 | `src/content/entities.json` | `entities` | Core nodes of the knowledge graph (crops, places, tools, roles, kinship, rituals, interpretations) | 56 |
 | `src/content/relationships.json` | `relationships` | First-class, source-backed directed edges with explicit ethnographic predicates | 117 |
-| `src/content/passages.json` | `passages` | Verified source citations from Malinowski (1935 Vols. I & II) and later scholarship | 40 |
+| `src/content/passages.json` | `passages` | Reading notes from the historical accounts, later scholarship and the atlas editors | 42 |
 | `src/content/hotspots.json` | `hotspots` | Spatial coordinates (`0..1000 × 0..680`) and layer bindings for The Living Garden | 20 |
 | `src/content/calendar.json` | `calendar` | Ten-phase Kiriwinian agricultural cycle across five temporal rhythms | 10 |
 | `src/content/journey.json` | `journey` | Seven-stage flagship narrative with branching transfer pathways at Stage 5 | 7 |
-| `src/content/lexicon.json` | `lexicon` | Illustrated Kilivila terminology, untranslatability notes, and linguistic commentary | 35 |
+| `src/content/lexicon.json` | `lexicon` | Illustrated Kilivila terminology, untranslatability notes, and linguistic commentary | 36 |
 | `src/content/notebook.json` | `essays` | Framing essays on colonial context, methodology, interpretation layers, and ethics | 6 |
 | `src/content/bibliography.json` | `bibliography` | Primary archival editions and secondary anthropological/linguistic sources | 16 |
 
@@ -61,7 +61,7 @@ All six perspectives of the atlas—**The Living Garden**, **The Turning Year**,
 - `volume` (`1 | 2 | null`): `1` or `2` for *Coral Gardens* (1935); `null` for other works and later scholarship.
 - `part` (`string`, optional), `chapter` (`string`), `pages` (`string`): Structural locus and printed pagination.
 - `scanUrl` (`string`, optional): Direct archival scan or repository link (RCIN or Yale eHRAF).
-- `excerpt` (`string`): Concise verified excerpt or clearly attributed analytical summary (never restricted ritual spells).
+- `excerpt` (`string`): Editorial paraphrase or reconstruction note. Keep attribution distinct from the wording of the original. See the [source review](SOURCE_AUDIT.md).
 - `contextSummary` (`string`): Plain-language explanation of what the passage establishes.
 - `indigenousTerms` (`string[]`): Kilivila terms attested in the passage.
 - `evidenceCategory` (`EvidenceCategory`): Primary evidentiary layer.
@@ -94,7 +94,7 @@ All six perspectives of the atlas—**The Living Garden**, **The Turning Year**,
 ### 3.4 Perspective Schemas
 - **`GardenHotspot` (`hotspots.json`)**: `{ id, entityId, label, kilivila?, x, y, zone, layers, isReconstruction, caption }`. Coordinates obey `0 <= x <= 1000`, `0 <= y <= 680`, and zone horizontal bands (`reef_coast`: `0..180`, `rayboag_odila`: `180..340`, `buyagu_garden`: `340..700`, `village_baku`: `700..1000`).
 - **`CalendarPhase` (`calendar.json`)**: `{ id, order, name, kilivila, seasonLabel, summary, gardenVisualState, rhythms: { ecological, labour, ritual, social, exchange }, regionalVariation, entityIds, passageIds }`. Uses indigenous ecological/lunar chronology rather than rigid Jan–Dec grids.
-- **`JourneyStage` (`journey.json`)**: `{ id, step, slug, title, kilivila, subtitle, narrative, questionsRevealed, illustration, primaryEntityId, connectedEntityIds, calendarPhaseId, passageIds, branches?, inspectionPrompts }`.
+- **`JourneyStage` (`journey.json`)**: `{ id, step, slug, title, question, kilivila, subtitle, narrative, questionsRevealed, illustration, primaryEntityId, connectedEntityIds, calendarPhaseId, passageIds, branches?, inspectionPrompts }`. Each illustrated chapter has three choices. Each choice supplies a label, detail, entity ID and a passage ID from the chapter’s reading list. In the gift chapter the choices correspond to the branches in order.
 - **`LexiconEntry` (`lexicon.json`)**: `{ id, term, altSpellings, gloss, untranslatabilityNote, domain, contextOfUse, malinowskiInterpretation, laterCommentary, entityId, passageIds, illustration }`.
 - **`NotebookEssay` (`notebook.json`)**: `{ id, slug, title, subtitle, category, paragraphs, passageIds }`.
 - **`BibliographyItem` (`bibliography.json`)**: `{ id, authors, year, title, publication, url?, roleInAtlas }`.

@@ -53,20 +53,15 @@ test.describe('3. Complete Vertical Slice & All 6 Perspectives', () => {
     await expect(magicBtn).toHaveAttribute('aria-pressed', 'true');
     await expect(page.locator('.cg-layer-synthesis')).toContainText(/Growth|Magic|ritual|towosi/i);
 
-    // Discovery Root Map in corner persisted via localStorage (SPEC 8.5)
-    const storageDump = await page.evaluate(() => JSON.stringify(window.localStorage));
-    expect(storageDump).toContain('taytu');
+    const trail = page.getByRole('region', { name: 'Your trail' });
+    await trail.getByRole('button', {name:'Your trail'}).click();
+    const recent = trail.getByRole('region',{name:'Recent trail stops'});
+    await recent.getByRole('button',{name:'Share this trail'}).click();
+    await expect(recent.getByRole('textbox')).toHaveValue(/stop=/);
+    await recent.getByRole('link').first().click();
+    await expect(recent).toBeHidden();
 
-    const rootMapRegion = page.getByRole('region', { name: /Personal discovery root map/i });
-    await rootMapRegion.locator('.discovery-map__trigger').click();
-    await expect(rootMapRegion.getByRole('heading', { name: /Your Coral & Root Map/i })).toBeVisible();
-    await rootMapRegion
-      .getByRole('button', { name: /Return to taytu/i })
-      .first()
-      .click();
-    await expect(page.locator('aside.entity-folio')).toContainText(/taytu/i);
-
-    monitor.assertClean('Arrival -> Garden -> First Discovery -> Layers -> Root Map');
+    monitor.assertClean('Arrival -> Garden -> First Discovery -> Layers -> Trail');
   });
 
   test('The Turning Year phase picker, wheel, and browser history stay in sync', async ({ page }) => {
@@ -138,7 +133,7 @@ test.describe('3. Complete Vertical Slice & All 6 Perspectives', () => {
   test('The Turning Year keeps its entity, evidence, and Yam Journey links', async ({ page }) => {
     await page.goto('./year/?season=phase-kousisuwa');
     await page.getByRole('button', { name: /^Read source notes for/ }).first().click();
-    await expect(page.getByRole('dialog')).toContainText('Source record');
+    await expect(page.getByRole('dialog')).toContainText('Atlas paraphrase');
     await page.keyboard.press('Escape');
     await expect(page.getByRole('dialog')).toHaveCount(0);
     await page.getByRole('button', { name: 'Vakuta & Sinaketa', exact: true }).click();
@@ -147,7 +142,7 @@ test.describe('3. Complete Vertical Slice & All 6 Perspectives', () => {
     await page.goto('./year/?season=phase-kousisuwa');
     await page.getByRole('button', { name: 'Follow this stage in the Yam Journey' }).click();
     await expect(page).toHaveURL(/\/coral-gardens\/journey\/harvest\//);
-    await expect(page.getByRole('heading', { name: 'Sorting the harvest', exact: true })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'What makes a yam valuable?', exact: true })).toBeVisible();
   });
 
   test('The Journey of a Yam: all 7 stages, Stage 5 branching pathways, and each stage’s sources', async ({
@@ -290,10 +285,10 @@ test.describe('3. Complete Vertical Slice & All 6 Perspectives', () => {
   test('keeps a shared harvest pathway and links a citation to its exact term', async ({ page }) => {
     await page.goto('./journey/gift-transfer/');
     const choices = page.getByRole('group', { name: 'Documented yam transfer pathways' });
-    await choices.getByRole('button', { name: 'Chiefly tribute' }).click();
+    await choices.getByRole('button', { name: /chief/i }).click();
     await expect(page).toHaveURL(/branch=branch-chiefly-tribute/);
     await page.reload();
-    await expect(choices.getByRole('button', { name: 'Chiefly tribute' })).toHaveAttribute('aria-pressed', 'true');
+    await expect(choices.getByRole('button', { name: /chief/i })).toHaveAttribute('aria-pressed', 'true');
     await page.getByRole('button', { name: 'Follow the basket into a storehouse' }).click();
     await expect(page).toHaveURL(/yam-house.*branch=branch-chiefly-tribute/);
     await expect(page.getByText('The Tabalu chief’s central storehouse', { exact: true })).toBeVisible();
@@ -327,6 +322,7 @@ test.describe('3. Complete Vertical Slice & All 6 Perspectives', () => {
     await page.goto('./notebook/', { waitUntil: 'networkidle' });
 
     await expect(page.getByRole('heading', { name: 'The Field Notebook' })).toBeVisible();
+    await page.getByRole('button',{name:'Methodology'}).click();
     const nbText = await page.locator('body').innerText();
     for (const cat of [
       'Documented account',

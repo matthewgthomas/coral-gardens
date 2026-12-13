@@ -79,10 +79,8 @@ export function RelationsMap({
     const svg = svgRef.current;
     const zoom = zoomRef.current;
     if (!svg || !zoom || nodes.length === 0) return;
-    const pathNodes = nodes.filter((node) => activePath?.entityIds.has(node.id) || node.id === focusedId);
-    const fitNodes = activePath && pathNodes.length > 1 ? pathNodes : nodes;
-    const [left = 0, right = 0] = d3.extent(fitNodes, (node) => node.x);
-    const [top = 0, bottom = 0] = d3.extent(fitNodes, (node) => node.y);
+    const [left = 0, right = 0] = d3.extent(nodes, (node) => node.x);
+    const [top = 0, bottom = 0] = d3.extent(nodes, (node) => node.y);
     const paddingX = Math.min(80, Math.max(40, size.width * .16));
     const paddingY = 42;
     const scale = Math.max(MIN_SCALE, Math.min(
@@ -95,7 +93,7 @@ export function RelationsMap({
       .scale(scale)
       .translate(-(left + right) / 2, -(top + bottom) / 2);
     zoom.transform(d3.select(svg), fitted);
-  }, [nodes, activePath, focusedId, size]);
+  }, [nodes, size]);
 
   useEffect(fitMap, [fitMap]);
 
@@ -172,8 +170,12 @@ export function RelationsMap({
             const { entity } = node;
             const isFocused = node.id === focusedId;
             const onPath = activePath?.entityIds.has(node.id);
-            const label = entity.kilivila ?? entity.name;
-            const displayLabel = label.length > 23 ? `${label.slice(0, 22)}…` : label;
+            const label = entity.kilivila?.split(' / ')[0] ?? entity.name;
+            const labelLimit = size.width < 450 ? 15 : 23;
+            const displayLabel = label.length > labelLimit ? `${label.slice(0, labelLimit-1)}…` : label;
+            const margin = Math.min(size.width/2, displayLabel.length * 3.6 + 5);
+            const x = transform.applyX(node.x);
+            const shift = Math.min(size.width-margin, Math.max(margin,x)) - x;
             return (
               <g key={node.id} className="cg-rel-svg-node" data-entity-id={node.id}
                 transform={`translate(${node.x}, ${node.y}) scale(${1 / transform.k})`}
@@ -192,7 +194,7 @@ export function RelationsMap({
                 {(isFocused || onPath) && <circle className="cg-rel-node-ring" r="12" data-path={onPath || undefined} />}
                 <circle className="cg-rel-node-dot" r={isFocused ? 8 : 5.5} data-path={onPath || undefined} />
                 {labeledNodes.has(node.id) && (
-                  <text y="25" textAnchor="middle" className="cg-rel-node-label"
+                  <text x={Math.abs(shift) < margin ? shift : 0} y="25" textAnchor="middle" className="cg-rel-node-label"
                     fontStyle={entity.kilivila ? 'italic' : undefined} pointerEvents="none">
                     {displayLabel}
                   </text>

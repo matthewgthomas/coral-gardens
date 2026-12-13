@@ -1,0 +1,37 @@
+.thread-plate { margin: 0; min-width: 0; container-type: inline-size; }
+.thread-study {
+  --start: 44%; --end: 65%;
+  display: grid; position: relative; align-items: stretch;
+  grid-template-columns: 54% 11% 35%; color: var(--soil-ink);
+}
+.thread-plate[data-scene="cultivation"] .thread-study { --start: 29%; }
+.thread-plate[data-scene="garden-plot"] .thread-study { --start: 36%; }
+.thread-image { display: grid; align-items: center; mix-blend-mode: multiply; overflow: hidden; }
+.thread-image img { display:block; width:100%; transform-origin: 50% 67%; transition:transform 480ms ease; }
+.thread-image[data-detail="true"] img { transform: scale(2.65); }
+.thread-lines { position:absolute; top:0; left:var(--start); height:100%; width:calc(var(--end) - var(--start)); overflow:visible; pointer-events:none; }
+.thread-lines path { vector-effect:non-scaling-stroke; stroke:#798372; stroke-width:1.1; fill:none; }
+.thread-lines path[data-current="true"] { stroke:var(--copper); stroke-width:2; }
+@media(prefers-reduced-motion:no-preference) {
+  .thread-lines path[data-draw="true"] { animation: trace-line .38s ease-out; }
+  @keyframes trace-line { from {stroke-dasharray:1;stroke-dashoffset:1} to {stroke-dasharray:1;stroke-dashoffset:0} }
+}
+.thread-study::after { content:""; width:11px; height:11px; border:2px solid #fff9e8; border-radius:50%; background:var(--copper); box-shadow:0 0 0 1px #503722; position:absolute; top:50%; left:var(--start); transform:translate(-50%,-50%); pointer-events:none; }
+.thread-choices { grid-column:3; display:grid; grid-auto-rows:1fr; }
+.thread-choices button {
+  position:relative; display:grid; align-content:center; gap:3px; min-width:0; min-height:48px;
+  padding:8px 0 8px clamp(13px,2.4cqi,29px); background:none; border:0; color:inherit;
+  text-align:left; font:500 clamp(.78rem,2cqi,1rem)/1.35 var(--font-ui); overflow-wrap:anywhere;
+}
+.thread-choices button::before { content:""; width:9px; height:9px; border-radius:50%; border:1.4px solid #515b51; background:var(--chalk); position:absolute; left:0; top:50%; transform:translate(-50%,-50%); }
+.thread-choices button[aria-pressed="true"]::before { background:var(--copper); border-color:var(--copper); box-shadow:0 0 0 3px var(--chalk),0 0 0 4px var(--copper); }
+.thread-choices i { font:italic 440 clamp(1.1rem,3.9cqi,2.4rem)/1.14 var(--font-reading); letter-spacing:-.045em; color:var(--vine-green); }
+.thread-choices button[aria-pressed="true"] i { color:var(--copper); font-weight:550; }
+.thread-choices button:is(:hover,[aria-pressed="true"]) span { text-decoration:underline; text-underline-offset:.24em; }
+.thread-plate figcaption { display:flex; align-items:center; flex-wrap:wrap; gap:0 1rem; margin-top:.7rem; color:#515a50; font:.76rem/1.5 var(--font-ui); }
+@container(max-width:510px) {
+  .thread-study { --start:39%; --end:56%; grid-template-columns:48% 8% 44%; }
+  .thread-plate[data-scene="cultivation"] .thread-study { --start:26%; }
+  .thread-choices i { font-size:clamp(1rem,5.4cqi,1.4rem); }
+  .thread-plate figcaption { font-size:.71rem; }
+}

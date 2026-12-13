@@ -1,3 +1,5 @@
+import { perspectiveFocus } from '../../lib/focus';
+import type { AtlasEntity } from '../../types/atlas';
 import { useState, useRef, useEffect, type ReactNode, type MouseEvent } from 'react';
 import type { PerspectiveId } from '../../types/atlas';
 import { PERSPECTIVES, PERSPECTIVE_BY_ID } from '../../lib/labels';
@@ -6,6 +8,8 @@ import { ambientAudio } from '../../lib/ambientAudio';
 import { buildAtlasUrl } from '../../lib/router';
 
 export interface TopNavProps {
+  subject: AtlasEntity | null;
+  season: string | null;
   discoveryMap?: ReactNode;
   activePerspective: PerspectiveId;
   onFollowLink: (event: MouseEvent<HTMLAnchorElement>) => void;
@@ -14,7 +18,7 @@ export interface TopNavProps {
 }
 
 export function TopNav({
-  discoveryMap,
+  subject, season, discoveryMap,
   activePerspective,
   onFollowLink,
   onOpenSearch,
@@ -36,6 +40,7 @@ export function TopNav({
   };
 
   return (
+    <>
     <header className="top-nav">
       <a className="top-nav__brand" href={buildAtlasUrl({ isArrival: true, perspective: 'garden' })}
         onClick={onFollowLink} title="Return to the yam study">
@@ -52,7 +57,7 @@ export function TopNav({
         <nav className="top-nav__perspectives" aria-label="Atlas perspectives">
           {PERSPECTIVES.map(item => (
             <a key={item.id}
-              href={buildAtlasUrl({ perspective: item.id, mode: item.id === 'garden' ? 'map' : undefined })}
+              href={buildAtlasUrl({ perspective: item.id, drawerOpen:false, seasonId:season, ...perspectiveFocus(item.id, subject?.id ?? null) })}
               className="top-nav__tab"
               aria-current={item.id === activePerspective ? 'page' : undefined}
               onClick={event => {
@@ -75,7 +80,7 @@ export function TopNav({
           type="button"
           className="top-nav__search-btn"
           onClick={onOpenSearch}
-          aria-label="Search entities, Kilivila terms, and source passages"
+          aria-label="Search the atlas, Kilivila terms and source notes"
         >
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><circle cx="10" cy="10" r="6.2" /><path d="m15 15 5 5" /></svg>
           <span className="top-nav__btn-label-desktop">Search</span>
@@ -98,9 +103,6 @@ export function TopNav({
             <path d="M3 9h4l5-4v14l-5-4H3z" />
             <path d={soundPlaying ? 'M16 8q4 4 0 8 M19 5q7 7 0 14' : 'm16 9 6 6m0-6-6 6'} />
           </svg>
-          <span className="top-nav__btn-label-desktop">
-            {soundPlaying ? 'Ambience On' : 'Sound Off'}
-          </span>
         </button>
 
         <button
@@ -114,5 +116,11 @@ export function TopNav({
         </button>
       </div>
     </header>
+    {subject && <div className="subject-line">
+      Following <i>{subject.kilivila ?? subject.name}</i>
+      <a href={buildAtlasUrl({perspective:activePerspective, mode:activePerspective === 'garden' ? 'map' : undefined})}
+        onClick={onFollowLink} aria-label="Clear subject and browse this view" title="Clear subject">×</a>
+    </div>}
+    </>
   );
 }

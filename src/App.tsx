@@ -1,3 +1,4 @@
+import { perspectiveFocus } from './lib/focus';
 import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import { atlasDataset } from './content';
 import type { AtlasNavigationOptions, LayerId, PerspectiveId } from './types/atlas';
@@ -58,7 +59,7 @@ export function App(): JSX.Element {
   const inspectedPassageId = localPassageId ?? (perspective !== 'notebook' ? highlightedPassageId : null);
   const inspectedPassage = inspectedPassageId ? passageMap.get(inspectedPassageId) ?? null : null;
 
-  const pageKey = isArrival ? 'arrival' : `${perspective}/${journeySlug ?? ''}`;
+  const pageKey = isArrival ? 'arrival' : `${perspective}/${journeySlug ?? ''}/${perspective === 'notebook' ? highlightedPassageId ?? mode ?? section ?? '' : ''}`;
   const previousPage = useRef(pageKey);
   useEffect(() => {
     if (previousPage.current === pageKey) return;
@@ -115,7 +116,7 @@ export function App(): JSX.Element {
 
   function visit(href: string, replace = false) {
     const next = new URL(href, window.location.origin);
-    if (next.href === window.location.href) return;
+    if (next.href === window.location.href) { setLocalPassageId(null); return; }
     if (replace) window.history.replaceState(null, '', next.href);
     else window.history.pushState(null, '', next.href);
     setRoute(readRoute());
@@ -134,8 +135,10 @@ export function App(): JSX.Element {
 
   function navigate(nextPerspective: PerspectiveId, opts: AtlasNavigationOptions = {}) {
     const entityId = opts.entityId && validEntityIds.has(opts.entityId) ? opts.entityId : null;
-    const nextSeason = opts.seasonId ?? activeSeasonId;
+    const focus = perspectiveFocus(nextPerspective, entityId);
+    const nextSeason = opts.seasonId ?? focus.seasonId ?? activeSeasonId;
     go({
+      ...focus,
       ...opts,
       perspective: nextPerspective,
       entityId,
@@ -151,6 +154,7 @@ export function App(): JSX.Element {
     if (entityId && opts?.viaRelationLabel) recordDiscovery(entityId, perspective, opts.viaRelationLabel);
     go({
       ...route,
+      relatedId: entityId === selectedEntityId ? route.relatedId : undefined,
       isArrival: false,
       entityId,
       drawerOpen: Boolean(entityId && (opts?.openDrawer ?? true)),
@@ -177,6 +181,7 @@ export function App(): JSX.Element {
     activeLayers,
     activeSeasonId,
     activeJourneySlug: journeySlug,
+    relatedId: route.relatedId && validEntityIds.has(route.relatedId) ? route.relatedId : undefined,
     activeBranchId: branchId,
     activeViewMode: mode,
     wordQuery,
@@ -186,7 +191,7 @@ export function App(): JSX.Element {
     onSelectEntity: selectEntity,
     onNavigate: navigate,
     onViewMode: (nextMode: string) => go({ ...route, mode: nextMode }),
-    onSelectBranch: (nextBranch: string) => go({ ...route, branchId: nextBranch }),
+    onSelectBranch: (nextBranch: string, entityId?: string) => go({ ...route, branchId: nextBranch, entityId: entityId ?? selectedEntityId, drawerOpen: false }),
     onToggleLayer: (layer: LayerId) => go({
       ...route,
       layers: activeLayers.includes(layer) ? activeLayers.filter(item => item !== layer) : [...activeLayers, layer],
@@ -203,14 +208,11 @@ export function App(): JSX.Element {
   const trail = (
     <DiscoveryRootMap
       key={route.trail?.join('|')}
-      discoveredEntityIds={discoveredEntityIds}
-      selectedEntityId={selectedEntityId}
       entityMap={entityMap}
       recentStops={recentStops}
       sharedStops={route.trail ?? []}
       dataset={atlasDataset}
       onFollowLink={followLink}
-      onSelectEntity={selectEntity}
       onReset={resetDiscoveryMap}
     />
   );
@@ -219,7 +221,7 @@ export function App(): JSX.Element {
     <div className="atlas-shell" data-atlas-theme={isArrival ? 'lagoon' : PERSPECTIVE_BY_ID[perspective].theme}>
       <a href="#atlas-main" className="skip-link">Skip to main content</a>
       {isArrival ? (
-        <ArrivalHero
+        <ArrivalHero returning={mode === 'return'}
           onEnterGarden={() => navigate('garden', { entityId: 'taytu', mode: 'study' })}
           onOpenSource={() => inspectPassage('p-v1-02')}
           onOpenAbout={() => setAboutOpen(true)}
@@ -230,6 +232,8 @@ export function App(): JSX.Element {
       ) : (
         <>
           <TopNav
+            subject={selectedEntity}
+            season={route.seasonId}
             activePerspective={perspective}
             onFollowLink={followLink}
             onOpenSearch={() => setSearchOpen(true)}
@@ -240,8 +244,8 @@ export function App(): JSX.Element {
             <main id="atlas-main" className="atlas-main" tabIndex={-1}>
               {perspective === 'garden' && <LivingGardenView {...viewProps} onOpenWholeGarden={openWholeGarden} />}
               {perspective === 'year' && <TurningYearView {...viewProps} />}
-              {perspective === 'journey' && <YamJourneyView {...viewProps} />}
-              {perspective === 'relations' && <WebOfRelationsView {...viewProps} />}
+              {perspective === 'journey' && <YamJourneyView {...viewProps} onReturn={() => go({isArrival:true, perspective:'garden', mode:'return'})} />}
+              {perspective === 'relations' && <WebOfRelationsView key={route.relatedId} {...viewProps} />}
               {perspective === 'words' && <WordsAndWorldsView {...viewProps} />}
               {perspective === 'notebook' && <FieldNotebookView {...viewProps} highlightedPassageId={highlightedPassageId} />}
             </main>
@@ -269,6 +273,7 @@ export function App(): JSX.Element {
           if (target) navigate(target, { entityId: id });
           else selectEntity(id);
         }}
+        onSelectBook={id => navigate('notebook',{mode:id})}
         onSelectPassage={(id) => {
           if (isArrival) navigate('notebook', { passageId: id });
           else inspectPassage(id);
@@ -279,10 +284,13 @@ export function App(): JSX.Element {
         passage={inspectedPassage}
         dataset={atlasDataset}
         onClose={closePassage}
-        onSelectEntity={selectEntity}
-        onOpenInNotebook={(id) => navigate('notebook', { passageId: id })}
+        onSelectEntity={id => {
+          if (atlasDataset.lexicon.some(entry => entry.entityId === id)) navigate('words',{entityId:id});
+          else selectEntity(id);
+        }}
+        onOpenInNotebook={(id) => navigate('notebook', { passageId: id, entityId:selectedEntityId })}
       />
-      <AboutWorldDialog open={aboutOpen} onClose={() => setAboutOpen(false)} onOpenNotebook={() => navigate('notebook')} />
+      <AboutWorldDialog open={aboutOpen} onClose={() => setAboutOpen(false)} onOpenNotebook={() => navigate('notebook',{mode:'method'})} />
     </div>
   );
 }

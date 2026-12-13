@@ -50,7 +50,7 @@
     "untranslatabilityNote": "Encompasses both the growing corm plant and its severed vegetative planting crown, tied to non-storable damp-soil cycles.",
     "domain": "crops_growth",
     "contextOfUse": "Heard in kaymugwa and tapopu taro plots, during isunapulo early harvest, and when preparing prestige mona taro puddings.",
-    "malinowskiInterpretation": "Contrasted with taytu in Vol. I Ch. IX to show how crop perishability shapes differing storage and ritual regimes.",
+    "malinowskiInterpretation": "Contrasted with taytu in Vol. I Ch. X to show how crop perishability shapes differing storage and ritual regimes.",
     "laterCommentary": "Comparative Pacific agronomy underscores uri's older Austronesian ritual antiquity alongside Northern Kiriwina's intensive taytu specialization.",
     "entityId": "uri",
     "passageIds": [
@@ -520,12 +520,12 @@
     "altSpellings": [
       "uligubu"
     ],
-    "gloss": "Annual obligatory harvest gift of prime taytu yams to a married sister's household",
+    "gloss": "In Malinowski’s usage, a harvest gift to a married sister’s household",
     "untranslatabilityNote": "Translating urigubu as \"tribute\" or \"tax\" distorts matrilineal brother-sister guardianship and lifelong affinal reciprocity.",
     "domain": "exchange_kinship",
-    "contextOfUse": "Governs plot planning at kayaku, conical grading at kalimomyo, basket carriage, and bwayma filling.",
-    "malinowskiInterpretation": "Analyzed in Vol. I Ch. VI and Vol. II Div. XII as the economic marriage contract of matrilineal Kiriwina and engine of chiefly finance.",
-    "laterCommentary": "Annette Weiner (1976, 1988) refined Malinowski's account by distinguishing sister-focused urigubu from intergenerational gifts and linking it to women's doba wealth.",
+    "contextOfUse": "A gardener might plan a plot with a recipient already in mind. After harvest, the selected yams travelled in baskets to another household’s storehouse.",
+    "malinowskiInterpretation": "Malinowski connected the gift to marriage. In Document III he revisited his earlier description of gifts to a chief as tribute.",
+    "laterCommentary": "Annette Weiner questioned which gifts the name covers. Following women’s wealth also changes the account of what the transfer sets in motion.",
     "entityId": "urigubu",
     "passageIds": [
       "p-v1-12",
@@ -545,7 +545,7 @@
     "untranslatabilityNote": "Defined relationally against urigubu: tubers grown for domestic consumption and seed rather than affinal presentation.",
     "domain": "exchange_kinship",
     "contextOfUse": "Sorted into secondary heaps at harvest and stored in enclosed domestic bwayma.",
-    "malinowskiInterpretation": "Contrasted with urigubu in Vol. II Part V Div. XII; flagged in Vol. I Appendix II for unweighed household ratios.",
+    "malinowskiInterpretation": "Malinowski distinguished yams kept at home for food from yams selected to give away.",
     "laterCommentary": "Clarifies how households balance outward gift prestige with domestic food security.",
     "entityId": "taytumwala",
     "passageIds": [
@@ -566,7 +566,7 @@
     "untranslatabilityNote": "English \"granary\" or \"barn\" misses how open liku log walls display affinal alliances and chiefly rank on the central plaza.",
     "domain": "exchange_kinship",
     "contextOfUse": "Rings the village baku, receives urigubu processions, and undergoes post-harvest vilamalia rites.",
-    "malinowskiInterpretation": "Devoted an entire chapter (Vol. I Ch. VII) to its joinery, ventilation physics, and rank rules.",
+    "malinowskiInterpretation": "In Volume I, Chapter VIII, Malinowski describes how storehouses are built and how their appearance relates to rank.",
     "laterCommentary": "Stands alongside women's doba bundles as visible architectural proof of relational wealth.",
     "entityId": "bwayma",
     "passageIds": [

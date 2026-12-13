@@ -267,7 +267,7 @@ const buildResult = await esbuild.build({
     loader: 'tsx',
   },
   bundle: true,
-  loader: { '.webp': 'empty' },
+  loader: { '.webp': 'empty', '.jpg':'empty' },
   write: false,
   platform: 'node',
   format: 'cjs',
@@ -396,7 +396,7 @@ const entityMap = new Map(atlasDataset.entities.map((e) => [e.id, e]));
     );
     auditRenderedMarkup(navHtml, `TopNav(${perspective})`);
     assert.match(navHtml, /aria-current="page"/);
-    assert.match(navHtml, /Sound Off/);
+    assert.match(navHtml, /Enable optional ambient lagoon/);
     assert.match(navHtml, /aria-pressed="false"/);
   }
 
@@ -412,42 +412,19 @@ const entityMap = new Map(atlasDataset.entities.map((e) => [e.id, e]));
   assert.match(aboutHtml, /1915/);
   assert.match(aboutHtml, /Territory of Papua/);
   assert.match(aboutHtml, /Annette Weiner/);
-  assert.match(aboutHtml, /Six Layers of Interpretation/);
+  assert.match(aboutHtml, /How to read the evidence/);
 
   // DiscoveryRootMap (collapsed & expanded)
-  const rootCollapsedHtml = renderWithOverrides(
-    React.createElement(H.DiscoveryRootMap, {
-      discoveredEntityIds: ['taytu', 'urigubu', 'bwayma'],
-      selectedEntityId: 'taytu',
-      entityMap,
-      onSelectEntity: noop,
-      onReset: noop,
-    }),
-  );
-  auditRenderedMarkup(rootCollapsedHtml, 'DiscoveryRootMap(collapsed)');
+  const history = {dataset: atlasDataset, entityMap, onReset:noop, sharedStops:[], recentStops:[], onFollowLink:noop};
+  const rootCollapsedHtml = renderWithOverrides(React.createElement(H.DiscoveryRootMap, history));
+  auditRenderedMarkup(rootCollapsedHtml, 'Reading trail (collapsed)');
   assert.match(rootCollapsedHtml, /Your trail/);
+  const rootExpandedHtml = renderWithOverrides(React.createElement(H.DiscoveryRootMap, history),
+    { byBooleanOrder: () => true });
+  auditRenderedMarkup(rootExpandedHtml, 'Reading trail (expanded)');
+  assert.match(rootExpandedHtml, /Your last six stops/);
+  assert.match(rootExpandedHtml, /Close trail/);
 
-  let boolIdx = 0;
-  const rootExpandedHtml = renderWithOverrides(
-    React.createElement(H.DiscoveryRootMap, {
-      discoveredEntityIds: ['taytu', 'urigubu', 'bwayma', 'baleko', 'towosi', 'dala'],
-      selectedEntityId: 'taytu',
-      entityMap,
-      onSelectEntity: noop,
-      onReset: noop,
-    }),
-    {
-      byBooleanOrder: (init) => {
-        boolIdx += 1;
-        return boolIdx === 1 ? true : init;
-      },
-    },
-  );
-  auditRenderedMarkup(rootExpandedHtml, 'DiscoveryRootMap(expanded)');
-  assert.match(rootExpandedHtml, /Your Coral &amp; Root Map/);
-  assert.match(rootExpandedHtml, /Return to taytu/);
-
-  // BreadcrumbTrail (empty guiding question + populated relationship trail)
   const crumbEmptyHtml = renderWithOverrides(
     React.createElement(H.BreadcrumbTrail, {
       activePerspective: 'garden',
@@ -533,14 +510,14 @@ const entityMap = new Map(atlasDataset.entities.map((e) => [e.id, e]));
       sheetHtml.includes(escapeReactHtml(entity.name)),
       `EntitySheet(${entity.id}) missing escaped entity name ${entity.name}`,
     );
-    assert.match(sheetHtml, /Documented Source Passages/);
+    assert.match(sheetHtml, /class="source-links"/);
   }
   recordPass(
     '2. EntitySheet Folios',
-    `Server-rendered all ${atlasDataset.entities.length} verified entities with botanical plates, evidence badges, relationship threads, and source citations`,
+    `Server-rendered all ${atlasDataset.entities.length} folios with related subjects and source citations`,
   );
 
-  // PassageModal across all 40 source passages
+  // PassageModal across all source notes
   for (const passage of atlasDataset.passages) {
     const modalHtml = renderWithOverrides(
       React.createElement(H.PassageModal, {
@@ -552,12 +529,13 @@ const entityMap = new Map(atlasDataset.entities.map((e) => [e.id, e]));
       }),
     );
     auditRenderedMarkup(modalHtml, `PassageModal(${passage.id})`);
-    assert.match(modalHtml, /Permissions &amp; provenance:/);
-    assert.match(modalHtml, /Text &amp; spelling verified/);
+    assert.ok(modalHtml.includes(escapeReactHtml(passage.chapter)));
+    assert.match(modalHtml, /Atlas paraphrase|How we drew the map/);
+    assert.doesNotMatch(modalHtml, /pp\. pp\.|Text &amp; spelling verified/);
   }
   recordPass(
     '2. PassageModal Records',
-    `Server-rendered all ${atlasDataset.passages.length} source passage modals with OCR verification, permissions notes, and archival metadata`,
+    `Server-rendered all ${atlasDataset.passages.length} source notes with attribution and explicit paraphrase or reconstruction labels`,
   );
 }
 
@@ -612,7 +590,7 @@ const entityMap = new Map(atlasDataset.entities.map((e) => [e.id, e]));
   const fdStep2Html = renderWithOverrides(
     React.createElement(
       H.LivingGardenView,
-      makeViewProps({ firstDiscoveryActive: true, selectedEntityId: 'taytu' }),
+      makeViewProps({ firstDiscoveryActive: true, activeViewMode:'study', selectedEntityId: 'urigubu' }),
     ),
   );
   auditRenderedMarkup(fdStep2Html, 'LivingGardenView(FirstDiscovery Step 2 taytu)');
@@ -632,16 +610,14 @@ const entityMap = new Map(atlasDataset.entities.map((e) => [e.id, e]));
 
   // Accessible Textual Landscape Explorer & Split View
   const gardenTextualHtml = renderWithOverrides(
-    React.createElement(H.LivingGardenView, makeViewProps({ selectedEntityId: 'taytu' })),
-    { byString: { map: 'textual' } },
+    React.createElement(H.LivingGardenView, makeViewProps({ selectedEntityId: 'taytu', activeViewMode:'textual' })),
   );
   auditRenderedMarkup(gardenTextualHtml, 'LivingGardenView(Textual Explorer)');
   assert.match(gardenTextualHtml, /Textual Landscape Explorer/);
   assert.match(gardenTextualHtml, /Omarakana/);
 
   const gardenSplitHtml = renderWithOverrides(
-    React.createElement(H.LivingGardenView, makeViewProps({ selectedEntityId: 'bwayma' })),
-    { byString: { map: 'split' } },
+    React.createElement(H.LivingGardenView, makeViewProps({ selectedEntityId: 'bwayma', activeViewMode:'split' })),
   );
   auditRenderedMarkup(gardenSplitHtml, 'LivingGardenView(Split View)');
 
@@ -664,8 +640,7 @@ const entityMap = new Map(atlasDataset.entities.map((e) => [e.id, e]));
   }
 
   const yearChronologyHtml = renderWithOverrides(
-    React.createElement(H.TurningYearView, makeViewProps()),
-    { byString: { dial: 'chronology' } },
+    React.createElement(H.TurningYearView, makeViewProps({ activeViewMode:'chronology' })),
   );
   auditRenderedMarkup(yearChronologyHtml, 'TurningYearView(Textual Chronology Table)');
   assert.match(yearChronologyHtml, /<table class="ty-chronology-table">/);
@@ -690,7 +665,8 @@ const entityMap = new Map(atlasDataset.entities.map((e) => [e.id, e]));
     );
     auditRenderedMarkup(html, `YamJourneyView(stage=${stage.step}:${stage.slug})`);
     assert.match(html, /Stages in The Journey of a Yam/);
-    assert.ok(html.includes(escapeReactHtml(stage.title)));
+    assert.ok(html.includes(escapeReactHtml(stage.question)));
+    assert.equal((html.match(/class="thread-choices"/g) ?? []).length, 1);
     assert.equal((html.match(/aria-current="step"/g) ?? []).length, 1);
     if (stage.branches && stage.branches.length > 0) {
       for (const br of stage.branches) {
@@ -703,7 +679,7 @@ const entityMap = new Map(atlasDataset.entities.map((e) => [e.id, e]));
   }
   recordPass(
     '3C. The Journey of a Yam',
-    'Verified all 7 guided narrative stages, bespoke multi-layered SVG scenes, Stage 5 transfer branching pathways, Accumulating Meaning Constellation, and seven-stage contents',
+    'Verified all 7 guided narrative stages, illustrated choices, Stage 5 transfer pathways and seven-stage contents',
   );
 
   // 4D. WebOfRelationsView: D3 coral layout, BFS Pathfinder, Comparator, and Textual Graph Explorer
@@ -783,8 +759,7 @@ const entityMap = new Map(atlasDataset.entities.map((e) => [e.id, e]));
   assert.match(wordsLexiconHtml, /Why a single English word falls short/);
 
   const wordsContextHtml = renderWithOverrides(
-    React.createElement(H.WordsAndWorldsView, makeViewProps({ selectedEntityId: 'baleko' })),
-    { byString: { lexicon: 'context' } },
+    React.createElement(H.WordsAndWorldsView, makeViewProps({ selectedEntityId: 'baleko', activeViewMode:'context' })),
   );
   auditRenderedMarkup(wordsContextHtml, 'WordsAndWorldsView(context)');
   assert.match(wordsContextHtml, /odila/i);
@@ -792,8 +767,7 @@ const entityMap = new Map(atlasDataset.entities.map((e) => [e.id, e]));
   assert.match(wordsContextHtml, /bwayma/i);
 
   const wordsMagicHtml = renderWithOverrides(
-    React.createElement(H.WordsAndWorldsView, makeViewProps({ selectedEntityId: 'megwa' })),
-    { byString: { lexicon: 'magic' } },
+    React.createElement(H.WordsAndWorldsView, makeViewProps({ selectedEntityId: 'megwa', activeViewMode:'magic' })),
   );
   auditRenderedMarkup(wordsMagicHtml, 'WordsAndWorldsView(magic)');
   assert.match(wordsMagicHtml, /towosi/i);
@@ -814,39 +788,26 @@ const entityMap = new Map(atlasDataset.entities.map((e) => [e.id, e]));
   );
   auditRenderedMarkup(nbPassagesHtml, 'FieldNotebookView(passages+highlight)');
   assert.match(nbPassagesHtml, /id="notebook-passage-p-v1-12"/);
-  assert.match(nbPassagesHtml, /rcin\.org\.pl/);
+  assert.equal((nbPassagesHtml.match(/id="notebook-passage-/g) ?? []).length, 1);
   assert.match(nbPassagesHtml, /ehrafworldcultures\.yale\.edu/);
 
-  for (const cat of [
-    'documented_account',
-    'reported_knowledge',
-    'malinowski_interpretation',
-    'later_scholarship',
-    'illustrative_reconstruction',
-    'uncertainty',
-  ]) {
-    const nbLayerHtml = renderWithOverrides(
-      React.createElement(H.FieldNotebookView, makeViewProps()),
-      {
-        byString: {
-          passages: 'layers',
-          documented_account: cat,
-        },
-      },
-    );
-    auditRenderedMarkup(nbLayerHtml, `FieldNotebookView(layer=${cat})`);
-  }
-
-  const nbEssaysHtml = renderWithOverrides(
-    React.createElement(H.FieldNotebookView, makeViewProps()),
-    { byString: { passages: 'essays' } },
-  );
+  const renderNotebook = (activeViewMode) => renderWithOverrides(
+    React.createElement(H.FieldNotebookView, makeViewProps({activeViewMode})));
+  const nbLayerHtml = renderNotebook('method');
+  auditRenderedMarkup(nbLayerHtml, 'FieldNotebookView(method)');
+  assert.equal((nbLayerHtml.match(/<details>/g) ?? []).length, 6);
+  const nbIndexHtml = renderNotebook('sources');
+  auditRenderedMarkup(nbIndexHtml, 'FieldNotebookView(index)');
+  assert.match(nbIndexHtml,/Search source notes/);
+  assert.doesNotMatch(nbIndexHtml,/id="notebook-passage-/);
+  const nbEssaysHtml = renderNotebook('essays');
   auditRenderedMarkup(nbEssaysHtml, 'FieldNotebookView(essays)');
-
-  const nbBibHtml = renderWithOverrides(
-    React.createElement(H.FieldNotebookView, makeViewProps()),
-    { byString: { passages: 'bibliography' } },
-  );
+  for (const essay of atlasDataset.essays) {
+    assert.ok(nbEssaysHtml.includes(escapeReactHtml(essay.title)));
+    auditRenderedMarkup(renderNotebook(essay.slug), 'Essay ' + essay.slug);
+  }
+  const nbBibHtml = renderNotebook('bibliography');
+  assert.match(nbBibHtml, /rcin\.org\.pl/);
   auditRenderedMarkup(nbBibHtml, 'FieldNotebookView(bibliography)');
   assert.match(nbBibHtml, /Annette/);
 

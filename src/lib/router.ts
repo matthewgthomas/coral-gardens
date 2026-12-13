@@ -29,6 +29,7 @@ export interface AtlasRouteState {
   layers: LayerId[] | null;
   isCanonicalEntityRoute: boolean;
   branchId?: string;
+  relatedId?: string;
   mode?: string;
   wordQuery?: string;
   section?: 'readings' | 'sources';
@@ -99,6 +100,7 @@ export function parseLocation(
     passageId: params.get('passage')?.trim() || null,
     layers: layers.length ? layers : null,
     isCanonicalEntityRoute: canonical,
+    relatedId: perspective === 'relations' ? params.get('related') || undefined : undefined,
     branchId: params.get('branch') || undefined,
     mode: params.get('view') || undefined,
     wordQuery: params.get('word') || undefined,
@@ -119,6 +121,7 @@ export interface BuildUrlInput {
   useCanonicalEntityPath?: boolean;
   layers?: LayerId[] | null;
   branchId?: string;
+  relatedId?: string;
   mode?: string;
   wordQuery?: string;
   section?: 'readings' | 'sources';
@@ -154,6 +157,7 @@ export function buildAtlasUrl(input: BuildUrlInput, rawBase?: string): string {
   }
 
   if (input.layers?.length) params.set('layers', input.layers.join(','));
+  if (input.relatedId && input.perspective === 'relations') params.set('related',input.relatedId);
   if (input.branchId) params.set('branch', input.branchId);
   if (input.mode) params.set('view', input.mode);
   if (input.wordQuery) params.set('word', input.wordQuery);

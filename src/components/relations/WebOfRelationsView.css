@@ -191,3 +191,15 @@
 @media (max-width: 600px) {
   .cg-rel-tool-grid, .cg-rel-path-form { grid-template-columns: minmax(0, 1fr); }
 }
+
+img.cg-rel-concept-art {width:6rem; height:6rem; object-fit:contain; mix-blend-mode:multiply}
+@media(max-width:790px) {
+  .cg-rel-workbench {display:flex;flex-direction:column;align-items:stretch;gap:.55rem}
+  .cg-rel-inspector {display:contents}
+  .cg-rel-concept {order:-2}
+  .cg-rel-browser {order:-1;display:flex;flex-direction:column}
+  .cg-rel-map {order:-1;margin-bottom:.8rem}
+  .cg-rel-explorer {margin-top:.5rem}
+  .cg-rel-root .atlas-study__header {padding-bottom:.3rem}
+  img.cg-rel-concept-art {width:4rem;height:4rem}
+}

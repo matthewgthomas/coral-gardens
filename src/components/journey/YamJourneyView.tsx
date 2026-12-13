@@ -1,664 +1,161 @@
-import { useEffect, useMemo, useState, type JSX } from 'react';
-import type {
-  AtlasEntity,
-  AtlasViewProps,
-  EvidenceCategory,
-  JourneyBranch,
-  JourneyStage,
-  SourcePassage,
-} from '../../types/atlas';
-import { BotanicalArt } from '../illustrations/BotanicalArt';
-import { JourneyStageScene } from './JourneyStageScene';
-import { MeaningConstellation } from './MeaningConstellation';
+import type { AtlasViewProps, JourneyStage } from '../../types/atlas';
+import { ThreadPlate } from '../illustrations/ThreadPlate';
+import { SourceLinks } from '../notebook/SourceReading';
 import './YamJourneyView.css';
-import basketStudy from '../../assets/harvest-basket.webp';
 
-const EVIDENCE_LABELS: Record<EvidenceCategory, string> = {
-  documented_account: 'Documented account',
-  reported_knowledge: 'Reported knowledge',
-  malinowski_interpretation: "Malinowski's interpretation",
-  later_scholarship: 'Later scholarship',
-  illustrative_reconstruction: 'Illustrative reconstruction',
-  uncertainty: 'Interpretive uncertainty',
-};
+const names = ['Seed', 'Plot', 'Cultivation', 'Harvest', 'Gift', 'Storehouse', 'Feast'];
+const shortNames = ['Seed','Plot','Growing','Harvest','Gift','Storage','Feast'];
+const recipients = ['His married sister’s household', 'The Tabalu chief’s central storehouse', 'The grower’s household'];
 
-export function YamJourneyView(props: AtlasViewProps): JSX.Element {
-  const {
-    dataset,
-    selectedEntityId,
-    activeJourneySlug,
-    activeBranchId,
-    onSelectBranch,
-    onSelectEntity,
-    onNavigate,
-    onInspectPassage,
-  } = props;
+export function YamJourneyView(props: AtlasViewProps & { onReturn: () => void }) {
+  const { dataset, activeJourneySlug, activeBranchId, onNavigate } = props;
+  const stages = dataset.journey;
+  const stage = stages.find(s => s.slug === activeJourneySlug || s.id === activeJourneySlug) ?? stages[0];
+  const next = stages[stage.step];
+  const previous = stages[stage.step - 2];
+  const branches = stages.find(s => s.branches)?.branches ?? [];
+  const route = stage.branches && !activeBranchId
+    ? stage.inspectionPrompts.findIndex(c => c.entityId === props.selectedEntityId)
+    : branches.findIndex(b => b.id === activeBranchId);
+  const activeId = stage.inspectionPrompts.find(c => c.entityId === props.selectedEntityId)?.entityId
+    ?? stage.inspectionPrompts[stage.branches ? Math.max(0,route) : 0].entityId;
 
-  const sortedStages = useMemo(
-    () => [...dataset.journey].sort((a, b) => a.step - b.step),
-    [dataset.journey]
-  );
-
-  const entityMap = useMemo(() => {
-    const map = new Map<string, AtlasEntity>();
-    for (const entity of dataset.entities) {
-      map.set(entity.id, entity);
-    }
-    return map;
-  }, [dataset.entities]);
-
-  const passageMap = useMemo(() => {
-    const map = new Map<string, SourcePassage>();
-    for (const passage of dataset.passages) {
-      map.set(passage.id, passage);
-    }
-    return map;
-  }, [dataset.passages]);
-
-  const activeIndex = useMemo(() => {
-    if (!activeJourneySlug) return 0;
-    const idx = sortedStages.findIndex(
-      (stage) =>
-        stage.slug === activeJourneySlug || stage.id === activeJourneySlug
-    );
-    return idx >= 0 ? idx : 0;
-  }, [sortedStages, activeJourneySlug]);
-
-  const activeStage = sortedStages[activeIndex] ?? null;
-
-  const [activePromptIndex, setActivePromptIndex] = useState<number>(0);
-
-  useEffect(() => {
-    setActivePromptIndex(0);
-  }, [activeStage?.id]);
-
-  const handleSelectStage = (stage: JourneyStage) => {
+  function visit(target: JourneyStage) {
+    const carry = (target.step === 6 && stage.step === 5) || (target.step === 5 && stage.step === 6);
+    const targetChoice = target.inspectionPrompts[carry && target.step === 5 ? Math.max(0, route) : 0];
     onNavigate('journey', {
-      journeySlug: stage.slug,
-      entityId: stage.primaryEntityId,
+      journeySlug: target.slug, entityId: targetChoice.entityId,
+      branchId: carry ? branches[Math.max(0, route)]?.id : undefined,
+      seasonId: target.calendarPhaseId,
     });
-  };
-
-  const linkedCalendarPhase = useMemo(() => {
-    if (!activeStage) return null;
-    return (
-      dataset.calendar.find((p) => p.id === activeStage.calendarPhaseId) ?? null
-    );
-  }, [dataset.calendar, activeStage]);
-
-  const stageEntities = useMemo(() => {
-    if (!activeStage) return [];
-    const ids = Array.from(
-      new Set([activeStage.primaryEntityId, ...activeStage.connectedEntityIds])
-    );
-    return ids
-      .map((id) => entityMap.get(id))
-      .filter((item): item is AtlasEntity => Boolean(item));
-  }, [activeStage, entityMap]);
-
-  const stagePassages = useMemo(() => {
-    if (!activeStage) return [];
-    return activeStage.passageIds
-      .map((id) => passageMap.get(id))
-      .filter((item): item is SourcePassage => Boolean(item));
-  }, [activeStage, passageMap]);
-
-  if (!activeStage) {
-    return (
-      <section className="yj-root" aria-labelledby="yj-main-heading">
-        <div className="yj-container">
-          <h1 id="yj-main-heading" className="yj-title">
-            The Journey of a Yam
-          </h1>
-          <p className="yj-lead">No guided narrative stages are loaded.</p>
-        </div>
-      </section>
-    );
   }
 
-  const prevStage = activeIndex > 0 ? sortedStages[activeIndex - 1] : null;
-  const nextStage =
-    activeIndex < sortedStages.length - 1 ? sortedStages[activeIndex + 1] : null;
-  const activePrompt =
-    activeStage.inspectionPrompts[activePromptIndex] ??
-    activeStage.inspectionPrompts[0] ??
-    null;
-  const branches = activeStage.branches ?? [];
-  const activeBranchIndex = activeBranchId === 'compare' ? 'compare'
-    : Math.max(0, branches.findIndex(branch => branch.id === activeBranchId));
-  const activeBranch = activeBranchIndex === 'compare' ? null : branches[activeBranchIndex];
-  const giftStage = activeStage.slug === 'gift-transfer';
-  const sisterGift = giftStage && activeBranchIndex === 0;
-  const stageHeading = giftStage && !sisterGift ? activeBranch?.title ?? 'Where does the harvest go?' : activeStage.title;
-  const basketRoute = activeStage.slug === 'yam-house'
-    ? sortedStages.find(stage => stage.slug === 'gift-transfer')?.branches?.find(branch => branch.id === activeBranchId)
-    : undefined;
-  const recipients: Record<string, { from: string; to: string }> = {
-    'branch-sister-urigubu': { from: 'The grower', to: 'His married sister’s household' },
-    'branch-chiefly-tribute': { from: 'Headmen of allied sub-clans', to: 'The Tabalu chief’s central storehouse' },
-    'branch-household-taytumwala': { from: 'The grower’s own harvest', to: 'The grower’s household' },
-  };
-  const routeLabels: Record<string, string> = {
-    'branch-sister-urigubu': 'A sister’s household',
-    'branch-chiefly-tribute': 'Chiefly tribute',
-    'branch-household-taytumwala': 'The grower’s household',
-  };
-
-  return (
-    <section className="yj-root" aria-labelledby="yj-main-heading">
-      <div className="yj-container">
-        <header className="yj-header">
-          <h1 id="yj-main-heading" className="yj-title">The Journey of a Yam</h1>
-          <p className="yj-lead">Seven moments in the life of a harvest in early twentieth-century Kiriwina.</p>
-        </header>
-
-        {/* 7-Stage Stepping Navigation Bar */}
-        <nav
-          className="yj-stage-stepper"
-          aria-label="Stages in The Journey of a Yam"
-        >
-          <ol className="yj-stage-list">
-            {sortedStages.map((stage, idx) => {
-              const isCurrent = stage.id === activeStage.id;
-              const isPassed = idx < activeIndex;
-              return (
-                <li key={stage.id} className="yj-stage-list-item">
-                  <button
-                    type="button"
-                    className={[
-                      'yj-stage-tab',
-                      isCurrent ? 'yj-stage-tab--active' : '',
-                      isPassed ? 'yj-stage-tab--passed' : '',
-                    ]
-                      .filter(Boolean)
-                      .join(' ')}
-                    aria-current={isCurrent ? 'step' : undefined}
-                    onClick={() => handleSelectStage(stage)}
-                  >
-                    <span className="yj-stage-tab-step">{stage.step}</span>
-                    {['Seed', 'Plot', 'Cultivation', 'Harvest', 'Gift', 'Storehouse', 'Feast'][idx]}
-                  </button>
-                </li>
-              );
-            })}
-          </ol>
+  return <section className="atlas-study yj-root">
+    <div className="atlas-study__container">
+      <header className="yj-mast">
+        <h1>The Journey of a Yam</h1>
+        <select className="yj-mobile-stage" aria-label="Journey chapter" value={stage.step} onChange={e => visit(stages[Number(e.target.value)-1])}>
+          {stages.map(s => <option key={s.id} value={s.step}>{s.step}/7 · {shortNames[s.step-1]}</option>)}
+        </select>
+        <nav aria-label="Stages in The Journey of a Yam">
+          {stages.map(s => <button key={s.id} className="yj-stage-tab" onClick={() => visit(s)}
+            aria-current={s === stage ? 'step' : undefined}><span>{s.step}</span> {names[s.step-1]}</button>)}
         </nav>
-
-        <section className="journey-spread" aria-labelledby="yj-stage-heading">
-          <div className="journey-caption">
-            <p className="yj-stage-kilivila">{activeBranch?.kilivila ?? activeStage.kilivila}</p>
-            <h2 id="yj-stage-heading" className="yj-stage-title">{stageHeading}</h2>
-            {branches.length > 0 && (
-              <div className="yj-branch-selector" role="group" aria-label="Documented yam transfer pathways">
-                {branches.map((branch, index) => (
-                  <button key={branch.id} type="button" className="yj-branch-tab"
-                    aria-pressed={activeBranchIndex === index} onClick={() => onSelectBranch(branch.id)}>
-                    {routeLabels[branch.id] ?? branch.title}
-                  </button>
-                ))}
-                <button type="button" className="yj-branch-tab" aria-pressed={activeBranchIndex === 'compare'}
-                  onClick={() => onSelectBranch(activeBranchIndex === 'compare' ? branches[0].id : 'compare')}>
-                  Compare all pathways
-                </button>
-              </div>
-            )}
-            {giftStage ? (
-              <div className="gift-reading">
-                <p>{sisterGift
-                  ? 'In Malinowski’s account, a grower set aside some of his finest yams for his married sister’s household. This gift was called urigubu.'
-                  : activeBranch?.summary ?? 'Compare who gives, who receives, and the evidence for each documented pathway.'}</p>
-                {sisterGift ? (
-                  <>
-                    <button className="source-link" onClick={() => onInspectPassage('p-v1-12')}>Read Malinowski’s account of the gift</button>
-                    <button className="source-link" onClick={() => onNavigate('notebook', { section: 'readings' })}>Compare Malinowski and Weiner</button>
-                  </>
-                ) : activeBranch?.passageIds.slice(0, 1).map(id => (
-                  <button key={id} className="source-link" onClick={() => onInspectPassage(id)}>Read the source for this pathway</button>
-                ))}
-              </div>
-            ) : <p className="yj-stage-subtitle">{activeStage.subtitle}</p>}
-            {basketRoute && (
-              <figure className="garden-basket">
-                <img src={basketStudy} alt="The harvest basket carried from the garden" />
-                <figcaption>
-                  <strong>{recipients[basketRoute.id]?.to}</strong>
-                  <p>{basketRoute.summary}</p>
-                  <button className="source-link" onClick={() => onNavigate('journey', {
-                    journeySlug: 'gift-transfer', branchId: basketRoute.id,
-                  })}>Return to this harvest pathway</button>
-                </figcaption>
-              </figure>
-            )}
-            {nextStage && (
-              <button type="button" className="yj-next-in-caption" onClick={() => {
-                if (giftStage && activeBranch) onNavigate('journey', {
-                  journeySlug: nextStage.slug, entityId: nextStage.primaryEntityId, branchId: activeBranch.id,
-                });
-                else handleSelectStage(nextStage);
-              }}>
-                {giftStage && activeBranch ? 'Follow the basket into a storehouse' : `Next · ${nextStage.title}`}
-              </button>
-            )}
-          </div>
-          <JourneyStageScene
-            key={activeStage.id}
-            stage={activeStage}
-            activePromptIndex={activePromptIndex}
-            activeBranchIndex={activeBranchIndex}
-            onSelectPrompt={setActivePromptIndex}
-            onSelectBranch={index => onSelectBranch(branches[index].id)}
-          />
-        </section>
-
-        {branches.length > 0 && (
-          <section className="yj-branches-section" aria-labelledby="yj-branches-heading">
-            <h2 id="yj-branches-heading" className="yj-branches-title">Households, storehouses, and sources</h2>
-            <div
-              className={
-                activeBranchIndex === 'compare'
-                  ? 'yj-branch-cards yj-branch-cards--compare'
-                  : 'yj-branch-cards'
-              }
-            >
-              {(activeBranchIndex === 'compare'
-                ? branches
-                : [branches[activeBranchIndex] ?? branches[0]]
-              )
-                .filter((b): b is JourneyBranch => Boolean(b))
-                .map((branch) => (
-                  <div key={branch.id} className="yj-branch-card">
-                    <div className="yj-branch-card-head">
-                      {branch.kilivila && (
-                        <span className="yj-branch-card-kilivila">
-                          {branch.kilivila}
-                        </span>
-                      )}
-                      <h3 className="yj-branch-card-title">
-                        {branch.title}
-                      </h3>
-                    </div>
-                    {recipients[branch.id] && (
-                      <dl className="yj-basket-recipients">
-                        <dt>From</dt><dd>{recipients[branch.id].from}</dd>
-                        <dt>Receives the harvest</dt><dd>{recipients[branch.id].to}</dd>
-                      </dl>
-                    )}
-                    <p className="yj-branch-card-summary">
-                      {branch.summary}
-                    </p>
-                    <div className="yj-branch-meaning-box">
-                      <strong>Obligations and exchange.</strong>{' '}
-                      {branch.socialMeaning}
-                    </div>
-
-                    <div className="yj-branch-links">
-                      {branch.entityIds.map((eid) => {
-                        const ent = entityMap.get(eid);
-                        if (!ent) return null;
-                        return (
-                          <button
-                            key={eid}
-                            type="button"
-                            className="yj-mini-entity-chip"
-                            onClick={() =>
-                              onSelectEntity(eid, { openDrawer: true })
-                            }
-                          >
-                            {ent.kilivila ? (
-                              <>
-                                <em>{ent.kilivila}</em> · {ent.name}
-                              </>
-                            ) : (
-                              ent.name
-                            )}
-                          </button>
-                        );
-                      })}
-                      {branch.passageIds.map((pid) => {
-                        const pass = passageMap.get(pid);
-                        if (!pass) return null;
-                        return (
-                          <button
-                            key={pid}
-                            type="button"
-                            className="yj-mini-passage-chip"
-                            onClick={() => onInspectPassage(pid)}
-                          >
-                            Cite:{' '}
-                            {pass.volume
-                              ? `Vol. ${pass.volume === 1 ? 'I' : 'II'}, `
-                              : ''}
-                            pp. {pass.pages}
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </div>
-                ))}
-            </div>
-          </section>
-        )}
-
-        {/* Main Editorial Split Layout */}
-        <div className="yj-stage-layout">
-          {/* Left Column: Multi-Layered Scene + Inspection Prompts + Constellation */}
-          <div className="yj-visual-column">
-            {/* Interactive Inspection Prompts (Hotspot Cards) */}
-            {activeStage.inspectionPrompts.length > 0 && (
-              <section
-                className="yj-prompts-panel"
-                aria-labelledby="yj-prompts-heading"
-              >
-                <div className="yj-prompts-head">
-                  <h2 id="yj-prompts-heading" className="yj-section-subtitle">
-                    Inspect Layers in This Scene
-                  </h2>
-                  <span className="yj-prompts-hint">
-                    Select a detail to reveal what lies beneath the surface
-                  </span>
-                </div>
-
-                <div
-                  className="yj-prompt-tabs"
-                  role="group"
-                  aria-label="Scene inspection hotspots"
-                >
-                  {activeStage.inspectionPrompts.map((prompt, idx) => {
-                    const isSelected = idx === activePromptIndex;
-                    return (
-                      <button
-                        key={`${activeStage.id}-prompt-${idx}`}
-                        type="button"
-                        className={
-                          isSelected
-                            ? 'yj-prompt-btn yj-prompt-btn--active'
-                            : 'yj-prompt-btn'
-                        }
-                        aria-pressed={isSelected}
-                        onClick={() => setActivePromptIndex(idx)}
-                      >
-                        <span className="yj-prompt-num">{idx + 1}</span>
-                        <span>{prompt.label}</span>
-                      </button>
-                    );
-                  })}
-                </div>
-
-                {activePrompt && (
-                  <div className="yj-prompt-detail" aria-live="polite">
-                    <p className="yj-prompt-detail-text">
-                      {activePrompt.detail}
-                    </p>
-                    {entityMap.has(activePrompt.entityId) && (
-                      <button
-                        type="button"
-                        className="yj-inline-entity-link"
-                        onClick={() =>
-                          onSelectEntity(activePrompt.entityId, {
-                            openDrawer: true,
-                          })
-                        }
-                      >
-                        Inspect{' '}
-                        <em>
-                          {entityMap.get(activePrompt.entityId)?.kilivila ??
-                            entityMap.get(activePrompt.entityId)?.name}
-                        </em>{' '}
-                        in Entity Folio &rarr;
-                      </button>
-                    )}
-                  </div>
-                )}
-              </section>
-            )}
-
-            {/* Accumulating Meaning Constellation */}
-            <MeaningConstellation
-              stages={sortedStages}
-              activeStep={activeStage.step}
-              onSelectStage={handleSelectStage}
-            />
-          </div>
-
-          {/* Right Column: Monograph Reading Surface, Branches, Social Questions & Evidence */}
-          <article
-            className="yj-reading-folio"
-            aria-labelledby="yj-stage-heading"
-          >
-            <div className="yj-folio-top">
-              <div className="yj-folio-meta-row">
-                <span className="yj-stage-pill">
-                  Stage {activeStage.step} of {sortedStages.length}
-                </span>
-                {linkedCalendarPhase && (
-                  <button
-                    type="button"
-                    className="yj-calendar-chip"
-                    onClick={() =>
-                      onNavigate('year', {
-                        seasonId: linkedCalendarPhase.id,
-                        entityId: activeStage.primaryEntityId,
-                      })
-                    }
-                  >
-                    Calendar phase: <em>{linkedCalendarPhase.kilivila}</em>{' '}
-                    &rarr;
-                  </button>
-                )}
-              </div>
-
-              {/* Cross-Perspective Context Bridges */}
-              <div className="yj-perspective-bridges">
-                <button
-                  type="button"
-                  className="yj-bridge-btn yj-bridge-btn--primary"
-                  onClick={() =>
-                    onNavigate('garden', {
-                      seasonId: activeStage.calendarPhaseId,
-                      entityId: activeStage.primaryEntityId,
-                    })
-                  }
-                >
-                  Locate in The Living Garden &rarr;
-                </button>
-                <button
-                  type="button"
-                  className="yj-bridge-btn"
-                  onClick={() =>
-                    onNavigate('relations', {
-                      entityId: activeStage.primaryEntityId,
-                    })
-                  }
-                >
-                  Trace in Web of Relations
-                </button>
-                <button
-                  type="button"
-                  className="yj-bridge-btn"
-                  onClick={() =>
-                    onNavigate('words', {
-                      entityId: activeStage.primaryEntityId,
-                    })
-                  }
-                >
-                  Explore in Words &amp; Worlds
-                </button>
-              </div>
-            </div>
-
-            {/* Long-Form Ethnographic Narrative */}
-            <div className="yj-narrative-prose">
-              {activeStage.narrative.map((paragraph, pIdx) => (
-                <p key={`${activeStage.id}-p-${pIdx}`}>{paragraph}</p>
-              ))}
-            </div>
-
-            {/* Social Questions Revealed at This Stage (SPEC Section 10) */}
-            {activeStage.questionsRevealed.length > 0 && (
-              <section
-                className="yj-questions-section"
-                aria-labelledby="yj-questions-heading"
-              >
-                <h3 id="yj-questions-heading" className="yj-folio-subhead">
-                  Social Relations Revealed at Stage {activeStage.step}
-                </h3>
-                <div className="yj-questions-grid">
-                  {activeStage.questionsRevealed.map((qa, qIdx) => (
-                    <div
-                      key={`${activeStage.id}-qa-${qIdx}`}
-                      className="yj-question-card"
-                    >
-                      <h4 className="yj-question-prompt">{qa.question}</h4>
-                      <p className="yj-question-answer">{qa.answer}</p>
-                    </div>
-                  ))}
-                </div>
-              </section>
-            )}
-
-            {/* Connected Atlas Entities */}
-            <section
-              className="yj-entities-section"
-              aria-labelledby="yj-entities-heading"
-            >
-              <h3 id="yj-entities-heading" className="yj-folio-subhead">
-                Connected Objects, Roles &amp; Concepts
-              </h3>
-              <div className="yj-entity-grid">
-                {stageEntities.map((entity) => {
-                  const isPrimary = entity.id === activeStage.primaryEntityId;
-                  const isSelected = entity.id === selectedEntityId;
-                  return (
-                    <button
-                      key={entity.id}
-                      type="button"
-                      className={[
-                        'yj-entity-card',
-                        isPrimary ? 'yj-entity-card--primary' : '',
-                        isSelected ? 'yj-entity-card--selected' : '',
-                      ]
-                        .filter(Boolean)
-                        .join(' ')}
-                      onClick={() =>
-                        onSelectEntity(entity.id, { openDrawer: true })
-                      }
-                    >
-                      <span className="yj-entity-art" aria-hidden="true">
-                        <BotanicalArt name={entity.illustration} size={36} />
-                      </span>
-                      <span className="yj-entity-copy">
-                        {entity.kilivila && (
-                          <span className="yj-entity-kilivila">
-                            {entity.kilivila}
-                          </span>
-                        )}
-                        <span className="yj-entity-name">{entity.name}</span>
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-            </section>
-
-            {/* Ethnographic Evidence & Source Citations */}
-            <section
-              className="yj-evidence-section"
-              aria-labelledby="yj-evidence-heading"
-            >
-              <h3 id="yj-evidence-heading" className="yj-folio-subhead">
-                Direct Ethnographic Evidence
-              </h3>
-              <div className="yj-passage-cards">
-                {stagePassages.map((passage) => (
-                  <div key={passage.id} className="yj-passage-card">
-                    <div className="yj-passage-top">
-                      <span className="yj-passage-cite">
-                        {passage.author} ({passage.year}){' '}
-                        {passage.volume
-                          ? `· Vol. ${passage.volume === 1 ? 'I' : 'II'}`
-                          : ''}{' '}
-                        · {passage.chapter} · {passage.pages}
-                      </span>
-                      <span className="yj-passage-badge">
-                        {EVIDENCE_LABELS[passage.evidenceCategory]}
-                      </span>
-                    </div>
-                    <p className="yj-passage-summary">
-                      {passage.contextSummary}
-                    </p>
-                    <button
-                      type="button"
-                      className="yj-passage-inspect-btn"
-                      onClick={() => onInspectPassage(passage.id)}
-                    >
-                      Inspect source passage &amp; editorial notes &rarr;
-                    </button>
-                  </div>
-                ))}
-              </div>
-            </section>
-
-            {/* Stage Footer Navigation */}
-            <footer className="yj-stage-footer">
-              {prevStage ? (
-                <button
-                  type="button"
-                  className="yj-footer-nav-btn"
-                  onClick={() => handleSelectStage(prevStage)}
-                >
-                  <span className="yj-footer-nav-dir">&larr; Previous stage</span>
-                  <span className="yj-footer-nav-name">
-                    Stage {prevStage.step}: {prevStage.kilivila} ({prevStage.title})
-                  </span>
-                </button>
-              ) : (
-                <button
-                  type="button"
-                  className="yj-footer-nav-btn"
-                  onClick={() =>
-                    onNavigate('garden', { entityId: activeStage.primaryEntityId })
-                  }
-                >
-                  <span className="yj-footer-nav-dir">&larr; Spatial hub</span>
-                  <span className="yj-footer-nav-name">
-                    Return to The Living Garden
-                  </span>
-                </button>
-              )}
-
-              {nextStage ? (
-                <button
-                  type="button"
-                  className="yj-footer-nav-btn yj-footer-nav-btn--next"
-                  onClick={() => handleSelectStage(nextStage)}
-                >
-                  <span className="yj-footer-nav-dir">Next stage &rarr;</span>
-                  <span className="yj-footer-nav-name">
-                    Stage {nextStage.step}: {nextStage.kilivila} ({nextStage.title})
-                  </span>
-                </button>
-              ) : (
-                <button
-                  type="button"
-                  className="yj-footer-nav-btn yj-footer-nav-btn--next"
-                  onClick={() =>
-                    onNavigate('relations', {
-                      entityId: activeStage.primaryEntityId,
-                    })
-                  }
-                >
-                  <span className="yj-footer-nav-dir">
-                    Continue across the Atlas &rarr;
-                  </span>
-                  <span className="yj-footer-nav-name">
-                    Explore The Web of Relations
-                  </span>
-                </button>
-              )}
-            </footer>
-          </article>
-        </div>
+      </header>
+      <div className="yj-spread">
+        <h2>{stage.question}</h2>
+        <Chapter key={stage.id} {...props} stage={stage} route={route} />
       </div>
-    </section>
-  );
+      <div className="yj-turn">
+        {previous && <button className="atlas-study__action" onClick={() => visit(previous)}>Back to {names[stage.step-2].toLowerCase()}</button>}
+        {next ? <button className="yj-next" onClick={() => visit(next)}>
+          {stage.branches ? 'Follow the basket into a storehouse' : next.question}
+        </button> : <button className="yj-next" onClick={props.onReturn}>Return to the yam</button>}
+      </div>
+      <details key={stage.slug} className="yj-notes">
+        <summary>Field notes and sources</summary>
+        <div className="yj-note-columns">
+          <div>
+            <h3>{stage.title}</h3>
+            <p>{stage.subtitle}</p>
+            <div className="atlas-study__actions">
+              <button className="atlas-study__action" onClick={() => onNavigate('year', { seasonId: stage.calendarPhaseId, entityId: activeId })}>Locate this moment in the year</button>
+              <button className="atlas-study__action" onClick={() => onNavigate('garden', { mode:'map', entityId: activeId, seasonId: stage.calendarPhaseId })}>Find it in the garden</button>
+            </div>
+            <h4>People, places and words</h4>
+            <div className="atlas-study__actions">{[stage.primaryEntityId, ...stage.connectedEntityIds].map(id => {
+              const e = dataset.entities.find(item => item.id === id);
+              return <button key={id} className="atlas-study__action" onClick={() => props.onSelectEntity(id)}>{e?.kilivila ?? e?.name}</button>;
+            })}</div>
+          </div>
+          <div>
+            <h3>Reading the evidence</h3>
+            <SourceLinks ids={stage.passageIds} onRead={props.onInspectPassage} />
+            <button className="atlas-study__action" onClick={() => onNavigate('notebook', {passageId:'p-v1-21'})}>What Malinowski didn’t know</button>
+          </div>
+        </div>
+      </details>
+    </div>
+  </section>;
+}
+
+function Chapter({ stage, route, dataset, selectedEntityId, activeBranchId, onSelectBranch, onSelectEntity, onNavigate, onInspectPassage }:
+  AtlasViewProps & { stage: JourneyStage; route: number }) {
+  const { inspectionPrompts: choices, branches } = stage;
+  const index = branches ? Math.max(0, route) : Math.max(0, choices.findIndex(c => c.entityId === selectedEntityId));
+  const selected = choices[index];
+  const compare = branches && activeBranchId === 'compare';
+  const note = stage.questionsRevealed[0];
+  const showGift = branches && index === 0 && !compare;
+  return <>
+    <ThreadPlate scene={stage.slug} name={branches ? 'Documented yam transfer pathways' : stage.question}
+      choices={choices.map(c => ({id:c.entityId, term:dataset.entities.find(e => e.id === c.entityId)?.kilivila?.split(' / ')[0] ?? c.entityId, label:c.label}))}
+      selected={compare ? null : selected.entityId}
+      onChoose={id => {
+        const branch = branches?.[choices.findIndex(c => c.entityId === id)];
+        if (branch) onSelectBranch(branch.id, id);
+        else onSelectEntity(id, {openDrawer:false});
+      }} inspect={stage.step === 6} />
+    <div className="yj-reading">
+      {stage.step === 6 && route >= 0 && <p className="yj-arrival">{recipients[route]}</p>}
+      <div aria-live="polite">
+        {compare ? branches.map(b => <p key={b.id}><strong>{b.title}.</strong> {b.socialMeaning}</p>) :
+          <>
+            <h3>{showGift ? stage.title : selected.label}</h3>
+            <p>{selected.detail}</p>
+            <div className="atlas-study__actions">
+              <button className="atlas-study__action" onClick={() => onInspectPassage(selected.passageId)}>
+                {showGift ? 'Read Malinowski’s account of the gift' : 'Inspect source passage'}
+              </button>
+              <button className="atlas-study__action" onClick={() => onNavigate('relations', { entityId: selected.entityId })}>Trace the connections</button>
+            </div>
+          </>}
+      </div>
+      {branches && <button className="atlas-study__action" aria-pressed={!!compare}
+        onClick={() => onSelectBranch(compare ? branches[0].id : 'compare', stage.primaryEntityId)}>
+        {compare ? 'Return to the gift' : 'Compare all pathways'}
+      </button>}
+      <details key={selected.entityId}>
+        <summary>{note.question}</summary>
+        <p>{note.answer}</p>
+        <SourceLinks ids={stage.passageIds.filter(id => id.startsWith('p-ls') || id === 'p-v1-21')} onRead={onInspectPassage} compact />
+      </details>
+      {showGift && <button className="atlas-study__action" onClick={() => onNavigate('notebook', { section:'readings', entityId:'urigubu' })}>Compare Malinowski and Weiner</button>}
+    </div>
+  </>;
+}
+
+const harvestNotes = [
+  ['How did gardeners plant it?', 'A gardener loosened soil between pieces of coral, broke up the clods by hand and laid the yam at a slant.', 'p-v1-08'],
+  ['How much stayed at home?', 'Sorting tells us what these shares meant. It gives us no fixed proportion for every household or every season.', 'p-v1-21'],
+  ['What happened after the yams arrived?', 'Annette Weiner asked how a gift of yams connected to the wealth that women later distributed at mortuary gatherings.', 'p-ls-02'],
+];
+
+export function HarvestStudy({dataset, onNavigate, onInspectPassage, onSelectEntity, selectedEntityId}: AtlasViewProps) {
+  const choices = dataset.journey.find(s => s.slug === 'harvest')!.inspectionPrompts;
+  const index = choices.findIndex(c => c.entityId === selectedEntityId);
+  const selected = index < 0 ? 2 : index;
+  const note = harvestNotes[selected];
+  const item = choices[selected];
+  return <section className="harvest-reading" aria-label="Three uses for the harvest">
+    <ThreadPlate scene="gift-transfer" name="Follow the harvest" selected={item.entityId}
+      choices={choices.map(c => ({id:c.entityId, term:c.entityId, label:c.label}))}
+      onChoose={id => onSelectEntity(id, {openDrawer:false})} />
+    <div key={item.entityId} className="harvest-story" aria-live="polite">
+      <p>{item.detail}</p>
+      <details>
+        <summary>{note[0]}</summary>
+        <p>{note[1]}</p>
+        <SourceLinks ids={[note[2]]} compact onRead={onInspectPassage} />
+      </details>
+      <div className="atlas-study__actions">
+        <button className="atlas-study__action" onClick={() => onNavigate('journey', {
+          entityId:item.entityId, journeySlug:selected === 0 ? 'seed-yam' : 'gift-transfer',
+          branchId:selected === 1 ? 'branch-household-taytumwala' : undefined,
+        })}>{['Follow the seed yam', 'Follow the household share', 'Follow the urigubu gift'][selected]}</button>
+        <button className="atlas-study__action" onClick={() => onInspectPassage(item.passageId)}>
+          {selected === 2 ? 'Read Malinowski’s account of the gift' : 'Read about the harvest'}</button>
+      </div>
+    </div>
+  </section>;
 }

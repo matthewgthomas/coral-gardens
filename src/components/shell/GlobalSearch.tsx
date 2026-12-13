@@ -11,6 +11,7 @@ export interface GlobalSearchProps {
   dataset: AtlasDataset;
   onClose: () => void;
   onSelectEntity: (entityId: string, targetPerspective?: PerspectiveId) => void;
+  onSelectBook: (id:string) => void;
   onSelectPassage: (passageId: string) => void;
   onSelectJourneyStage: (slug: string, entityId: string | null) => void;
 }
@@ -19,7 +20,7 @@ const FILTER_OPTIONS: { id: SearchDocKind | 'all'; label: string }[] = [
   { id: 'all', label: 'All' },
   { id: 'entity', label: 'Concepts & Places' },
   { id: 'lexicon', label: 'Kilivila Lexicon' },
-  { id: 'passage', label: 'Source Passages' },
+  { id: 'passage', label: 'Source notes' },
   { id: 'journey', label: 'Yam Journey' },
 ];
 
@@ -28,6 +29,7 @@ export function GlobalSearch({
   dataset,
   onClose,
   onSelectEntity,
+  onSelectBook,
   onSelectPassage,
   onSelectJourneyStage,
 }: GlobalSearchProps): JSX.Element {
@@ -64,6 +66,10 @@ export function GlobalSearch({
 
   const activateHit = (hit: AtlasSearchHit) => {
     onClose();
+    if (hit.id.startsWith('bib:')) {
+      onSelectBook(hit.id.slice(4));
+      return;
+    }
     if (hit.kind === 'passage' && hit.passageId) {
       onSelectPassage(hit.passageId);
       return;
@@ -110,7 +116,7 @@ export function GlobalSearch({
               htmlFor="atlas-global-search-input"
               className="entity-folio__type-pill"
             >
-              Search English &amp; Kilivila Terms, Places, Practices, and Passages
+              Search the atlas
             </label>
             <button type="button" className="modal-card__close" onClick={onClose}>
               Esc
@@ -178,7 +184,7 @@ export function GlobalSearch({
                 padding: '2px 4px 4px',
               }}
             >
-              Entry points into the coral garden:
+              Start with a word or place
             </li>
           )}
 

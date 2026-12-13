@@ -4,6 +4,7 @@ import { PERSPECTIVES } from '../../lib/labels';
 import yamStudy from '../../assets/taytu.webp';
 
 interface ArrivalHeroProps {
+  returning: boolean;
   onEnterGarden: () => void;
   onOpenAbout: () => void;
   onOpenSearch: () => void;
@@ -13,7 +14,7 @@ interface ArrivalHeroProps {
 }
 
 export function ArrivalHero({
-  onEnterGarden, onOpenAbout, onOpenSearch, onOpenSource, onFollowLink, discoveryMap,
+  returning, onEnterGarden, onOpenAbout, onOpenSearch, onOpenSource, onFollowLink, discoveryMap,
 }: ArrivalHeroProps): JSX.Element {
   return (
     <div className="arrival">
@@ -42,6 +43,24 @@ export function ArrivalHero({
         </div>
         <div className="specimen-caption">
           <h2>Taytu</h2>
+          {returning ? <>
+            <p>What can you see in a yam now?</p>
+            <nav className="yam-return" aria-label="Seven connections">
+              {[
+                ['seed-yam','yagogu','A seed kept for next year'],
+                ['garden-plot','baleko','A claim to a plot'],
+                ['cultivation','kavatam','Work shared in the garden'],
+                ['harvest','taytumwala','Food set aside at home'],
+                ['gift-transfer','urigubu','A brother’s obligation'],
+                ['yam-house','bwayma','Wealth on public view'],
+                ['consumption-feast','sagali','A distribution at a feast'],
+              ].map(([journeySlug, entityId, meaning]) =>
+                <a key={entityId} onClick={onFollowLink} href={buildAtlasUrl({perspective:'journey', journeySlug, entityId, drawerOpen:false})}>
+                  <i>{entityId}</i> {meaning}
+                </a>)}
+            </nav>
+            <a className="begin-again" href={buildAtlasUrl({perspective:'garden', isArrival:true})} onClick={onFollowLink}>Start again</a>
+          </> : <>
           <p>A staple yam of Kiriwina.</p>
           <p className="arrival-intro">Explore gardening, kinship, and exchange in early twentieth-century Kiriwina through Malinowski’s 1935 account and later readings.</p>
           <div className="arrival-entry-actions">
@@ -52,6 +71,7 @@ export function ArrivalHero({
               index.querySelector('summary')?.focus();
             }}>Browse the atlas</button>
           </div>
+          </>}
         </div>
         <p className="specimen-name" lang="la">Dioscorea esculenta</p>
       </main>

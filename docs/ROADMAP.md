@@ -1,24 +1,20 @@
 # Development Roadmap
 
-This roadmap charts how **Coral Gardens & Their Magic: An Interactive Ethnographic Atlas** can grow from its verified v0.1 MVP into a multi-vocal, community-partnered platform for interactive ethnography (Section 20 and Deliverable 11 of `SPEC.md`).
+The illustrated edition links six perspectives through a shared subject. The garden opens on an illustration. Readers can choose 3D or text. Seven chapters follow a yam from planting to distribution and return to the opening study.
 
----
+The [content schema](CONTENT_SCHEMA.md) lists the collections and current counts. Build checks establish that references resolve and that required fields are present. The [source audit](SOURCE_AUDIT.md) records the limits of the historical checks.
 
-## Baseline: v0.1 MVP & Complete Vertical Slice (Current Release)
+## Editorial priorities
 
-The current static-first web application delivers:
-- **Six Interconnected Perspectives**: *The Living Garden*, *The Turning Year*, *The Journey of a Yam*, *The Web of Relations*, *Words and Worlds*, and *The Field Notebook*, backed by one shared TypeScript/JSON dataset.
-- **Complete Vertical Slice**: Verified navigation across *Yam (`taytu`) → Garden plot (`baleko`) → Cultivation (`sopu` / `kavatam`) → Agricultural calendar (`kousisuwa`) → Social obligation (`urigubu`) → Recipient (`sister-household`) → Yam house (`bwayma`) → Source passage (`p-v1-12`)*.
-- **Verified Initial Corpus**: 56 entities, 117 typed relationships, 40 source passages, 20 spatial hotspots, 10 Kiriwinian seasonal phases, 7 narrative stages with 3 transfer branches, 35 lexical entries, 6 framing essays, and 16 bibliographic sources—validated automatically by `scripts/validate-content.mjs`.
-- **Static & Accessible Delivery**: Prerendered clean deep-link routes (`/garden/`, `/year/`, `/journey/<slug>/`, `/entity/<id>/`, etc.) deployable on GitHub Pages with WCAG 2.2 AA textual explorer equivalents and reduced-motion support.
-
----
+1. Agree the terms of [paid Trobriand collaboration](TROBRIAND_COLLABORATION.md) with interested contributors.
+2. Commission an independent check of the citations and resolve contested glosses with appropriate attribution.
+3. Extend the regional reading on Sinaketa and Vakuta only where evidence supports a local comparison. Any local calendar or separate landscape needs its own evidence.
 
 ## Phase 2: A Richer Ethnographic World
 
 **Goal:** Expand empirical depth across districts, garden types, and kinship networks documented across both 1935 volumes without altering core navigation.
 
-- **Inter-District Comparative Landscapes**: Add toggleable spatial views comparing inland Northern Kiriwina (Omarakana's *taytu* plains) with lagoon Sinaketa, southern Vakuta, and damp *tapopu* taro gardens (Vol. I Chapter IX).
+- **Inter-District Comparative Landscapes**: Add toggleable spatial views comparing inland Northern Kiriwina (Omarakana's *taytu* plains) with lagoon Sinaketa, southern Vakuta, and damp *tapopu* taro gardens (Vol. I Chapter X).
 - **Expanded Kinship & Tenure Diagrams**: Model detailed *dala* sub-clan emergence charters, virilocal marriage links, father-to-son nurturing gifts (*pokala* / *kaykadiga*), and multi-plot household layouts from Malinowski's Omarakana garden map (Vol. I Figs. 3–5).
 - **Richer Botanical & Material Corpus**: Grow the dataset to 120+ verified entities covering named *taytu* and *kuvi* cultivars, orchard trees of the *kaboma* (Vol. II Part V Div. IV), and seasonal maritime-agricultural exchanges (*wasi* fish-for-yam partnerships).
 

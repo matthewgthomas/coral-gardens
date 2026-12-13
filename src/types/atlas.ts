@@ -201,6 +201,7 @@ export interface JourneyBranch {
 export interface JourneyStage {
   id: string;
   step: number;
+  question: string;
   slug: string;
   title: string;
   kilivila: string;
@@ -213,7 +214,7 @@ export interface JourneyStage {
   calendarPhaseId: string;
   passageIds: string[];
   branches?: JourneyBranch[];
-  inspectionPrompts: { label: string; detail: string; entityId: string }[];
+  inspectionPrompts: { label: string; detail: string; entityId: string; passageId: string }[];
 }
 
 export interface LexiconEntry {
@@ -264,6 +265,7 @@ export interface AtlasDataset {
 }
 
 export interface AtlasNavigationOptions {
+  relatedId?: string;
   entityId?: string | null;
   seasonId?: string;
   journeySlug?: string;
@@ -275,6 +277,7 @@ export interface AtlasNavigationOptions {
 }
 
 export interface AtlasViewProps {
+  relatedId?: string;
   dataset: AtlasDataset;
   selectedEntityId: string | null;
   activeLayers: LayerId[];
@@ -294,7 +297,7 @@ export interface AtlasViewProps {
   onToggleLayer: (layer: LayerId) => void;
   onClearLayers: () => void;
   onViewMode: (mode: string) => void;
-  onSelectBranch: (branchId: string) => void;
+  onSelectBranch: (branchId: string, entityId?: string) => void;
   onSelectSeason: (seasonId: string) => void;
   onInspectPassage: (passageId: string) => void;
   onCompleteFirstDiscovery?: () => void;

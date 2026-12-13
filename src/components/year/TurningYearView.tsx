@@ -96,7 +96,7 @@ export function TurningYearView({
   }
 
   function openGarden(id: string) {
-    onNavigate('garden', { seasonId: id });
+    onNavigate('garden', { seasonId: id, entityId:selectedEntityId });
   }
 
   function phaseActions(phase: CalendarPhase) {
@@ -177,9 +177,7 @@ export function TurningYearView({
         <header className="ty-header">
           <div>
             <h1 id="ty-main-heading" className="ty-title">The Turning Year</h1>
-            <p className="ty-lead">
-              Follow Kiriwina’s garden cycle from clearing to harvest and renewal in Malinowski’s account.
-            </p>
+
           </div>
           <div className="ty-mode-switch" role="group" aria-label="Calendar view">
             <button type="button" className="ty-text-action" aria-pressed={viewMode === 'dial'} onClick={() => onViewMode('dial')}>
@@ -199,7 +197,7 @@ export function TurningYearView({
             <button key={phase.id} type="button" className="ty-text-action"
               aria-current={activePhase.id === phase.id ? 'step' : undefined}
               onClick={() => {
-                if (viewMode === 'compare') onNavigate('year', { seasonId: phase.id, mode: 'dial' });
+                if (viewMode === 'compare') onNavigate('year', { entityId:selectedEntityId, seasonId: phase.id, mode: 'dial' });
                 else onSelectSeason(phase.id);
               }}>{label}</button>
           ))}
@@ -224,7 +222,7 @@ export function TurningYearView({
                     <dt>Obligations and exchange</dt><dd>{phase.rhythms.exchange}</dd>
                   </dl>
                   <div className="ty-actions">
-                    <button type="button" className="ty-text-action" onClick={() => onNavigate('year', { seasonId: phase.id, mode: 'dial' })}>
+                    <button type="button" className="ty-text-action" onClick={() => onNavigate('year', { entityId:selectedEntityId, seasonId: phase.id, mode: 'dial' })}>
                       View on the wheel
                     </button>
                     {phase.passageIds.map(id => {
@@ -318,6 +316,7 @@ export function TurningYearView({
               <section className="ty-reading-section" aria-labelledby="ty-regional-heading">
                 <h3 id="ty-regional-heading">Regional variation</h3>
                 <p>{activePhase.regionalVariation}</p>
+                <button className="ty-text-action" onClick={() => onNavigate('notebook',{passageId:'p-v1-22',entityId:'vakuta-sinaketa'})}>Compare Kiriwina, Sinaketa and Vakuta</button>
                 <div className="ty-actions">
                   {DISTRICT_IDS.map((id) => {
                     const district = entityMap.get(id);

@@ -93,13 +93,6 @@
 .vine-reading h2 { font: 450 clamp(2rem,4.6vw,5rem)/1.08 var(--font-display); letter-spacing: -.065em; margin: 0 0 1.3rem; }
 .vine-reading p { font: 400 1.13rem/1.72 var(--font-reading); margin: 0; }
 .vine-reading button, .source-link { border: 0; background: transparent; color: var(--lagoon-blue); font: inherit; text-decoration: underline; text-underline-offset: .2em; padding: 0; cursor: pointer; }
-.harvest-fold { margin-top: 1.4rem; border-block: 1px solid #abb4a6; padding-block: .4rem; }
-.harvest-fold summary { cursor: pointer; padding: .75rem 0; font: 600 1rem var(--font-ui); }
-.harvest-fold ul { list-style: none; padding: 0; margin: .45rem 0; }
-.harvest-fold li { display: grid; grid-template-columns: 1fr 1.1fr; gap: .75rem; align-items: baseline; padding-block: .5rem; }
-.harvest-fold li button { justify-self: start; }
-.harvest-fold li span, .harvest-fold .source-link { font: .9rem/1.5 var(--font-ui); }
-.harvest-fold .source-link { margin-block: .7rem; }
 .cg-stage-frame, .cg-selected-trail-bar { color: var(--ink-on-dark); }
 @media (max-width: 700px) {
   .garden-study { grid-template-columns: 1fr; gap: 1rem; }
@@ -113,28 +106,6 @@
 .top-nav__brand-emblem { display: none; }
 .top-nav__tab, .top-nav__search-btn, .top-nav__icon-btn { border-radius: 3px; }
 .top-nav__tab[aria-current='page'] { background: transparent; color: white; border: 1px solid transparent; box-shadow: none; text-decoration: underline; text-underline-offset: .45em; }
-.yj-root, .cg-nb-root { background: var(--chalk); color: var(--soil-ink); }
-.yj-header { display: block; border: 0; padding: 0; }
-.yj-header .yj-lead { margin: .6rem 0 0; max-width: 60ch; }
-.yj-root .yj-stage-list { display: flex; flex-wrap: wrap; gap: .2rem 1rem; }
-.yj-stage-list .yj-stage-tab { border-radius: 0; min-height: 42px; width: auto; min-width: 0; display: flex; align-items: center; flex-direction: row; gap: .35rem; padding: .25rem 0; background: transparent; border: 0; box-shadow: none; color: var(--soil-ink); font: 500 .95rem var(--font-ui); }
-.yj-stage-list .yj-stage-tab--active { color: var(--vine-green); text-decoration: underline; text-underline-offset: .4em; font-weight: 750; }
-.yj-stage-tab .yj-stage-tab-step { color: inherit; font-size: .82rem; }
-.journey-spread { display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0,1fr); align-items: center; gap: clamp(1.2rem, 5vw, 5rem); padding: 1rem 0 2rem; }
-.journey-plate, .journey-spread .yj-scene-figure { margin: 0; background: transparent; border: 0; border-radius: 0; box-shadow: none; }
-.journey-plate-image { overflow: hidden; mix-blend-mode: multiply; }
-.journey-plate-image img { width: 100%; height: clamp(200px, 35vw, 460px); display: block; object-fit: contain; transform-origin: 50% 66%; transition: transform 650ms ease-out; }
-.journey-plate-image[data-closeup='true'] img { transform: scale(2.8); }
-.journey-plate figcaption { margin-top: .8rem; font: .96rem/1.6 var(--font-reading); max-width: 60ch; }
-.journey-plate figcaption small { display: block; font: .76rem/1.6 var(--font-ui); color: #52594f; }
-.journey-plate figcaption button, .gift-reading .source-link, .notebook-reading .source-link { display: block; font: 550 .9rem/1.5 var(--font-ui); color: var(--lagoon-blue); text-decoration: underline; text-underline-offset: .25em; border: 0; background: transparent; padding: .6rem 0; }
-.journey-caption .yj-stage-kilivila { font: italic 400 1.15rem var(--font-reading); color: var(--vine-green); }
-.journey-caption .yj-stage-title { font: 450 clamp(1.9rem, 3.4vw, 3.7rem)/1.13 var(--font-display); letter-spacing: -.055em; }
-.journey-caption .yj-stage-subtitle, .gift-reading p { max-width: 55ch; }
-.gift-reading { margin-top: 1.4rem; }
-.gift-reading h3 { margin: 0; font: 550 1.25rem var(--font-display); }
-.gift-reading p { margin-block: .5rem; }
-.yj-root .yj-visual-column { position: static; }
 .notebook-reading h2 { font: 450 clamp(2.2rem,4.5vw,4.5rem)/1.1 var(--font-display); letter-spacing: -.055em; margin: .5rem 0 1.7rem; }
 .reading-pair { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1rem,5vw,5rem); }
 .reading-pair h3 { margin: 0; font: 500 1.45rem/1.4 var(--font-display); }
@@ -143,10 +114,7 @@
 .reading-pair p { font: 1.06rem/1.7 var(--font-reading); margin: .65rem 0; }
 .reading-pair cite { font: italic .9rem/1.5 var(--font-reading); }
 @media(max-width: 700px) {
-  .journey-spread, .reading-pair { grid-template-columns: 1fr; }
-  .journey-spread { padding: 0; }
-  .journey-plate-image img { height: 28svh; min-height: 170px; }
-  .yj-root .yj-stage-list { gap: 0 1rem; }
+  .reading-pair { grid-template-columns: 1fr; }
 }
 .top-nav .discovery-map__trigger { font-weight: 500; min-height: 38px; color: #f1f3ea; background: transparent; border: 0; border-radius: 0; padding-inline: .45rem; box-shadow: none; white-space: nowrap; }
 .breadcrumb-bar { background: #dde1d7; color: var(--soil-ink); }
@@ -277,33 +245,10 @@
 .garden-landmark { padding: .7rem 1rem; background: var(--limestone-light); color: var(--soil-ink); }
 .garden-landmark h3, .garden-landmark p { margin: .2rem 0; }
 .garden-landmark ul { display: flex; flex-wrap: wrap; gap: .25rem 1rem; list-style: none; padding: 0; margin: 0; }
-.garden-basket { margin: .75rem 0 .25rem; display: grid; grid-template-columns: minmax(80px, 33%) 1fr; gap: .75rem; align-items: center; }
-.garden-basket img { width: 100%; mix-blend-mode: multiply; }
-.garden-basket figcaption { font: .9rem/1.5 var(--font-reading); }
-.yj-root .journey-spread { grid-template-areas: "plate caption"; }
-.journey-spread .journey-caption { grid-area: caption; }
-.journey-spread > figure { grid-area: plate; }
-.yj-next-in-caption {
-  min-height: 44px; margin-top: .75rem; padding: .55rem .8rem;
-  color: white; background: var(--vine-green); border: 1px solid transparent; border-radius: 3px;
-  font: 600 .92rem/1.5 var(--font-ui); text-align: left;
-}
-.journey-caption .yj-branch-selector { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .4rem; margin-top: .75rem; }
-.journey-caption .yj-branch-tab { min-height: 44px; padding: .4rem .55rem; }
-.journey-caption .yj-branch-tab[aria-pressed="true"] { background: var(--vine-green); color: #fff; }
-.cg-nb-header { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .25rem 1rem; }
-.cg-nb-header .source-link { min-height: 44px; font: 600 .96rem var(--font-ui); }
-.cg-nb-excerpt > p { margin: .45em 0 0; }
-#gift-readings, .cg-nb-toolbar input, .cg-rel-tools h2, #garden-landmark-heading { scroll-margin-top: 8rem; }
-.yj-header .yj-title, .cg-nb-header .cg-nb-title {
-  font: 450 clamp(2.05rem, 3.9vw, 4rem)/1.15 var(--font-display);
-  letter-spacing: -.055em;
-  color: var(--soil-ink);
-}
-@media (max-width: 700px) {
+#gift-readings, .cg-rel-tools h2, #garden-landmark-heading { scroll-margin-top: 8rem; }
+@media(max-width:700px) {
   .specimen-caption .arrival-intro { max-width: 40ch; }
   .arrival-entry-actions .garden-entry { margin-top: .85rem; }
-  .yj-root .journey-spread { grid-template-areas: "caption" "plate"; }
   .garden-map .cg-hotspot-node:not(.is-selected) .cg-landmark-plaque,
   .garden-map .garden-diorama__marker:not([aria-pressed="true"]) .garden-diorama__label,
   .garden-map .garden-diorama__thread .garden-diorama__label { display: none; }
@@ -313,4 +258,52 @@
   .top-nav .discovery-map__trigger { text-transform: capitalize; }
   .top-nav .top-nav__brand-title { font-size: .9rem; }
   .top-nav .top-nav__actions { gap: 4px; }
+}
+
+.subject-line { display:flex; align-items:center; justify-content:center; gap:.35rem; min-height:2.2rem; background:#e7e9dc; color:#384a39; font: .86rem var(--font-ui); }
+.subject-line i {font-size:1.02rem; font-family:var(--font-serif); }
+.subject-line a {text-decoration:none; color:inherit; text-align:center; width:2.5rem; font-size:1.35rem; line-height:1.7;}
+.yam-return {margin:1.4rem 0; max-width:26rem}
+.yam-return a {display:grid; grid-template-columns:6.4em 1fr; padding:.58em 0; font-size:clamp(.92rem,1.17vw,1.15rem); border-top:1px solid #3044333a; text-decoration:none; color:inherit}
+.yam-return a:hover, .yam-return a i,.begin-again {color:var(--copper)}
+.yam-return a:hover {text-decoration:underline}
+.discovery-map__header button {background:transparent; color:inherit; border:0; text-decoration:underline; min-height:36px}
+.arrival .discovery-map__panel {top:auto;bottom:calc(100% + 8px)}
+
+.vine-reading .study-question { display:block; margin-top:1.4rem; min-height:44px; font:500 1.17rem var(--font-reading); }
+.study-question::after { content:' ↓'; }
+.study-question[aria-expanded=true]::after { content:' ↑'; }
+#garden-harvest { grid-column:1/-1; scroll-margin:5rem; padding:1rem 0; border-top:1px solid #8b99895e; }
+.garden-landmark button + button {margin-left:1.5rem}
+@media(max-width:760px) {
+ .atlas-shell .cg-living-garden { gap:.35rem; padding-top:.65rem; }
+ .garden-tools, .garden-map-controls {gap:.7rem}
+ .garden-tools button {font-size:clamp(.76rem,3.5vw,.88rem)}
+ .garden-map[data-renderer=illustrated] {display:flex; flex-direction:column}
+ .garden-map[data-renderer=illustrated] .garden-map__plate {order:-2}
+ .garden-map[data-renderer=illustrated] .garden-landmark {order:-1}
+ .garden-map .garden-map__navigation {gap:.25rem; padding:.5rem}
+ .garden-map .garden-map__navigation h2 {font-size:1rem}
+ .garden-map .garden-map__formats {justify-self:start}
+}
+
+.notebook h1 {margin:0;font:450 clamp(1.85rem,3.1vw,3.45rem)/1.1 var(--font-display);letter-spacing:-.05em}
+.notebook-reading {padding-block:clamp(1rem,3vw,3rem)}
+@media(max-width:1060px) {
+ .atlas-shell .top-nav {flex-wrap:nowrap; gap:.4rem;min-height:56px}
+ .top-nav__destination {order:0;position:static;flex-basis:auto}
+ .top-nav__destination > summary {border:0;gap:.42rem}
+ .top-nav__perspectives {inset:100% .75rem auto;}
+ .top-nav__actions {gap:0}
+ .top-nav__actions :is(.top-nav__search-btn,.top-nav__icon-btn) {min-width:36px; padding:0 .45rem; justify-content:center; background:none; border:0}
+}
+@media(max-width:540px) {
+ .top-nav__destination > summary span {display:none}
+ .atlas-shell .top-nav {padding:.2rem .55rem;gap:.2rem}
+ .top-nav__brand-title {font-size:clamp(.84rem,4vw,1.07rem)}
+ .top-nav__brand {gap:0;min-width:0;}
+ .top-nav__actions :is(.top-nav__search-btn,.top-nav__icon-btn) {min-width:clamp(31px,9.5vw,44px); padding:0 .25rem}
+ .top-nav .discovery-map__trigger {padding-inline:.28rem}
+ .top-nav .discovery-map__panel {top:59px}
+ .atlas-shell .yj-root {padding-top:.55rem;}
 }

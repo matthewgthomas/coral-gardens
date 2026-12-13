@@ -6,8 +6,8 @@
     "author": "Bronisław Malinowski",
     "year": 1935,
     "volume": 1,
-    "part": "Part I: Introduction — Tribal Economics and Social Organization",
-    "chapter": "Chapter I: Gardens of the Trobriands",
+    "part": "Volume I · The Description of Gardening",
+    "chapter": "Introduction · The ground under the garden",
     "pages": "pp. 3–18",
     "scanUrl": "https://rcin.org.pl/dlibra/publication/20340/edition/42199",
     "excerpt": "Moving inland from the lagoon across the raised coral ridge (rayboag), the traveller enters a level plain partitioned between uncut scrub (odila), sacred village groves (kaboma), and enclosed cultivated gardens (buyagu).",
@@ -15,8 +15,8 @@
     "indigenousTerms": ["rayboag", "odila", "kaboma", "buyagu"],
     "evidenceCategory": "documented_account",
     "ocrVerified": true,
-    "permissionsNote": "Concise scholarly paraphrase and verified terminology from the 1935 edition; archival scan linked via RCIN.",
-    "editorialNotes": "Establishes the coastal-to-inland spatial sequence adapted schematically in the Living Garden panorama."
+    "permissionsNote": "Atlas paraphrase for study. No permission to reproduce original text or images is implied.",
+    "editorialNotes": "The walk from the lagoon to the garden is compressed into one view in this atlas."
   },
   {
     "id": "p-v1-02",
@@ -25,17 +25,17 @@
     "author": "Bronisław Malinowski",
     "year": 1935,
     "volume": 1,
-    "part": "Part I: Introduction — Tribal Economics and Social Organization",
-    "chapter": "Chapter I: Gardens of the Trobriands",
-    "pages": "pp. 19–39",
+    "part": "Volume I · The Description of Gardening",
+    "chapter": "Chapter I · Crops and varieties of yam",
+    "pages": "pp. 52–62",
     "scanUrl": "https://rcin.org.pl/dlibra/publication/20340/edition/42199",
     "excerpt": "In Northern Kiriwina the small staple yam (taytu) is not merely daily sustenance; surplus harvests fill open-log storehouses, sustain matrilineal obligations, and underwrite chiefly finance and public ceremonial.",
     "contextSummary": "Introduces the hierarchy of cultivated crops—taytu (Dioscorea esculenta), kuvi (Dioscorea alata), and uri (taro)—and shows how agricultural surplus anchors Trobriand political economy.",
     "indigenousTerms": ["taytu", "kuvi", "uri", "tokwaybagula"],
     "evidenceCategory": "documented_account",
     "ocrVerified": true,
-    "permissionsNote": "Scholarly summary checked against 1935 George Allen & Unwin pagination and eHRAF OL06-002.",
-    "editorialNotes": "Core passage for understanding why a yam in Kiriwina carries simultaneous nutritional, legal, and political meanings."
+    "permissionsNote": "Atlas paraphrase for study. No permission to reproduce original text or images is implied.",
+    "editorialNotes": "A species name alone cannot tell us which yams were planted, eaten or given away."
   },
   {
     "id": "p-v1-03",
@@ -44,17 +44,17 @@
     "author": "Bronisław Malinowski",
     "year": 1935,
     "volume": 1,
-    "part": "Part I: Introduction — Tribal Economics and Social Organization",
-    "chapter": "Chapter I: Gardens of the Trobriands",
-    "pages": "pp. 40–51",
+    "part": "Volume I · The Description of Gardening",
+    "chapter": "Introduction and Chapter X · Districts of the islands",
+    "pages": "pp. 16–20, 290–295",
     "scanUrl": "https://ehrafworldcultures.yale.edu/cultures/ol06/documents/002",
     "excerpt": "Northern agricultural districts around Omarakana specialize in surplus yam production, whereas lagoon and southern communities such as Sinaketa and Vakuta combine smaller or differently timed gardens with fishing, shell-disc manufacture, and maritime trade.",
     "contextSummary": "Documents ecological and economic variation across the Trobriand archipelago, warning against treating Omarakana's chiefly gardening regime as uniform across every island and village.",
     "indigenousTerms": ["omarakana", "malia", "molu"],
     "evidenceCategory": "documented_account",
     "ocrVerified": true,
-    "permissionsNote": "Verified summary cross-referenced with eHRAF World Cultures OL06 Document 002.",
-    "editorialNotes": "Supports regional variation notes in The Turning Year and prevents homogenizing Trobriand society."
+    "permissionsNote": "Atlas paraphrase for study. No permission to reproduce original text or images is implied.",
+    "editorialNotes": "Omarakana is one point of comparison. Its calendar cannot stand for every village."
   },
   {
     "id": "p-v1-04",
@@ -63,17 +63,17 @@
     "author": "Bronisław Malinowski",
     "year": 1935,
     "volume": 1,
-    "part": "Part II: Gardens and Their Magic on a Coral Atoll",
-    "chapter": "Chapter II: The Gardens of Omarakana — Early Work and Inaugurative Magic",
-    "pages": "pp. 52–63 (with Fig. 2)",
+    "part": "Volume I · The Description of Gardening",
+    "chapter": "Introduction · The village and its centre",
+    "pages": "pp. 23–32",
     "scanUrl": "https://rcin.org.pl/dlibra/publication/20340/edition/42199",
     "excerpt": "Omarakana is laid out in two concentric rings around the central dancing and ceremonial ground (baku): an outer circle of family dwellings and an inner ring of yam storehouses (bwayma), dominated by the paramount chief's great storehouse.",
     "contextSummary": "Details the spatial architecture of Omarakana (illustrated in Malinowski's Figure 2), showing how placing yam houses on the inner ring around the baku makes harvested wealth publicly visible.",
     "indigenousTerms": ["omarakana", "baku", "bwayma", "guyau", "kaboma"],
     "evidenceCategory": "documented_account",
     "ocrVerified": true,
-    "permissionsNote": "Verified against 1935 Vol. I text and Figure 2 village plan via RCIN digital archive.",
-    "editorialNotes": "Primary architectural source for the village_baku zone of The Living Garden."
+    "permissionsNote": "Atlas paraphrase for study. No permission to reproduce original text or images is implied.",
+    "editorialNotes": "The map places the storehouses around the open space so that you can see who could look in."
   },
   {
     "id": "p-v1-05",
@@ -82,17 +82,17 @@
     "author": "Bronisław Malinowski",
     "year": 1935,
     "volume": 1,
-    "part": "Part II: Gardens and Their Magic on a Coral Atoll",
-    "chapter": "Chapter II: The Gardens of Omarakana — Early Work and Inaugurative Magic",
-    "pages": "pp. 64–86",
+    "part": "Volume I · The Description of Gardening",
+    "chapter": "Chapter II · The garden council",
+    "pages": "pp. 87–93",
     "scanUrl": "https://rcin.org.pl/dlibra/publication/20340/edition/42199",
     "excerpt": "Before an axe touches the fallow scrub, the chief (guyau) and the hereditary garden magician (towosi) convene the men on the baku in the kayaku council to choose the garden site (buyagu) and allocate individual plots (baleko) by name and number.",
     "contextSummary": "Describes the pre-season kayaku council in Omarakana (led during Malinowski's stay by To'uluwa and the towosi Bagido'u), where collective coordination, land rights, and ritual timing are aligned.",
     "indigenousTerms": ["kayaku", "guyau", "towosi", "buyagu", "baleko", "baku"],
     "evidenceCategory": "documented_account",
     "ocrVerified": true,
-    "permissionsNote": "Verified scholarly summary from 1935 edition; named historical interlocutors credited per historical record.",
-    "editorialNotes": "Anchors Phase 1 of the agricultural cycle and illustrates how practical planning and ritual authority interlock."
+    "permissionsNote": "Atlas paraphrase for study. No permission to reproduce original text or images is implied.",
+    "editorialNotes": "A plot had a social history before anyone cleared the ground."
   },
   {
     "id": "p-v1-06",
@@ -101,17 +101,17 @@
     "author": "Bronisław Malinowski",
     "year": 1935,
     "volume": 1,
-    "part": "Part II: Gardens and Their Magic on a Coral Atoll",
-    "chapter": "Chapter II: The Gardens of Omarakana — Early Work and Inaugurative Magic",
-    "pages": "pp. 87–109",
+    "part": "Volume I · The Description of Gardening",
+    "chapter": "Chapter II · Opening the gardens",
+    "pages": "pp. 93–109",
     "scanUrl": "https://rcin.org.pl/dlibra/publication/20340/edition/42199",
     "excerpt": "In the grand inaugural ceremony of yowota, the towosi enters the chosen tract, strikes the soil and rubs magic herbs upon axe blades, after which the gardeners join in takaywa, cutting down the bush across the future enclosure.",
     "contextSummary": "Chronicles the transition from council deliberation to physical clearing, documenting how the yowota rite precedes collective scrub-cutting (takaywa) with kema axes.",
     "indigenousTerms": ["yowota", "towosi", "takaywa", "kema", "odila"],
     "evidenceCategory": "documented_account",
     "ocrVerified": true,
-    "permissionsNote": "Describes public ceremonial actions only; restricted spoken formulae omitted in accordance with cultural stewardship guidelines.",
-    "editorialNotes": "Demonstrates Malinowski's thesis that towosi rites punctuate and pace each threshold of collective labour."
+    "permissionsNote": "Atlas paraphrase for study. No permission to reproduce original text or images is implied.",
+    "editorialNotes": "Descriptions of work and accounts of ritual here come through the same observer."
   },
   {
     "id": "p-v1-07",
@@ -120,17 +120,17 @@
     "author": "Bronisław Malinowski",
     "year": 1935,
     "volume": 1,
-    "part": "Part II: Gardens and Their Magic on a Coral Atoll",
-    "chapter": "Chapter III: The Gardens of Omarakana — Preparing the Soil and Planting",
-    "pages": "pp. 110–131",
+    "part": "Volume I · The Description of Gardening",
+    "chapter": "Chapter III · Preparing the soil",
+    "pages": "pp. 110–132",
     "scanUrl": "https://rcin.org.pl/dlibra/publication/20340/edition/42199",
     "excerpt": "Once sun and trade wind have dried the felled brushwood, firing the garden (gabugabu) sweeps across the enclosure; gardeners then clear charred sticks, pile limestone stones into neat boundary heaps (tukulumwala), and lay sticks to divide each baleko into tidy squares (gubwatala).",
     "contextSummary": "Documents gabugabu burning and koumwala plot-clearing, emphasizing the geometric precision of gubwatala subdivisions and the pride of a tokwaybagula in an orderly garden floor.",
     "indigenousTerms": ["gabugabu", "baleko", "gubwatala", "tukulumwala", "tokwaybagula"],
     "evidenceCategory": "documented_account",
     "ocrVerified": true,
-    "permissionsNote": "Scholarly summary verified against 1935 Vol. I Chapter III; restricted burning rite texts not reproduced.",
-    "editorialNotes": "Explains why Trobriand plots possess strong aesthetic symmetry beyond purely utilitarian tillage."
+    "permissionsNote": "Atlas paraphrase for study. No permission to reproduce original text or images is implied.",
+    "editorialNotes": "The drawn boundaries represent a pattern of division. They do not locate a specific family’s land."
   },
   {
     "id": "p-v1-08",
@@ -139,17 +139,17 @@
     "author": "Bronisław Malinowski",
     "year": 1935,
     "volume": 1,
-    "part": "Part II: Gardens and Their Magic on a Coral Atoll",
-    "chapter": "Chapter III: The Gardens of Omarakana — Preparing the Soil and Planting",
-    "pages": "pp. 132–154",
+    "part": "Volume I · The Description of Gardening",
+    "chapter": "Chapter III · Planting the yam",
+    "pages": "pp. 132–136",
     "scanUrl": "https://rcin.org.pl/dlibra/publication/20340/edition/42199",
     "excerpt": "With the pointed hardwood digging stick (dayma), the gardener loosens a pocket of coral-rich humus, breaks clods by hand, and beds the seed yam (yagogu) at the proper angle for sopu planting while upright posts and rails form the perimeter fence (kali) crossed by stiles (pisila).",
     "contextSummary": "Details the ergonomics of the dayma digging stick, the careful handling of yagogu seed tubers during sopu, and the collective obligation to complete the kali fence against bush pigs.",
     "indigenousTerms": ["dayma", "yagogu", "sopu", "taytu", "kali", "pisila"],
     "evidenceCategory": "documented_account",
     "ocrVerified": true,
-    "permissionsNote": "Verified summary checked against 1935 George Allen & Unwin edition.",
-    "editorialNotes": "Central passage for Stage 1–3 of The Journey of a Yam and the Vertical Slice cultivation step."
+    "permissionsNote": "Atlas paraphrase for study. No permission to reproduce original text or images is implied.",
+    "editorialNotes": "The drawing combines planting with a later stage of growth to show what lies beneath the vine."
   },
   {
     "id": "p-v1-09",
@@ -158,17 +158,17 @@
     "author": "Bronisław Malinowski",
     "year": 1935,
     "volume": 1,
-    "part": "Part II: Gardens and Their Magic on a Coral Atoll",
-    "chapter": "Chapter IV: The Gardens of Omarakana — The Magic of Growth and Staking",
-    "pages": "pp. 155–188",
+    "part": "Volume I · The Description of Gardening",
+    "chapter": "Chapter IV · Growth and staking",
+    "pages": "pp. 137–158",
     "scanUrl": "https://rcin.org.pl/dlibra/publication/20340/edition/42199",
     "excerpt": "At the four corners of each plot rise the kamkokola—stout upright posts braced by slanted poles—transforming the garden into an architectural stage just as slender kavatam poles are set for the emerging taytu vines and women gather for pwakova weeding.",
     "contextSummary": "Examines the erection of kamkokola corner structures, the staking of kavatam vine supports, women's communal weeding (pwakova), and the sequence of growth rites accompanying vine ascent and tuber swelling.",
     "indigenousTerms": ["kamkokola", "kavatam", "pwakova", "taytu", "towosi"],
     "evidenceCategory": "documented_account",
     "ocrVerified": true,
-    "permissionsNote": "Describes physical structures and agricultural sequence; spoken growth spells withheld per SPEC Section 12.3.",
-    "editorialNotes": "Informs both the BotanicalArt rendering of kamkokola/kavatam and Phase 5–6 of the calendar."
+    "permissionsNote": "Atlas paraphrase for study. No permission to reproduce original text or images is implied.",
+    "editorialNotes": "Distinguish the support a pole gives the vine from the meanings attached to particular structures."
   },
   {
     "id": "p-v1-10",
@@ -177,17 +177,17 @@
     "author": "Bronisław Malinowski",
     "year": 1935,
     "volume": 1,
-    "part": "Part II: Gardens and Their Magic on a Coral Atoll",
-    "chapter": "Chapter V: Harvest",
-    "pages": "pp. 189–204",
+    "part": "Volume I · The Description of Gardening",
+    "chapter": "Chapter V · Scarcity, plenty and harvest",
+    "pages": "pp. 159–171",
     "scanUrl": "https://rcin.org.pl/dlibra/publication/20340/edition/42199",
     "excerpt": "Harvest unfolds in distinct movements: first isunapulo lifts early taro (uri) and kuvi yams from the early gardens (kaymugwa) to relieve seasonal scarcity; later, when the taytu foliage yellows in the main gardens (kaymata), kousisuwa unearths the staple crop.",
-    "contextSummary": "Distinguishes the early kaymugwa harvest inaugurated by isunapulo from the great kaymata harvest (kousisuwa), explaining how staggered garden types buffer households between harvests.",
-    "indigenousTerms": ["isunapulo", "uri", "kuvi", "kaymugwa", "kaymata", "kousisuwa"],
+    "contextSummary": "Malinowski introduces the harvest through memories of hunger after drought. A full storehouse meant something different to people who remembered an empty one.",
+    "indigenousTerms": ["isunapulo", "uri", "kuvi", "kaymugwa", "kaymata", "kousisuwa", "malia", "molu"],
     "evidenceCategory": "documented_account",
     "ocrVerified": true,
-    "permissionsNote": "Verified summary from Vol. I Chapter V via RCIN digital scan.",
-    "editorialNotes": "Connects garden typology (kaymugwa vs kaymata) directly to seasonal food security."
+    "permissionsNote": "Atlas paraphrase for study. No permission to reproduce original text or images is implied.",
+    "editorialNotes": "Different plots could supply food at different times in the same year."
   },
   {
     "id": "p-v1-11",
@@ -196,17 +196,17 @@
     "author": "Bronisław Malinowski",
     "year": 1935,
     "volume": 1,
-    "part": "Part II: Gardens and Their Magic on a Coral Atoll",
-    "chapter": "Chapter V: Harvest",
-    "pages": "pp. 205–217",
+    "part": "Volume I · The Description of Gardening",
+    "chapter": "Chapter V · Sorting and displaying yams",
+    "pages": "pp. 171–187",
     "scanUrl": "https://rcin.org.pl/dlibra/publication/20340/edition/42199",
     "excerpt": "Freshly dug taytu tubers are cleaned of root hairs and soil, sorted into seed yams (yagogu), household tubers (taytumwala), and spotless gift yams (urigubu), and stacked inside conical latticework bowers (kalimomyo) for everyone walking the garden paths to admire.",
     "contextSummary": "Describes the harvest classification of tubers on the baleko floor and the construction of kalimomyo display heaps prior to ceremonial carriage into the village.",
     "indigenousTerms": ["taytu", "yagogu", "taytumwala", "urigubu", "kalimomyo", "peta"],
     "evidenceCategory": "documented_account",
     "ocrVerified": true,
-    "permissionsNote": "Verified scholarly summary from 1935 Vol. I Chapter V.",
-    "editorialNotes": "Key passage showing how a single botanical harvest immediately bifurcates into distinct social and legal categories."
+    "permissionsNote": "Atlas paraphrase for study. No permission to reproduce original text or images is implied.",
+    "editorialNotes": "A basket in the atlas represents a choice about the crop. The three shares need not be equal."
   },
   {
     "id": "p-v1-12",
@@ -215,17 +215,17 @@
     "author": "Bronisław Malinowski",
     "year": 1935,
     "volume": 1,
-    "part": "Part II: Gardens and Their Magic on a Coral Atoll",
-    "chapter": "Chapter VI: The Customary Law of Harvest Gifts (Urigubu)",
-    "pages": "pp. 218–239",
+    "part": "Volume I · The Description of Gardening",
+    "chapter": "Chapter VI · Harvest gifts and marriage",
+    "pages": "pp. 188–217",
     "scanUrl": "https://ehrafworldcultures.yale.edu/cultures/ol06/documents/002",
-    "excerpt": "Under matrilineal kinship (dala), a man devotes the finest share of his kaymata harvest—loaded into round peta baskets and carried in festive procession—as urigubu to the household of his married sister, while receiving urigubu in turn from his own wife's brothers.",
-    "contextSummary": "Analyzes the structure of urigubu harvest transfers, explaining why matrilineal brothers provision their sisters' marital households and how polygynous chiefs accumulate vast yam stores through marriage alliances.",
+    "excerpt": "In Malinowski’s account, a gardener set aside choice yams for his married sister’s household. His own household could receive yams through his wife’s brothers.",
+    "contextSummary": "Following a gift from one household to another makes a tie through marriage visible. A chief with several wives could receive gifts through several such ties.",
     "indigenousTerms": ["urigubu", "dala", "kaymata", "peta", "guyau", "taytumwala"],
     "evidenceCategory": "documented_account",
     "ocrVerified": true,
-    "permissionsNote": "Verified summary checked against 1935 Vol. I Chapter VI and eHRAF OL06-002.",
-    "editorialNotes": "Core source passage completing the Vertical Slice link from social obligation to recipient household and storehouse."
+    "permissionsNote": "Atlas paraphrase for study. No permission to reproduce original text or images is implied.",
+    "editorialNotes": "We follow Malinowski’s use of urigubu in this story. Later accounts question which transfers the word describes."
   },
   {
     "id": "p-v1-13",
@@ -234,17 +234,17 @@
     "author": "Bronisław Malinowski",
     "year": 1935,
     "volume": 1,
-    "part": "Part II: Gardens and Their Magic on a Coral Atoll",
-    "chapter": "Chapter VII: The Construction and Social Role of the Yam House (Bwayma)",
-    "pages": "pp. 240–274",
+    "part": "Volume I · The Description of Gardening",
+    "chapter": "Chapter VIII · Yam houses and storage",
+    "pages": "pp. 240–262",
     "scanUrl": "https://rcin.org.pl/dlibra/publication/20340/edition/42199",
     "excerpt": "Raised on coral foundation stones, the bwayma is built of horizontal round logs framing open-slatted compartments (liku) through which stacked taytu remain ventilated and visible; commoners cover or build modestly, whereas ranking chiefs display open, towering stores.",
     "contextSummary": "Provides detailed architectural documentation of the bwayma and liku compartments, demonstrating how ventilation preserves tubers physically while open-log visibility expresses rank and political authority.",
     "indigenousTerms": ["bwayma", "liku", "taytu", "baku", "guyau", "urigubu"],
     "evidenceCategory": "documented_account",
     "ocrVerified": true,
-    "permissionsNote": "Verified architectural summary against 1935 Vol. I Chapter VII plates and diagrams.",
-    "editorialNotes": "Guides the BotanicalArt rendering of bwayma and Stage 6 of The Journey of a Yam."
+    "permissionsNote": "Atlas paraphrase for study. No permission to reproduce original text or images is implied.",
+    "editorialNotes": "The illustration shows a single storehouse. Its scale and contents cannot be used to calculate a harvest."
   },
   {
     "id": "p-v1-14",
@@ -253,17 +253,17 @@
     "author": "Bronisław Malinowski",
     "year": 1935,
     "volume": 1,
-    "part": "Part II: Gardens and Their Magic on a Coral Atoll",
-    "chapter": "Chapter VII: Prosperity Magic (Vilamalia) and the Festival of Milamala",
-    "pages": "pp. 275–292",
+    "part": "Volume I · The Description of Gardening",
+    "chapter": "Chapter VII · Prosperity after the harvest",
+    "pages": "pp. 218–239",
     "scanUrl": "https://rcin.org.pl/dlibra/publication/20340/edition/42199",
     "excerpt": "Once the bwayma are filled, the towosi performs vilamalia—magic aimed not at making yams grow larger, but at anchoring abundance in the village and curbing reckless appetite—followed by the lunar festival of milamala when ancestral baloma spirits return and sagali distributions take place.",
     "contextSummary": "Documents vilamalia rites over filled storehouses, the Trobriand moral contrast between full stores (malia) and scarcity (molu), and the festive transition into milamala and ceremonial sagali.",
     "indigenousTerms": ["vilamalia", "bwayma", "milamala", "baloma", "sagali", "malia", "molu"],
     "evidenceCategory": "documented_account",
     "ocrVerified": true,
-    "permissionsNote": "Summarizes public ritual purposes and social meanings; restricted vilamalia spells omitted.",
-    "editorialNotes": "Highlights Malinowski's observation of the paradox of plenty: yams are prized as enduring stored wealth as much as eaten food."
+    "permissionsNote": "Atlas paraphrase for study. No permission to reproduce original text or images is implied.",
+    "editorialNotes": "The desire to keep a store full sits alongside the obligation to distribute what it holds."
   },
   {
     "id": "p-v1-15",
@@ -272,17 +272,17 @@
     "author": "Bronisław Malinowski",
     "year": 1935,
     "volume": 1,
-    "part": "Part II: Gardens and Their Magic on a Coral Atoll",
-    "chapter": "Chapter IX: Variations in Gardening — Taro Gardens and Southern Districts",
-    "pages": "pp. 293–316",
+    "part": "Volume I · The Description of Gardening",
+    "chapter": "Chapters IX and X · Other gardens and southern districts",
+    "pages": "pp. 273–300",
     "scanUrl": "https://rcin.org.pl/dlibra/publication/20340/edition/42199",
     "excerpt": "In damp pockets suited to uri (taro) and in southern Kiriwina and Vakuta, where limestone outcrops crowd closer and fishing or kula voyages alter labour schedules, the calendar of clearing and planting shifts noticeably from Omarakana's inland rhythm.",
     "contextSummary": "Compares northern yam-dominated kaymata cycles with damp-soil taro cultivation and the distinct ecological calendars of Sinaketa and Vakuta.",
     "indigenousTerms": ["uri", "kaymugwa", "kaymata", "rayboag"],
     "evidenceCategory": "documented_account",
     "ocrVerified": true,
-    "permissionsNote": "Verified summary from 1935 Vol. I Chapter IX via RCIN digital archive.",
-    "editorialNotes": "Provides empirical grounding for regional variation across all 10 phases of The Turning Year."
+    "permissionsNote": "Atlas paraphrase for study. No permission to reproduce original text or images is implied.",
+    "editorialNotes": "The wheel follows a yam garden in the north. Taro and the southern districts complicate that sequence."
   },
   {
     "id": "p-v1-16",
@@ -291,8 +291,8 @@
     "author": "Bronisław Malinowski",
     "year": 1935,
     "volume": 1,
-    "part": "Part III: Land Tenure and Sociological Principles",
-    "chapter": "Chapter XI: Methodological Principles of Land Tenure",
+    "part": "Volume I · The Description of Gardening",
+    "chapter": "Chapter XI · Studying land tenure",
     "pages": "pp. 317–340",
     "scanUrl": "https://ehrafworldcultures.yale.edu/cultures/ol06/documents/002",
     "excerpt": "To ask 'who owns this plot?' in European legal terms distorts Trobriand reality: rights over a baleko combine the mythological soil-citizenship of the local dala (tolipwaypwaya), the ritual jurisdiction of the towosi, the political authority of the guyau, and the temporary usufruct of a cultivating gardener.",
@@ -300,8 +300,8 @@
     "indigenousTerms": ["tolipwaypwaya", "dala", "baleko", "towosi", "guyau"],
     "evidenceCategory": "malinowski_interpretation",
     "ocrVerified": true,
-    "permissionsNote": "Analytical paraphrase checked against 1935 Vol. I Chapter XI and eHRAF OL06-002.",
-    "editorialNotes": "Illustrates the difference between documented land practices and Malinowski's sociological synthesis of tenure."
+    "permissionsNote": "Atlas paraphrase for study. No permission to reproduce original text or images is implied.",
+    "editorialNotes": "Malinowski’s account of how he learnt about land helps us assess his conclusions."
   },
   {
     "id": "p-v1-17",
@@ -310,8 +310,8 @@
     "author": "Bronisław Malinowski",
     "year": 1935,
     "volume": 1,
-    "part": "Part III: Land Tenure and Sociological Principles",
-    "chapter": "Chapter XII: Mythological Charter and Local Citizenship",
+    "part": "Volume I · The Description of Gardening",
+    "chapter": "Chapter XII · Claims to land",
     "pages": "pp. 341–381",
     "scanUrl": "https://rcin.org.pl/dlibra/publication/20340/edition/42199",
     "excerpt": "Local elders recount how the first matrilineal ancestress and her brother emerged from a specific hole in the coral earth bringing their dala's hereditary garden magic (megwa), anchoring the enduring title of the tolipwaypwaya to village lands.",
@@ -319,8 +319,8 @@
     "indigenousTerms": ["dala", "tolipwaypwaya", "megwa", "towosi"],
     "evidenceCategory": "reported_knowledge",
     "ocrVerified": true,
-    "permissionsNote": "Summarizes publicly documented origin traditions attributed to Kiriwinian interlocutors; sacred clan-specific chants not reproduced.",
-    "editorialNotes": "Categorized as 'reported_knowledge' to foreground Trobriand oral accounts of matrilineal emergence."
+    "permissionsNote": "Atlas paraphrase for study. No permission to reproduce original text or images is implied.",
+    "editorialNotes": "A history of settlement reported to a fieldworker is a claim about belonging as well as an account of the past."
   },
   {
     "id": "p-v1-18",
@@ -329,17 +329,17 @@
     "author": "Bronisław Malinowski",
     "year": 1935,
     "volume": 1,
-    "part": "Part II: Gardens and Their Magic on a Coral Atoll",
-    "chapter": "Chapter II & Appendix I: Bagido'u and the Office of Towosi",
-    "pages": "pp. 79–85, 435–451",
+    "part": "Volume I · The Description of Gardening",
+    "chapter": "Chapters I and II, Appendix I · Bagido’u and the towosi",
+    "pages": "pp. 64–68, 84–87, 435–451",
     "scanUrl": "https://rcin.org.pl/dlibra/publication/20340/edition/42199",
     "excerpt": "Bagido'u, nephew of paramount chief To'uluwa and hereditary towosi of Omarakana, explained both the sequence of rites and the practical standards of soil, drainage, and timing by which he judged when the community was ready for each agricultural step.",
     "contextSummary": "Credits Bagido'u of the Tabalu sub-clan as Malinowski's principal teacher on Omarakana gardening and ritual organization, highlighting his dual mastery of agronomy and hereditary tradition.",
     "indigenousTerms": ["towosi", "omarakana", "dala", "tokwaybagula"],
     "evidenceCategory": "reported_knowledge",
     "ocrVerified": true,
-    "permissionsNote": "Verified historical attribution from Vol. I; respects cultural boundaries around hereditary formulae.",
-    "editorialNotes": "Ensures named Trobriand experts are visible rather than erased behind an anonymous ethnographic 'they'."
+    "permissionsNote": "Atlas paraphrase for study. No permission to reproduce original text or images is implied.",
+    "editorialNotes": "The printed account depends on named teachers, among them Bagido’u."
   },
   {
     "id": "p-v1-19",
@@ -348,17 +348,17 @@
     "author": "Bronisław Malinowski",
     "year": 1935,
     "volume": 1,
-    "part": "Part I & Part II",
-    "chapter": "Chapter I & Chapter X: Magic and Practical Work",
-    "pages": "pp. 75–78, 308–316",
+    "part": "Volume I · The Description of Gardening",
+    "chapter": "Chapter I · Magic and work",
+    "pages": "pp. 75–80",
     "scanUrl": "https://rcin.org.pl/dlibra/publication/20340/edition/42199",
     "excerpt": "No Trobriand gardener ever substitutes megwa for weeding a plot, building a sturdy kali fence, or selecting sound yagogu; magic addresses unmastered hazards of rain, drought, bush pigs, and blight while organizing collective discipline.",
     "contextSummary": "Articulates Malinowski's functionalist interpretation of agricultural magic: Trobrianders sharply distinguish technical agronomic knowledge from ritual management of uncertainty and morale.",
     "indigenousTerms": ["megwa", "kali", "yagogu", "pwakova", "tokwaybagula"],
     "evidenceCategory": "malinowski_interpretation",
     "ocrVerified": true,
-    "permissionsNote": "Analytical paraphrase of Malinowski's theoretical argument verified against 1935 Vol. I.",
-    "editorialNotes": "Crucial for pairing Malinowski's functionalist reading with later critiques by Tambiah and Mosko."
+    "permissionsNote": "Atlas paraphrase for study. No permission to reproduce original text or images is implied.",
+    "editorialNotes": "Later writers asked different questions about the effects of ritual speech."
   },
   {
     "id": "p-v1-20",
@@ -367,17 +367,17 @@
     "author": "Bronisław Malinowski",
     "year": 1935,
     "volume": 1,
-    "part": "Part I & Part III",
-    "chapter": "Chapter I & Chapter XII: Historical Hunger (Molu) and Colonial Presence",
-    "pages": "pp. 44–48, 160–164, 378–381",
+    "part": "Volume I · The Description of Gardening",
+    "chapter": "Document III · Revisiting the chief’s harvest gift",
+    "pages": "pp. 406–412",
     "scanUrl": "https://rcin.org.pl/dlibra/publication/20340/edition/42199",
-    "excerpt": "Memories of devastating drought and famine (molu) stand in stark moral contrast to years of plenty (malia), while British-Australian administrative regulations, missionary stations, and pearl-buying traders were already reshaping chiefly tribute during 1915–1918.",
-    "contextSummary": "Records oral memories of multi-year droughts (molu) alongside glimpses of early twentieth-century colonial interventions in Kiriwina, including restrictions on warfare and chiefly polygyny.",
-    "indigenousTerms": ["molu", "malia", "guyau", "urigubu"],
-    "evidenceCategory": "documented_account",
+    "excerpt": "Malinowski first described the yams given to a chief as tribute. When he compared accounts of who supplied the storehouses, he revised that description. The gifts came through the chief’s marriages.",
+    "contextSummary": "The early label made political rank seem sufficient to explain the flow of yams. Asking who grew them brought particular kin relationships into view.",
+    "indigenousTerms": ["urigubu", "bwayma", "guyau"],
+    "evidenceCategory": "malinowski_interpretation",
     "ocrVerified": true,
-    "permissionsNote": "Verified summary from 1935 Vol. I historical remarks.",
-    "editorialNotes": "Connects indigenous ecological memory (malia/molu) to the colonial historical horizon of Malinowski's fieldwork."
+    "permissionsNote": "Atlas paraphrase for study. No permission to reproduce original text or images is implied.",
+    "editorialNotes": "Read this correction alongside Chapter VI. It changes how we describe the yams entering a chief’s storehouse."
   },
   {
     "id": "p-v1-21",
@@ -386,17 +386,36 @@
     "author": "Bronisław Malinowski",
     "year": 1935,
     "volume": 1,
-    "part": "Part III: Documents and Appendices",
-    "chapter": "Appendix II: Confessions of Ignorance and Failure",
+    "part": "Volume I · The Description of Gardening",
+    "chapter": "Appendix II · Confessions of Ignorance and Failure",
     "pages": "pp. 452–482",
     "scanUrl": "https://rcin.org.pl/dlibra/publication/20340/edition/42199",
-    "excerpt": "When compiling my field notes in London, I discovered painful gaps: I had failed to map a complete census of every baleko lease in Omarakana across consecutive seasons or to measure exact quantitative proportions between taytumwala and urigubu in ordinary households.",
-    "contextSummary": "In a landmark methodological appendix, Malinowski candidly inventories unanswered empirical questions, missing plot surveys, and unresolved ambiguities in his 1915–1918 notebooks.",
-    "indigenousTerms": ["baleko", "taytumwala", "urigubu", "omarakana"],
+    "excerpt": "Malinowski acknowledged that his attention to rites at the start of gardening led him to overlook aspects of growth magic. He also described gaps in his study of taro, his botanical knowledge and the quantities he recorded.",
+    "contextSummary": "He traced how his understanding of urigubu changed as he returned to his notes. His account of fieldwork lets us see how an early question shaped what he noticed and what he missed.",
+    "indigenousTerms": ["urigubu", "uri"],
     "evidenceCategory": "uncertainty",
     "ocrVerified": true,
-    "permissionsNote": "Verified scholarly summary of Vol. I Appendix II via RCIN digital scan.",
-    "editorialNotes": "Exemplifies the 'uncertainty' layer of interpretation: ethnographic archives always contain silences and unmeasured variations."
+    "permissionsNote": "Atlas paraphrase for study. No permission to reproduce original text or images is implied.",
+    "editorialNotes": "When you see a precise line on the map or a turn of the calendar wheel, ask what the field notes could actually establish."
+  },
+  {
+    "id": "p-v1-22",
+    "sourceTitle": "Coral Gardens and Their Magic",
+    "edition": "First edition (George Allen & Unwin, London)",
+    "author": "Bronisław Malinowski",
+    "year": 1935,
+    "volume": 1,
+    "part": "Volume I · The Description of Gardening",
+    "chapter": "Chapter X and Document VI · Sinaketa and Vakuta",
+    "pages": "pp. 290–300, 420–426",
+    "scanUrl": "https://api.pageplace.de/preview/DT0400.9781134556878_A23779234/preview-9781134556878_A23779234.pdf#page=28",
+    "excerpt": "The account of southern gardens gives taro more prominence. For Sinaketa, Malinowski singled out four rites. For Vakuta, he discussed harvest customs and later set out a comparison of gardening rituals there and in Omarakana.",
+    "contextSummary": "The same wheel cannot show all three places equally well. The northern sequence follows the yam. Taro has a shorter growing period and its timing depends less on the season.",
+    "indigenousTerms": ["uri", "taytu"],
+    "evidenceCategory": "documented_account",
+    "ocrVerified": true,
+    "permissionsNote": "Paraphrase of the analytical contents in the publisher preview, covering Chapter X and Document VI. No ritual text reproduced.",
+    "editorialNotes": "This guide follows the analytical contents of Volume I. Those headings do not establish a separate planting date for each island."
   },
   {
     "id": "p-v2-01",
@@ -406,16 +425,16 @@
     "year": 1935,
     "volume": 2,
     "part": "Part IV: An Ethnographic Theory of Language and Some Practical Corollaries",
-    "chapter": "Division I & Division III: Language as Tool and the Context of Situation",
-    "pages": "pp. 3–22, 37–51",
+    "chapter": "Division I & Division III · Language as Tool and the Context of Situation",
+    "pages": "pp. 3–10, 23–36",
     "scanUrl": "https://www.rcin.org.pl/ifis/dlibra/publication/20341/edition/31535/content",
     "excerpt": "Words in a coral garden are not passive counters mirroring detached ideas; utterances coordinate hands lifting a fence rail, count plots in council, assert legal claims, and draw their living meaning from the pragmatic context of situation and of culture.",
     "contextSummary": "Formulates Malinowski's pragmatic theory of language, arguing that lexicography fails unless words are situated within ongoing cooperative work, social institutions, and material surroundings.",
     "indigenousTerms": ["kayaku", "kali", "baleko"],
     "evidenceCategory": "malinowski_interpretation",
     "ocrVerified": true,
-    "permissionsNote": "Analytical paraphrase checked against 1935 Vol. II Part IV via RCIN digital archive.",
-    "editorialNotes": "Foundational theoretical source for the Words and Worlds perspective."
+    "permissionsNote": "Atlas paraphrase for study. No permission to reproduce original text or images is implied.",
+    "editorialNotes": "A list of garden words leaves out what the speaker was doing at the time."
   },
   {
     "id": "p-v2-02",
@@ -425,7 +444,7 @@
     "year": 1935,
     "volume": 2,
     "part": "Part IV: An Ethnographic Theory of Language and Some Practical Corollaries",
-    "chapter": "Division II: The Translation of Untranslatable Words",
+    "chapter": "Division II · The Translation of Untranslatable Words",
     "pages": "pp. 11–22",
     "scanUrl": "https://www.rcin.org.pl/ifis/dlibra/publication/20341/edition/31535/content",
     "excerpt": "Rendering buyagu simply as 'garden', urigubu as 'tribute', or megwa as 'magic' smuggles foreign European legal and theological assumptions into Kilivila concepts that can only be defined by placing them inside Trobriand institutional life.",
@@ -433,8 +452,8 @@
     "indigenousTerms": ["buyagu", "urigubu", "megwa", "taytu", "dala"],
     "evidenceCategory": "malinowski_interpretation",
     "ocrVerified": true,
-    "permissionsNote": "Verified summary checked against 1935 Vol. II Part IV Division II and eHRAF OL06-003.",
-    "editorialNotes": "Directly motivates the untranslatability notes in every entry of The Garden Lexicon."
+    "permissionsNote": "Atlas paraphrase for study. No permission to reproduce original text or images is implied.",
+    "editorialNotes": "Read the English gloss alongside a situation in which the word was used."
   },
   {
     "id": "p-v2-03",
@@ -444,7 +463,7 @@
     "year": 1935,
     "volume": 2,
     "part": "Part IV: An Ethnographic Theory of Language and Some Practical Corollaries",
-    "chapter": "Division VII: Gaps, Gluts, and Vagaries of a Native Terminology",
+    "chapter": "Division VII · Gaps, Gluts, and Vagaries of a Native Terminology",
     "pages": "pp. 65–73",
     "scanUrl": "https://ehrafworldcultures.yale.edu/cultures/ol06/documents/003",
     "excerpt": "Where practical interest concentrates—as around varieties of taytu, stages of tuber maturity, or subdivisions of garden land—Kilivila exhibits extraordinary lexical differentiation alongside broader, context-dependent homonyms.",
@@ -452,8 +471,8 @@
     "indigenousTerms": ["taytu", "kuvi", "uri", "baleko", "odila"],
     "evidenceCategory": "documented_account",
     "ocrVerified": true,
-    "permissionsNote": "Verified summary checked against 1935 Vol. II Part IV Division VII.",
-    "editorialNotes": "Supports the Words in Context spatial and botanical classification diagrams."
+    "permissionsNote": "Atlas paraphrase for study. No permission to reproduce original text or images is implied.",
+    "editorialNotes": "The same ground can take different names as it passes into and out of cultivation."
   },
   {
     "id": "p-v2-04",
@@ -463,7 +482,7 @@
     "year": 1935,
     "volume": 2,
     "part": "Part V: Corpus Inscriptionum Agriculturae Quiriviniensis",
-    "chapter": "Division I: Land and Gardens",
+    "chapter": "Division I · Land and Gardens",
     "pages": "pp. 79–87",
     "scanUrl": "https://www.rcin.org.pl/ifis/dlibra/publication/20341/edition/31535/content",
     "excerpt": "Lexical inventory contrasting pwaypwaya (cultivable soil), dakuna (coral stone), rayboag (coastal ridge), odila (uncut bush), kaboma (tabooed village grove), buyagu (fenced garden tract), baleko (plot), and gubwatala (magical-practical square).",
@@ -471,8 +490,8 @@
     "indigenousTerms": ["rayboag", "odila", "kaboma", "buyagu", "baleko", "gubwatala", "tukulumwala"],
     "evidenceCategory": "documented_account",
     "ocrVerified": true,
-    "permissionsNote": "Lexical terms verified against 1935 Vol. II Part V Division I and modern Kilivila orthography.",
-    "editorialNotes": "Primary lexical foundation for Land layer terminology and spatial overlays."
+    "permissionsNote": "Atlas paraphrase for study. No permission to reproduce original text or images is implied.",
+    "editorialNotes": "Try following one plot across a season. Which words still apply?"
   },
   {
     "id": "p-v2-05",
@@ -482,16 +501,16 @@
     "year": 1935,
     "volume": 2,
     "part": "Part V: Corpus Inscriptionum Agriculturae Quiriviniensis",
-    "chapter": "Division II & Division III: The Crops and Staple Produce of the Gardens",
-    "pages": "pp. 88–111",
+    "chapter": "Division II & Division III · The Crops and Staple Produce of the Gardens",
+    "pages": "pp. 88–107",
     "scanUrl": "https://www.rcin.org.pl/ifis/dlibra/publication/20341/edition/31535/content",
     "excerpt": "Distinguishes anatomical and developmental terms for taytu vines, counter-clockwise twining shoots, underground rootlets, seed tubers (yagogu), household tubers (taytumwala), ceremonial kuvi yams, and vegetative taro tops (uri).",
     "contextSummary": "Records Trobriand botanical and culinary classifications of garden produce, showing how social destiny (seed, household pot, or urigubu display) is built into crop naming.",
     "indigenousTerms": ["taytu", "kuvi", "uri", "yagogu", "taytumwala", "urigubu"],
     "evidenceCategory": "documented_account",
     "ocrVerified": true,
-    "permissionsNote": "Verified botanical and lexical summary from 1935 Vol. II Part V Divisions II–III.",
-    "editorialNotes": "Supports crop entries in both Entities and Words in Context."
+    "permissionsNote": "Atlas paraphrase for study. No permission to reproduce original text or images is implied.",
+    "editorialNotes": "A yam’s variety and its destination are different ways of naming it."
   },
   {
     "id": "p-v2-06",
@@ -501,16 +520,16 @@
     "year": 1935,
     "volume": 2,
     "part": "Part V: Corpus Inscriptionum Agriculturae Quiriviniensis",
-    "chapter": "Division V: The Social and Cultural Setting of Trobriand Agriculture",
-    "pages": "pp. 119–131",
+    "chapter": "Division V · The Social and Cultural Setting of Trobriand Agriculture",
+    "pages": "pp. 118–131",
     "scanUrl": "https://www.rcin.org.pl/ifis/dlibra/publication/20341/edition/31535/content",
     "excerpt": "Examines terms of civic and gardening esteem—contrasting tokwaybagula (the devoted, skilled gardener) with tonagowa (neglectful cultivator)—alongside titles of lineage soil-ownership (tolipwaypwaya), chieftainship (guyau), and council deliberation (kayaku).",
     "contextSummary": "Maps the moral and political vocabulary surrounding agricultural work, prestige, council leadership, and matrilineal land rights.",
     "indigenousTerms": ["tokwaybagula", "tolipwaypwaya", "guyau", "kayaku", "dala"],
     "evidenceCategory": "documented_account",
     "ocrVerified": true,
-    "permissionsNote": "Verified lexical analysis from 1935 Vol. II Part V Division V.",
-    "editorialNotes": "Illuminates the People layer and moral evaluation of skilled labour."
+    "permissionsNote": "Atlas paraphrase for study. No permission to reproduce original text or images is implied.",
+    "editorialNotes": "A word for a skilled gardener also carries a judgement about how well the work was done."
   },
   {
     "id": "p-v2-07",
@@ -520,16 +539,16 @@
     "year": 1935,
     "volume": 2,
     "part": "Part V: Corpus Inscriptionum Agriculturae Quiriviniensis",
-    "chapter": "Division VI: The Technique and Outfit of Agriculture",
-    "pages": "pp. 132–149",
+    "chapter": "Division VI · The Technique and Outfit of Agriculture",
+    "pages": "pp. 132–144",
     "scanUrl": "https://www.rcin.org.pl/ifis/dlibra/publication/20341/edition/31535/content",
     "excerpt": "Defines the working kit and built structures of the garden: dayma (digging stick), kema (axe/adze), peta (round yam basket), kali (fence), pisila (stile), kavatam (vine pole), kamkokola (magical corner post), kalimomyo (harvest bower), and bwayma/liku (storehouse).",
     "contextSummary": "Documents the astonishing economy of Trobriand tools (primarily dayma and kema) paired with elaborate wooden garden architecture.",
     "indigenousTerms": ["dayma", "kema", "peta", "kali", "pisila", "kavatam", "kamkokola", "kalimomyo", "bwayma", "liku"],
     "evidenceCategory": "documented_account",
     "ocrVerified": true,
-    "permissionsNote": "Verified technical glossary summary from 1935 Vol. II Part V Division VI.",
-    "editorialNotes": "Cross-validates material culture descriptions across illustrations, hotspots, and lexicon."
+    "permissionsNote": "Atlas paraphrase for study. No permission to reproduce original text or images is implied.",
+    "editorialNotes": "The cutting tool, the planting hole and the act of planting each direct attention to a different part of the work."
   },
   {
     "id": "p-v2-08",
@@ -539,16 +558,16 @@
     "year": 1935,
     "volume": 2,
     "part": "Part V: Corpus Inscriptionum Agriculturae Quiriviniensis",
-    "chapter": "Divisions VII–X: Categories of Garden Magic, Growth, and Plenty",
-    "pages": "pp. 150–173",
+    "chapter": "Divisions VII–X · Categories of Garden Magic, Growth, and Plenty",
+    "pages": "pp. 145–174",
     "scanUrl": "https://www.rcin.org.pl/ifis/dlibra/publication/20341/edition/31535/content",
     "excerpt": "Outlines the public nomenclature of agricultural rites—megwa (hereditary magic), towosi (garden magician and system), yowota (inaugural rite), isunapulo (early harvest), and vilamalia (prosperity magic)—showing how rites parallel botanical stages.",
     "contextSummary": "Catalogues public ritual names, material substances, and ceremonial sequence markers without treating spoken spells as detached literary poems.",
     "indigenousTerms": ["megwa", "towosi", "yowota", "isunapulo", "vilamalia"],
     "evidenceCategory": "documented_account",
     "ocrVerified": true,
-    "permissionsNote": "Public ritual terminology only; hereditary performance texts from Part VII are intentionally not reproduced.",
-    "editorialNotes": "Supports ethical engagement with ritual structure in Words and Worlds."
+    "permissionsNote": "Atlas paraphrase for study. No permission to reproduce original text or images is implied.",
+    "editorialNotes": "Only public descriptions of the role of ritual appear here."
   },
   {
     "id": "p-v2-09",
@@ -558,16 +577,16 @@
     "year": 1935,
     "volume": 2,
     "part": "Part V: Corpus Inscriptionum Agriculturae Quiriviniensis",
-    "chapter": "Division XII: Terminology of the Legal and Economic Aspects of Gardening",
-    "pages": "pp. 199–210",
+    "chapter": "Division XII · Terminology of the Legal and Economic Aspects of Gardening",
+    "pages": "from p. 182",
     "scanUrl": "https://ehrafworldcultures.yale.edu/cultures/ol06/documents/003",
     "excerpt": "Contrasts urigubu (harvest gifts owed to a sister's household and affinal superiors), taytumwala (a household's own retained yams), sagali (ceremonial food distributions), kaymata (main urigubu gardens), and kaymugwa (early household gardens).",
     "contextSummary": "Clarifies the legal and economic vocabulary governing rights in produce, distinguishing obligatory affinal gifts from domestic subsistence stores and public feast distributions.",
     "indigenousTerms": ["urigubu", "taytumwala", "sagali", "kaymata", "kaymugwa"],
     "evidenceCategory": "documented_account",
     "ocrVerified": true,
-    "permissionsNote": "Verified summary checked against 1935 Vol. II Part V Division XII and eHRAF OL06-003.",
-    "editorialNotes": "Essential reference for Stage 5 branching pathways in The Journey of a Yam."
+    "permissionsNote": "Atlas paraphrase for study. No permission to reproduce original text or images is implied.",
+    "editorialNotes": "The translation of a gift as tribute can conceal the relationship that produced it."
   },
   {
     "id": "p-v2-10",
@@ -577,7 +596,7 @@
     "year": 1935,
     "volume": 2,
     "part": "Part VI: An Ethnographic Theory of the Magical Word",
-    "chapter": "Division I & Division II: Coefficient of Weirdness and Coefficient of Intelligibility",
+    "chapter": "Division I & Division II · Coefficient of Weirdness and Coefficient of Intelligibility",
     "pages": "pp. 213–226",
     "scanUrl": "https://www.rcin.org.pl/ifis/dlibra/publication/20341/edition/31535/content",
     "excerpt": "Magical speech (biga megwa) unites two complementary qualities: a 'coefficient of weirdness'—archaic compounds, ancestral names, and esoteric rhythm setting it apart from ordinary talk—and a 'coefficient of intelligibility' rooted in vivid metaphors of fertility, anchoring, and growth.",
@@ -585,8 +604,8 @@
     "indigenousTerms": ["biga-megwa", "megwa", "towosi"],
     "evidenceCategory": "malinowski_interpretation",
     "ocrVerified": true,
-    "permissionsNote": "Discusses Malinowski's linguistic concepts analytically; no restricted magical formulae from Part VII are reproduced, translated, or simulated.",
-    "editorialNotes": "Central theoretical text for The Ethnography of Magic constellation in Words and Worlds."
+    "permissionsNote": "Atlas paraphrase for study. No permission to reproduce original text or images is implied.",
+    "editorialNotes": "An outsider’s difficulty understanding words tells us little about what those words do for speakers."
   },
   {
     "id": "p-v2-11",
@@ -604,8 +623,8 @@
     "indigenousTerms": ["dala", "towosi", "megwa", "biga-megwa"],
     "evidenceCategory": "documented_account",
     "ocrVerified": true,
-    "permissionsNote": "Cultural stewardship restriction enforced: although Malinowski printed texts in Part VII (1935), public digitization does not confer cultural permission to reproduce hereditary clan formulae.",
-    "editorialNotes": "Explains our ethical boundary directly from Trobriand concepts of lineage custody (SPEC Sections 12.3 & 17)."
+    "permissionsNote": "Atlas paraphrase for study. No permission to reproduce original text or images is implied.",
+    "editorialNotes": "The atlas withholds ritual formulae. Printed access does not establish permission to reproduce them."
   },
   {
     "id": "p-1916-baloma",
@@ -624,7 +643,7 @@
     "evidenceCategory": "documented_account",
     "ocrVerified": true,
     "permissionsNote": "Paraphrase checked against the digitized text. Restricted formulae are omitted.",
-    "editorialNotes": "Supports the gloss, spelling variant and historical context for baloma in the garden lexicon."
+    "editorialNotes": "This historical spelling is one part of a much longer linguistic history."
   },
   {
     "id": "p-ls-01",
@@ -641,8 +660,8 @@
     "indigenousTerms": ["doba", "sagali", "dala", "urigubu"],
     "evidenceCategory": "later_scholarship",
     "ocrVerified": true,
-    "permissionsNote": "Scholarly analytical summary of Weiner (1976) under fair scholarly commentary.",
-    "editorialNotes": "Grounds `is_disputed_by` edges challenging Malinowski's incomplete gender analysis of Trobriand political economy."
+    "permissionsNote": "Atlas paraphrase for study. No permission to reproduce original text or images is implied.",
+    "editorialNotes": "Weiner’s attention to women’s work changes the picture of who produces and distributes wealth."
   },
   {
     "id": "p-ls-02",
@@ -654,13 +673,14 @@
     "part": "Chapters 4 & 6",
     "chapter": "Yam Houses, Marriage Politics, and the Reassessment of Urigubu",
     "pages": "pp. 65–95, 111–124",
-    "excerpt": "Far from being an unreciprocated 'tribute' from a brother to his sister's husband, urigubu builds long-term claims over land, labour, and women's wealth that unfold across marriage, child-rearing, and mortuary exchanges.",
+    "excerpt": "Weiner related the movement of yams to claims that develop over a marriage and to the wealth that women distribute at mortuary gatherings.",
     "contextSummary": "Refines Malinowski's portrayal of urigubu, clarifying who receives yams at different stages of marriage, how fathers nurture sons outside their own dala, and how yams eventually convert into obligations for doba.",
     "indigenousTerms": ["urigubu", "bwayma", "dala", "doba", "sagali"],
     "evidenceCategory": "later_scholarship",
     "ocrVerified": true,
-    "permissionsNote": "Scholarly summary of Weiner (1988) for comparative ethnographic framing.",
-    "editorialNotes": "Enriches the urigubu, sister-household, and doba-womens-wealth relationship cluster."
+    "permissionsNote": "Atlas paraphrase for study. No permission to reproduce original text or images is implied.",
+    "editorialNotes": "Weiner also questioned the scope of the term urigubu. Read her analysis alongside Malinowski’s own revision in Document III.",
+    "scanUrl": "https://books.google.com/books?id=Ucq0AAAAIAAJ"
   },
   {
     "id": "p-ls-03",
@@ -677,8 +697,8 @@
     "indigenousTerms": ["megwa", "biga-megwa", "towosi", "kamkokola", "vilamalia"],
     "evidenceCategory": "later_scholarship",
     "ocrVerified": true,
-    "permissionsNote": "Scholarly summary of Tambiah (1968) analyzing ritual structure without reproducing restricted formulae.",
-    "editorialNotes": "Backs `tambiah-performative` and its `is_disputed_by` critique of Malinowski's emotionalist magic theory."
+    "permissionsNote": "Atlas paraphrase for study. No permission to reproduce original text or images is implied.",
+    "editorialNotes": "Consider who speaks, who hears and what happens next."
   },
   {
     "id": "p-ls-04",
@@ -695,8 +715,8 @@
     "indigenousTerms": ["dala", "tolipwaypwaya", "urigubu", "baleko"],
     "evidenceCategory": "later_scholarship",
     "ocrVerified": true,
-    "permissionsNote": "Scholarly summary of Leach (1965) under academic citation standards.",
-    "editorialNotes": "Frames Malinowski as an extraordinarily observant yet historically situated interpreter rather than an infallible authority."
+    "permissionsNote": "Atlas paraphrase for study. No permission to reproduce original text or images is implied.",
+    "editorialNotes": "An account of particular plots and a general theory of landholding answer different questions."
   },
   {
     "id": "p-ls-05",
@@ -713,8 +733,8 @@
     "indigenousTerms": ["biga-megwa", "taytu", "kavatam", "baleko"],
     "evidenceCategory": "later_scholarship",
     "ocrVerified": true,
-    "permissionsNote": "Scholarly linguistic synthesis citing Senft (1986, 2010).",
-    "editorialNotes": "Supplies standardized alternative spellings and contemporary linguistic perspective in The Garden Lexicon."
+    "permissionsNote": "Atlas paraphrase for study. No permission to reproduce original text or images is implied.",
+    "editorialNotes": "The spellings in a historical source can differ from later linguistic descriptions."
   },
   {
     "id": "p-ls-06",
@@ -731,8 +751,8 @@
     "indigenousTerms": ["omarakana", "guyau", "baku"],
     "evidenceCategory": "later_scholarship",
     "ocrVerified": true,
-    "permissionsNote": "Scholarly historical summary citing Young (2004).",
-    "editorialNotes": "Supports `colonial-papua-1915`, `malinowski-ethnographer`, and the Historical Context notebook essay."
+    "permissionsNote": "Atlas paraphrase for study. No permission to reproduce original text or images is implied.",
+    "editorialNotes": "The terms of fieldwork were shaped by colonial rule."
   },
   {
     "id": "p-ls-07",
@@ -749,25 +769,26 @@
     "indigenousTerms": ["baloma", "megwa", "towosi", "dala", "milamala"],
     "evidenceCategory": "later_scholarship",
     "ocrVerified": true,
-    "permissionsNote": "Scholarly summary citing Mosko (2017) for multi-vocal anthropological comparison.",
-    "editorialNotes": "Deepens the Web of Relations between baloma, dala, towosi, and milamala."
+    "permissionsNote": "Atlas paraphrase for study. No permission to reproduce original text or images is implied.",
+    "editorialNotes": "The published collaboration credits Tabalu Pulayasi Daniel, Molubabeba Daniel, Pakalaki Tokulupai and Yogaru Vincent alongside Mark S. Mosko.",
+    "scanUrl": "https://press.uchicago.edu/ucp/books/book/distributed/W/bo27544335.html"
   },
   {
     "id": "p-ls-08",
-    "sourceTitle": "Coral Gardens Atlas — Editorial & Cartographic Reconstruction Notes",
-    "edition": "Coral Gardens Interactive Atlas v0.1",
-    "author": "Atlas Editorial Collective",
+    "sourceTitle": "Notes on the garden illustration",
+    "edition": "Illustrated edition",
+    "author": "Coral Gardens atlas",
     "year": 2026,
     "volume": null,
     "part": "Editorial Documentation",
-    "chapter": "Distinguishing Documented Spatial Layout from Schematic Reconstruction",
-    "pages": "Section 8.1 & 13",
-    "excerpt": "The Living Garden panorama compresses the multi-kilometre walk from Kiriwina's lagoon across the rayboag and odila into Omarakana's buyagu and concentric baku into a single 1000×680 schematic frame so visitors can trace cross-zone relationships visually.",
-    "contextSummary": "Documents where the atlas relies on illustrative reconstruction—such as compressed coastal-to-village scale, composite seasonal crop states, and representative plot positions—versus documented ethnographic geometry.",
+    "chapter": "What the garden map leaves out",
+    "pages": "Living Garden",
+    "excerpt": "The view gathers the lagoon, ridge, scrub, gardens and village centre into one scene. The land between them would take much longer to cross on foot.",
+    "contextSummary": "We brought crops at several stages of growth into the same view and chose representative positions for the plots.",
     "indigenousTerms": ["rayboag", "odila", "buyagu", "baleko", "baku", "bwayma"],
     "evidenceCategory": "illustrative_reconstruction",
     "ocrVerified": true,
-    "permissionsNote": "Original project editorial documentation authored for transparent visual provenance.",
-    "editorialNotes": "Ensures every schematic spatial or narrative synthesis can cite an explicit 'illustrative_reconstruction' record."
+    "permissionsNote": "Original description of the atlas illustration.",
+    "editorialNotes": "The illustration and the 3D view interpret the same historical material. Neither can establish distances or boundaries."
   }
 ]

@@ -14,6 +14,7 @@ interface GardenDioramaProps {
   threads: SpatialConnectionThread[];
   zoneRequest: { id: GardenZone | 'all' };
   onSelectHotspot: (entityId: string) => void;
+  onTrace: (otherId: string) => void;
   onFocusZone: (zone: GardenZone | 'all') => void;
   onFailure: () => void;
 }
@@ -218,8 +219,8 @@ export function GardenDiorama(props: GardenDioramaProps) {
               type="button"
               className="garden-diorama__thread"
               data-primary={index === 0}
-              aria-label={`Follow relationship: ${thread.fromHotspot.label} ${thread.verbLabel} ${thread.toHotspot.label}`}
-              onClick={() => onSelectHotspot(thread.toHotspot.entityId)}
+              aria-label={`Trace in Relations · ${thread.relationship.label}`}
+              onClick={() => props.onTrace(thread.toHotspot.entityId)}
             >
               <span aria-hidden="true" className="garden-diorama__thread-dot" />
               <span aria-hidden="true" className="garden-diorama__label">{thread.verbLabel}</span>

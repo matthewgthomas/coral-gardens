@@ -440,9 +440,9 @@
   stroke-width: 3px;
 }
 
-.cg-thread-pill {
-  cursor: pointer;
-}
+.cg-thread-group {cursor:pointer}
+.cg-thread-group:is(:hover,:focus-visible) .cg-thread-filament {stroke:#fff;stroke-width:3.2}
+.cg-thread-group:focus-visible {outline:2px solid #fff}
 
 @keyframes cgPulseRing {
   0%,
@@ -463,12 +463,11 @@
 }
 
 .cg-first-discovery-pulse {
-  animation: cgPulseRing 2.4s ease-in-out infinite;
+  animation: cgPulseRing 2s ease-in-out 1;
 }
 
-.cg-flow-path,
-.cg-thread-filament {
-  animation: cgDashFlow 2.2s linear infinite;
+.cg-flow-path {
+  animation: cgDashFlow 2s linear 1;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -496,63 +495,6 @@
   font-family: var(--font-ui, 'DM Sans', sans-serif);
   font-weight: 700;
   color: #F5DFA6;
-}
-
-/* Selected Entity Connection Trail Strip */
-.cg-selected-trail-bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 12px 16px;
-  background: #14383D;
-  border: 1px solid rgba(232, 200, 121, 0.4);
-  border-radius: var(--radius-md, 10px);
-}
-
-.cg-selected-lead {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  min-width: 0;
-}
-
-.cg-selected-meta h2 {
-  margin: 0;
-  font-size: 1.02rem;
-  color: #F6F1E5;
-}
-
-.cg-selected-meta p {
-  margin: 2px 0 0;
-  font-size: 0.82rem;
-  color: #CBDCD9;
-}
-
-.cg-selected-threads {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 7px;
-  flex: 1 1 360px;
-}
-
-.cg-trail-edge-btn {
-  min-height: 34px;
-  padding: 5px 11px;
-  border-radius: 999px;
-  border: 1px solid rgba(84, 185, 178, 0.48);
-  background: #0D272B;
-  color: #EDF4F2;
-  font-family: var(--font-ui, 'DM Sans', sans-serif);
-  font-size: 0.79rem;
-}
-
-.cg-trail-edge-btn:hover {
-  background: #E8C879;
-  color: #102E32;
-  border-color: #E8C879;
 }
 
 /* Textual Landscape Explorer (WCAG 2.2 AA) */

@@ -66,7 +66,7 @@ Run `npm run validate-content` (`scripts/validate-content.mjs`), which blocks pu
 7. Broken internal links across calendar phases, hotspots, journey stages/branches, lexicon entries, and notebook essays.
 
 ### Stage 3 — Cultural & Scholarly Review (Pre-Public Institutional Edition)
-Before releasing an expanded public edition beyond this prototype:
+See the [source audit](SOURCE_AUDIT.md) and [paid collaboration brief](TROBRIAND_COLLABORATION.md). Both require human review before an expanded institutional edition.
 - Establish compensated advisory agreements with Trobriand scholars, Kilivila language specialists, and community representatives in Papua New Guinea.
 - Review all terminology, illustrations, regional generalizations, and ritual descriptions with advisers, honouring requests to revise, recontextualize, or remove sensitive material.
 

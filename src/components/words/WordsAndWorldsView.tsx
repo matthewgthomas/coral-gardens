@@ -1,7 +1,7 @@
 import { normalizeSearch } from '../../lib/search';
-import yamStudy from '../../assets/taytu.webp';
-import harvestBasket from '../../assets/harvest-basket.webp';
-import storehouse from '../../assets/yam-storehouse.webp';
+import { landscapeAnchors } from '../../lib/focus';
+import { subjectArt } from '../illustrations/plates';
+
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import type { JSX, KeyboardEvent } from 'react';
 import type { AtlasViewProps, LexiconDomain, LexiconEntry } from '../../types/atlas';
@@ -19,13 +19,6 @@ const MODE_LABELS = {
 type WordsMode = keyof typeof MODE_LABELS;
 const MODE_ORDER = Object.keys(MODE_LABELS) as WordsMode[];
 const ALL_DOMAINS = Object.keys(LEXICON_DOMAIN_META) as LexiconDomain[];
-
-const WORD_PLATES: Record<string, string> = {
-  taytu: yamStudy,
-  urigubu: harvestBasket,
-  peta: harvestBasket,
-  bwayma: storehouse,
-};
 
 const YAM_JOURNEY_STAGES: Record<string, string> = {
   yagogu: 'seed-yam',
@@ -71,8 +64,11 @@ export function WordsAndWorldsView({
   }, [dataset.lexicon, domain, searchQuery]);
 
   const linkedEntry = lexiconByEntity.get(selectedEntityId ?? '');
+  const relatedWords = selectedEntityId && !linkedEntry ? [...new Set(dataset.relationships.flatMap(r =>
+    r.source === selectedEntityId ? [r.target] : r.target === selectedEntityId ? [r.source] : []
+  ))].filter(id => lexiconByEntity.has(id)) : [];
   const entry = selectedEntityId || wordQuery ? linkedEntry : lexiconByEntity.get('taytu') ?? dataset.lexicon[0];
-  const wordPlate = entry && WORD_PLATES[entry.entityId];
+  const wordPlate = entry && subjectArt[entry.entityId];
   const wordStation = SPATIAL_CONTEXT_STATIONS.find((item) => item.entityId === entry?.entityId);
   const wordTopic = MAGIC_CONSTELLATION_NODES.find((item) => item.entityId === entry?.entityId);
 
@@ -134,7 +130,7 @@ export function WordsAndWorldsView({
       if (!passage) return null;
       const reference = passage.volume ? `Vol. ${passage.volume === 1 ? 'I' : 'II'}` : passage.author;
       return (
-        <button key={id} type="button" className="atlas-study__action" aria-label={`Read source, ${reference}, pages ${passage.pages}`}
+        <button key={id} type="button" className="atlas-study__action" aria-label={`Read source, ${reference}, ${passage.pages}`}
           onClick={() => onInspectPassage(id)}>{reference} ({passage.pages})</button>
       );
     });
@@ -197,9 +193,7 @@ export function WordsAndWorldsView({
             Back to word index
           </button>
         </div>
-        <div className="cg-words-art-frame">
-          {wordPlate ? <img src={wordPlate} alt="" /> : <BotanicalArt name={entry.illustration} size={210} />}
-        </div>
+        {wordPlate && <div className="cg-words-art-frame"><img src={wordPlate} alt="" /></div>}
       </div>
       <div className="cg-words-prose-block">
         <h3 className="cg-words-prose-heading">Context of use</h3>
@@ -216,14 +210,14 @@ export function WordsAndWorldsView({
           <p className="cg-words-prose-text">{entry.malinowskiInterpretation}</p>
         </details>
         <details>
-          <summary>Later linguistic and anthropological commentary</summary>
+          <summary>Later readings</summary>
           <p className="cg-words-prose-text">{entry.laterCommentary}</p>
         </details>
       </div>
       <footer className="atlas-study__actions">
         {wordTopic && <button type="button" className="atlas-study__action" onClick={showMagic}>Explore this topic in magic</button>}
         <button type="button" className="atlas-study__action" onClick={() => onNavigate('relations', { entityId: entry.entityId })}>View connections</button>
-        {dataset.hotspots.some((item) => item.entityId === entry.entityId) && (
+        {(landscapeAnchors[entry.entityId] || dataset.hotspots.some((item) => item.entityId === entry.entityId)) && (
           <button type="button" className="atlas-study__action" onClick={() => onNavigate('garden', { entityId: entry.entityId })}>View in the Garden</button>
         )}
         <button type="button" className="atlas-study__action"
@@ -231,7 +225,17 @@ export function WordsAndWorldsView({
       </footer>
     </article>
   ) : selectedEntityId ? (
-    <p key="no-entry" className="atlas-study__status">Explore related words in the index for {entityMap.get(selectedEntityId)?.name ?? 'this concept'}.</p>
+    <article key="no-entry">
+      <h2>{entityMap.get(selectedEntityId)?.name}</h2>
+      <p className="atlas-study__status">This subject has no separate entry in the lexicon.</p>
+      {relatedWords.length > 0 && <>
+        <h3>Related words</h3>
+        <div className="atlas-study__actions">{relatedWords.map(id =>
+          <button className="atlas-study__action" key={id} onClick={() => readWord(id,true)}>{lexiconByEntity.get(id)?.term}</button>
+        )}</div>
+      </>}
+      <button className="atlas-study__action" onClick={() => onNavigate('relations',{entityId:selectedEntityId})}>Trace the connections</button>
+    </article>
   ) : null;
 
   return (
@@ -467,7 +471,7 @@ export function WordsAndWorldsView({
                           onSelectEntity(activeStation.entityId, { openDrawer: true })
                         }
                       >
-                        Inspect Entity Folio
+                        Open folio
                       </button>
                     </div>
                   </div>
@@ -735,18 +739,18 @@ export function WordsAndWorldsView({
                 </div>
 
                 <div className="cg-words-prose-block">
-                  <h4 className="cg-words-prose-heading">Ethnographic Place in Gardening</h4>
+                  <h4 className="cg-words-prose-heading">In the garden</h4>
                   <p className="cg-words-prose-text">{activeMagicNode.synthesis}</p>
                 </div>
 
                 <div className="cg-words-untranslatable">
-                  <strong>Analytical lens:</strong> {activeMagicNode.analyticalLens}
+                  {activeMagicNode.analyticalLens}
                 </div>
 
                 {magicCorpusEntity && (
                   <div className="cg-words-prose-block">
                     <h4 className="cg-words-prose-heading">
-                      Verified Corpus Record ({magicCorpusRelationships.length} relationships)
+                      Explore the {magicCorpusRelationships.length} connections
                     </h4>
                     <p className="cg-words-prose-text">{magicCorpusEntity.summary}</p>
                   </div>
@@ -771,7 +775,7 @@ export function WordsAndWorldsView({
                             onSelectEntity(magicCorpusEntity.id, { openDrawer: true })
                           }
                         >
-                          Open Entity Folio
+                          Open folio
                         </button>
                         <button
                           type="button"

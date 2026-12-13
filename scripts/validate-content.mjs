@@ -478,7 +478,20 @@ for (const j of journey) {
       fail('broken-links', `JourneyStage "${j.id}" references unknown connectedEntityId "${eid}"`);
     }
   }
-  for (const prompt of j.inspectionPrompts || []) {
+  const choices = j.inspectionPrompts ?? [];
+  if (!j.question?.trim() || !j.questionsRevealed?.[0]?.answer || choices.length !== 3 ||
+      new Set(choices.map(c => c.entityId)).size !== choices.length ||
+      choices.some(c => !c.label?.trim() || !c.detail?.trim())) {
+    fail('journey', `Stage "${j.id}" needs a question, three illustrated choices and a reading note`);
+  }
+  if (j.branches && (j.branches.length !== choices.length ||
+      j.branches.some((branch, i) => !branch.entityIds?.includes(choices[i]?.entityId)))) {
+    fail('journey', `Stage "${j.id}" has a transfer branch out of sync with its illustration`);
+  }
+  for (const prompt of choices) {
+    if (!j.passageIds?.includes(prompt.passageId)) {
+      fail('missing-sources', `Stage "${j.id}" has a choice outside its reading list: ${prompt.passageId}`);
+    }
     if (!entityIds.has(prompt.entityId)) {
       fail('broken-links', `JourneyStage "${j.id}" inspectionPrompt references unknown entityId "${prompt.entityId}"`);
     }
