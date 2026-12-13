@@ -33,7 +33,6 @@ export interface AtlasRouteState {
   mode?: string;
   wordQuery?: string;
   section?: 'readings' | 'sources';
-  trail?: string[];
 }
 
 export function getNormalizedBase(rawBase?: string): string {
@@ -105,7 +104,6 @@ export function parseLocation(
     mode: params.get('view') || undefined,
     wordQuery: params.get('word') || undefined,
     section: section === 'readings' || section === 'sources' ? section : undefined,
-    trail: params.getAll('stop').slice(0, 6),
   };
 }
 
@@ -125,7 +123,6 @@ export interface BuildUrlInput {
   mode?: string;
   wordQuery?: string;
   section?: 'readings' | 'sources';
-  trail?: string[];
 }
 
 export function buildAtlasUrl(input: BuildUrlInput, rawBase?: string): string {
@@ -162,7 +159,6 @@ export function buildAtlasUrl(input: BuildUrlInput, rawBase?: string): string {
   if (input.mode) params.set('view', input.mode);
   if (input.wordQuery) params.set('word', input.wordQuery);
   if (input.section) params.set('section', input.section);
-  for (const stop of input.trail ?? []) params.append('stop', stop);
   const qs = params.toString();
   return `${base}${subPath}${qs ? `?${qs}` : ''}`;
 }

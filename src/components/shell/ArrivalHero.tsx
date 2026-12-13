@@ -1,4 +1,4 @@
-import type { MouseEvent, ReactNode } from 'react';
+import type { MouseEvent } from 'react';
 import { buildAtlasUrl } from '../../lib/router';
 import { PERSPECTIVES } from '../../lib/labels';
 import yamStudy from '../../assets/taytu.webp';
@@ -10,11 +10,10 @@ interface ArrivalHeroProps {
   onOpenSearch: () => void;
   onOpenSource: () => void;
   onFollowLink: (event: MouseEvent<HTMLAnchorElement>) => void;
-  discoveryMap: ReactNode;
 }
 
 export function ArrivalHero({
-  returning, onEnterGarden, onOpenAbout, onOpenSearch, onOpenSource, onFollowLink, discoveryMap,
+  returning, onEnterGarden, onOpenAbout, onOpenSearch, onOpenSource, onFollowLink,
 }: ArrivalHeroProps): JSX.Element {
   return (
     <div className="arrival">
@@ -76,7 +75,6 @@ export function ArrivalHero({
         <p className="specimen-name" lang="la">Dioscorea esculenta</p>
       </main>
       <footer className="arrival-colophon">
-        {discoveryMap}
         <div><strong>Kiriwina, Trobriand Islands</strong><button onClick={onOpenSource}>Malinowski’s 1935 account</button></div>
         <details>
           <summary>About the illustration</summary>

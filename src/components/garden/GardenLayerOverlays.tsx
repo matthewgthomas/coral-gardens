@@ -516,7 +516,7 @@ export function GardenLayerOverlays({
       )}
 
       {/* ================================================================= */}
-      {/* 2. ORGANIC CONNECTION TRAILS & FIRST DISCOVERY THREADS (SPEC 8.4) */}
+      {/* 2. RELATIONSHIP & FIRST DISCOVERY THREADS (SPEC 8.4) */}
       {/* ================================================================= */}
       {connectionThreads.length > 0 && (
         <g className="cg-connection-threads">

@@ -46,7 +46,7 @@
 .garden-entry { margin-top: 2.3rem; background: var(--vine-green); color: #fff; border: 0; border-radius: 3px; padding: .92rem 1.45rem; font: 550 1rem/1.45 var(--font-ui); }
 .specimen-name { position: absolute; bottom: 2%; right: var(--margin); color: #55584e; font: italic .95rem var(--font-reading); }
 .arrival-colophon { position: relative; align-items: baseline; border-top: 1px solid #b5bcb0; padding-block: .8rem; font: .82rem var(--font-ui); color: #4c5048; }
-.arrival-colophon > div:not(.discovery-map) { display: flex; align-items: baseline; gap: 1.4rem; }
+.arrival-colophon > div { display: flex; align-items: baseline; gap: 1.4rem; }
 .arrival-colophon strong { font-weight: 550; }
 .arrival-colophon button, .arrival-colophon summary { font-size: .82rem; text-decoration: underline; text-underline-offset: .22em; }
 .arrival-colophon details { max-width: 27rem; }
@@ -66,7 +66,7 @@
   .garden-entry { margin-top: 1.2rem; }
   .specimen-name { display: none; }
   .arrival-colophon { display: block; padding-block: .6rem; }
-  .arrival-colophon > div:not(.discovery-map) { justify-content: space-between; gap: .7rem; flex-wrap: wrap; }
+  .arrival-colophon > div { justify-content: space-between; gap: .7rem; flex-wrap: wrap; }
   .arrival-colophon summary { min-height: 36px; }
 }
 .cg-living-garden {
@@ -93,7 +93,7 @@
 .vine-reading h2 { font: 450 clamp(2rem,4.6vw,5rem)/1.08 var(--font-display); letter-spacing: -.065em; margin: 0 0 1.3rem; }
 .vine-reading p { font: 400 1.13rem/1.72 var(--font-reading); margin: 0; }
 .vine-reading button, .source-link { border: 0; background: transparent; color: var(--lagoon-blue); font: inherit; text-decoration: underline; text-underline-offset: .2em; padding: 0; cursor: pointer; }
-.cg-stage-frame, .cg-selected-trail-bar { color: var(--ink-on-dark); }
+.cg-stage-frame { color: var(--ink-on-dark); }
 @media (max-width: 700px) {
   .garden-study { grid-template-columns: 1fr; gap: 1rem; }
   .garden-tools { gap: .9rem; }
@@ -116,10 +116,6 @@
 @media(max-width: 700px) {
   .reading-pair { grid-template-columns: 1fr; }
 }
-.top-nav .discovery-map__trigger { font-weight: 500; min-height: 38px; color: #f1f3ea; background: transparent; border: 0; border-radius: 0; padding-inline: .45rem; box-shadow: none; white-space: nowrap; }
-.breadcrumb-bar { background: #dde1d7; color: var(--soil-ink); }
-.breadcrumb-bar .breadcrumb-bar__crumb { background: transparent; border: 0; box-shadow: none; color: var(--lagoon-blue); }
-.breadcrumb-bar .breadcrumb-bar__crumb--active { color: var(--soil-ink); }
 .atlas-main:focus, .specimen:focus { outline: none; }
 
 .atlas-study {
@@ -234,8 +230,6 @@
 .specimen-caption .arrival-intro { margin-top: .65rem; max-width: min(36vw, 38ch); font: 1rem/1.6 var(--font-reading); letter-spacing: normal; }
 .arrival-entry-actions { display: flex; align-items: baseline; flex-wrap: wrap; gap: .55rem 1rem; }
 .arrival-browse { border: 0; background: transparent; color: var(--lagoon-blue); min-height: 44px; font: 550 .95rem var(--font-ui); text-decoration: underline; text-underline-offset: .25em; }
-.arrival-colophon .discovery-map__trigger { text-decoration: underline; border-radius: 0; box-shadow: none; }
-.arrival .discovery-map__panel button { color: inherit; }
 .garden-tools button[aria-pressed="true"] { color: var(--soil-ink); font-weight: 750; text-decoration-thickness: 2px; }
 .garden-map-controls { display: flex; align-items: center; flex-wrap: wrap; gap: .25rem 1rem; font: 550 .9rem var(--font-ui); }
 .garden-map-controls button, .garden-landmark button {
@@ -254,8 +248,6 @@
   .garden-map .garden-diorama__thread .garden-diorama__label { display: none; }
 }
 @media (max-width: 360px) {
-  .top-nav .discovery-map__your { display: none; }
-  .top-nav .discovery-map__trigger { text-transform: capitalize; }
   .top-nav .top-nav__brand-title { font-size: .9rem; }
   .top-nav .top-nav__actions { gap: 4px; }
 }
@@ -267,8 +259,6 @@
 .yam-return a {display:grid; grid-template-columns:6.4em 1fr; padding:.58em 0; font-size:clamp(.92rem,1.17vw,1.15rem); border-top:1px solid #3044333a; text-decoration:none; color:inherit}
 .yam-return a:hover, .yam-return a i,.begin-again {color:var(--copper)}
 .yam-return a:hover {text-decoration:underline}
-.discovery-map__header button {background:transparent; color:inherit; border:0; text-decoration:underline; min-height:36px}
-.arrival .discovery-map__panel {top:auto;bottom:calc(100% + 8px)}
 
 .vine-reading .study-question { display:block; margin-top:1.4rem; min-height:44px; font:500 1.17rem var(--font-reading); }
 .study-question::after { content:' ↓'; }
@@ -303,7 +293,5 @@
  .top-nav__brand-title {font-size:clamp(.84rem,4vw,1.07rem)}
  .top-nav__brand {gap:0;min-width:0;}
  .top-nav__actions :is(.top-nav__search-btn,.top-nav__icon-btn) {min-width:clamp(31px,9.5vw,44px); padding:0 .25rem}
- .top-nav .discovery-map__trigger {padding-inline:.28rem}
- .top-nav .discovery-map__panel {top:59px}
  .atlas-shell .yj-root {padding-top:.55rem;}
 }

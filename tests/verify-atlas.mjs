@@ -193,8 +193,6 @@ const HARNESS_ENTRY = `
   import { ArrivalHero } from './src/components/shell/ArrivalHero.tsx';
   import { TopNav } from './src/components/shell/TopNav.tsx';
   import { AboutWorldDialog } from './src/components/shell/AboutWorldDialog.tsx';
-  import { DiscoveryRootMap } from './src/components/shell/DiscoveryRootMap.tsx';
-  import { BreadcrumbTrail } from './src/components/shell/BreadcrumbTrail.tsx';
   import { GlobalSearch } from './src/components/shell/GlobalSearch.tsx';
   import { EntitySheet } from './src/components/shell/EntitySheet.tsx';
   import { PassageModal } from './src/components/shell/PassageModal.tsx';
@@ -222,8 +220,6 @@ const HARNESS_ENTRY = `
     ArrivalHero,
     TopNav,
     AboutWorldDialog,
-    DiscoveryRootMap,
-    BreadcrumbTrail,
     GlobalSearch,
     EntitySheet,
     PassageModal,
@@ -296,13 +292,6 @@ function createWrappedReact() {
       ) {
         return realReact.useState(activeStateOverrides.byString[resolvedInitial]);
       }
-      if (
-        typeof resolvedInitial === 'boolean' &&
-        typeof activeStateOverrides.byBooleanOrder === 'function'
-      ) {
-        const nextVal = activeStateOverrides.byBooleanOrder(resolvedInitial);
-        return realReact.useState(nextVal);
-      }
     }
     return realReact.useState(initialValue);
   };
@@ -349,7 +338,6 @@ function makeViewProps(overrides = {}) {
     activeLayers: ['growth'],
     activeSeasonId: atlasDataset.calendar[0].id,
     activeJourneySlug: undefined,
-    discoveredEntityIds: ['taytu', 'baleko', 'urigubu', 'bwayma'],
     firstDiscoveryActive: false,
     onSelectEntity: noop,
     onNavigate: noop,
@@ -360,8 +348,6 @@ function makeViewProps(overrides = {}) {
     ...overrides,
   };
 }
-
-const entityMap = new Map(atlasDataset.entities.map((e) => [e.id, e]));
 
 // ============================================================================
 // PART 3: SHELL COMPONENTS, BOTANICAL ART (22), ENTITIES (56), PASSAGES (40)
@@ -414,46 +400,6 @@ const entityMap = new Map(atlasDataset.entities.map((e) => [e.id, e]));
   assert.match(aboutHtml, /Annette Weiner/);
   assert.match(aboutHtml, /How to read the evidence/);
 
-  // DiscoveryRootMap (collapsed & expanded)
-  const history = {dataset: atlasDataset, entityMap, onReset:noop, sharedStops:[], recentStops:[], onFollowLink:noop};
-  const rootCollapsedHtml = renderWithOverrides(React.createElement(H.DiscoveryRootMap, history));
-  auditRenderedMarkup(rootCollapsedHtml, 'Reading trail (collapsed)');
-  assert.match(rootCollapsedHtml, /Your trail/);
-  const rootExpandedHtml = renderWithOverrides(React.createElement(H.DiscoveryRootMap, history),
-    { byBooleanOrder: () => true });
-  auditRenderedMarkup(rootExpandedHtml, 'Reading trail (expanded)');
-  assert.match(rootExpandedHtml, /Your last six stops/);
-  assert.match(rootExpandedHtml, /Close trail/);
-
-  const crumbEmptyHtml = renderWithOverrides(
-    React.createElement(H.BreadcrumbTrail, {
-      activePerspective: 'garden',
-      breadcrumbs: [],
-      selectedEntityId: null,
-      entityMap,
-      onSelectStep: noop,
-      onClear: noop,
-    }),
-  );
-  assert.equal(crumbEmptyHtml, '', 'The trail appears after a connection is followed');
-
-  const crumbTrailHtml = renderWithOverrides(
-    React.createElement(H.BreadcrumbTrail, {
-      activePerspective: 'relations',
-      breadcrumbs: [
-        { entityId: 'taytu', perspective: 'garden' },
-        { entityId: 'urigubu', perspective: 'garden', viaRelationLabel: 'provisions' },
-        { entityId: 'bwayma', perspective: 'relations', viaRelationLabel: 'stored in' },
-      ],
-      selectedEntityId: 'bwayma',
-      entityMap,
-      onSelectStep: noop,
-      onClear: noop,
-    }),
-  );
-  auditRenderedMarkup(crumbTrailHtml, 'BreadcrumbTrail(populated)');
-  assert.match(crumbTrailHtml, /provisions/);
-
   // GlobalSearch dialog render
   const globalSearchHtml = renderWithOverrides(
     React.createElement(H.GlobalSearch, {
@@ -469,7 +415,7 @@ const entityMap = new Map(atlasDataset.entities.map((e) => [e.id, e]));
 
   recordPass(
     '2. Shell Components',
-    'Server-rendered ArrivalHero, TopNav (all 6 perspectives, sound off by default), AboutWorldDialog, DiscoveryRootMap (collapsed & expanded), BreadcrumbTrail, and GlobalSearch with 0 ARIA/ID errors',
+    'Server-rendered ArrivalHero, TopNav (all 6 perspectives, sound off by default), AboutWorldDialog, and GlobalSearch with 0 ARIA/ID errors',
   );
 
   // BotanicalArt across all 22 IllustrationKey values
@@ -597,7 +543,7 @@ const entityMap = new Map(atlasDataset.entities.map((e) => [e.id, e]));
   assert.match(fdStep2Html, /Follow the urigubu gift/);
   assert.match(fdStep2Html, /Read Malinowski’s account/);
 
-  // Selected hotspot spatial connection trails across all 20 hotspots
+  // Selected hotspot relationship threads across all 20 hotspots
   for (const hs of atlasDataset.hotspots) {
     const html = renderWithOverrides(
       React.createElement(
@@ -623,7 +569,7 @@ const entityMap = new Map(atlasDataset.entities.map((e) => [e.id, e]));
 
   recordPass(
     '3A. The Living Garden',
-    'Verified all 5 seasonal states, 5 combinable layer combinations, the yam study and its harvest routes, all 20 hotspot connection trails, Split View, and Textual Landscape Explorer',
+    'Verified all 5 seasonal states, 5 combinable layer combinations, the yam study and its harvest routes, all 20 hotspot relationship threads, Split View, and Textual Landscape Explorer',
   );
 
   // 4B. TurningYearView across all 10 Kiriwinian phases and chronology displays

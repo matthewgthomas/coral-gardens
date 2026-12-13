@@ -188,10 +188,7 @@ export function WebOfRelationsView({
                   {term(entityMap.get(relationship.source))} <span>{relationship.label}</span> {term(entityMap.get(relationship.target))}
                 </summary>
                 {connectionDetails(relationship)}
-                <button type="button" className="atlas-study__action" onClick={() => onSelectEntity(otherId, {
-                  openDrawer: false,
-                  viaRelationLabel: relationship.source === focusedId ? relationship.label : RELATIONSHIP_META[relationship.type].inverseLabel,
-                })}>Focus on {term(entityMap.get(otherId))}</button>
+                <button type="button" className="atlas-study__action" onClick={() => onSelectEntity(otherId, { openDrawer: false })}>Focus on {term(entityMap.get(otherId))}</button>
               </details>
             </li>
           );

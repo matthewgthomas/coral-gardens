@@ -1,6 +1,6 @@
 import { perspectiveFocus } from '../../lib/focus';
 import type { AtlasEntity } from '../../types/atlas';
-import { useState, useRef, useEffect, type ReactNode, type MouseEvent } from 'react';
+import { useState, useRef, useEffect, type MouseEvent } from 'react';
 import type { PerspectiveId } from '../../types/atlas';
 import { PERSPECTIVES, PERSPECTIVE_BY_ID } from '../../lib/labels';
 import { ambientAudio } from '../../lib/ambientAudio';
@@ -10,7 +10,6 @@ import { buildAtlasUrl } from '../../lib/router';
 export interface TopNavProps {
   subject: AtlasEntity | null;
   season: string | null;
-  discoveryMap?: ReactNode;
   activePerspective: PerspectiveId;
   onFollowLink: (event: MouseEvent<HTMLAnchorElement>) => void;
   onOpenSearch: () => void;
@@ -18,7 +17,7 @@ export interface TopNavProps {
 }
 
 export function TopNav({
-  subject, season, discoveryMap,
+  subject, season,
   activePerspective,
   onFollowLink,
   onOpenSearch,
@@ -75,7 +74,6 @@ export function TopNav({
       </details>
 
       <div className="top-nav__actions">
-        {discoveryMap}
         <button
           type="button"
           className="top-nav__search-btn"

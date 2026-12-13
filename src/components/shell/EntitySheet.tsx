@@ -17,7 +17,7 @@ export interface EntitySheetProps {
   dataset: AtlasDataset;
   activePerspective: PerspectiveId;
   onClose: () => void;
-  onFollowEntity: (entityId: string, viaRelationLabel?: string) => void;
+  onFollowEntity: (entityId: string) => void;
   onNavigate: (
     perspective: PerspectiveId,
     opts?: AtlasNavigationOptions
@@ -152,7 +152,7 @@ export function EntitySheet({
           {relatedEdges.length > 0 && <details><summary>Related people, places and words</summary>
             <ul>{relatedEdges.map(edge => {
               const peer = entityMap.get(edge.source === entity.id ? edge.target : edge.source);
-              return peer && <li key={edge.id}><button className="source-link" onClick={() => onFollowEntity(peer.id,edge.label)}>{peer.kilivila ?? peer.name}</button> · {edge.label}</li>;
+              return peer && <li key={edge.id}><button className="source-link" onClick={() => onFollowEntity(peer.id)}>{peer.kilivila ?? peer.name}</button> · {edge.label}</li>;
             })}</ul>
           </details>}
           <h3>Sources</h3>

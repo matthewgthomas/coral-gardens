@@ -338,25 +338,13 @@ For example, activating Land and People should reveal relationships between terr
 
 Activating Growth and Magic should reveal how ritual and cultivation are associated within Malinowski's account, without asserting supernatural causation.
 
-### 8.4 Connection trails
+### 8.4 Relationship threads
 
 When an object is selected, show its relevant relationships as fine, labelled threads.
 
 Initially reveal only a small number of meaningful connections.
 
 Allow the visitor to follow each connection, progressively expanding their exploration.
-
-A breadcrumb-like trail records their journey and permits them to retrace their steps.
-
-### 8.5 A world that grows
-
-As visitors explore, a small organic map of their discoveries grows in the corner of the screen.
-
-It resembles a branching root or coral structure.
-
-This is a personal record of exploration, not a completion score.
-
-Selecting a branch returns the visitor to a previously discovered concept.
 
 ---
 
@@ -653,7 +641,7 @@ A visitor should be able to send someone directly to a particular concept or rel
 
 Do not simply shrink the desktop experience.
 
-Use simplified illustrations, touch-friendly hotspots, bottom sheets and focused relationship trails.
+Use simplified illustrations, touch-friendly hotspots, bottom sheets and focused relationship threads.
 
 Preserve the sense of exploration on smaller screens.
 

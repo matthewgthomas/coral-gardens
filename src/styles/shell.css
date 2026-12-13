@@ -203,116 +203,6 @@
   .top-nav__kbd, .top-nav__btn-label-desktop { display: none; }
 }
 
-/* 2. Breadcrumb Connection Trail Bar */
-.breadcrumb-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 6px 20px;
-  min-height: 38px;
-  background: rgba(10, 30, 33, 0.88);
-  border-bottom: 1px solid rgba(182, 203, 135, 0.16);
-  color: var(--ink-on-dark-secondary);
-  font-family: var(--font-ui);
-  font-size: 0.8rem;
-}
-
-[data-atlas-theme='limestone'] .breadcrumb-bar {
-  background: #E7DEC8;
-  border-bottom-color: rgba(16, 46, 50, 0.15);
-  color: var(--ink-on-light-secondary);
-}
-
-[data-atlas-theme='indigo'] .breadcrumb-bar {
-  background: rgba(20, 25, 45, 0.92);
-  border-bottom-color: rgba(232, 200, 121, 0.16);
-}
-
-.breadcrumb-bar__question {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-style: italic;
-  font-family: var(--font-reading);
-}
-
-.breadcrumb-bar__trail {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  overflow-x: auto;
-  scrollbar-width: none;
-  flex: 1;
-}
-
-.breadcrumb-bar__trail::-webkit-scrollbar {
-  display: none;
-}
-
-.breadcrumb-bar__label {
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  font-size: 0.7rem;
-  opacity: 0.88;
-  margin-right: 4px;
-  flex-shrink: 0;
-}
-
-.breadcrumb-bar__arrow {
-  opacity: 0.7;
-  font-size: 0.75rem;
-  padding: 0 2px;
-  flex-shrink: 0;
-}
-
-.breadcrumb-bar__crumb {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  min-height: 28px;
-  padding: 3px 10px;
-  border-radius: var(--radius-pill);
-  border: 1px solid rgba(182, 203, 135, 0.28);
-  background: rgba(241, 233, 214, 0.08);
-  color: inherit;
-  font-size: 0.78rem;
-  white-space: nowrap;
-  flex-shrink: 0;
-}
-
-[data-atlas-theme='limestone'] .breadcrumb-bar__crumb {
-  background: rgba(255, 255, 255, 0.65);
-  border-color: rgba(16, 46, 50, 0.22);
-  color: var(--ink-on-light);
-}
-
-.breadcrumb-bar__crumb--active {
-  background: var(--color-luminous-gold);
-  color: var(--color-deep-lagoon);
-  border-color: var(--color-luminous-gold);
-  font-weight: 700;
-}
-
-[data-atlas-theme='limestone'] .breadcrumb-bar__crumb--active {
-  background: var(--color-deep-lagoon);
-  color: var(--color-warm-limestone);
-  border-color: var(--color-deep-lagoon);
-}
-
-.breadcrumb-bar__clear {
-  background: transparent;
-  border: none;
-  color: inherit;
-  text-decoration: underline;
-  font-size: 0.76rem;
-  padding: 4px 8px;
-  min-height: 28px;
-  flex-shrink: 0;
-  opacity: 0.88;
-}
-
 /* 4. Entity Sheet / Illustrated Botanical Folio (SPEC 8.2 & 14) */
 .entity-folio-backdrop {
   display: none;
@@ -410,72 +300,6 @@
     box-shadow: 0 -16px 48px rgba(6, 18, 20, 0.48);
   }
 }
-
-/* 5. Reading trail */
-.discovery-map {
-  position: static;
-  font-family: var(--font-ui);
-}
-
-.discovery-map__trigger {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 40px;
-  padding: 6px 14px 6px 10px;
-  border-radius: var(--radius-pill);
-  border: 1px solid rgba(232, 200, 121, 0.45);
-  background: rgba(12, 35, 38, 0.94);
-  color: var(--color-warm-limestone);
-  font-size: 0.8rem;
-  font-weight: 600;
-  box-shadow: var(--shadow-card);
-}
-
-.discovery-map__trigger:hover {
-  background: rgba(20, 56, 61, 0.98);
-  border-color: var(--color-luminous-gold);
-}
-
-.discovery-map__panel {
-  position: absolute;
-  right: 1rem;
-  top: calc(100% + .3rem);
-  max-height: 70svh;
-  overflow-y: auto;
-  width: min(350px, calc(100vw - 32px));
-  border-radius: var(--radius-lg);
-  border: 1px solid rgba(232, 200, 121, 0.42);
-  background: rgba(12, 35, 38, 0.97);
-  color: var(--ink-on-dark);
-  box-shadow: var(--shadow-modal);
-  padding: 14px 16px;
-}
-
-.discovery-map__header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 6px;
-}
-
-.discovery-map__title {
-  font-family: var(--font-display);
-  font-size: 1rem;
-  font-weight: 600;
-  color: var(--color-warm-limestone);
-  margin: 0;
-}
-
-.discovery-map__note {
-  font-size: 0.75rem;
-  line-height: 1.4;
-  color: var(--ink-on-dark-secondary);
-  margin: 0 0 10px;
-}
-
-
 
 /* 6. Modals — GlobalSearch, PassageModal, AboutWorldDialog */
 .modal-card {
@@ -653,20 +477,7 @@
   overflow: auto;
 }
 .entity-folio__share-field { display: grid; gap: .3rem; padding: .75rem 1.25rem; }
-.discovery-stops { min-width: 0; padding-block: .65rem; }
-.discovery-stops ol { margin: 0 0 .6rem; padding-left: 1.3rem; }
-.discovery-stops li { padding-block: .3rem; overflow-wrap: anywhere; }
-.discovery-stops a { color: inherit; text-underline-offset: .2em; }
-.discovery-stops small { display: block; color: var(--ink-on-dark-muted); }
-.discovery-stops button {
-  min-height: 40px; padding: .3rem .6rem; background: transparent; color: inherit;
-  border: 1px solid currentColor; border-radius: 3px;
-}
-.discovery-stops label { display: grid; gap: .35rem; margin-top: .5rem; }
-.discovery-stops input, .entity-folio__share-field input { width: 100%; min-width: 0; }
-.discovery-map__panel { max-height: min(74dvh, 45rem); overflow: auto; }
+.entity-folio__share-field input { width: 100%; min-width: 0; }
 @media (max-width: 700px) {
-  .top-nav .discovery-map__panel { position: fixed; inset: 105px 12px auto; width: auto; z-index: 3; }
-  .arrival .discovery-map__panel { position: absolute; inset: auto auto calc(100% + 8px) 0; width: min(19rem, calc(100vw - 2.5rem)); }
   .entity-folio-dialog .entity-folio__header { padding-inline: 12px; flex-wrap: wrap; }
 }

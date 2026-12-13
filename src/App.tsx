@@ -11,7 +11,6 @@ import { EntitySheet } from './components/shell/EntitySheet';
 import { PassageModal } from './components/shell/PassageModal';
 import { GlobalSearch } from './components/shell/GlobalSearch';
 import { AboutWorldDialog } from './components/shell/AboutWorldDialog';
-import { DiscoveryRootMap } from './components/shell/DiscoveryRootMap';
 import { LivingGardenView } from './components/garden/LivingGardenView';
 import { TurningYearView } from './components/year/TurningYearView';
 import { YamJourneyView } from './components/journey/YamJourneyView';
@@ -44,10 +43,8 @@ export function App(): JSX.Element {
   const activeLayers = route.layers ?? emptyLayers;
   const highlightedPassageId = route.passageId && passageMap.has(route.passageId) ? route.passageId : null;
   const {
-    discoveredEntityIds, firstDiscoveryCompleted, wholeGardenOpened,
-    recordDiscovery, completeFirstDiscovery, openWholeGarden, resetDiscoveryMap,
-    recentStops, recordStop,
-  } = useDiscoveryState(validEntityIds);
+    firstDiscoveryCompleted, wholeGardenOpened, completeFirstDiscovery, openWholeGarden,
+  } = useDiscoveryState();
 
   const firstDiscoveryActive = !firstDiscoveryCompleted && !wholeGardenOpened &&
     !route.drawerOpen && !route.seasonId && (!selectedEntityId || selectedEntityId === 'taytu');
@@ -103,17 +100,6 @@ export function App(): JSX.Element {
     document.title = drawerOpen && selectedEntity ? `${selectedEntity.kilivila ?? selectedEntity.name} · ${title}` : title;
   }, [isArrival, perspective, drawerOpen, selectedEntity]);
 
-  useEffect(() => {
-    if (selectedEntityId) recordDiscovery(selectedEntityId, perspective);
-  }, [recordDiscovery, selectedEntityId, perspective]);
-
-  useEffect(() => {
-    if (route.isArrival) return;
-    const url = new URL(window.location.href);
-    url.searchParams.delete('stop');
-    recordStop(url.pathname + url.search);
-  }, [route, recordStop]);
-
   function visit(href: string, replace = false) {
     const next = new URL(href, window.location.origin);
     if (next.href === window.location.href) { setLocalPassageId(null); return; }
@@ -149,9 +135,8 @@ export function App(): JSX.Element {
     });
   }
 
-  function selectEntity(entityId: string | null, opts?: { openDrawer?: boolean; viaRelationLabel?: string }) {
+  function selectEntity(entityId: string | null, opts?: { openDrawer?: boolean }) {
     if (entityId && !validEntityIds.has(entityId)) return;
-    if (entityId && opts?.viaRelationLabel) recordDiscovery(entityId, perspective, opts.viaRelationLabel);
     go({
       ...route,
       relatedId: entityId === selectedEntityId ? route.relatedId : undefined,
@@ -167,7 +152,6 @@ export function App(): JSX.Element {
   function inspectPassage(passageId: string) {
     if (!passageMap.has(passageId)) return;
     setLocalPassageId(passageId);
-    recordStop(buildAtlasUrl({ perspective: 'notebook', passageId }));
   }
 
   function closePassage() {
@@ -186,7 +170,6 @@ export function App(): JSX.Element {
     activeViewMode: mode,
     wordQuery,
     notebookSection: section,
-    discoveredEntityIds,
     firstDiscoveryActive,
     onSelectEntity: selectEntity,
     onNavigate: navigate,
@@ -205,18 +188,6 @@ export function App(): JSX.Element {
     },
   };
 
-  const trail = (
-    <DiscoveryRootMap
-      key={route.trail?.join('|')}
-      entityMap={entityMap}
-      recentStops={recentStops}
-      sharedStops={route.trail ?? []}
-      dataset={atlasDataset}
-      onFollowLink={followLink}
-      onReset={resetDiscoveryMap}
-    />
-  );
-
   return (
     <div className="atlas-shell" data-atlas-theme={isArrival ? 'lagoon' : PERSPECTIVE_BY_ID[perspective].theme}>
       <a href="#atlas-main" className="skip-link">Skip to main content</a>
@@ -227,7 +198,6 @@ export function App(): JSX.Element {
           onOpenAbout={() => setAboutOpen(true)}
           onOpenSearch={() => setSearchOpen(true)}
           onFollowLink={followLink}
-          discoveryMap={trail}
         />
       ) : (
         <>
@@ -238,7 +208,6 @@ export function App(): JSX.Element {
             onFollowLink={followLink}
             onOpenSearch={() => setSearchOpen(true)}
             onOpenAbout={() => setAboutOpen(true)}
-            discoveryMap={trail}
           />
           <div className="atlas-workspace">
             <main id="atlas-main" className="atlas-main" tabIndex={-1}>
@@ -255,9 +224,9 @@ export function App(): JSX.Element {
               dataset={atlasDataset}
               activePerspective={perspective}
               onClose={() => go({ ...route, drawerOpen: false })}
-              onFollowEntity={(id, label) => {
+              onFollowEntity={id => {
                 if (firstDiscoveryActive) completeFirstDiscovery();
-                selectEntity(id, { viaRelationLabel: label });
+                selectEntity(id);
               }}
               onNavigate={navigate}
               onInspectPassage={inspectPassage}

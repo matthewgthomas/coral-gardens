@@ -2,18 +2,20 @@ import { test, expect } from '@playwright/test';
 import { attachPageHealthMonitor } from './helpers/page-monitors';
 
 test.describe('3. Complete Vertical Slice & All 6 Perspectives', () => {
-  test('Enlarged yam to garden, harvest gift, source, map layers and discovery history', async ({ page }) => {
+  test('Enlarged yam to garden, harvest gift, source, and map layers', async ({ page }) => {
     const monitor = attachPageHealthMonitor(page);
     await page.setViewportSize({ width: 390, height: 844 });
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('./', { waitUntil: 'networkidle' });
     await expect(page.getByRole('heading', { name: /Coral Gardens.*Their Magic/ })).toBeVisible();
+    await expect(page.getByRole('region', { name: 'Your trail' })).toHaveCount(0);
     await expect(page.getByRole('heading', { name: 'Taytu' })).toBeInViewport();
     const enter = page.getByRole('button', { name: 'Find it in the garden' });
     await expect(enter).toBeInViewport();
     await enter.focus();
     await page.keyboard.press('Enter');
     await expect(page.locator('.vine-plate img')).toBeInViewport();
+    await expect(page.getByRole('region', { name: 'Your trail' })).toHaveCount(0);
     const question = page.getByText('Where does the harvest go?', { exact: true });
     await question.focus();
     await page.keyboard.press('Enter');
@@ -53,15 +55,7 @@ test.describe('3. Complete Vertical Slice & All 6 Perspectives', () => {
     await expect(magicBtn).toHaveAttribute('aria-pressed', 'true');
     await expect(page.locator('.cg-layer-synthesis')).toContainText(/Growth|Magic|ritual|towosi/i);
 
-    const trail = page.getByRole('region', { name: 'Your trail' });
-    await trail.getByRole('button', {name:'Your trail'}).click();
-    const recent = trail.getByRole('region',{name:'Recent trail stops'});
-    await recent.getByRole('button',{name:'Share this trail'}).click();
-    await expect(recent.getByRole('textbox')).toHaveValue(/stop=/);
-    await recent.getByRole('link').first().click();
-    await expect(recent).toBeHidden();
-
-    monitor.assertClean('Arrival -> Garden -> First Discovery -> Layers -> Trail');
+    monitor.assertClean('Arrival -> Garden -> First Discovery -> Layers');
   });
 
   test('The Turning Year phase picker, wheel, and browser history stay in sync', async ({ page }) => {
@@ -313,6 +307,30 @@ test.describe('3. Complete Vertical Slice & All 6 Perspectives', () => {
     await expect(land).toHaveAttribute('aria-pressed', 'false');
     await page.goBack();
     await expect(season).toHaveValue('phase-kavatam-pwakova');
+  });
+
+  test('opens legacy shared links and discards recorded stops while keeping garden progress', async ({ page }) => {
+    const storageKey = 'coral-gardens:discovery-v1';
+    const progress = { firstDiscoveryCompleted: true, wholeGardenOpened: true };
+    const previousStop = '/coral-gardens/words/?entity=taytu';
+    await page.addInitScript(({ storageKey, progress, previousStop }) => {
+      localStorage.setItem(storageKey, JSON.stringify({
+        ...progress,
+        discoveredEntityIds: ['taytu'],
+        breadcrumbs: [{ entityId: 'taytu', perspective: 'words' }],
+        recentStops: [previousStop],
+      }));
+    }, { storageKey, progress, previousStop });
+
+    await page.goto(`./garden/?stop=${encodeURIComponent(previousStop)}`);
+    const mapOptions = page.getByRole('button', { name: 'Map options' });
+    await expect(mapOptions).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Shared trail' })).toHaveCount(0);
+    await mapOptions.click();
+    await page.locator('#cg-garden-season-select').selectOption('phase-kousisuwa');
+    await expect(page).toHaveURL(/\/garden\/\?season=phase-kousisuwa$/);
+    await expect.poll(() => page.evaluate(key => JSON.parse(localStorage.getItem(key) ?? 'null'), storageKey))
+      .toEqual(progress);
   });
 
   test('The Field Notebook (Source Passages + 6 Layers of Interpretation) & Global Search (/ and Cmd+K)', async ({
