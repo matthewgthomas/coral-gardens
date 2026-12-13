@@ -1,6 +1,8 @@
 import * as THREE from 'three';
 import type { GardenHotspot } from '../../types/atlas';
 import type { SeasonalPalette } from './gardenConfig';
+import { paintGround, randomFrom, type GardenArt } from './dioramaArt';
+import { geometry, materialFor, type Shape } from './gardenShapes';
 
 type Position = [x: number, y: number, z: number];
 type Point = [x: number, z: number];
@@ -20,19 +22,9 @@ const STOREHOUSE: Point = [34.4, -5.4];
 const FENCE_X = -15.1;
 const STILE: Point = [FENCE_X, 12.8];
 const PATH: Point[] = [[-34, 10], [-30, 8], [-25, 8], [-19, 11], [-15, 12], [-9, 3], [0, 3], [10, 3], [19, 3], [23, 5], [28, 5], [36, 1]];
-const REEF_BACK: Point[] = [[-53, -18], [-51, -17], [-49, -18], [-46, -17], [-44, -18]];
-const COAST = '#dbcfae';
-const SOIL = '#73573f';
-
-function randomFrom(seed: number) {
-  return () => {
-    seed = (Math.imul(1664525, seed) + 1013904223) >>> 0;
-    return seed / 4294967296;
-  };
-}
 
 function coast(z: number): number {
-  return -34 + Math.sin(z * 0.18) * 1.2 + Math.sin(z * 0.43) * 0.55;
+  return -34 + Math.sin(z * 0.18) * 1.2 + Math.sin(z * 0.43) * 0.55 + 0.28 * Math.sin(z * 1.35);
 }
 
 export function landHeight(x: number, z: number): number {
@@ -59,110 +51,72 @@ export function hotspotAnchor(hotspot: GardenHotspot): THREE.Vector3 {
   return new THREE.Vector3(x, landHeight(x, z) + (elevation[hotspot.entityId] ?? 1.4), z);
 }
 
-const geometry = {
-  cube: () => new THREE.BoxGeometry(1, 1, 1),
-  stone: () => new THREE.IcosahedronGeometry(1, 0),
-  leafCluster: () => new THREE.IcosahedronGeometry(1, 1),
-  pole: () => new THREE.CylinderGeometry(0.44, 0.5, 1, 6),
-  cone: () => new THREE.ConeGeometry(1, 1, 8),
-  mound: () => new THREE.SphereGeometry(1, 10, 5, 0, Math.PI * 2, 0, Math.PI / 2),
-  patch: () => new THREE.CircleGeometry(1, 12).rotateX(-Math.PI / 2),
-  roof: () => {
-    const vertices = [-0.5, 0, -0.5, 0.5, 0, -0.5, 0, 1, -0.5, -0.5, 0, 0.5, 0.5, 0, 0.5, 0, 1, 0.5];
-    const roof = new THREE.BufferGeometry();
-    roof.setAttribute('position', new THREE.Float32BufferAttribute(vertices, 3));
-    roof.setIndex([0, 2, 1, 3, 4, 5, 0, 5, 2, 0, 3, 5, 1, 5, 4, 1, 2, 5, 0, 4, 3, 0, 1, 4]);
-    const faces = roof.toNonIndexed();
-    roof.dispose();
-    faces.computeVertexNormals();
-    return faces;
-  },
-  heart: () => {
-    const outline = new THREE.Shape();
-    outline.moveTo(0, 0.67);
-    outline.bezierCurveTo(-0.24, 0.21, -0.78, -0.1, -0.48, -0.48);
-    outline.bezierCurveTo(-0.33, -0.65, -0.09, -0.54, 0, -0.37);
-    outline.bezierCurveTo(0.13, -0.61, 0.45, -0.62, 0.55, -0.32);
-    outline.bezierCurveTo(0.7, 0.01, 0.23, 0.31, 0, 0.67);
-    const leaf = new THREE.ShapeGeometry(outline, 4);
-    const positions = leaf.attributes.position;
-    for (let i = 0; i < positions.count; i++) {
-      positions.setZ(i, 0.23 * (1 - Math.abs(positions.getX(i)) * 1.6));
-    }
-    leaf.computeVertexNormals();
-    return leaf;
-  },
-  frond: () => {
-    const positions = [0, 0, 0];
-    const indices: number[] = [];
-    for (let i = 1; i <= 9; i++) {
-      const t = i / 9;
-      const span = Math.sin(Math.PI * t) * 0.24;
-      const y = Math.sin(t * Math.PI) * 0.38 - 0.2 * t;
-      positions.push(t, y, 0, t - 0.08, y - 0.08, span, t - 0.08, y - 0.08, -span);
-      const center = (i - 1) * 3 + 1;
-      const before = i === 1 ? 0 : center - 3;
-      indices.push(before, center, center + 1, before, center + 2, center);
-    }
-    const frond = new THREE.BufferGeometry();
-    frond.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
-    frond.setIndex(indices);
-    frond.computeVertexNormals();
-    return frond;
-  },
-};
+const pigments = new Map<string, THREE.Color>();
 
-type Shape = keyof typeof geometry;
+function inkColor(color: string | THREE.Color) {
+  if (color instanceof THREE.Color) return color;
+  let paint = pigments.get(color);
+  if (!paint) {
+    paint = new THREE.Color(color);
+    pigments.set(color, paint);
+  }
+  return paint;
+}
 
-interface Instance {
-  matrix: THREE.Matrix4;
-  color: THREE.Color;
+function varied(color: string, random: () => number, range = 0.23): THREE.Color {
+  return inkColor(color).clone().multiplyScalar(1 + (random() - 0.5) * range);
 }
 
 function batches() {
-  const instances = new Map<Shape, Instance[]>();
-  const dummy = new THREE.Object3D();
+  const instances = new Map<Shape, { matrices: number[]; colors: number[] }>();
+  const matrix = new THREE.Matrix4();
+  const turn = new THREE.Quaternion();
+  const euler = new THREE.Euler();
+  const center = new THREE.Vector3();
+  const delta = new THREE.Vector3();
+  const size = new THREE.Vector3();
   const up = new THREE.Vector3(0, 1, 0);
 
-  function store(shape: Shape, color: THREE.ColorRepresentation) {
-    const entries = instances.get(shape) ?? [];
-    dummy.updateMatrix();
-    entries.push({ matrix: dummy.matrix.clone(), color: new THREE.Color(color) });
-    instances.set(shape, entries);
+  // Write into contiguous buffers instead of allocating a matrix and a colour per leaf.
+  function store(shape: Shape, color: string | THREE.Color) {
+    let batch = instances.get(shape);
+    if (!batch) {
+      batch = { matrices: [], colors: [] };
+      instances.set(shape, batch);
+    }
+    matrix.compose(center, turn, size).toArray(batch.matrices, batch.matrices.length);
+    inkColor(color).toArray(batch.colors, batch.colors.length);
   }
 
   return {
-    add(shape: Shape, position: Position, scale: Position, color: THREE.ColorRepresentation, rotation: Position = [0, 0, 0]) {
-      dummy.position.set(...position);
-      dummy.scale.set(...scale);
-      dummy.rotation.set(...rotation);
+    add(shape: Shape, position: Position, scale: Position, color: string | THREE.Color, rotation: Position = [0, 0, 0]) {
+      center.fromArray(position);
+      size.fromArray(scale);
+      turn.setFromEuler(euler.set(...rotation, 'YXZ'));
       store(shape, color);
     },
-    beam(from: Position, to: Position, width: number, color: THREE.ColorRepresentation) {
-      const delta = new THREE.Vector3(...to).sub(new THREE.Vector3(...from));
+    beam(from: Position, to: Position, width: number, color: string | THREE.Color) {
+      center.fromArray(from);
+      delta.fromArray(to).sub(center);
       const length = delta.length();
       if (length < 0.001) return;
-      dummy.position.set(...from).addScaledVector(delta, 0.5);
-      dummy.scale.set(width, length, width);
-      dummy.quaternion.setFromUnitVectors(up, delta.normalize());
+      center.addScaledVector(delta, 0.5);
+      size.set(width, length, width);
+      turn.setFromUnitVectors(up, delta.divideScalar(length));
       store('pole', color);
     },
-    finish(): THREE.Group {
+    finish(art: GardenArt): THREE.Group {
       const group = new THREE.Group();
-      const opaque = new THREE.MeshLambertMaterial({ color: 0xffffff });
-      const leaves = new THREE.MeshLambertMaterial({ color: 0xffffff, side: THREE.DoubleSide });
-      for (const [shape, items] of instances) {
-        const material = shape === 'heart' || shape === 'frond' ? leaves : opaque;
-        const mesh = new THREE.InstancedMesh(geometry[shape](), material, items.length);
-        items.forEach(({ color, matrix }, index) => {
-          mesh.setMatrixAt(index, matrix);
-          mesh.setColorAt(index, color);
-        });
-        mesh.castShadow = shape !== 'patch';
+      for (const [shape, { matrices, colors }] of instances) {
+        const mesh = new THREE.InstancedMesh(geometry[shape](), materialFor(shape, art), colors.length / 3);
+        mesh.instanceMatrix.array.set(matrices);
+        mesh.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(colors), 3);
+        // Batches span the whole plate. Avoid walking every instance again for culling.
+        mesh.boundingSphere = LANDSCAPE_BOUNDS.getBoundingSphere(new THREE.Sphere());
+        mesh.castShadow = shape !== 'sprays' && shape !== 'blades';
         mesh.receiveShadow = true;
         group.add(mesh);
       }
-      if (!instances.has('heart') && !instances.has('frond')) leaves.dispose();
       return group;
     },
   };
@@ -170,14 +124,11 @@ function batches() {
 
 type Batches = ReturnType<typeof batches>;
 
-function varied(color: string, random: () => number, range = 0.23): THREE.Color {
-  return new THREE.Color(color).multiplyScalar(1 + (random() - 0.5) * range);
-}
-
-function surface(positions: number[], colors: number[], indices: number[]): THREE.BufferGeometry {
+function surface(positions: number[], colors: number[], indices: number[], uv?: number[]): THREE.BufferGeometry {
   const mesh = new THREE.BufferGeometry();
   mesh.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
   mesh.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
+  if (uv) mesh.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
   mesh.setIndex(indices);
   mesh.computeVertexNormals();
   return mesh;
@@ -193,36 +144,32 @@ function grid(indices: number[], width: number, depth: number) {
   }
 }
 
-function makeTerrain() {
+function makeTerrain(art: GardenArt) {
   const positions: number[] = [];
   const colors: number[] = [];
   const indices: number[] = [];
+  const uv: number[] = [];
   const random = randomFrom(44);
-  const width = 141;
-  const depth = 96;
-  const inland = new THREE.Color('#859065');
-  const meadow = new THREE.Color('#a2a16c');
-  const limestone = new THREE.Color(COAST);
-  const rock = new THREE.Color('#a6a18b');
+  const width = 114;
+  const depth = 88;
 
   for (let j = 0; j <= depth; j++) {
     const z = (j / depth - 0.5) * 53;
     const west = coast(z);
-    const east = 50 + 0.6 * Math.sin(z * 0.3);
+    const east = 50 + 0.6 * Math.sin(z * 0.3) + random() * 0.5;
     for (let i = 0; i <= width; i++) {
       const x = THREE.MathUtils.lerp(west, east, i / width);
       const y = landHeight(x, z);
       positions.push(x, y, z);
-      const mottle = (1 + Math.sin(x * 0.41 + z * 0.11) * Math.cos(z * 0.45 + x * 0.2)) * 0.32;
-      const tint = inland.clone().lerp(meadow, mottle)
-        .lerp(limestone, Math.max(0, 1 - (x - west) / 5.5))
-        .lerp(rock, Math.min(0.84, Math.max(0, (y - 2.1) * 0.46)))
-        .multiplyScalar(0.88 + random() * 0.22);
-      colors.push(tint.r, tint.g, tint.b);
+      uv.push((x + 38) / 90, 1 - j / depth);
+      const light = 0.98 + Math.sin(x * 0.73 + z * 0.21) * Math.cos(z * 0.76 - x * 0.12) * 0.12 + (random() - 0.5) * 0.18;
+      colors.push(light, light, light);
     }
   }
   grid(indices, width, depth);
-  const ground = new THREE.Mesh(surface(positions, colors, indices), new THREE.MeshLambertMaterial({ vertexColors: true }));
+  const path = new THREE.CatmullRomCurve3(PATH.map(([x, z]) => new THREE.Vector3(x, 0, z)));
+  const ground = new THREE.Mesh(surface(positions, colors, indices, uv),
+    new THREE.MeshLambertMaterial({ map: paintGround(art, path, VILLAGE), vertexColors: true }));
   ground.receiveShadow = true;
   ground.castShadow = true;
 
@@ -235,73 +182,81 @@ function makeTerrain() {
   const edgePositions: number[] = [];
   const edgeColors: number[] = [];
   const edgeIndices: number[] = [];
+  const edgeUV: number[] = [];
   perimeter.forEach((index, step) => {
     const offset = index * 3;
     const [x, y, z] = positions.slice(offset, offset + 3);
-    const layers = [y, y - 0.28, -0.95 + 0.11 * Math.cos(x * 0.9 + z), -2.15, -2.86];
-    layers.forEach((height, layer) => {
-      const color = varied(['#886a4b', '#76573d', '#b3a087', '#ded1ad', '#938b72'][layer], random);
+    const foot = -2.62 - 0.14 * Math.sin(x * 1.2 + z) - 0.19 * random();
+    for (const [layer, height] of [y, y - 0.22, foot + 0.31, foot].entries()) {
+      const light = [0.57, 1.14, 1.46, 0.72][layer] * (0.85 + 0.3 * random());
       edgePositions.push(x, height, z);
-      edgeColors.push(color.r, color.g, color.b);
+      edgeColors.push(light, light, light);
+      edgeUV.push(step / 32, (height - foot) / (y - foot));
       if (step && layer) {
-        const a = step * layers.length + layer;
-        const b = a - layers.length;
+        const a = step * 4 + layer;
+        const b = a - 4;
         edgeIndices.push(a, b, a - 1, a - 1, b, b - 1);
       }
-    });
+    }
   });
-  const strata = new THREE.Mesh(surface(edgePositions, edgeColors, edgeIndices), new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide }));
+  const strata = new THREE.Mesh(surface(edgePositions, edgeColors, edgeIndices, edgeUV),
+    new THREE.MeshLambertMaterial({ map: art.bank, vertexColors: true, side: THREE.DoubleSide }));
   strata.receiveShadow = true;
   strata.castShadow = true;
   return new THREE.Group().add(ground, strata);
 }
 
-function lagoon() {
+function lagoon(art: GardenArt) {
   const positions: number[] = [];
   const colors: number[] = [];
   const indices: number[] = [];
+  const uv: number[] = [];
   const random = randomFrom(173);
-  const deep = new THREE.Color('#14646c');
-  const reef = new THREE.Color('#339c91');
-  const shallow = new THREE.Color('#9dd4ab');
-  const sand = new THREE.Color('#ddd3a9');
-  const width = 62;
-  const depth = 100;
+  const width = 18;
+  const depth = 96;
   const ripples: number[] = [];
 
+  // Sample just the underwater reef from the atlas plate. The last few metres
+  // lighten over the shelf, where the surf follows the model's own shoreline.
   for (let j = 0; j <= depth; j++) {
     const z = (j / depth - 0.5) * 53;
-    const edge = coast(z) + 0.9;
+    const edge = coast(z) + 0.66;
     const outer = -56.4 + 0.55 * Math.sin(z * 0.21) + 2.4 * Math.pow(Math.abs(z) / 26.5, 7);
     for (let i = 0; i <= width; i++) {
       const t = i / width;
       const x = THREE.MathUtils.lerp(outer, edge, t);
-      const riffle = 0.07 * Math.sin(z * 1.3 + x * 2.3) * Math.cos(x * 0.4 - z * 0.6);
-      const color = deep.clone().lerp(reef, Math.min(1, t * 2))
-        .lerp(shallow, Math.pow(t, 2.5))
-        .lerp(sand, Math.pow(t, 17))
-        .multiplyScalar(0.96 + riffle + random() * 0.07);
+      const v = j / depth * 0.61;
+      const u = t * (182 + 7 * Math.cos(v * 21));
+      uv.push(u / 1536, 1 - v);
+      const light = 0.78 + t * 0.31 + random() * 0.1;
+      const shallows = THREE.MathUtils.smoothstep(t, 0.53, 1);
       positions.push(x, -0.03, z);
-      colors.push(color.r, color.g, color.b);
+      colors.push(light + shallows * 0.93, light + shallows * 0.56, light + shallows * 0.34);
     }
   }
   grid(indices, width, depth);
-  const water = new THREE.Mesh(surface(positions, colors, indices), new THREE.MeshPhongMaterial({ vertexColors: true, shininess: 12, specular: '#293d38' }));
+  const water = new THREE.Mesh(surface(positions, colors, indices, uv),
+    new THREE.MeshLambertMaterial({ vertexColors: true, map: art.panorama }));
   water.receiveShadow = true;
 
-  for (let i = 0; i < 470; i++) {
-    const z = random() * 51 - 25.5;
-    const x = THREE.MathUtils.lerp(-52.5, coast(z) - 0.8, random());
-    const len = 0.16 + random() * 0.95;
-    ripples.push(x, 0.018, z, x + len, 0.018, z + len * 0.15);
+  for (let j = 0; j < 620; j++) {
+    const z = random() * 52 - 26;
+    const x = THREE.MathUtils.lerp(-54, coast(z) - 1.3, random());
+    const len = 0.12 + random() ** 2 * 0.83;
+    ripples.push(x, 0.018, z, x + len, 0.018, z - len * 0.21);
   }
-  for (let j = 0; j < 202; j++) {
-    const z = j / 4 - 25.25;
-    ripples.push(coast(z) - 0.75, 0.02, z, coast(z + 0.22) - 0.76, 0.02, z + 0.22);
+  for (let row = 0; row < 8; row++) {
+    let prev = 0;
+    for (let j = 0; j <= 530; j++) {
+      const z = j / 10 - 26.5;
+      const x = coast(z) - 0.28 - row * 0.18 + 0.17 * Math.sin(z * 3 + row / 3) + random() * 0.48;
+      if (j && random() > row * 0.125) ripples.push(prev, 0.02, z - 0.1, x, 0.02, z);
+      prev = x;
+    }
   }
   const gleam = new THREE.BufferGeometry();
   gleam.setAttribute('position', new THREE.Float32BufferAttribute(ripples, 3));
-  const lines = new THREE.LineSegments(gleam, new THREE.LineBasicMaterial({ color: '#dbf7df', transparent: true, opacity: 0.28 }));
+  const lines = new THREE.LineSegments(gleam, new THREE.LineBasicMaterial({ color: '#fbf9e8', transparent: true, opacity: 0.83 }));
 
   const front = positions.slice(depth * (width + 1) * 3);
   const back = positions.slice(0, (width + 1) * 3);
@@ -312,8 +267,9 @@ function lagoon() {
     const shades: number[] = [];
     const faces: number[] = [];
     for (let i = 0; i < margin.length; i += 3) {
-      section.push(margin[i], -0.04, margin[i + 2], margin[i], -2.86, margin[i + 2]);
-      shades.push(0.07, 0.3, 0.27, 0.025, 0.16, 0.17);
+      section.push(margin[i], -0.03, margin[i + 2], margin[i], -2.74, margin[i + 2]);
+      const shoal = THREE.MathUtils.smoothstep(margin[i], -55, -33);
+      shades.push(0.07 + shoal * 0.25, 0.34 + shoal * 0.36, 0.32 + shoal * 0.27, 0.012, 0.09 + shoal * 0.12, 0.108 + shoal * 0.09);
       const a = i / 3 * 2;
       if (i) faces.push(a - 2, a - 1, a, a, a - 1, a + 1);
     }
@@ -323,60 +279,71 @@ function lagoon() {
   return new THREE.Group().add(water, lines, skirt);
 }
 
-function pathRibbon(points: Point[], width: number, color: string) {
-  const spline = new THREE.CatmullRomCurve3(points.map(([x, z]) => new THREE.Vector3(x, 0, z)));
-  const positions: number[] = [];
-  const colors: number[] = [];
-  const indices: number[] = [];
-  const random = randomFrom(103);
-  const divisions = 110;
-  const lanes = 8;
-  for (let i = 0; i <= divisions; i++) {
-    const point = spline.getPoint(i / divisions);
-    const tangent = spline.getTangent(i / divisions);
-    for (let j = 0; j <= lanes; j++) {
-      const offset = (j / lanes - 0.5) * width * (1 + 0.22 * Math.sin(i * 0.2));
-      const x = point.x + tangent.z * offset;
-      const z = point.z - tangent.x * offset;
-      const tint = varied(color, random);
-      positions.push(x, landHeight(x, z) + 0.04, z);
-      colors.push(tint.r, tint.g, tint.b);
+function canoe(items: Batches) {
+  const local = (x: number, y: number, z: number): Position => [-39.7 + x, y, 10.7 + z - x * 0.35];
+  for (const side of [-1, 1]) {
+    const hull = (i: number, h: number) => {
+      const t = i / 10;
+      return local(3.5 * t, h + Math.pow(t, 4) * 0.47, side * (1 - t * t) * (0.42 + h * 0.41));
+    };
+    for (let i = -10; i < 10; i++) {
+      for (const h of [0, 0.13, 0.26, 0.39]) {
+        items.beam(hull(i, h), hull(i + 1, h), 0.18, h === 0.39 ? '#e7c492' : '#865632');
+      }
     }
+    items.beam(local(side * 1.4, 0.47, 0.6), local(side * 1.4, 0.33, -1.85), 0.105, '#dbc38a');
   }
-  grid(indices, lanes, divisions);
-  const path = new THREE.Mesh(surface(positions, colors, indices), new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide }));
-  path.receiveShadow = true;
-  return path;
+  items.beam(local(-2.45, 0.1, -1.85), local(2.45, 0.1, -1.85), 0.24, '#ac7c4b');
+  for (let i = -3; i <= 3; i++) {
+    const length = 3.2 - Math.abs(i) * 0.32;
+    items.beam(local(-length, 0.1, i * 0.12), local(length, 0.1, i * 0.12), 0.165, '#5d402d');
+  }
 }
 
 function palm(items: Batches, x: number, z: number, tall: number, random: () => number) {
   const ground = landHeight(x, z);
-  const tiltX = (random() - 0.5) * tall * 0.29;
-  const tiltZ = (random() - 0.5) * tall * 0.26;
-  const crown: Position = [x + tiltX, ground + tall, z + tiltZ];
-  const bend: Position = [x + tiltX * 0.37, ground + tall * 0.54, z + tiltZ * 0.37];
-  items.beam([x, ground, z], bend, 0.34, '#8b7a58');
-  items.beam(bend, crown, 0.26, '#a38e63');
-  for (let i = 0; i < 10; i++) {
-    const length = tall * (0.42 + random() * 0.31);
-    items.add('frond', crown, [length, length * 0.72, length], varied(i % 3 ? '#4b7942' : '#71924b', random),
-      [0, i * Math.PI / 5 + random() * 0.56, (random() - 0.5) * 0.42]);
+  const tiltX = (random() - 0.5) * tall * 0.48;
+  const tiltZ = (random() - 0.5) * tall * 0.43;
+  const trunk = (t: number): Position => [x + tiltX * t ** 1.5, ground + t * tall, z + tiltZ * t ** 1.5];
+  const crown = trunk(1);
+  for (let i = 0; i < 12; i++) {
+    const width = 0.36 - 0.012 * i;
+    items.beam(trunk(i / 12), trunk((i + 1) / 12), width, varied('#bba683', random, 0.5));
+    items.beam(trunk(i / 12), trunk((i + 0.13) / 12), width + 0.04, '#6a553a');
   }
-  items.add('leafCluster', crown, [0.4, 0.3, 0.42], '#385936');
+  for (let i = 0; i < 14; i++) {
+    const length = tall * (0.36 + random() * 0.19) * (i >= 11 ? 0.75 : 1);
+    const color = i < 6 ? '#4a5d37' : i < 10 ? '#848d45' : '#abb55a';
+    items.add('frond', crown, [length, length * 0.95, length], varied(color, random, 0.36),
+      [0, i * 2.4 + random() * 0.46, i * 0.076 - 0.32]);
+    const a = i * 2.4;
+    items.add('stone', [crown[0] + Math.sin(a) * 0.26, crown[1] - i * 0.031, crown[2] + Math.cos(a) * 0.26],
+      [0.16, 0.22, 0.16], i % 2 ? '#95743e' : '#bd963d');
+  }
 }
 
-function bushTree(items: Batches, x: number, z: number, size: number, random: () => number, base = '#456943') {
+function bushTree(items: Batches, x: number, z: number, size: number, random: () => number) {
   const y = landHeight(x, z);
-  items.beam([x, y, z], [x + 0.12, y + size * 1.5, z - 0.08], size * 0.17, '#6e593d');
+  const trunk: Position = [x + 0.12, y + size * 0.9, z - 0.08];
+  if (size > 1) items.beam([x, y, z], trunk, size * 0.19, '#725d40');
+  const shade = 0.77 + random() * 0.81;
   for (let i = 0; i < 6; i++) {
-    const a = i * 2.4;
-    const radius = i === 0 ? 0 : size * (0.34 + random() * 0.24);
-    const scale = size * (0.48 + random() * 0.27);
-    items.add('leafCluster', [
-      x + Math.sin(a) * radius,
-      y + size * (1.05 + random() * 0.73),
-      z + Math.cos(a) * radius,
-    ], [scale, scale * 0.72, scale * (0.8 + random() * 0.38)], varied(base, random, 0.42), [0.15, a, 0.1]);
+    const a = i * 2.4 + x;
+    const radius = i === 0 ? 0 : size * (0.39 + random() * 0.35);
+    const scale = size * (0.52 + random() * 0.29);
+    const top: Position = [x + Math.sin(a) * radius, y + size * (i ? 1.02 + random() * 0.55 : 1.73), z + Math.cos(a) * radius];
+    if (size > 1.15) {
+      items.beam(trunk, top, size * 0.066, '#937b59');
+      if (size > 2.4) items.beam([top[0], y, top[2]], trunk, 0.19, '#8e7652');
+    }
+    const tint = inkColor(i % 3 ? '#e5e8e8' : '#c5e5e5').clone().multiplyScalar(shade * (i ? 1 : 1.34));
+    const spread: Position = [scale, scale * 0.64, scale * (0.84 + random() * 0.35)];
+    const turn: Position = [0.27, a, 0.1];
+    items.add('crown', top, spread, tint, turn);
+    if (scale > 0.75) {
+      const tips = inkColor(i % 3 ? '#fffbe5' : '#c5e7dd').clone().multiplyScalar(0.75 * shade);
+      items.add('sprays', top, spread, tips, turn);
+    }
   }
 }
 
@@ -390,7 +357,6 @@ function house(items: Batches, x: number, z: number, angle: number, scale: numbe
   const put = (shape: Shape, p: Position, size: Position, color: string) =>
     items.add(shape, local(...p), size.map((part) => part * scale) as Position, color, [0, angle, 0]);
 
-  put('patch', [0, 0.04, 0], [1.75, 1, 1.35], '#726345');
   for (const dx of [-0.92, 0.92]) {
     for (const dz of [-0.73, 0.73]) {
       put('stone', [dx, 0.16, dz], [0.25, 0.2, 0.23], '#bbb198');
@@ -423,31 +389,44 @@ function house(items: Batches, x: number, z: number, angle: number, scale: numbe
     put('cube', [0, 1.4, 0.88], [0.48, 0.74, 0.04], '#433724');
   }
 
-  put('roof', [0, 2.19, 0], [2.82, 1.35, 2.78], storage ? '#a6824c' : '#9e865b');
-  for (let i = 0; i < 13; i++) {
-    const dz = -1.36 + i * 0.222;
-    for (const side of [-1, 1]) {
-      items.beam(local(0, 3.56, dz), local(side * 1.41, 2.23, dz), 0.051 * scale,
-        i % 3 ? '#b49661' : '#806644');
+  put('roof', [0, 2.18, 0], [3.15, 1.57, 2.98], storage ? '#fffce6' : '#fffffe');
+  for (const side of [-1, 1]) {
+    for (const dx of [-1, 1]) {
+      items.beam(local(0, 3.76, side * 1.21), local(dx * 1.51, 2.21, side * 1.44), 0.115 * scale, '#906943');
+      items.beam(local(dx * 1.02, 0.97, side * 0.86), local(dx * 1.02, 2.49, side * 0.86), 0.14 * scale, '#bf9968');
+    }
+    items.beam(local(-1.38, 2.33, side * 0.97), local(1.38, 2.33, side * 0.97), 0.12 * scale, '#9f7f52');
+    if (!storage) {
+      for (let i = -8; i <= 8; i++) {
+        const h = 1.46 - Math.abs(i) * 0.14;
+        put('cube', [i * 0.13, 2.05 + h / 2, side * 0.83], [0.128, h, 0.06], i % 2 ? '#92714c' : '#aa8156');
+      }
     }
   }
-  items.beam(local(0, 3.56, -1.42), local(0, 3.56, 1.42), 0.11 * scale, '#bda474');
+  items.beam(local(0, 3.82, -1.6), local(0, 3.82, 1.6), 0.15 * scale, '#e0c18c');
+  for (const dz of [-1.14, 0, 1.14]) {
+    items.beam(local(-0.09, 3.82, dz), local(0.09, 3.82, dz), 0.18 * scale, '#755037');
+  }
 }
 
-function plotSurfaces(palette: SeasonalPalette) {
+function plotSurfaces(palette: SeasonalPalette, art: GardenArt) {
+  const uv: number[] = [];
   const positions: number[] = [];
   const colors: number[] = [];
   const indices: number[] = [];
   const random = randomFrom(692);
-  const across = 24;
-  const down = 24;
+  const across = 18;
+  const down = 14;
   for (const [minX, minZ, maxX, maxZ] of PLOTS) {
     const offset = positions.length / 3;
     for (let row = 0; row <= down; row++) {
       for (let col = 0; col <= across; col++) {
-        const x = THREE.MathUtils.lerp(minX, maxX, col / across);
-        const z = THREE.MathUtils.lerp(minZ, maxZ, row / down);
-        const color = varied(palette.soilBase, random, 0.33);
+        const x = THREE.MathUtils.lerp(minX, maxX, col / across) + (random() - 0.5) * 0.29;
+        const z = THREE.MathUtils.lerp(minZ, maxZ, row / down) + (random() - 0.5) * 0.34;
+        const color = varied(palette.state === 'clearing' ? '#fffbf4' : '#eacbb6', random, 0.37);
+        const left = minX < 0 ? 63 : 310;
+        const top = minZ < -6 ? 62 : minZ < 0 ? 222 : 360;
+        uv.push((left + 202 * col / across) / 576, 1 - (top + (minZ < 0 ? 110 : 152) * row / down) / 600);
         positions.push(x, landHeight(x, z) + 0.042, z);
         colors.push(color.r, color.g, color.b);
       }
@@ -456,13 +435,14 @@ function plotSurfaces(palette: SeasonalPalette) {
     grid(faces, across, down);
     indices.push(...faces.map((index) => index + offset));
   }
-  const beds = new THREE.Mesh(surface(positions, colors, indices), new THREE.MeshLambertMaterial({ vertexColors: true }));
+  const beds = new THREE.Mesh(surface(positions, colors, indices, uv),
+    new THREE.MeshLambertMaterial({ vertexColors: true, map: art.earth }));
   beds.receiveShadow = true;
   return beds;
 }
 
 function gardens(items: Batches, palette: SeasonalPalette) {
-  const random = randomFrom(325);
+  const position = randomFrom(325);
   for (const [minX, minZ, maxX, maxZ] of PLOTS) {
     const width = maxX - minX;
     const depth = maxZ - minZ;
@@ -470,11 +450,13 @@ function gardens(items: Batches, palette: SeasonalPalette) {
     const columns = Math.floor(width / 2.2);
     for (let row = 0; row < rows; row++) {
       for (let col = 0; col < columns; col++) {
-        const x = minX + width * (col + 0.5) / columns;
-        const z = minZ + depth * (row + 0.5) / rows;
+        // Keep each planting site stable when the number of leaves changes with the season.
+        const random = randomFrom(Math.floor(position() * 0xffffffff));
+        const x = minX + width * (col + 0.5) / columns + (random() - 0.5) * 0.29;
+        const z = minZ + depth * (row + 0.5) / rows + (random() - 0.5) * 0.36;
         const y = landHeight(x, z);
-        items.add('mound', [x, y - 0.025, z], [width / columns * 0.47, 0.28, depth / rows * 0.46],
-          varied(palette.state === 'clearing' ? '#887057' : SOIL, random, 0.36));
+        items.add('mound', [x, y - 0.025, z], [width / columns * 0.32, 0.19 + random() * 0.12, depth / rows * 0.29],
+          varied(palette.state === 'clearing' ? '#fffdf9' : '#f4dcca', random, 0.59));
         const taro = x > 9 && x < 15 && z > 11 && row > 1;
         if (taro) {
           for (let leaf = 0; leaf < 5; leaf++) {
@@ -487,25 +469,28 @@ function gardens(items: Batches, palette: SeasonalPalette) {
         }
         if (palette.showClearingSmoke || palette.showFestiveGlow) continue;
 
-        const stake = 2.7 + random() * 0.8;
-        const height = stake * palette.vineHeightRatio;
-        const lean = (random() - 0.5) * 0.28;
-        items.beam([x, y + 0.15, z], [x + lean, y + stake, z], 0.105, '#b29263');
-        const leaves = Math.ceil(height * 7.4);
+        const stake = 2.65 + random() * 1.22;
+        const height = stake * palette.vineHeightRatio * (0.73 + random() * 0.26);
+        const lean = (random() - 0.5) * 0.5;
+        items.beam([x, y + 0.15, z], [x + lean, y + stake, z], 0.112, '#d7bb8d');
+        const leaves = Math.ceil(height * 3.45);
+        const start = random() * Math.PI * 2;
         let prev: Position = [x + 0.15, y + 0.23, z];
         for (let leaf = 0; leaf < leaves; leaf++) {
           const fraction = (leaf + 1) / leaves;
-          const angle = leaf * 0.95;
+          const angle = start + leaf * 1.46;
           const center: Position = [
             x + fraction * lean + Math.cos(angle) * 0.15, y + 0.22 + height * fraction,
             z + Math.sin(angle) * 0.15,
           ];
-          const color = varied(leaf % 6 === 0 ? palette.foliageAccent : palette.foliageColor, random, 0.64);
-          const size = 0.29 + random() * 0.34;
-          items.beam(prev, center, 0.044, '#587b3e');
-          items.add('heart', [
-            center[0] + Math.cos(angle) * 0.22, center[1] + 0.035, center[2] + Math.sin(angle) * 0.22,
-          ], [size, size * 1.23, size], color, [-0.56 + random() * 0.78, 1.57 - angle, 0.55 - random() * 1.1]);
+          const color = varied(leaf % 4 === 0 ? palette.foliageAccent : palette.foliageColor, random, 0.66);
+          color.lerp(inkColor(palette.showKalimomyoHeaps ? '#c5a44d' : '#b5b94e'), 0.17 + fraction * 0.23);
+          const size = (0.5 + random() * 0.49) * (1 - fraction ** 4 * 0.36);
+          const dx = Math.cos(angle) * 0.36, dz = Math.sin(angle) * 0.36;
+          items.beam(prev, center, 0.043, '#a3a259');
+          items.beam(center, [center[0] + dx, center[1] + 0.18, center[2] + dz], 0.035, '#c5ba71');
+          items.add('heart', [center[0] + dx, center[1] - 0.024, center[2] + dz],
+            [size, size * 1.15, size], color, [-0.62 + random() * 0.32, 1.57 - angle, 0.42 - random() * 0.84]);
           prev = center;
         }
       }
@@ -562,59 +547,48 @@ function timberAndStones(items: Batches, random: () => number) {
   items.beam([stickX, stickY + 0.1, stickZ], [stickX + 0.44, stickY + 1.8, stickZ + 0.21], 0.095, '#66452d');
 }
 
-export function createLandscape() {
+export function createLandscape(art: GardenArt) {
   const random = randomFrom(552);
   const items = batches();
   const group = new THREE.Group();
-  for (let i = 0; i < 1060; i++) {
-    const x = -33 + random() * 82;
-    const z = -25.7 + random() * 51.4;
+  for (let i = 0; i < 1450; i++) {
+    const z = random() * 52 - 26;
+    const x = coast(z) + (i < 520 ? random() ** 1.23 * 11 : random() * 82);
     const y = landHeight(x, z);
-    const inPlots = x > -16 && x < 19 && z > -17 && z < 17;
-    const inVillage = Math.hypot(x - VILLAGE[0], (z - VILLAGE[1]) * 0.85) < 13;
-    const ridge = x > -33 && x < -22;
-    const size = ridge ? 0.17 + random() * 0.8 : 0.08 + random() * 0.22;
-    const tint = ridge ? '#c7bba1' : inPlots ? '#a7977d' : '#778356';
-    if ((!inVillage || random() < 0.12) && (!inPlots || random() < 0.25)) {
-      items.add('stone', [x, y - size * 0.11, z], [size, size * 0.48, size * 0.69], varied(tint, random, 0.48),
-        [random(), random() * 6, random()]);
-    }
+    const ridge = x < -22;
+    if (ridge && Math.abs(z - (x < -30 ? 10 : 8)) < 1.32) continue;
+    const size = ridge ? 0.17 + random() ** 1.85 * 1.24 : 0.05 + random() * 0.14;
+    items.add(ridge ? 'coral' : 'stone', [x, y - size * 0.08, z], [size, size * 0.75, size * 0.84],
+      varied(ridge ? '#fff5e8' : '#ddcbaa', random, 0.75), [random(), random() * 6, random()]);
   }
+  canoe(items);
 
-  for (let i = 0; i < 245; i++) {
-    const z = random() * 51 - 25.5;
-    const x = -52.5 + random() * 17;
-    const s = 0.16 + random() * 0.66;
-    items.add('patch', [x, 0.003 + random() * 0.007, z], [s, 1, s * (0.52 + random())],
-      varied(i % 4 === 0 ? '#5c9f82' : '#378679', random, 0.4), [0, random() * 6, 0]);
-  }
-  group.add(pathRibbon(REEF_BACK, 1.65, '#6aa69a').translateY(0.14));
-
-  for (let i = 0; i < 205; i++) {
-    const x = -31 + random() * 79;
-    const z = -25 + random() * 50;
-    const ridge = x < -20 && x > -31 && Math.abs(z - 8) > 2.7;
-    const grove = x > 21 && Math.hypot((x - 36) * 1.28, z - 1) > 13.6 && Math.abs(z) > 5;
-    const border = Math.abs(z) > 18.75 && (x < -16 || x > 17 || z < -19);
-    if (!(ridge || grove || border)) continue;
-    if ((i % 5 === 0 && (grove || border)) || i % 17 === 0) {
-      palm(items, x, z, 3.7 + random() * 3, random);
+  // Layer a broken canopy, understory and low fans around the two clearings.
+  for (let i = 0; i < 2400; i++) {
+    const x = -31 + random() * 80;
+    const z = -25.6 + random() * 51.2;
+    const villageDistance = Math.hypot(x - VILLAGE[0], (z - VILLAGE[1]) * 0.8);
+    const clearing = x > -16 && x < 20 && z > -18 && z < 18;
+    const crossing = x < -15 && Math.abs(z - (x < -24 ? 8 : 10.6)) < 2.3;
+    const approach = x > 19 && x < 26 && Math.abs(z - 4.5) < 2.4;
+    if (clearing || crossing || approach || villageDistance < 12.8) continue;
+    const foreground = z > 15;
+    if (i < 595) {
+      const size = (0.8 + random() * 2.25) * (foreground || x < -24 ? 0.65 : 1.05);
+      bushTree(items, x, z, size, random);
     } else {
-      bushTree(items, x, z, ridge ? 0.62 + random() * 0.83 : 1.05 + random() * 1.73,
-        random, ridge ? '#687c50' : '#476a44');
+      const size = 0.47 + random() ** 2 * 1.87;
+      items.add('blades', [x, landHeight(x, z), z], [size, size * 1.4, size],
+        varied(i % 2 ? '#91974e' : '#566837', random, 0.74), [0, x, 0]);
     }
   }
-  for (const [x, z, tall] of [[-32, 7, 4.1], [-31, 12, 4.9], [23.2, 10, 6.1], [25.4, 14.5, 5.55], [47.5, -4.4, 5.2]]) {
-    palm(items, x, z, tall, random);
-  }
-
-  for (let i = 0; i < 105; i++) {
-    const x = -28 + random() * 10.2;
-    const z = -24 + random() * 47.5;
-    if (z > 5 && z < 13) continue;
-    const s = 0.24 + Math.pow(random(), 2) * 0.88;
-    bushTree(items, x, z, s, random, i % 4 ? '#697c4f' : '#546e44');
-  }
+  for (const [x, z, tall] of [
+    [-31, 6.2, 5.6], [-31, 12.8, 7.1], [-27, -16, 6.1], [-23, -18, 8.4],
+    [-19, -18.2, 6.3], [-15.8, -21, 8.8], [1, -21.3, 6.8], [12, -23, 7.4],
+    [21.9, -10, 7.5], [25, -15.5, 8.6], [23.2, 10, 6.6], [25.4, 15.5, 5.7],
+    [39, -18.8, 9.2], [44.8, -15, 6.5], [47.9, -7, 7.6], [47.5, 9, 6.1],
+    [43, 19, 6.4], [16, 23, 5], [-21.7, 22, 5.3],
+  ]) palm(items, x, z, tall, random);
 
   timberAndStones(items, random);
   for (let i = 0; i < 12; i++) {
@@ -622,20 +596,13 @@ export function createLandscape() {
     const x = VILLAGE[0] + Math.sin(angle) * 10.1;
     const z = VILLAGE[1] + Math.cos(angle) * 13.05;
     if (x < 29 && Math.abs(z - 5) < 3.5) continue;
-    house(items, x, z, angle + Math.PI, 0.73 + random() * 0.26, false);
+    house(items, x, z, angle + Math.PI, 1.02 + random() * 0.28, false);
   }
-  const plazaColor = '#b6a576';
-  items.add('patch', [VILLAGE[0], landHeight(...VILLAGE) + 0.16, VILLAGE[1]], [7.3, 1, 9.0], plazaColor);
-  const tile = new THREE.Mesh(new THREE.PlaneGeometry(600, 600), new THREE.ShadowMaterial({ color: '#344b3e', opacity: 0.21 }));
-  tile.rotation.x = -Math.PI / 2;
-  tile.position.y = -2.89;
-  tile.receiveShadow = true;
-  group.add(tile, makeTerrain(), lagoon(), pathRibbon(PATH, 1.18, '#c1aa7b'), items.finish());
-
+  group.add(makeTerrain(art), lagoon(art), items.finish(art));
   return group;
 }
 
-export function createSeason(palette: SeasonalPalette) {
+export function createSeason(palette: SeasonalPalette, art: GardenArt) {
   const items = batches();
   const random = randomFrom(15);
   gardens(items, palette);
@@ -643,15 +610,13 @@ export function createSeason(palette: SeasonalPalette) {
     const angle = (i + 0.4) * Math.PI / 4;
     const x = VILLAGE[0] + Math.sin(angle) * 5.15;
     const z = VILLAGE[1] + Math.cos(angle) * 6.75;
-    house(items, x, z, angle + Math.PI, 0.9, true, palette.bwaymaFullness);
+    house(items, x, z, angle + Math.PI, 0.98, true, palette.bwaymaFullness);
   }
-  house(items, 36, -1.3, -0.67, 1.18, true, palette.bwaymaFullness);
+  house(items, 36, -1.3, -0.44, 1.48, true, palette.bwaymaFullness);
 
-  // The harvest display remains a place in the landscape throughout the cycle.
   for (const [x, z] of [[15.4, -2.4], [16.1, 0.6]]) {
-    const y = landHeight(x, z);
-    items.add('patch', [x, y + 0.17, z], [0.85, 1, 0.76], '#8f6d4b');
     if (!palette.showKalimomyoHeaps) continue;
+    const y = landHeight(x, z);
     for (let i = 0; i < 8; i++) {
       const a = i * Math.PI / 4;
       items.beam([x + Math.sin(a) * 0.91, y, z + Math.cos(a) * 0.86], [x, y + 2.05, z], 0.083, '#bd9c68');
@@ -679,10 +644,10 @@ export function createSeason(palette: SeasonalPalette) {
         0.16, '#4c4134');
     }
   }
-  return items.finish().add(plotSurfaces(palette));
+  return items.finish(art).add(plotSurfaces(palette, art));
 }
 
-export function disposeModels(group: THREE.Object3D) {
+export function disposeModels(group: THREE.Object3D, disposeTextures = false) {
   const geometries = new Set<THREE.BufferGeometry>();
   const materials = new Set<THREE.Material>();
   group.traverse((node) => {
@@ -692,5 +657,8 @@ export function disposeModels(group: THREE.Object3D) {
     if (node instanceof THREE.InstancedMesh) node.dispose();
   });
   geometries.forEach((shape) => shape.dispose());
-  materials.forEach((material) => material.dispose());
+  materials.forEach((material) => {
+    if (disposeTextures && material instanceof THREE.MeshLambertMaterial) material.map?.dispose();
+    material.dispose();
+  });
 }

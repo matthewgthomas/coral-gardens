@@ -757,8 +757,8 @@
 }
 
 .garden-map.cg-stage-frame {
-  --map-paper: #eef0e6;
-  --map-rule: #becabc;
+  --map-paper: #faf6e9;
+  --map-rule: #c7bca2;
   color: #254239;
   background: var(--map-paper);
   border: 1px solid var(--map-rule);
@@ -772,7 +772,7 @@
   align-items: center;
   gap: 0.45rem 1rem;
   padding: 0.65rem 1rem;
-  background: #e4eadd;
+  background: #f3eedf;
 }
 
 .garden-map__navigation h2 {
@@ -831,15 +831,6 @@
   color: #234439;
   background: #d8e4d3;
   border-color: #a7bdab;
-}
-
-.garden-map[data-renderer='illustrated'] {
-  --map-paper: #faf6e9;
-  --map-rule: #c7bca2;
-}
-
-.garden-map[data-renderer='illustrated'] .garden-map__navigation {
-  background: #f3eedf;
 }
 
 .garden-map__plate {

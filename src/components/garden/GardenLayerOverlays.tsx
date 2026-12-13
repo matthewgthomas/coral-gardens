@@ -50,7 +50,7 @@ function buildOrganicCurve(
   return `M ${x1} ${y1} Q ${cx} ${cy} ${x2} ${y2}`;
 }
 
-function renderInSituSpotGlyph(entity: AtlasEntity | undefined): JSX.Element {
+export function renderInSituSpotGlyph(entity: AtlasEntity | undefined): JSX.Element {
   const type = entity?.type ?? 'place';
   switch (type) {
     case 'object_plant':

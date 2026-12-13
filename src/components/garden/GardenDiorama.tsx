@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react';
-import type { GardenHotspot, GardenZone, LayerId } from '../../types/atlas';
-import type { SpatialConnectionThread } from './GardenLayerOverlays';
+import type { AtlasEntity, GardenHotspot, GardenZone, LayerId } from '../../types/atlas';
+import { renderInSituSpotGlyph, type SpatialConnectionThread } from './GardenLayerOverlays';
 import type { createDiorama, ProjectedPoint } from './dioramaEngine';
 import { LAYER_MAP, type SeasonalPalette } from './gardenConfig';
 import { GardenIllustratedLandscape } from './GardenIllustratedLandscape';
@@ -8,6 +8,7 @@ import './GardenDiorama.css';
 
 interface GardenDioramaProps {
   hotspots: GardenHotspot[];
+  entityMap: Map<string, AtlasEntity>;
   activeLayers: LayerId[];
   selectedEntityId: string | null;
   palette: SeasonalPalette;
@@ -39,6 +40,7 @@ export function GardenDiorama(props: GardenDioramaProps) {
   const threadRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const current = useRef(props);
   const [loading, setLoading] = useState(true);
+  const [markersShown, setMarkersShown] = useState(true);
   current.current = props;
 
   useEffect(() => {
@@ -97,17 +99,18 @@ export function GardenDiorama(props: GardenDioramaProps) {
       if (cancelled || !canvas || !viewport) return;
       try {
         const context = canvas.getContext('webgl2', {
-          alpha: true, antialias: true, powerPreference: 'low-power',
+          alpha: true, antialias: false, powerPreference: 'low-power',
         });
         if (!context) {
           showFallback();
           return;
         }
-        const { createDiorama: initialize } = await import('./dioramaEngine');
+        const { createDiorama: initialize, loadPlates } = await import('./dioramaEngine');
+        const plates = await loadPlates();
         if (cancelled) return;
         const options = current.current;
         engineRef.current = initialize({
-          canvas, viewport, context, onFrame, onFailure: showFallback,
+          canvas, viewport, context, plates, onFrame, onFailure: showFallback,
           onReset: () => current.current.onFocusZone('all'),
           hotspots: options.hotspots,
           palette: options.palette,
@@ -133,12 +136,12 @@ export function GardenDiorama(props: GardenDioramaProps) {
   }, [palette]);
 
   useEffect(() => {
-    engineRef.current?.updateLayers(activeLayers);
-  }, [activeLayers]);
+    engineRef.current?.updateLayers(markersShown ? activeLayers : []);
+  }, [activeLayers, markersShown]);
 
   useEffect(() => {
-    engineRef.current?.updateThreads(threads);
-  }, [threads]);
+    engineRef.current?.updateThreads(markersShown ? threads : []);
+  }, [threads, markersShown]);
 
   useEffect(() => {
     engineRef.current?.focus(zoneRequest.id);
@@ -161,7 +164,7 @@ export function GardenDiorama(props: GardenDioramaProps) {
       <p id="garden-diorama-instructions" className="garden-diorama__instructions">
         <span className="garden-diorama__pointer-help">Drag to rotate. Click the scene to use the arrow keys or scroll to zoom.</span>
         <span className="garden-diorama__touch-help">Drag to rotate. Pinch to zoom.</span>
-        <span>Select a landmark marker to learn about it.</span>
+        <span>{markersShown ? 'Select a marker to explore a landmark.' : 'Show markers to explore landmarks.'}</span>
       </p>
       <div className="garden-diorama__viewport" ref={viewportRef} aria-busy={loading}>
         <canvas
@@ -178,7 +181,7 @@ export function GardenDiorama(props: GardenDioramaProps) {
             <p className="garden-diorama__loading" role="status">Opening the 3D garden…</p>
           </>
         )}
-        <div className="garden-diorama__markers" role="group" aria-label="Garden landmarks">
+        <div className="garden-diorama__markers" hidden={!markersShown} role="group" aria-label="Garden landmarks">
           {hotspots.map((hotspot, index) => {
             const selected = selectedEntityId === hotspot.entityId;
             const layer = activeLayers.find((entry) => hotspot.layers.includes(entry));
@@ -204,7 +207,10 @@ export function GardenDiorama(props: GardenDioramaProps) {
                 onClick={() => onSelectHotspot(hotspot.entityId)}
                 onKeyDown={moveBetweenMarkers}
               >
-                <span className="garden-diorama__pin" aria-hidden="true" />
+                <svg className="garden-diorama__pin" aria-hidden="true" viewBox="-11 -11 22 22">
+                  <circle cx="0" cy="0" r="10" fill="#26382e" stroke="var(--marker-accent)" strokeWidth="1.7" />
+                  {renderInSituSpotGlyph(props.entityMap.get(hotspot.entityId))}
+                </svg>
                 <span className="garden-diorama__label" aria-hidden="true">
                   <strong>{hotspot.kilivila || hotspot.label}</strong>
                   {hotspot.kilivila && <span>{hotspot.label}</span>}
@@ -227,14 +233,17 @@ export function GardenDiorama(props: GardenDioramaProps) {
             </button>
           ))}
         </div>
-        {!loading && (
-          <div className="garden-diorama__camera" role="group" aria-label="3D camera controls">
-            <button type="button" aria-label="Zoom in" onClick={() => engineRef.current?.zoom(0.8)}>+</button>
-            <button type="button" aria-label="Zoom out" onClick={() => engineRef.current?.zoom(1.25)}>−</button>
-            <button type="button" aria-label="Reset 3D view" onClick={() => props.onFocusZone('all')}>Reset</button>
-          </div>
-        )}
       </div>
+      {!loading && (
+        <div className="garden-diorama__camera cg-zoom-controls" role="group" aria-label="3D camera controls">
+          <button type="button" className="cg-zoom-btn" onClick={() => setMarkersShown(!markersShown)}>
+            {markersShown ? 'Hide markers' : 'Show markers'}
+          </button>
+          <button type="button" className="cg-zoom-btn" aria-label="Zoom out" onClick={() => engineRef.current?.zoom(1.25)}>−</button>
+          <button type="button" className="cg-zoom-btn" aria-label="Reset 3D view" onClick={() => props.onFocusZone('all')}>Reset</button>
+          <button type="button" className="cg-zoom-btn" aria-label="Zoom in" onClick={() => engineRef.current?.zoom(0.8)}>+</button>
+        </div>
+      )}
     </div>
   );
 }

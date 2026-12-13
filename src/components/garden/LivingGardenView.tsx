@@ -568,6 +568,7 @@ export function LivingGardenView(props: LivingGardenViewProps): JSX.Element {
           {renderer === '3d' ? (
             <GardenDiorama
               hotspots={sortedHotspots}
+              entityMap={entityMap}
               activeLayers={activeLayers}
               selectedEntityId={landscapeId}
               palette={seasonalPalette}
@@ -684,7 +685,9 @@ export function LivingGardenView(props: LivingGardenViewProps): JSX.Element {
             </div>
             <span className="garden-map__credit">
               Interpretive reconstruction of Kiriwina and Omarakana
-              {renderer === 'illustrated' && <small>Illustration made with AI for the atlas.</small>}
+              <small>{renderer === 'illustrated'
+                ? 'Illustration made with AI for the atlas.'
+                : 'Textures drawn from the atlas’s AI illustrations.'}</small>
             </span>
           </footer>
         </section>

@@ -3,7 +3,11 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import type { GardenHotspot, GardenZone, LayerId } from '../../types/atlas';
 import type { SpatialConnectionThread } from './GardenLayerOverlays';
 import { LAYER_DEFINITIONS, LAYER_MAP, type SeasonalPalette } from './gardenConfig';
+import { gardenPrint } from './gardenPrint';
+import { createArt, loadPlates } from './dioramaArt';
 import { createLandscape, createSeason, disposeModels, hotspotAnchor, LANDSCAPE_BOUNDS, landHeight } from './gardenModel';
+
+export { loadPlates };
 
 export interface ProjectedPoint {
   x: number;
@@ -13,6 +17,7 @@ export interface ProjectedPoint {
 
 interface DioramaOptions {
   canvas: HTMLCanvasElement;
+  plates: Awaited<ReturnType<typeof loadPlates>>;
   viewport: HTMLElement;
   context: WebGL2RenderingContext;
   hotspots: GardenHotspot[];
@@ -26,54 +31,57 @@ interface DioramaOptions {
 }
 
 const zoneBounds: Record<GardenZone, [x: number, z: number, width: number, depth: number]> = {
-  reef_coast: [-43, 1, 24, 32],
+  reef_coast: [-41, 2, 26, 30],
   rayboag_odila: [-25, 0, 19, 30],
-  buyagu_garden: [1, 0, 31, 30],
-  village_baku: [36, 0, 26, 32],
+  buyagu_garden: [1, 0, 33, 33],
+  village_baku: [34, 0, 29, 31],
 };
-const overviewAngle = new THREE.Vector3(-0.12, 0.61, 0.85).normalize();
-const narrowOverviewAngle = new THREE.Vector3(-0.16, 0.81, 0.72).normalize();
-const closeAngle = new THREE.Vector3(-0.18, 0.79, 0.74).normalize();
+const overviewAngle = new THREE.Vector3(-0.065, 0.79, 0.76).normalize();
+const narrowOverviewAngle = new THREE.Vector3(-0.13, 1.25, 0.64).normalize();
+const closeAngle = new THREE.Vector3(-0.085, 0.78, 0.85).normalize();
 const up = new THREE.Vector3(0, 1, 0);
 
 export function createDiorama(options: DioramaOptions) {
   const { canvas, viewport, context, hotspots, onFrame, onFailure } = options;
-  const renderer = new THREE.WebGLRenderer({ canvas, context, alpha: true, antialias: true });
+  const renderer = new THREE.WebGLRenderer({ canvas, context, alpha: true });
+  const print = gardenPrint(renderer);
   const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(39, 1, 0.2, 850);
+  const camera = new THREE.PerspectiveCamera(26, 1, 0.5, 850);
   const controls = new OrbitControls(camera, canvas);
   controls.minPolarAngle = 0.28;
   controls.maxPolarAngle = 1.28;
   controls.minDistance = 9;
-  controls.maxDistance = 320;
+  controls.maxDistance = 500;
   controls.enablePan = false;
   controls.rotateSpeed = 0.64;
   controls.zoomSpeed = 0.82;
   controls.cursorStyle = 'grab';
 
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const hemisphere = new THREE.HemisphereLight('#f3f5e4', '#9b825d', 1.67);
-  const sunlight = new THREE.DirectionalLight('#fff1d0', 2.15);
-  sunlight.position.set(-32, 49, 23);
+  const hemisphere = new THREE.HemisphereLight(0xffffff, '#e5d5c0');
+  const sunlight = new THREE.DirectionalLight();
+  sunlight.position.set(-39, 58, 31);
   sunlight.castShadow = true;
   sunlight.shadow.camera.left = -66;
   sunlight.shadow.camera.right = 66;
-  sunlight.shadow.camera.top = 40;
-  sunlight.shadow.camera.bottom = -40;
+  sunlight.shadow.camera.top = 60;
+  sunlight.shadow.camera.bottom = -60;
   sunlight.shadow.camera.far = 150;
-  sunlight.shadow.mapSize.set(1024, 1024);
+  sunlight.shadow.camera.updateProjectionMatrix();
+  sunlight.shadow.mapSize.set(2048, 2048);
   sunlight.shadow.normalBias = 0.055;
   sunlight.shadow.radius = 2;
   sunlight.shadow.bias = -0.0004;
-  scene.add(hemisphere, sunlight);
+  const villageLight = new THREE.PointLight('#ffcb76', 0, 24);
+  villageLight.position.set(36, 11, 2);
+  scene.add(hemisphere, sunlight, villageLight);
   renderer.setClearColor(0x000000, 0);
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.03;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.autoUpdate = false;
 
-  const garden = createLandscape();
-  let season = createSeason(options.palette);
+  const art = createArt(options.plates);
+  const garden = createLandscape(art);
+  let season = createSeason(options.palette, art);
   let layerFeatures = new THREE.Group();
   let connections = new THREE.Group();
   scene.add(garden, season, layerFeatures, connections);
@@ -121,7 +129,7 @@ export function createDiorama(options: DioramaOptions) {
       else invalidate();
     }
     try {
-      renderer.render(scene, camera);
+      print.draw(scene, camera);
     } catch {
       onFailure();
       return;
@@ -139,7 +147,8 @@ export function createDiorama(options: DioramaOptions) {
       bounds.max.set(x + w / 2, 6.4, z + d / 2);
     }
     const target = bounds.getCenter(new THREE.Vector3());
-    if (overview) target.set(-3, -0.4, 2.1);
+    if (overview) target.set(-2, 1, 2.5);
+    else target.z += 1.8;
     const right = up.clone().cross(direction).normalize();
     const vertical = direction.clone().cross(right).normalize();
     const tanVertical = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
@@ -148,8 +157,8 @@ export function createDiorama(options: DioramaOptions) {
       for (const y of [bounds.min.y, bounds.max.y]) {
         for (const z of [bounds.min.z, bounds.max.z]) {
           const corner = new THREE.Vector3(x, y, z).sub(target);
-          const fitWidth = Math.abs(corner.dot(right)) / (tanVertical * aspect * (overview ? 0.94 : 0.88));
-          const fitHeight = Math.abs(corner.dot(vertical)) / (tanVertical * (overview ? 0.96 : 0.86));
+          const fitWidth = Math.abs(corner.dot(right)) / (tanVertical * aspect * (overview ? 1 : 0.98));
+          const fitHeight = Math.abs(corner.dot(vertical)) / (tanVertical * (overview ? 1.02 : 1.08));
           distance = Math.max(distance, corner.dot(direction) + Math.max(fitWidth, fitHeight));
         }
       }
@@ -186,7 +195,7 @@ export function createDiorama(options: DioramaOptions) {
     aspect = width / height;
     camera.aspect = aspect;
     camera.updateProjectionMatrix();
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+    renderer.setPixelRatio(THREE.MathUtils.clamp(window.devicePixelRatio || 1, 1.25, 1.65));
     renderer.setSize(width, height, false);
     if (!cameraMoved) focus(currentZone, false);
     else invalidate();
@@ -247,15 +256,16 @@ export function createDiorama(options: DioramaOptions) {
   }
 
   function lightForSeason(palette: SeasonalPalette) {
-    hemisphere.color.set(palette.showFestiveGlow ? '#c0d6fc' : '#f3f5e4');
-    hemisphere.intensity = palette.showFestiveGlow ? 1.16 : 1.67;
-    sunlight.color.set(palette.showFestiveGlow ? '#efca92' : '#fff1d0');
-    sunlight.intensity = palette.showFestiveGlow ? 1.07 : 2.15;
+    villageLight.intensity = palette.showFestiveGlow ? 148 : 0;
+    hemisphere.color.set(palette.showFestiveGlow ? '#c0d6fc' : '#f6fafb');
+    hemisphere.intensity = palette.showFestiveGlow ? 1.32 : 1.79;
+    sunlight.color.set(palette.showFestiveGlow ? '#efca92' : '#fff9ed');
+    sunlight.intensity = palette.showFestiveGlow ? 1.13 : 2.15;
     renderer.shadowMap.needsUpdate = true;
   }
 
   function updateSeason(palette: SeasonalPalette) {
-    const next = createSeason(palette);
+    const next = createSeason(palette, art);
     scene.remove(season);
     disposeModels(season);
     season = next;
@@ -346,8 +356,9 @@ export function createDiorama(options: DioramaOptions) {
       canvas.removeEventListener('keydown', handleKey);
       canvas.removeEventListener('webglcontextlost', handleContextLoss);
       reduceMotion.removeEventListener('change', invalidate);
-      disposeModels(scene);
+      disposeModels(scene, true);
       sunlight.shadow.dispose();
+      print.dispose();
       renderer.dispose();
       renderer.forceContextLoss();
     },
