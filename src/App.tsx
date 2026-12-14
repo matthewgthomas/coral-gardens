@@ -47,7 +47,7 @@ export function App(): JSX.Element {
   } = useDiscoveryState();
 
   const firstDiscoveryActive = !firstDiscoveryCompleted && !wholeGardenOpened &&
-    !route.drawerOpen && !route.seasonId && (!selectedEntityId || selectedEntityId === 'taytu');
+    !route.drawerOpen && !route.seasonId && !activeLayers.length && (!selectedEntityId || selectedEntityId === 'taytu');
   const gardenStudy = perspective === 'garden' && (mode === 'study' || (!mode && firstDiscoveryActive));
   const readingGarden = perspective === 'garden' && (mode === 'textual' || mode === 'split');
 

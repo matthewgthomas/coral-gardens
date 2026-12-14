@@ -499,6 +499,11 @@ function makeViewProps(overrides = {}) {
       ),
     );
     auditRenderedMarkup(html, `LivingGardenView(season=${phase.id})`);
+    assert.match(html, /aria-label="Previous season"/);
+    assert.match(html, /aria-label="Next season"/);
+    assert.ok(html.includes(`<option value="${phase.id}" selected=""`));
+    assert.match(html, /id="cg-garden-season-select".*id="garden-options"/);
+    assert.doesNotMatch(html, /Compare planting and harvest|Map and text together/);
     visualStatesSeen.add(phase.gardenVisualState);
   }
   assert.equal(visualStatesSeen.size, 5, 'Expected all 5 gardenVisualState transformations');
@@ -520,6 +525,14 @@ function makeViewProps(overrides = {}) {
     );
     auditRenderedMarkup(html, `LivingGardenView(layers=${combo.join('+') || 'none'})`);
     assert.match(html, /class="cg-layer-synthesis"/);
+    assert.deepEqual([...html.matchAll(/data-layer="([^"]+)"/g)].map(match => match[1]), combo);
+    if (combo.includes('magic')) {
+      const captions = html.replaceAll('<!-- -->', '');
+      assert.match(captions, /1 · Kayaku/);
+      assert.match(captions, /5 · Vilamalia/);
+      assert.match(html, /class="cg-overlay-magic"[^>]*><g class="garden-annotations__guide"/);
+    }
+    if (combo.includes('exchange')) assert.match(html, /marker-end="url\(#/);
   }
 
   // First Discovery Step 1 & Step 2 (taytu selected + glowing threads)

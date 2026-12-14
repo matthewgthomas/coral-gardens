@@ -16,6 +16,8 @@ import type {
 } from '../../types/atlas';
 import { HarvestStudy } from '../journey/YamJourneyView';
 import { landscapeAnchors } from '../../lib/focus';
+import { GardenLayers, GardenSeason } from './GardenControls';
+import { GardenAnnotations, GardenLayerKey } from './GardenAnnotations';
 import { GardenDiorama } from './GardenDiorama';
 import { GardenIllustratedLandscape } from './GardenIllustratedLandscape';
 import {
@@ -23,10 +25,8 @@ import {
   type SpatialConnectionThread,
 } from './GardenLayerOverlays';
 import {
-  computeLayerSynthesis,
   formatRelationshipVerb,
   GARDEN_ZONES,
-  LAYER_DEFINITIONS,
   SEASONAL_PALETTES,
 } from './gardenConfig';
 import { TextualLandscapeExplorer } from './TextualLandscapeExplorer';
@@ -74,7 +74,6 @@ export function LivingGardenView(props: LivingGardenViewProps): JSX.Element {
     firstDiscoveryActive,
     onSelectEntity,
     onNavigate,
-    onToggleLayer,
     onClearLayers,
     activeViewMode,
     onViewMode,
@@ -87,7 +86,7 @@ export function LivingGardenView(props: LivingGardenViewProps): JSX.Element {
   const viewMode: GardenViewMode = activeViewMode === 'study' || activeViewMode === 'map' ||
     activeViewMode === 'textual' || activeViewMode === 'split'
     ? activeViewMode : firstDiscoveryActive ? 'study' : 'map';
-  const [optionsOpen, setOptionsOpen] = useState(false);
+  const [optionsOpen, setOptionsOpen] = useState(() => activeLayers.length > 0);
   const optionsButton = useRef<HTMLButtonElement>(null);
   const [renderer, setRenderer] = useState<'3d' | 'illustrated'>('illustrated');
   const [harvestOpen, setHarvestOpen] = useState(() => ['yagogu','taytumwala','urigubu'].includes(selectedEntityId ?? ''));
@@ -159,31 +158,6 @@ export function LivingGardenView(props: LivingGardenViewProps): JSX.Element {
   const seasonalPalette =
     SEASONAL_PALETTES[activePhase?.gardenVisualState ?? 'growing'] ??
     SEASONAL_PALETTES.growing;
-
-  // Combinable Layer counts & synthesis
-  const matchingHotspotCount = useMemo(() => {
-    if (activeLayers.length === 0) return sortedHotspots.length;
-    return sortedHotspots.filter((h) =>
-      h.layers.some((l) => activeLayers.includes(l))
-    ).length;
-  }, [sortedHotspots, activeLayers]);
-
-  const matchingRelationCount = useMemo(() => {
-    if (activeLayers.length === 0) return dataset.relationships.length;
-    return dataset.relationships.filter((r) =>
-      r.layers.some((l) => activeLayers.includes(l))
-    ).length;
-  }, [dataset.relationships, activeLayers]);
-
-  const layerSynthesis = useMemo(
-    () =>
-      computeLayerSynthesis(
-        activeLayers,
-        matchingHotspotCount,
-        matchingRelationCount
-      ),
-    [activeLayers, matchingHotspotCount, matchingRelationCount]
-  );
 
   // Selected entity (or taytu during step 2 of First Discovery) & its relationships
   const selectedEntity = selectedEntityId
@@ -381,123 +355,51 @@ export function LivingGardenView(props: LivingGardenViewProps): JSX.Element {
     [sortedHotspots.length]
   );
 
+  const seasonPicker = activePhase && (
+    <GardenSeason phases={dataset.calendar} phase={activePhase} onSelect={onSelectSeason} />
+  );
+
+  const optionsToggle = (
+    <button ref={optionsButton} type="button" className="garden-options-toggle"
+      aria-expanded={optionsOpen} aria-controls="garden-options"
+      onClick={() => {
+        setOptionsOpen(!optionsOpen);
+        if (!optionsOpen && viewMode === 'textual') {
+          requestAnimationFrame(() => optionsButton.current?.scrollIntoView({ block: 'start' }));
+        }
+      }}>
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        strokeWidth="1.7" strokeLinejoin="round" strokeLinecap="round">
+        <path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5" />
+      </svg>
+      {viewMode === 'textual' ? 'Season & layers' : 'Map options'}
+      {activeLayers.length > 0 && <span aria-hidden="true">{activeLayers.length}</span>}
+    </button>
+  );
+
+  const reconstruction = (
+    <details className="garden-reconstruction">
+      <summary>How this landscape was reconstructed</summary>
+      <p>In Malinowski’s plans of Omarakana, the open plaza is surrounded by yam houses, with dwellings further out. Beyond the village, fences and poles divide the gardens.</p>
+      <p>We drew the lagoon, ridge, scrub and village closer together so a reader could follow the paths between them. The positions of the plots are illustrative.</p>
+      <button className="source-link" onClick={() => onInspectPassage('p-ls-08')}>Read the map note</button>
+      <button className="source-link" onClick={() => onNavigate('notebook',{passageId:'p-v1-22',entityId:'vakuta-sinaketa'})}>How did southern gardens differ?</button>
+    </details>
+  );
+
   const gardenOptions = (
-    <>
-      <div className="garden-map-controls">
-        <button ref={optionsButton} type="button" aria-expanded={optionsOpen} aria-controls="garden-options"
-          onClick={() => {
-            setOptionsOpen(!optionsOpen);
-            if (!optionsOpen && viewMode === 'textual') {
-              requestAnimationFrame(() => optionsButton.current?.scrollIntoView({ block: 'start' }));
-            }
-          }}>
-          {viewMode === 'textual' ? 'Season & layers' : 'Map options'}
-        </button>
-        {activePhase && <span>{activePhase.kilivila}</span>}
-      </div>
-      <div className="garden-options" id="garden-options" hidden={!optionsOpen}>
-        {activePhase && (
-          <div className="cg-season-control">
-            <label htmlFor="cg-garden-season-select" className="cg-season-label">
-              Season:
-            </label>
-            <select
-              id="cg-garden-season-select"
-              className="cg-season-select"
-              value={activePhase.id}
-              onChange={(e) => onSelectSeason(e.target.value)}
-            >
-              {dataset.calendar.map((phase) => (
-                <option key={phase.id} value={phase.id}>
-                  {phase.kilivila} — {phase.name}
-                </option>
-              ))}
-            </select>
-            <button
-              type="button"
-              className="cg-year-jump-btn"
-              onClick={() =>
-                onNavigate('year', { seasonId: activePhase.id })
-              }
-            >
-              Turning Year →
-            </button>
-          </div>
-        )}
-
-        <section className="cg-layers-panel" aria-label="Layers of meaning">
-          <div className="cg-layers-bar" role="group" aria-label="Toggle layers of meaning">
-            <span className="cg-layers-label">Layers of meaning:</span>
-            {LAYER_DEFINITIONS.map((layer) => {
-              const isActive = activeLayers.includes(layer.id);
-              return (
-                <button
-                  key={layer.id}
-                  type="button"
-                  className="cg-layer-toggle-btn"
-                  aria-pressed={isActive}
-                  title={`${layer.label}: ${layer.shortReveal}`}
-                  onClick={() => onToggleLayer(layer.id)}
-                >
-                  <span
-                    className="cg-layer-dot"
-                    style={{ backgroundColor: layer.color }}
-                    aria-hidden="true"
-                  />
-                  <span>{layer.label}</span>
-                </button>
-              );
-            })}
-            {activeLayers.length > 0 && (
-              <button
-                type="button"
-                className="cg-layer-reset-btn"
-                onClick={onClearLayers}
-              >
-                Clear layers
-              </button>
-            )}
-          </div>
-
-          {viewMode === 'textual' && !activeLayers.length ? (
-            <p className="cg-synthesis-copy">Choose one or more layers to see landmarks that match any of them.</p>
-          ) : (
-            <div className="cg-layer-synthesis" aria-live="polite">
-              <p className="cg-synthesis-copy">
-                <strong>{layerSynthesis.title}:</strong> {layerSynthesis.body}
-              </p>
-              {isMapVisible && <span className="cg-synthesis-stats">{layerSynthesis.statsLabel}</span>}
-            </div>
-          )}
-        </section>
-
-        <button type="button" className="cg-viewmode-btn" onClick={() => onNavigate('year', {
-          mode:'compare', seasonId:activeSeasonId, entityId:selectedEntityId,
-        })}>Compare planting and harvest</button>
-        <button type="button" className="cg-viewmode-btn" aria-pressed={viewMode === 'split'}
-          onClick={() => {
-            onViewMode(viewMode === 'split' ? 'map' : 'split');
-            if (viewMode === 'textual') {
-              setOptionsOpen(false);
-              requestAnimationFrame(() => {
-                optionsButton.current?.focus({ preventScroll: true });
-                optionsButton.current?.scrollIntoView({ block: 'center' });
-              });
-            }
-          }}>Map and text together</button>
-        <details><summary>How this landscape was reconstructed</summary>
-        <div
-          className="cg-reconstruction-drawer"
-          aria-label="Cartographic and historical basis"
-        >
-          <p>In Malinowski’s plans of Omarakana, the open plaza is surrounded by yam houses, with dwellings further out. Beyond the village, fences and poles divide the gardens.</p>
-          <p>We drew the lagoon, ridge, scrub and village closer together so a reader could follow the paths between them. The positions of the plots are illustrative.</p>
-          <button className="cg-viewmode-btn" onClick={() => onInspectPassage('p-ls-08')}>Read the map note</button>
-          <button className="cg-viewmode-btn" onClick={() => onNavigate('notebook',{passageId:'p-v1-22',entityId:'vakuta-sinaketa'})}>How did southern gardens differ?</button>
-        </div>
-        </details>
-      </div>
-    </>
+    <div className="garden-options" id="garden-options" hidden={!optionsOpen}>
+      {viewMode === 'textual' && seasonPicker}
+      <GardenLayers {...props} />
+      {viewMode === 'textual' && (
+        <>
+          <button type="button" onClick={() => onNavigate('year', { seasonId: activePhase.id, entityId: selectedEntityId })}>
+            See this season in the Turning Year
+          </button>
+          {reconstruction}
+        </>
+      )}
+    </div>
   );
 
   return (
@@ -510,7 +412,7 @@ export function LivingGardenView(props: LivingGardenViewProps): JSX.Element {
           <button type="button" aria-pressed={viewMode === 'textual'} onClick={() => onViewMode('textual')}>Explore as text</button>
         </div>
       </header>
-      {isMapVisible && gardenOptions}
+      {isMapVisible && seasonPicker}
       {viewMode === 'study' && (
         <section className="garden-study" aria-label="Taytu in a garden plot">
           <figure className="vine-plate">
@@ -548,7 +450,8 @@ export function LivingGardenView(props: LivingGardenViewProps): JSX.Element {
           aria-label="Omarakana and Buyagu Garden Map"
         >
           <div className="garden-map__navigation">
-            <h2 id="garden-zone-heading">Choose a place to explore</h2>
+            <h2 id="garden-zone-heading" className="sr-only">Choose a place to explore</h2>
+            {optionsToggle}
             <div className="garden-map__formats" role="group" aria-label="Map appearance">
               <button type="button" aria-pressed={renderer === '3d'} onClick={() => {
                 setWebglFailed(false);
@@ -559,6 +462,7 @@ export function LivingGardenView(props: LivingGardenViewProps): JSX.Element {
                 setRenderer('illustrated');
               }}>Illustrated map</button>
             </div>
+            {gardenOptions}
             <div className="cg-zone-pills" role="group" aria-labelledby="garden-zone-heading">
               <button
                 type="button"
@@ -649,6 +553,11 @@ export function LivingGardenView(props: LivingGardenViewProps): JSX.Element {
                     transform={`translate(${viewport.tx}, ${viewport.ty}) scale(${viewport.scale})`}
                   >
                     <GardenIllustratedLandscape season={seasonalPalette.state} />
+                  </g>
+                  {activeLayers.length > 0 && (
+                    <GardenAnnotations layers={activeLayers} illustrated={viewport} hotspots={sortedHotspots} />
+                  )}
+                  <g transform={`translate(${viewport.tx}, ${viewport.ty}) scale(${viewport.scale})`}>
                     <GardenLayerOverlays
                       hotspots={sortedHotspots}
                       entityMap={entityMap}
@@ -690,6 +599,7 @@ export function LivingGardenView(props: LivingGardenViewProps): JSX.Element {
               )}
             </section>
           )}
+          {activeLayers.length > 0 && <GardenLayerKey layers={activeLayers} />}
           <footer className="cg-stage-footer garden-map__caption">
             <div>
               <span className="cg-stage-season-pill">
@@ -697,8 +607,8 @@ export function LivingGardenView(props: LivingGardenViewProps): JSX.Element {
                   ? activePhase.kilivila
                   : seasonalPalette.badgeLabel}
               </span>
-              <span>{seasonalPalette.landscapeNote}</span>
-              <button className="source-link" onClick={() => onNavigate('year', {seasonId:activeSeasonId, entityId:selectedEntityId})}>See this season</button>
+              <span>{activePhase?.summary ?? seasonalPalette.landscapeNote}</span>{' '}
+              <button className="source-link" onClick={() => onNavigate('year', {seasonId:activeSeasonId, entityId:selectedEntityId})}>See this season in the Turning Year</button>
             </div>
             <span className="garden-map__credit">
               Interpretive reconstruction of Kiriwina and Omarakana
@@ -707,12 +617,13 @@ export function LivingGardenView(props: LivingGardenViewProps): JSX.Element {
                 : 'Textures drawn from the atlas’s AI illustrations.'}</small>
             </span>
           </footer>
+          {reconstruction}
         </section>
       )}
 
       {(viewMode === 'textual' || viewMode === 'split') && (
         <TextualLandscapeExplorer
-          options={viewMode === 'textual' ? gardenOptions : null}
+          options={viewMode === 'textual' ? <>{optionsToggle}{gardenOptions}</> : null}
           onClearLayers={onClearLayers}
           hotspots={sortedHotspots}
           entityMap={entityMap}

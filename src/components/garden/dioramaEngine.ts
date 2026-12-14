@@ -1,8 +1,9 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import type { GardenHotspot, GardenZone, LayerId } from '../../types/atlas';
+import type { GardenHotspot, GardenZone } from '../../types/atlas';
 import type { SpatialConnectionThread } from './GardenLayerOverlays';
-import { LAYER_DEFINITIONS, LAYER_MAP, type SeasonalPalette } from './gardenConfig';
+import type { Site } from './GardenAnnotations';
+import { LAYER_MAP, type SeasonalPalette } from './gardenConfig';
 import { createGardenWalk, type WalkAction, type WalkPerspective } from './gardenWalk';
 import { gardenPrint } from './gardenPrint';
 import { createArt, loadPlates } from './dioramaArt';
@@ -23,10 +24,9 @@ interface DioramaOptions {
   context: WebGL2RenderingContext;
   hotspots: GardenHotspot[];
   palette: SeasonalPalette;
-  layers: LayerId[];
   threads: SpatialConnectionThread[];
   zone: GardenZone | 'all';
-  onFrame: (markers: ProjectedPoint[], links: ProjectedPoint[][]) => void;
+  onFrame: (markers: ProjectedPoint[], links: ProjectedPoint[][], projectSite: (site: Site) => ProjectedPoint) => void;
   onFailure: () => void;
   onReset: () => void;
   onExitWalk: () => void;
@@ -111,10 +111,10 @@ export function createDiorama(options: DioramaOptions) {
   const art = createArt(options.plates);
   const garden = createLandscape(art);
   let season = createSeason(options.palette, art);
-  let layerFeatures = new THREE.Group();
   let connections = new THREE.Group();
-  scene.add(garden, season, layerFeatures, connections);
+  scene.add(garden, season, connections);
   const anchors = hotspots.map(hotspotAnchor);
+  const byEntity = new Map(hotspots.map((spot, index) => [spot.entityId, anchors[index]]));
   const byId = new Map(hotspots.map((spot, index) => [spot.id, anchors[index]]));
   let threadPositions: THREE.Vector3[][] = [];
   let width = 0;
@@ -140,6 +140,15 @@ export function createDiorama(options: DioramaOptions) {
     const y = (1 - projected.y) * height / 2;
     return { x, y, visible: (!perspective || point.distanceToSquared(walk.camera.position) < 25 ** 2) && projected.z >= -1 && projected.z <= 1
       && x >= 16 && x <= width - 16 && y >= 16 && y <= height - 16 };
+  }
+
+  const ground = new THREE.Vector3();
+  function projectSite([x, y, id]: Site) {
+    const anchor = id && byEntity.get(id);
+    if (anchor) return project(anchor);
+    const px = (x - 500) / 10;
+    const pz = (y - 340) / 10;
+    return project(ground.set(px, landHeight(px, pz) + 0.3, pz));
   }
 
   function invalidate() {
@@ -172,7 +181,12 @@ export function createDiorama(options: DioramaOptions) {
       onFailure();
       return;
     }
-    onFrame(anchors.map(project), perspective ? [] : threadPositions.map((points) => points.map(project)));
+    updateOverlay();
+  }
+
+  // Layer changes need the camera projection, not another WebGL render.
+  function updateOverlay() {
+    onFrame(anchors.map(project), perspective ? [] : threadPositions.map((points) => points.map(project)), projectSite);
   }
 
   function cameraPose(zone: GardenZone | 'all') {
@@ -294,7 +308,6 @@ export function createDiorama(options: DioramaOptions) {
     controls.enabled = !perspective;
     scene.background = perspective ? sky : null;
     scene.fog = perspective ? haze : null;
-    layerFeatures.visible = !perspective;
     connections.visible = !perspective;
     if (perspective) {
       flight = undefined;
@@ -418,31 +431,6 @@ export function createDiorama(options: DioramaOptions) {
     invalidate();
   }
 
-  function updateLayers(layers: LayerId[]) {
-    scene.remove(layerFeatures);
-    disposeModels(layerFeatures);
-    layerFeatures = new THREE.Group();
-    for (const layer of layers) {
-      const material = new THREE.LineBasicMaterial({ color: LAYER_MAP[layer].color, transparent: true, opacity: 0.8, depthTest: false });
-      hotspots.forEach((spot, index) => {
-        if (!spot.layers.includes(layer)) return;
-        const { x, z } = anchors[index];
-        const radius = 0.58 + LAYER_DEFINITIONS.findIndex((definition) => definition.id === layer) * 0.17;
-        const points = Array.from({ length: 25 }, (_, step) => {
-          const angle = step / 24 * Math.PI * 2;
-          const px = x + radius * Math.cos(angle);
-          const pz = z + radius * Math.sin(angle);
-          return new THREE.Vector3(px, Math.max(0, landHeight(px, pz)) + 0.29, pz);
-        });
-        layerFeatures.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(points), material));
-      });
-      if (!layerFeatures.children.some((item) => item instanceof THREE.Line && item.material === material)) material.dispose();
-    }
-    layerFeatures.visible = !perspective;
-    scene.add(layerFeatures);
-    invalidate();
-  }
-
   function updateThreads(threads: SpatialConnectionThread[]) {
     scene.remove(connections);
     disposeModels(connections);
@@ -485,7 +473,6 @@ export function createDiorama(options: DioramaOptions) {
   reduceMotion.addEventListener('change', invalidate);
 
   lightForSeason(options.palette);
-  updateLayers(options.layers);
   updateThreads(options.threads);
   resize();
 
@@ -499,7 +486,7 @@ export function createDiorama(options: DioramaOptions) {
     holdWalk,
     releaseWalk,
     updateSeason,
-    updateLayers,
+    updateOverlay,
     updateThreads,
     dispose() {
       if (closed) return;

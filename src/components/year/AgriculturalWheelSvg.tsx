@@ -62,7 +62,7 @@ function describeReadableLabelArc(
   return `M ${start.x} ${start.y} A ${radius} ${radius} 0 ${largeArc} ${flipped ? 0 : 1} ${end.x} ${end.y}`;
 }
 
-function renderBotanicalGrowthVignette(
+export function renderBotanicalGrowthVignette(
   state: CalendarPhase['gardenVisualState'],
   isSelected: boolean,
 ): JSX.Element {

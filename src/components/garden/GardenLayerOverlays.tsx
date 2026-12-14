@@ -120,6 +120,18 @@ export function renderInSituSpotGlyph(entity: AtlasEntity | undefined): JSX.Elem
   }
 }
 
+export function LayerPips({ layers }: { layers: LayerId[] }) {
+  return (
+    <g aria-hidden="true">
+      {layers.map((id, index) => {
+        const angle = (-60 + index * 40) * Math.PI / 180;
+        return <circle key={id} cx={Math.cos(angle) * 12.2} cy={Math.sin(angle) * 12.2}
+          r="2.4" fill={LAYER_MAP[id].color} stroke="#102E32" strokeWidth=".7" />;
+      })}
+    </g>
+  );
+}
+
 export function GardenLayerOverlays({
   hotspots,
   entityMap,
@@ -133,13 +145,6 @@ export function GardenLayerOverlays({
   onFocusStepHotspot,
   registerHotspotRef,
 }: GardenLayerOverlaysProps): JSX.Element {
-  const hasLand = activeLayers.includes('land');
-  const hasGrowth = activeLayers.includes('growth');
-  const hasPeople = activeLayers.includes('people');
-  const hasExchange = activeLayers.includes('exchange');
-  const hasWords = activeLayers.includes('words');
-  const hasMagic = activeLayers.includes('magic');
-
   const connectedEntityIds = new Set<string>();
   for (const thread of connectionThreads) {
     connectedEntityIds.add(thread.fromHotspot.entityId);
@@ -148,373 +153,6 @@ export function GardenLayerOverlays({
 
   return (
     <g className="cg-layer-overlays">
-      {/* ================================================================= */}
-      {/* 1. COMBINABLE MEANING LAYER VISUAL OVERLAYS (SPEC 8.3)            */}
-      {/* ================================================================= */}
-
-      {/* LAND LAYER: Tenure boundaries, baleko grid survey, uncut kaboma */}
-      {hasLand && (
-        <g className="cg-overlay-land" pointerEvents="none">
-          {/* Odila fallow rotational land */}
-          <rect
-            x="252"
-            y="124"
-            width="84"
-            height="444"
-            rx="6"
-            fill="#B6CB87"
-            fillOpacity="0.08"
-            stroke="#B6CB87"
-            strokeWidth="1.5"
-            strokeDasharray="6 4"
-          />
-          {/* Consecrated Buyagu perimeter & showcase Leywota highlight */}
-          <rect
-            x="354"
-            y="140"
-            width="334"
-            height="412"
-            rx="6"
-            fill="none"
-            stroke="#B6CB87"
-            strokeWidth="2"
-            strokeDasharray="9 4"
-          />
-          <rect
-            x="360"
-            y="256"
-            width="320"
-            height="94"
-            rx="4"
-            fill="#B6CB87"
-            fillOpacity="0.14"
-            stroke="#E8C879"
-            strokeWidth="1.6"
-          />
-          {/* Kaboma & Baku concentric tenure rings */}
-          <ellipse
-            cx="854"
-            cy="364"
-            rx="136"
-            ry="212"
-            fill="none"
-            stroke="#B6CB87"
-            strokeWidth="1.6"
-            strokeDasharray="7 5"
-          />
-          <ellipse
-            cx="854"
-            cy="364"
-            rx="62"
-            ry="98"
-            fill="#B6CB87"
-            fillOpacity="0.1"
-            stroke="#B6CB87"
-            strokeWidth="1.6"
-          />
-          {[
-            { x: 294, y: 114, text: 'ODILA · FALLOW DALA LAND' },
-            { x: 520, y: 122, text: 'BUYAGU · ALLOCATED BALEKO PLOTS' },
-            { x: 520, y: 249, text: 'LEYWOTA · STANDARD SHOWCASE PLOTS' },
-            { x: 854, y: 142, text: 'KABOMA · UNCUT GROVE BOUNDARY' },
-          ].map((tag) => (
-            <g key={tag.text} transform={`translate(${tag.x}, ${tag.y})`}>
-              <rect
-                x="-96"
-                y="-10"
-                width="192"
-                height="16"
-                rx="8"
-                fill="#102E32"
-                fillOpacity="0.9"
-                stroke="#B6CB87"
-                strokeWidth="0.9"
-              />
-              <text
-                x="0"
-                y="1.5"
-                textAnchor="middle"
-                fill="#DCE9BE"
-                fontSize="8"
-                fontFamily="'DM Sans', system-ui, sans-serif"
-                fontWeight="600"
-                letterSpacing="0.06em"
-              >
-                {tag.text}
-              </text>
-            </g>
-          ))}
-        </g>
-      )}
-
-      {/* GROWTH LAYER: Subterranean coral-humus pockets, root zones & vine spirals */}
-      {hasGrowth && (
-        <g className="cg-overlay-growth" pointerEvents="none">
-          {/* Underground root & humus cross-section lenses */}
-          {[
-            { cx: 218, cy: 268, rx: 28, ry: 18, label: 'Deep coral humus pocket' },
-            { cx: 536, cy: 308, rx: 46, ry: 26, label: 'Taytu sinistrorse vine & tubers' },
-            { cx: 626, cy: 486, rx: 38, ry: 22, label: 'Damp uri (taro) hollow' },
-            { cx: 472, cy: 332, rx: 40, ry: 22, label: 'Gridded baleko soil' },
-          ].map((lens) => (
-            <g key={lens.label} transform={`translate(${lens.cx}, ${lens.cy})`}>
-              <ellipse
-                cx="0"
-                cy="0"
-                rx={lens.rx}
-                ry={lens.ry}
-                fill="#203F2A"
-                fillOpacity="0.48"
-                stroke="#B6CB87"
-                strokeWidth="1.3"
-              />
-              {/* Fine subterranean root hair diagram */}
-              <path
-                d="M 0 -8 L 0 12 M 0 0 L -14 10 M 0 2 L 15 11 M -7 5 L -18 13 M 8 6 L 19 13"
-                fill="none"
-                stroke="#E8C879"
-                strokeWidth="1.05"
-                strokeLinecap="round"
-              />
-              <rect
-                x="-68"
-                y={lens.ry + 4}
-                width="136"
-                height="15"
-                rx="7.5"
-                fill="#102E32"
-                fillOpacity="0.9"
-                stroke="#527B50"
-                strokeWidth="0.9"
-              />
-              <text
-                x="0"
-                y={lens.ry + 14}
-                textAnchor="middle"
-                fill="#DCE9BE"
-                fontSize="8"
-                fontFamily="'DM Sans', system-ui, sans-serif"
-              >
-                {lens.label}
-              </text>
-            </g>
-          ))}
-        </g>
-      )}
-
-      {/* PEOPLE LAYER: Social roles, skilled labour & household rings */}
-      {hasPeople && (
-        <g className="cg-overlay-people" pointerEvents="none">
-          {[
-            { x: 436, y: 204, role: 'tokwaybagula · Master gardener' },
-            { x: 454, y: 416, role: 'pwakova · Women’s & household weeding' },
-            { x: 608, y: 196, role: 'towosi · Hereditary garden magician' },
-            { x: 854, y: 282, role: 'guyau · Paramount chief at baku' },
-            { x: 794, y: 468, role: 'Sister’s household · Urigubu recipient' },
-          ].map((marker) => (
-            <g key={marker.role} transform={`translate(${marker.x}, ${marker.y})`}>
-              <circle
-                cx="0"
-                cy="0"
-                r="14"
-                fill="#54B9B2"
-                fillOpacity="0.22"
-                stroke="#54B9B2"
-                strokeWidth="1.5"
-              />
-              <circle cx="0" cy="0" r="3.5" fill="#54B9B2" />
-              <rect
-                x="-78"
-                y="-28"
-                width="156"
-                height="16"
-                rx="8"
-                fill="#102E32"
-                fillOpacity="0.92"
-                stroke="#54B9B2"
-                strokeWidth="0.95"
-              />
-              <text
-                x="0"
-                y="-17.5"
-                textAnchor="middle"
-                fill="#D4F4F1"
-                fontSize="8"
-                fontFamily="'DM Sans', system-ui, sans-serif"
-                fontWeight="600"
-              >
-                {marker.role}
-              </text>
-            </g>
-          ))}
-        </g>
-      )}
-
-      {/* EXCHANGE LAYER: Animated urigubu harvest flow arcs & coastal wasi */}
-      {hasExchange && (
-        <g className="cg-overlay-exchange" pointerEvents="none">
-          {/* Primary Urigubu arc: Baleko / Kalimomyo -> Sister's Household Bwayma */}
-          <path
-            d="M 488 334 C 600 220, 718 228, 804 294"
-            fill="none"
-            stroke="#DD826D"
-            strokeWidth="2.8"
-            strokeDasharray="8 5"
-            className="cg-flow-path"
-          />
-          <polygon points="804,294 794,288 799,281" fill="#DD826D" />
-
-          {/* Tribute Urigubu arc: Showcase plot -> Chief's Great Bwayma on Baku */}
-          <path
-            d="M 604 304 C 686 244, 772 252, 846 320"
-            fill="none"
-            stroke="#E8C879"
-            strokeWidth="2.4"
-            strokeDasharray="7 5"
-            className="cg-flow-path"
-          />
-          <polygon points="846,320 835,316 840,309" fill="#E8C879" />
-
-          {/* Coastal-Inland Wasi exchange arc: Reef Lagoon <-> Village Baku */}
-          <path
-            d="M 144 462 C 330 596, 610 598, 796 446"
-            fill="none"
-            stroke="#54B9B2"
-            strokeWidth="2"
-            strokeDasharray="6 5"
-            className="cg-flow-path"
-          />
-
-          {[
-            { x: 654, y: 242, text: 'urigubu · ~50% harvest to sister’s household' },
-            { x: 734, y: 274, text: 'chiefly urigubu tribute → central bwayma' },
-            { x: 472, y: 562, text: 'wasi · coastal fish ↔ inland yams' },
-          ].map((arcLabel) => (
-            <g key={arcLabel.text} transform={`translate(${arcLabel.x}, ${arcLabel.y})`}>
-              <rect
-                x="-96"
-                y="-9"
-                width="192"
-                height="16"
-                rx="8"
-                fill="#102E32"
-                fillOpacity="0.92"
-                stroke="#DD826D"
-                strokeWidth="0.95"
-              />
-              <text
-                x="0"
-                y="1.5"
-                textAnchor="middle"
-                fill="#FAD0C6"
-                fontSize="8"
-                fontFamily="'DM Sans', system-ui, sans-serif"
-                fontWeight="600"
-              >
-                {arcLabel.text}
-              </text>
-            </g>
-          ))}
-        </g>
-      )}
-
-      {/* WORDS LAYER: Prominent in-situ Kilivila spatial vocabulary */}
-      {hasWords && (
-        <g className="cg-overlay-words" pointerEvents="none">
-          {[
-            { x: 88, y: 142, term: 'bwarita / lumata', gloss: 'sea & reef flat' },
-            { x: 214, y: 148, term: 'rayboag', gloss: 'coral ridge' },
-            { x: 296, y: 210, term: 'odila', gloss: 'uncut / fallow bush' },
-            { x: 354, y: 396, term: 'kali · pisila', gloss: 'fence & stile' },
-            { x: 438, y: 172, term: 'baleko · gubwatala', gloss: 'plot & square' },
-            { x: 604, y: 282, term: 'leywota', gloss: 'standard showcase plot' },
-            { x: 604, y: 526, term: 'tukulumwala', gloss: 'boundary stone heap' },
-            { x: 762, y: 204, term: 'kaboma', gloss: 'sacred uncut grove' },
-            { x: 854, y: 436, term: 'baku · bwayma', gloss: 'central place & storehouse' },
-          ].map((w) => (
-            <g key={w.term} transform={`translate(${w.x}, ${w.y})`}>
-              <rect
-                x="-64"
-                y="-13"
-                width="128"
-                height="25"
-                rx="6"
-                fill="#242C4B"
-                fillOpacity="0.94"
-                stroke="#E8C879"
-                strokeWidth="0.95"
-              />
-              <text
-                x="0"
-                y="-2"
-                textAnchor="middle"
-                fill="#E8C879"
-                fontSize="9.2"
-                fontStyle="italic"
-                fontFamily="var(--font-display)"
-                fontWeight="600"
-              >
-                {w.term}
-              </text>
-              <text
-                x="0"
-                y="8.5"
-                textAnchor="middle"
-                fill="#F1E9D6"
-                fontSize="7.2"
-                fontFamily="'DM Sans', system-ui, sans-serif"
-              >
-                {w.gloss}
-              </text>
-            </g>
-          ))}
-        </g>
-      )}
-
-      {/* MAGIC LAYER: Documented Towosi Rite Sequence Constellation (Vol. I & II) */}
-      {hasMagic && (
-        <g className="cg-overlay-magic" pointerEvents="none">
-          <path
-            d="M 902 406 C 740 418, 490 402, 362 336 L 418 222 L 654 316 C 728 304, 782 294, 826 284"
-            fill="none"
-            stroke="#E8C879"
-            strokeWidth="2"
-            strokeDasharray="4 4"
-          />
-          {[
-            { step: 'I', x: 902, y: 406, label: 'Kayaku council' },
-            { step: 'II', x: 362, y: 336, label: 'Yowota inauguration' },
-            { step: 'III', x: 418, y: 222, label: 'Kamkokola corner rite' },
-            { step: 'IV', x: 654, y: 316, label: 'Harvest rite' },
-            { step: 'V', x: 826, y: 284, label: 'Vilamalia anchoring' },
-          ].map((node) => (
-            <g key={node.step} transform={`translate(${node.x}, ${node.y})`}>
-              <circle
-                cx="0"
-                cy="0"
-                r="16"
-                fill="#E8C879"
-                fillOpacity="0.18"
-                stroke="#E8C879"
-                strokeWidth="1"
-              />
-              <circle cx="0" cy="0" r="8.5" fill="#242C4B" stroke="#E8C879" strokeWidth="1.2" />
-              <text
-                x="0"
-                y="3"
-                textAnchor="middle"
-                fill="#E8C879"
-                fontSize="7.8"
-                fontWeight="700"
-                fontFamily="'DM Sans', system-ui, sans-serif"
-              >
-                {node.step}
-              </text>
-            </g>
-          ))}
-        </g>
-      )}
-
       {/* ================================================================= */}
       {/* 2. RELATIONSHIP & FIRST DISCOVERY THREADS (SPEC 8.4) */}
       {/* ================================================================= */}
@@ -555,7 +193,7 @@ export function GardenLayerOverlays({
         const isConnectedPeer =
           !isSelected && connectedEntityIds.has(hotspot.entityId);
         const isTaytuFirstDiscovery =
-          Boolean(firstDiscoveryActive) && hotspot.entityId === 'taytu';
+          Boolean(firstDiscoveryActive) && !activeLayers.length && hotspot.entityId === 'taytu';
 
         const matchingLayers = activeLayers.filter((l) =>
           hotspot.layers.includes(l)
@@ -687,23 +325,7 @@ export function GardenLayerOverlays({
             />
             {renderInSituSpotGlyph(entity)}
 
-            {/* Layer color indicator pips around collar when layers are active */}
-            {matchingLayers.slice(0, 4).map((layerId, lIdx) => {
-              const angle = (-60 + lIdx * 40) * (Math.PI / 180);
-              const px = Math.cos(angle) * 12.2;
-              const py = Math.sin(angle) * 12.2;
-              return (
-                <circle
-                  key={layerId}
-                  cx={px}
-                  cy={py}
-                  r="2.4"
-                  fill={LAYER_MAP[layerId].color}
-                  stroke="#102E32"
-                  strokeWidth="0.7"
-                />
-              );
-            })}
+            {matchingLayers.length > 0 && <LayerPips layers={matchingLayers} />}
 
             {/* Show the place name when it is active or in focus. */}
             {showFullLabel && (

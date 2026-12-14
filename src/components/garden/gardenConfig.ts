@@ -95,8 +95,8 @@ export const LAYER_DEFINITIONS: LayerDefinition[] = [
     label: 'Growth',
     kilivilaHint: 'taytu · sopu',
     shortReveal: 'Crops, coral humus, vines & husbandry',
-    color: '#527B50',
-    badgeTextDark: false,
+    color: '#88c576',
+    badgeTextDark: true,
   },
   {
     id: 'people',
@@ -247,129 +247,32 @@ export const SEASONAL_PALETTES: Record<GardenVisualState, SeasonalPalette> = {
   },
 };
 
-const PAIR_SYNTHESES: Record<string, { title: string; body: string }> = {
-  'land+people': {
-    title: 'Territory & Social Organisation (Land + People)',
-    body: 'Sub-clan emergence rights (dala and tolipwaypwaya), pre-season kayaku plot allocation on the baku, and individual household cultivation rights map social standing directly onto physical baleko plots and the showcase leywota plots near the path.',
-  },
-  'growth+magic': {
-    title: 'Empirical Husbandry & Ritual Pacing (Growth + Magic)',
-    body: 'In Malinowski’s account, towosi rites at the baku, plot corners (kamkokola), and mounds pace and coordinate technical cultivation stages—never substituting for soil knowledge, weeding (pwakova), or staking, and presented here without asserting supernatural causation.',
-  },
-  'exchange+people': {
-    title: 'Kinship Materialised in Yams (People + Exchange)',
-    body: 'Roughly half of a married man’s finest taytu harvest moves out of his own garden plot as urigubu to fill the bwayma of his sister’s household—while later scholarship (Annette Weiner) shows how women’s doba wealth reciprocally sustains matrilineal dala continuity.',
-  },
-  'land+exchange': {
-    title: 'From Plot Soil to Public Prestige (Land + Exchange)',
-    body: 'Soil fertility inside fenced baleko plots is publicly evaluated first in conical kalimomyo garden bowers and then between the open horizontal logs of village bwayma storehouses encircling the baku.',
-  },
-  'magic+words': {
-    title: 'Pragmatic Speech in Situ (Words + Magic)',
-    body: 'Volume II analyses how ritual language (biga megwa) and everyday gardening terms take meaning from their spatial context of situation—anchored to fences, kamkokola posts, seed yams, and storehouse foundations rather than abstract lexicon pages.',
-  },
-  'land+words': {
-    title: 'A Named Landscape (Land + Words)',
-    body: 'Kilivila spatial vocabulary partitions the island from uncut sacred grove (kaboma) and fallow bush (odila) to consecrated enclosure (buyagu), individual plot (baleko), and working square (gubwatala).',
-  },
-  'exchange+magic': {
-    title: 'Enduring Abundance & Display (Exchange + Magic)',
-    body: 'Once urigubu yams fill village storehouses, vilamalia prosperity rites address the solidity and endurance of stored tubers on the baku rather than crop growth in the soil.',
-  },
-  'growth+land': {
-    title: 'Micro-Ecology of Coral Pockets (Land + Growth)',
-    body: 'Gardeners match crop species—twining taytu, deep-rooted ceremonial kuvi, and moisture-loving uri taro—to humus pockets in raised coral limestone and gridded baleko earth.',
-  },
+const LAYER_NOTES: Record<LayerId, string> = {
+  land: 'Follow the boundaries of the fallow bush, the fenced garden and the grove around Omarakana.',
+  growth: 'Look for pockets of coral soil, yam vines on stakes and taro in the wetter hollows.',
+  people: 'Find the gardeners, the towosi and the households that receive the harvest.',
+  exchange: 'Follow the arrows from yam plots to storehouses and between fishing and gardening villages.',
+  words: 'Read the Kilivila names for places and structures alongside their English meanings.',
+  magic: 'Follow the numbered rites from the kayaku council to the anchoring of stored yams.',
 };
 
-const SINGLE_SYNTHESES: Record<LayerId, { title: string; body: string }> = {
-  land: {
-    title: 'Land Layer: Plots, Boundaries & Dala Tenure',
-    body: 'Reveals how uncut sacred groves (kaboma), fallow bush (odila), fenced garden enclosures (buyagu), subdivided baleko plots, and central village ground (baku) organise rights of access and matriclan belonging.',
-  },
-  growth: {
-    title: 'Growth Layer: Crops, Coral Soil & Husbandry',
-    body: 'Highlights ecological gradients from coastal limestone pockets to volcanic-humus yam mounds, counter-clockwise taytu vine spirals on kavatam stakes, and seasonal plant development.',
-  },
-  people: {
-    title: 'People Layer: Skilled Labour, Roles & Kinship',
-    body: 'Shows where social roles intersect the landscape—from the paramount chief (guyau) and garden magician (towosi) on the baku to master gardeners (tokwaybagula) and communal weeding teams.',
-  },
-  exchange: {
-    title: 'Exchange Layer: Urigubu Flows, Gifts & Prestige',
-    body: 'Traces harvested tubers from garden plots and kalimomyo display bowers along the village path into sister-household bwayma storehouses and chiefly tribute bins.',
-  },
-  words: {
-    title: 'Words Layer: Kilivila Spatial & Practical Vocabulary',
-    body: 'Places indigenous Kiriwinian terminology directly onto the boundaries, tools, structures, and crops where Malinowski recorded speech in contexts of action.',
-  },
-  magic: {
-    title: 'Magic Layer: Documented Towosi Rite Sequence',
-    body: 'Maps the spatial sequence of public and plot-level agricultural rites—from kayaku and yowota inauguration to kamkokola corner structures and vilamalia storehouse anchoring—as an ethnographic institution.',
-  },
+const PAIR_NOTES: Record<string, string> = {
+  'land+people': 'Land rights shape who can cultivate each plot. Gardeners allocate plots at the kayaku council.',
+  'growth+magic': 'In Malinowski’s account, the towosi’s rites mark the rhythm of planting, weeding and staking.',
+  'exchange+people': 'A gardener sends urigubu yams to his sister’s household. Women’s wealth also sustains ties within the dala.',
+  'exchange+land': 'Gardeners display the harvest first in the plots and later in the village storehouses.',
+  'magic+words': 'Ritual speech takes its meaning from what the towosi does at fences, plot corners and storehouses.',
+  'land+words': 'Compare the names for a whole garden (buyagu), an individual plot (baleko) and a planting square (gubwatala).',
+  'exchange+magic': 'Once urigubu yams reach the storehouses, vilamalia rites concern how long the supply will last.',
+  'growth+land': 'Gardeners match crops to the soil, from yam mounds to damp hollows for taro.',
 };
 
-export function computeLayerSynthesis(
-  activeLayers: LayerId[],
-  matchingHotspots: number,
-  matchingRelations: number
-): { title: string; body: string; statsLabel: string } {
-  const statsLabel = `${matchingHotspots} landscape loci · ${matchingRelations} documented relations in view`;
-  if (activeLayers.length === 0) {
-    return {
-      title: 'Surface Landscape — Toggle Layers to Reveal Invisible Systems',
-      body: 'Activate any combination of Land, Growth, People, Exchange, Words, and Magic above to see how ecological, kinship, linguistic, and ritual systems coexist across the same physical ground.',
-      statsLabel: 'All landscape hotspots visible',
-    };
-  }
-
-  if (activeLayers.length === 1) {
-    const single = SINGLE_SYNTHESES[activeLayers[0]];
-    return { ...single, statsLabel };
-  }
-
-  const sorted = [...activeLayers].sort();
-  if (sorted.length === 2) {
-    const key = `${sorted[0]}+${sorted[1]}`;
-    if (PAIR_SYNTHESES[key]) {
-      return { ...PAIR_SYNTHESES[key], statsLabel };
-    }
-  }
-
-  const names = activeLayers.map((id) => LAYER_MAP[id].label).join(' + ');
-  const hasLandAndPeople =
-    activeLayers.includes('land') && activeLayers.includes('people');
-  const hasGrowthAndMagic =
-    activeLayers.includes('growth') && activeLayers.includes('magic');
-  const hasExchange = activeLayers.includes('exchange');
-
-  const clauses: string[] = [];
-  if (hasLandAndPeople) {
-    clauses.push(
-      'matrilineal dala land rights and kayaku plot divisions align territory with social roles'
-    );
-  }
-  if (hasGrowthAndMagic) {
-    clauses.push(
-      'practical yam husbandry and towosi ritual sequences unfold along a shared seasonal discipline (without implying supernatural causation)'
-    );
-  }
-  if (hasExchange) {
-    clauses.push(
-      'urigubu harvest transfers convert skilled garden work into visible affinal and political prestige in Omarakana’s bwayma ring'
-    );
-  }
-  if (clauses.length === 0) {
-    clauses.push(
-      'material cultivation, spatial terminology, and social obligations overlap on the same plots, fences, and village storehouses'
-    );
-  }
-
-  return {
-    title: `Combined Perspective (${names})`,
-    body: `Viewing ${names} together shows how ${clauses.join('; while ')}.`,
-    statsLabel,
-  };
+export function computeLayerSynthesis(layers: LayerId[]): string {
+  if (!layers.length) return 'Choose one or more layers to highlight matching landmarks.';
+  if (layers.length === 1) return LAYER_NOTES[layers[0]];
+  const pair = PAIR_NOTES[[...layers].sort().join('+')];
+  if (pair) return pair;
+  return layers.map(id => LAYER_MAP[id].label).join(' + ') + ' · Landmarks matching any of these layers are highlighted.';
 }
 
 export function formatRelationshipVerb(type: RelationshipType, label?: string): string {

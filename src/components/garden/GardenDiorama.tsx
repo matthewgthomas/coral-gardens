@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react';
 import type { AtlasEntity, GardenHotspot, GardenZone, LayerId } from '../../types/atlas';
-import { renderInSituSpotGlyph, type SpatialConnectionThread } from './GardenLayerOverlays';
+import { LayerPips, renderInSituSpotGlyph, type SpatialConnectionThread } from './GardenLayerOverlays';
 import type { createDiorama, Direction, MapTool, ProjectedPoint } from './dioramaEngine';
 import type { WalkAction, WalkPerspective } from './gardenWalk';
 import { LAYER_MAP, type SeasonalPalette } from './gardenConfig';
+import { GardenAnnotations, type DrawAnnotations, type Site } from './GardenAnnotations';
 import { GardenIllustratedLandscape } from './GardenIllustratedLandscape';
 import './GardenDiorama.css';
 
@@ -44,14 +45,15 @@ export function GardenDiorama(props: GardenDioramaProps) {
   const viewportRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const engineRef = useRef<ReturnType<typeof createDiorama> | null>(null);
+  const annotations = useRef<DrawAnnotations>(null);
   const markerRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const threadRefs = useRef<(HTMLButtonElement | null)[]>([]);
-  const current = useRef(props);
   const [loading, setLoading] = useState(true);
   const [markersShown, setMarkersShown] = useState(true);
   const [mapTool, setMapTool] = useState<MapTool>('orbit');
   const [perspective, setPerspective] = useState<WalkPerspective | null>(null);
-  current.current = props;
+  const current = useRef({ ...props, markersShown, perspective });
+  current.current = { ...props, markersShown, perspective };
 
   function changePerspective(next: WalkPerspective | null) {
     setPerspective(next);
@@ -75,7 +77,7 @@ export function GardenDiorama(props: GardenDioramaProps) {
       if (!cancelled) current.current.onFailure();
     };
 
-    function onFrame(markers: ProjectedPoint[], links: ProjectedPoint[][]) {
+    function onFrame(markers: ProjectedPoint[], links: ProjectedPoint[][], projectSite: (site: Site) => ProjectedPoint) {
       if (!viewport) return;
       const { activeLayers: layers, hotspots: points, selectedEntityId: selected, threads: relationships } = current.current;
       const width = viewport.clientWidth;
@@ -108,6 +110,7 @@ export function GardenDiorama(props: GardenDioramaProps) {
         if (show) visible.push(point);
         positionButton(threadRefs.current[index], point, show, width);
       }
+      annotations.current?.(projectSite, current.current.markersShown ? visible : [], Boolean(current.current.perspective));
       if (firstFrame) {
         firstFrame = false;
         setLoading(false);
@@ -136,7 +139,6 @@ export function GardenDiorama(props: GardenDioramaProps) {
           onExitWalk: () => changePerspective(null),
           hotspots: options.hotspots,
           palette: options.palette,
-          layers: options.activeLayers,
           threads: options.threads,
           zone: options.zoneRequest.id,
         });
@@ -158,8 +160,8 @@ export function GardenDiorama(props: GardenDioramaProps) {
   }, [palette]);
 
   useEffect(() => {
-    engineRef.current?.updateLayers(markersShown ? activeLayers : []);
-  }, [activeLayers, markersShown]);
+    engineRef.current?.updateOverlay();
+  }, [activeLayers]);
 
   useEffect(() => {
     engineRef.current?.updateThreads(markersShown ? threads : []);
@@ -202,7 +204,7 @@ export function GardenDiorama(props: GardenDioramaProps) {
                 <button type="button" className="cg-zoom-btn" aria-pressed={mapTool === 'orbit'} onClick={() => changeMapTool('orbit')}>Orbit</button>
               </div>
               <button type="button" className="garden-diorama__mode-button" onClick={() => changePerspective('villager')}>
-                Walk through the garden
+                Walk<span className="garden-diorama__walk-detail"> through the garden</span>
               </button>
             </>
           )}
@@ -214,6 +216,7 @@ export function GardenDiorama(props: GardenDioramaProps) {
             <span>{perspective === 'towosi'
               ? 'Start among the yam plots, where the towosi oversaw the timing of garden work and rites.'
               : 'Start on the baku, the village plaza ringed by yam storehouses.'}</span>
+            {activeLayers.length > 0 && <span>Nearby labels appear as you walk. Return to the map to see routes and boundaries.</span>}
             <span className="garden-diorama__pointer-help">Drag to look. Use the arrow keys to walk and turn, or W, A, S and D to move. Esc returns to the map.</span>
             <span className="garden-diorama__touch-help">Drag to look. Hold the arrows below to walk and turn.</span>
           </>
@@ -243,10 +246,16 @@ export function GardenDiorama(props: GardenDioramaProps) {
             <p className="garden-diorama__loading" role="status">Opening the 3D garden…</p>
           </>
         )}
+        {activeLayers.length > 0 && (
+          <svg className="garden-diorama__annotations" aria-label="Layers of meaning">
+            <GardenAnnotations ref={annotations} layers={activeLayers} hotspots={hotspots} />
+          </svg>
+        )}
         <div className="garden-diorama__markers" hidden={!markersShown} role="group" aria-label="Garden landmarks">
           {hotspots.map((hotspot, index) => {
             const selected = selectedEntityId === hotspot.entityId;
-            const layer = activeLayers.find((entry) => hotspot.layers.includes(entry));
+            const matches = activeLayers.filter(entry => hotspot.layers.includes(entry));
+            const layer = matches[0];
             const connected = linked.has(hotspot.entityId);
             const dimmed = activeLayers.length > 0 && !layer && !selected && !connected;
             const name = hotspot.kilivila ? `${hotspot.kilivila} (${hotspot.label})` : hotspot.label;
@@ -261,8 +270,7 @@ export function GardenDiorama(props: GardenDioramaProps) {
                 data-connected={connected}
                 data-dimmed={dimmed}
                 data-featured={OVERVIEW_LANDMARKS.has(hotspot.entityId)}
-                data-word={activeLayers.includes('words') && hotspot.layers.includes('words')
-                  && OVERVIEW_LANDMARKS.has(hotspot.entityId)}
+                data-matched={Boolean(layer)}
                 aria-pressed={selected}
                 aria-label={`${name} — ${hotspot.caption}`}
                 style={layer ? { '--marker-accent': LAYER_MAP[layer].color } as CSSProperties : undefined}
@@ -272,10 +280,12 @@ export function GardenDiorama(props: GardenDioramaProps) {
                 <svg className="garden-diorama__pin" aria-hidden="true" viewBox="-11 -11 22 22">
                   <circle cx="0" cy="0" r="10" fill="#26382e" stroke="var(--marker-accent)" strokeWidth="1.7" />
                   {renderInSituSpotGlyph(props.entityMap.get(hotspot.entityId))}
+                  {matches.length > 1 && <LayerPips layers={matches} />}
                 </svg>
                 <span className="garden-diorama__label" aria-hidden="true">
                   <strong>{hotspot.kilivila || hotspot.label}</strong>
                   {hotspot.kilivila && <span>{hotspot.label}</span>}
+                  {matches.length > 1 && <span className="garden-diorama__matches">{matches.map(id => LAYER_MAP[id].label).join(' · ')}</span>}
                 </span>
               </button>
             );

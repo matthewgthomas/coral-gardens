@@ -18,7 +18,10 @@
   background: radial-gradient(ellipse at 50% 38%, #f3efe4, #d9dfdc 78%, #c5d1d2);
 }
 
+.garden-diorama__annotations { pointer-events: none; }
+
 .garden-diorama__viewport canvas,
+.garden-diorama__annotations,
 .garden-diorama__markers {
   position: absolute;
   inset: 0;
@@ -108,14 +111,21 @@
   box-shadow: 0 0 0 4px #234138;
 }
 
+.garden-diorama__matches { display: block; margin-top: .25rem; font-weight: 700; }
+
 .garden-diorama__pin {
+  overflow: visible;
   width: 15px;
   height: 15px;
   filter: drop-shadow(0 1px 1px #251a0c99);
 }
 
 .garden-diorama__marker[data-featured='true'] .garden-diorama__pin,
-.garden-diorama__marker[data-connected='true'] .garden-diorama__pin {
+.garden-diorama__marker[data-matched='true'] .garden-diorama__pin,
+.garden-diorama__marker[data-connected='true'] .garden-diorama__matches { display: block; margin-top: .25rem; font-weight: 700; }
+
+.garden-diorama__pin {
+  overflow: visible;
   width: 20px;
   height: 20px;
 }
@@ -159,7 +169,6 @@
   color: #26382e;
 }
 
-.garden-diorama__marker[data-word='true'] .garden-diorama__label,
 .garden-diorama__marker:hover .garden-diorama__label,
 .garden-diorama__marker:focus-visible .garden-diorama__label,
 .garden-diorama__marker[aria-pressed='true'] .garden-diorama__label,
@@ -167,10 +176,6 @@
 .garden-diorama__thread:focus-visible .garden-diorama__label,
 .garden-diorama__thread[data-primary='true'] .garden-diorama__label {
   display: block;
-}
-
-.garden-diorama__marker[data-word='true']:not(:hover, :focus-visible, [aria-pressed='true']) .garden-diorama__label span {
-  display: none;
 }
 
 .garden-diorama__markers [data-edge='left'] .garden-diorama__label {
@@ -207,7 +212,7 @@
 }
 
 .garden-diorama__toolbar {
-  padding: 0.15rem 1rem 0.55rem;
+  padding: 0.55rem 1rem;
   background: #f3eedf;
 }
 
@@ -300,6 +305,7 @@
 }
 
 @media (max-width: 700px) {
+  .garden-diorama__walk-detail { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
   .garden-diorama__viewport { height: clamp(224px, 65vw, 420px); }
   .garden-diorama__toolbar,
   .garden-diorama__camera { padding-inline: 0.75rem; }

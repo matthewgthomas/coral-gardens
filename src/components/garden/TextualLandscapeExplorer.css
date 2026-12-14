@@ -144,60 +144,19 @@
   color: var(--muted);
 }
 .garden-index__layers { font-weight: 650; padding-bottom: .6rem; }
-.garden-index .garden-map-controls {
-  border-top: 1px solid var(--rule);
-  justify-content: space-between;
-  gap: 0 .65rem;
-  color: var(--muted);
-  font-size: .8rem;
-}
-.garden-index .garden-map-controls button { display: flex; align-items: center; gap: .65rem; }
+.garden-index .garden-options-toggle { justify-content: flex-start; }
 .garden-index:has(.garden-options:not([hidden])) {
   position: static;
   max-height: none;
   overflow: visible;
 }
-.garden-index .garden-options:not([hidden]) {
-  padding: .6rem 0;
-  gap: .3rem;
-  background: transparent;
-  color: inherit;
-}
-.garden-index :is(.cg-season-control, .cg-layers-panel, .cg-reconstruction-drawer) {
-  background: transparent;
-  padding: 0;
-  color: inherit;
-  border: none;
-}
-.garden-index .cg-season-select {
-  width: 100%;
-  max-width: 100%;
-  min-height: 44px;
-  color: inherit;
-  background: var(--limestone-light);
-  border-color: #80907e;
-  text-overflow: ellipsis;
-}
-.garden-index :is(.cg-season-label, .cg-layers-label, .cg-synthesis-copy, .cg-synthesis-copy strong) {
-  color: inherit;
-  letter-spacing: normal;
-  text-transform: none;
-}
-.garden-index .cg-layers-label { width: 100%; }
-.garden-index .cg-synthesis-copy { flex: auto; }
-.garden-index .cg-layer-toggle-btn {
-  padding: .4rem .65rem;
-  color: var(--soil-ink);
-  border: 1px solid #80907e;
-  text-decoration: none;
-  border-radius: 3px;
-}
-.garden-index .cg-layer-toggle-btn[aria-pressed='true'] { color: white; background: #304e3f; }
-.garden-index .cg-layer-toggle-btn:hover { background: var(--wash); color: var(--soil-ink); }
-.garden-index .cg-layer-toggle-btn[aria-pressed='true']:hover { background: #233f32; color: white; }
-.garden-index .cg-year-jump-btn:hover { background: none; }
-.garden-index .garden-options :is(.cg-viewmode-btn, summary) { color: var(--lagoon-blue); }
-.garden-index .cg-reconstruction-drawer { grid-template-columns: minmax(0, 1fr); }
+.garden-index .garden-options:not([hidden]) { display: grid; gap: .8rem; }
+.garden-index .garden-season__stages { display: none; }
+.garden-index .garden-season__current strong { font-size: 1rem; }
+.garden-index .garden-season__picker button { padding: 0; }
+.garden-index .cg-layers-bar strong { width: 100%; }
+.garden-index .cg-layer-toggle-btn { text-decoration: none; }
+.garden-index .garden-options .cg-layers-bar button { min-height: 44px; padding-inline: .55rem; }
 
 /* Continuous reading column */
 .garden-readings { min-width: 0; }
