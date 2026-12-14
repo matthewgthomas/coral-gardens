@@ -9,6 +9,7 @@ import { buildAtlasUrl } from '../../lib/router';
 
 export interface TopNavProps {
   subject: AtlasEntity | null;
+  clearSubjectHref: string;
   season: string | null;
   activePerspective: PerspectiveId;
   onFollowLink: (event: MouseEvent<HTMLAnchorElement>) => void;
@@ -17,7 +18,7 @@ export interface TopNavProps {
 }
 
 export function TopNav({
-  subject, season,
+  subject, clearSubjectHref, season,
   activePerspective,
   onFollowLink,
   onOpenSearch,
@@ -116,7 +117,7 @@ export function TopNav({
     </header>
     {subject && <div className="subject-line">
       Following <i>{subject.kilivila ?? subject.name}</i>
-      <a href={buildAtlasUrl({perspective:activePerspective, mode:activePerspective === 'garden' ? 'map' : undefined})}
+      <a href={clearSubjectHref}
         onClick={onFollowLink} aria-label="Clear subject and browse this view" title="Clear subject">×</a>
     </div>}
     </>

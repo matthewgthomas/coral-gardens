@@ -556,16 +556,36 @@ function makeViewProps(overrides = {}) {
 
   // Accessible Textual Landscape Explorer & Split View
   const gardenTextualHtml = renderWithOverrides(
-    React.createElement(H.LivingGardenView, makeViewProps({ selectedEntityId: 'taytu', activeViewMode:'textual' })),
+    React.createElement(H.LivingGardenView, makeViewProps({ selectedEntityId: 'taytu', activeViewMode: 'textual', activeLayers: [] })),
   );
   auditRenderedMarkup(gardenTextualHtml, 'LivingGardenView(Textual Explorer)');
   assert.match(gardenTextualHtml, /Textual Landscape Explorer/);
-  assert.match(gardenTextualHtml, /Omarakana/);
+  assert.match(gardenTextualHtml, /type="search"/);
+  for (const hotspot of atlasDataset.hotspots) {
+    assert.ok(gardenTextualHtml.includes(escapeReactHtml(hotspot.caption)), `Missing caption for ${hotspot.id}`);
+  }
 
+  for (const [query, name] of [['TÁITU', 'taytu'], ['baleko', 'baleko'], ['storehouse', 'bwayma']]) {
+    const searchHtml = renderWithOverrides(
+      React.createElement(H.LivingGardenView, makeViewProps({ activeViewMode: 'textual', activeLayers: [] })),
+      { byString: { '': query } },
+    );
+    assert.ok(searchHtml.includes(`Open folio for ${name}`));
+    assert.equal((searchHtml.match(/<article\b/g) ?? []).length, 1);
+  }
+
+  const activeLayers = ['magic', 'exchange'];
   const gardenSplitHtml = renderWithOverrides(
-    React.createElement(H.LivingGardenView, makeViewProps({ selectedEntityId: 'bwayma', activeViewMode:'split' })),
+    React.createElement(H.LivingGardenView, makeViewProps({ selectedEntityId: 'bwayma', activeViewMode: 'split', activeLayers })),
   );
   auditRenderedMarkup(gardenSplitHtml, 'LivingGardenView(Split View)');
+  for (const hotspot of atlasDataset.hotspots) {
+    assert.equal(
+      gardenSplitHtml.includes(`id="entry-${hotspot.id}"`),
+      hotspot.layers.some(layer => activeLayers.includes(layer)),
+      `Unexpected text result for ${hotspot.id} in split view`,
+    );
+  }
 
   recordPass(
     '3A. The Living Garden',

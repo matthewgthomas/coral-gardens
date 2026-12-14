@@ -8,6 +8,7 @@ import type {
 export interface ZoneDefinition {
   id: GardenZone;
   name: string;
+  shortName: string;
   kilivila: string;
   xMin: number;
   xMax: number;
@@ -20,50 +21,54 @@ export const GARDEN_ZONES: ZoneDefinition[] = [
   {
     id: 'reef_coast',
     name: 'Coral Reef & Lagoon',
+    shortName: 'Reef & lagoon',
     kilivila: 'lumata / bwarita',
     xMin: 0,
     xMax: 180,
     zoomTarget: { scale: 2.05, tx: 0, ty: -140 },
     summary:
-      'Shallow fringing reef and turquoise lagoon bordering the raised coral island, linking coastal fishing villages with inland yam-producing districts through regular reciprocity.',
+      'A shallow reef fringes the island. Regular exchanges link the fishing villages along the lagoon with the yam gardens of inland Kiriwina.',
     reconstructionNote:
-      'Schematic west-edge foreshortening bringing the coast alongside inland Kiriwina so maritime-agricultural links remain visible in one frame.',
+      'The atlas brings the coast closer to inland Kiriwina to show the ties between fishing villages and yam gardens.',
   },
   {
     id: 'rayboag_odila',
     name: 'Rayboag Ridge & Odila Bush',
+    shortName: 'Ridge & bush',
     kilivila: 'rayboag · odila',
     xMin: 180,
     xMax: 340,
     zoomTarget: { scale: 2.05, tx: -310, ty: -140 },
     summary:
-      'Elevated, honeycombed coral limestone ridge (rayboag) with deep humus pockets, descending inland into uncut or fallow low bush (odila) awaiting future garden rotation.',
+      'Deep pockets of humus fill the coral limestone of the ridge (rayboag). Inland, the ridge slopes down to low bush (odila), where land rests between periods of cultivation.',
     reconstructionNote:
-      'Cross-sectional geological synthesis after Malinowski Vol. I Ch. I descriptions of Kiriwina topography.',
+      'The profile of the ridge follows Malinowski’s description of Kiriwina in Volume I, Chapter I.',
   },
   {
     id: 'buyagu_garden',
     name: 'Consecrated Buyagu Garden',
+    shortName: 'Yam plots',
     kilivila: 'buyagu · baleko',
     xMin: 340,
     xMax: 700,
     zoomTarget: { scale: 1.75, tx: -410, ty: -115 },
     summary:
-      'The enclosed communal garden site bounded by a stout kali pig-fence, marked at plot corners by kamkokola prisms, and subdivided into baleko plots and gubwatala squares.',
+      'A stout fence (kali) keeps pigs out of the communal garden. Gardeners mark the corners of each plot (baleko) with kamkokola and divide the soil into planting squares (gubwatala).',
     reconstructionNote:
-      'Plot subdivisions, tula grid poles, kamkokola corner prisms, and kalimomyo bowers follow Malinowski Vol. I Figs. 3–5.',
+      'The plot divisions, tula poles, kamkokola corner posts and kalimomyo bowers follow Malinowski’s plans in Volume I, Figures 3–5.',
   },
   {
     id: 'village_baku',
     name: 'Omarakana Village & Baku',
+    shortName: 'Omarakana',
     kilivila: 'kaboma · bwayma · baku',
     xMin: 700,
     xMax: 1000,
     zoomTarget: { scale: 1.95, tx: -920, ty: -155 },
     summary:
-      'Surrounded by the uncut kaboma sacred grove, Omarakana arranges family dwellings in an outer ring, open-log bwayma yam houses in an inner ring, and the paramount chief’s storehouse on the central baku plaza.',
+      'A sacred grove (kaboma) surrounds Omarakana. Family dwellings form the outer ring and yam houses (bwayma) the inner ring. The paramount chief’s storehouse stands on the central plaza (baku).',
     reconstructionNote:
-      'Concentric dual-ring village geometry directly reflects Malinowski’s surveyed plan of Omarakana (1935, Vol. I, Fig. 2).',
+      'The two rings of buildings follow Malinowski’s surveyed plan of Omarakana (1935, Volume I, Figure 2).',
   },
 ];
 

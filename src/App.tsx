@@ -49,6 +49,7 @@ export function App(): JSX.Element {
   const firstDiscoveryActive = !firstDiscoveryCompleted && !wholeGardenOpened &&
     !route.drawerOpen && !route.seasonId && (!selectedEntityId || selectedEntityId === 'taytu');
   const gardenStudy = perspective === 'garden' && (mode === 'study' || (!mode && firstDiscoveryActive));
+  const readingGarden = perspective === 'garden' && (mode === 'textual' || mode === 'split');
 
   const [searchOpen, setSearchOpen] = useState(false);
   const [aboutOpen, setAboutOpen] = useState(false);
@@ -203,6 +204,9 @@ export function App(): JSX.Element {
         <>
           <TopNav
             subject={selectedEntity}
+            clearSubjectHref={buildAtlasUrl(readingGarden
+              ? { perspective, mode, layers: activeLayers, seasonId: route.seasonId }
+              : { perspective, mode: perspective === 'garden' ? 'map' : undefined })}
             season={route.seasonId}
             activePerspective={perspective}
             onFollowLink={followLink}

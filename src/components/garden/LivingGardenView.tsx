@@ -40,13 +40,6 @@ interface LivingGardenViewProps extends AtlasViewProps {
   onOpenWholeGarden?: () => void;
 }
 
-const ZONE_LABELS: Record<GardenZone, string> = {
-  reef_coast: 'Reef & lagoon',
-  rayboag_odila: 'Ridge & bush',
-  buyagu_garden: 'Yam plots',
-  village_baku: 'Omarakana',
-};
-
 const FIRST_DISCOVERY_PRIORITY = [
   'urigubu',
   'bwayma',
@@ -95,6 +88,7 @@ export function LivingGardenView(props: LivingGardenViewProps): JSX.Element {
     activeViewMode === 'textual' || activeViewMode === 'split'
     ? activeViewMode : firstDiscoveryActive ? 'study' : 'map';
   const [optionsOpen, setOptionsOpen] = useState(false);
+  const optionsButton = useRef<HTMLButtonElement>(null);
   const [renderer, setRenderer] = useState<'3d' | 'illustrated'>('illustrated');
   const [harvestOpen, setHarvestOpen] = useState(() => ['yagogu','taytumwala','urigubu'].includes(selectedEntityId ?? ''));
   const [webglFailed, setWebglFailed] = useState(false);
@@ -387,101 +381,110 @@ export function LivingGardenView(props: LivingGardenViewProps): JSX.Element {
     [sortedHotspots.length]
   );
 
-  return (
-    <div className="cg-living-garden">
-      <header className="garden-head">
-        <h1>The Living Garden</h1>
-        <div className="garden-tools" role="group" aria-label="Garden view">
-          <button type="button" aria-pressed={viewMode === 'study'} onClick={() => onViewMode('study')}>Yam study</button>
-          <button type="button" aria-pressed={isMapVisible} onClick={() => onViewMode('map')}>Whole garden</button>
-          <button type="button" aria-pressed={viewMode === 'textual'} onClick={() => onViewMode('textual')}>Explore as text</button>
-        </div>
-      </header>
-      {viewMode !== 'study' && (
-        <div className="garden-map-controls">
-          <button type="button" aria-expanded={optionsOpen} aria-controls="garden-options"
-            onClick={() => setOptionsOpen(!optionsOpen)}>Map options</button>
-          {activePhase && <span>{activePhase.kilivila}</span>}
-
-        </div>
-      )}
-      <div className="garden-options" id="garden-options" hidden={viewMode === 'study' || !optionsOpen}>
-          {activePhase && (
-            <div className="cg-season-control">
-              <label htmlFor="cg-garden-season-select" className="cg-season-label">
-                Season:
-              </label>
-              <select
-                id="cg-garden-season-select"
-                className="cg-season-select"
-                value={activePhase.id}
-                onChange={(e) => onSelectSeason(e.target.value)}
-              >
-                {dataset.calendar.map((phase) => (
-                  <option key={phase.id} value={phase.id}>
-                    {phase.kilivila} — {phase.name}
-                  </option>
-                ))}
-              </select>
-              <button
-                type="button"
-                className="cg-year-jump-btn"
-                onClick={() =>
-                  onNavigate('year', { seasonId: activePhase.id })
-                }
-              >
-                Turning Year →
-              </button>
-            </div>
-          )}
-
-      <section className="cg-layers-panel" aria-label="Layers of meaning">
-        <div className="cg-layers-bar" role="group" aria-label="Toggle layers of meaning">
-          <span className="cg-layers-label">Layers of meaning:</span>
-          {LAYER_DEFINITIONS.map((layer) => {
-            const isActive = activeLayers.includes(layer.id);
-            return (
-              <button
-                key={layer.id}
-                type="button"
-                className="cg-layer-toggle-btn"
-                aria-pressed={isActive}
-                title={`${layer.label}: ${layer.shortReveal}`}
-                onClick={() => onToggleLayer(layer.id)}
-              >
-                <span
-                  className="cg-layer-dot"
-                  style={{ backgroundColor: layer.color }}
-                  aria-hidden="true"
-                />
-                <span>{layer.label}</span>
-              </button>
-            );
-          })}
-          {activeLayers.length > 0 && (
+  const gardenOptions = (
+    <>
+      <div className="garden-map-controls">
+        <button ref={optionsButton} type="button" aria-expanded={optionsOpen} aria-controls="garden-options"
+          onClick={() => {
+            setOptionsOpen(!optionsOpen);
+            if (!optionsOpen && viewMode === 'textual') {
+              requestAnimationFrame(() => optionsButton.current?.scrollIntoView({ block: 'start' }));
+            }
+          }}>
+          {viewMode === 'textual' ? 'Season & layers' : 'Map options'}
+        </button>
+        {activePhase && <span>{activePhase.kilivila}</span>}
+      </div>
+      <div className="garden-options" id="garden-options" hidden={!optionsOpen}>
+        {activePhase && (
+          <div className="cg-season-control">
+            <label htmlFor="cg-garden-season-select" className="cg-season-label">
+              Season:
+            </label>
+            <select
+              id="cg-garden-season-select"
+              className="cg-season-select"
+              value={activePhase.id}
+              onChange={(e) => onSelectSeason(e.target.value)}
+            >
+              {dataset.calendar.map((phase) => (
+                <option key={phase.id} value={phase.id}>
+                  {phase.kilivila} — {phase.name}
+                </option>
+              ))}
+            </select>
             <button
               type="button"
-              className="cg-layer-reset-btn"
-              onClick={onClearLayers}
+              className="cg-year-jump-btn"
+              onClick={() =>
+                onNavigate('year', { seasonId: activePhase.id })
+              }
             >
-              Clear layers
+              Turning Year →
             </button>
-          )}
-        </div>
+          </div>
+        )}
 
-        <div className="cg-layer-synthesis" aria-live="polite">
-          <p className="cg-synthesis-copy">
-            <strong>{layerSynthesis.title}:</strong> {layerSynthesis.body}
-          </p>
-          <span className="cg-synthesis-stats">{layerSynthesis.statsLabel}</span>
-        </div>
-      </section>
+        <section className="cg-layers-panel" aria-label="Layers of meaning">
+          <div className="cg-layers-bar" role="group" aria-label="Toggle layers of meaning">
+            <span className="cg-layers-label">Layers of meaning:</span>
+            {LAYER_DEFINITIONS.map((layer) => {
+              const isActive = activeLayers.includes(layer.id);
+              return (
+                <button
+                  key={layer.id}
+                  type="button"
+                  className="cg-layer-toggle-btn"
+                  aria-pressed={isActive}
+                  title={`${layer.label}: ${layer.shortReveal}`}
+                  onClick={() => onToggleLayer(layer.id)}
+                >
+                  <span
+                    className="cg-layer-dot"
+                    style={{ backgroundColor: layer.color }}
+                    aria-hidden="true"
+                  />
+                  <span>{layer.label}</span>
+                </button>
+              );
+            })}
+            {activeLayers.length > 0 && (
+              <button
+                type="button"
+                className="cg-layer-reset-btn"
+                onClick={onClearLayers}
+              >
+                Clear layers
+              </button>
+            )}
+          </div>
+
+          {viewMode === 'textual' && !activeLayers.length ? (
+            <p className="cg-synthesis-copy">Choose one or more layers to see landmarks that match any of them.</p>
+          ) : (
+            <div className="cg-layer-synthesis" aria-live="polite">
+              <p className="cg-synthesis-copy">
+                <strong>{layerSynthesis.title}:</strong> {layerSynthesis.body}
+              </p>
+              {isMapVisible && <span className="cg-synthesis-stats">{layerSynthesis.statsLabel}</span>}
+            </div>
+          )}
+        </section>
 
         <button type="button" className="cg-viewmode-btn" onClick={() => onNavigate('year', {
           mode:'compare', seasonId:activeSeasonId, entityId:selectedEntityId,
         })}>Compare planting and harvest</button>
         <button type="button" className="cg-viewmode-btn" aria-pressed={viewMode === 'split'}
-          onClick={() => onViewMode(viewMode === 'split' ? 'map' : 'split')}>Map and text together</button>
+          onClick={() => {
+            onViewMode(viewMode === 'split' ? 'map' : 'split');
+            if (viewMode === 'textual') {
+              setOptionsOpen(false);
+              requestAnimationFrame(() => {
+                optionsButton.current?.focus({ preventScroll: true });
+                optionsButton.current?.scrollIntoView({ block: 'center' });
+              });
+            }
+          }}>Map and text together</button>
         <details><summary>How this landscape was reconstructed</summary>
         <div
           className="cg-reconstruction-drawer"
@@ -494,6 +497,20 @@ export function LivingGardenView(props: LivingGardenViewProps): JSX.Element {
         </div>
         </details>
       </div>
+    </>
+  );
+
+  return (
+    <div className="cg-living-garden" data-view={viewMode}>
+      <header className="garden-head">
+        <h1>The Living Garden</h1>
+        <div className="garden-tools" role="group" aria-label="Garden view">
+          <button type="button" aria-pressed={viewMode === 'study'} onClick={() => onViewMode('study')}>Yam study</button>
+          <button type="button" aria-pressed={isMapVisible} onClick={() => onViewMode('map')}>Whole garden</button>
+          <button type="button" aria-pressed={viewMode === 'textual'} onClick={() => onViewMode('textual')}>Explore as text</button>
+        </div>
+      </header>
+      {isMapVisible && gardenOptions}
       {viewMode === 'study' && (
         <section className="garden-study" aria-label="Taytu in a garden plot">
           <figure className="vine-plate">
@@ -560,7 +577,7 @@ export function LivingGardenView(props: LivingGardenViewProps): JSX.Element {
                   title={zone.name}
                   onClick={() => handleJumpZone(zone.id)}
                 >
-                  {ZONE_LABELS[zone.id]}
+                  {zone.shortName}
                 </button>
               ))}
             </div>
@@ -695,6 +712,8 @@ export function LivingGardenView(props: LivingGardenViewProps): JSX.Element {
 
       {(viewMode === 'textual' || viewMode === 'split') && (
         <TextualLandscapeExplorer
+          options={viewMode === 'textual' ? gardenOptions : null}
+          onClearLayers={onClearLayers}
           hotspots={sortedHotspots}
           entityMap={entityMap}
           relationships={dataset.relationships}
