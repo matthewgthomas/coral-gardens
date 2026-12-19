@@ -127,7 +127,7 @@
     "kilivila": "gubwatala",
     "altSpellings": ["tula square"],
     "summary": "Neat rectangular subdivisions laid out with poles across a cleared baleko to order planting, weeding, and aesthetic inspection.",
-    "extended": "After gabugabu burning, a diligent gardener lays straight sticks (tula) at right angles across the cleared soil of his baleko, dividing it into small, regular squares called gubwatala. This grid lets husband and wife pace planting and pwakova weeding methodically, adapt to pockets of coral rock, and exhibit the clean, geometric order expected of a master gardener (tokwaybagula). Corner squares near paths receive particular care during towosi rites.",
+    "extended": "After gabu burning, a diligent gardener lays straight sticks (tula) at right angles across the cleared soil of his baleko, dividing it into small, regular squares called gubwatala. This grid lets husband and wife pace planting and pwakova weeding methodically, adapt to pockets of coral rock, and exhibit the clean, geometric order expected of a master gardener (tokwaybagula). Corner squares near paths receive particular care during towosi rites.",
     "significance": "Reveals the visual and mathematical orderliness of Trobriand horticulture—uniting work discipline, public pride, and ritual attention.",
     "layers": ["land", "growth", "magic", "words"],
     "spatialContext": "Fine-grained grid inside each baleko plot within the buyagu.",
@@ -247,7 +247,7 @@
     "kilivila": "kema",
     "altSpellings": ["ligogu", "beku"],
     "summary": "Cutting implement—historically polished greenstone blades, by 1915 hafted trade-iron axes—central to clearing scrub, cutting poles, and inaugural rites.",
-    "extended": "Alongside the dayma, the kema completes the gardener's core toolkit. Men wield it during takaywa to fell saplings, trim branches for gabugabu burning, notch kali fence posts, and dress massive kamkokola timbers. During the yowota rite, gardeners lay their kema before the towosi to be wrapped with aromatic herbs, linking tool, labour, and ritual authority before clearing begins. Ceremonial polished greenstone blades (beku) simultaneously circulated as high-ranking wealth.",
+    "extended": "Alongside the dayma, the kema completes the gardener's core toolkit. Men wield it during takaywa to fell saplings, trim branches for gabu burning, notch kali fence posts, and dress massive kamkokola timbers. During the yowota rite, gardeners lay their kema before the towosi to be wrapped with aromatic herbs, linking tool, labour, and ritual authority before clearing begins. Ceremonial polished greenstone blades (beku) simultaneously circulated as high-ranking wealth.",
     "significance": "Bridges everyday forest-clearing work, early twentieth-century trade-iron shifts, and ceremonial value.",
     "layers": ["growth", "magic", "people", "exchange"],
     "spatialContext": "Active across odila bush felling, buyagu fence building, and towosi rites.",
@@ -311,19 +311,20 @@
   {
     "id": "liku",
     "type": "object_plant",
-    "name": "Storehouse Log Compartments",
+    "name": "Yam Storehouse Compartments",
     "kilivila": "liku",
-    "altSpellings": ["liku beams", "chief's great bwayma"],
-    "summary": "The horizontal log cribbing and vertical internal bins of a major bwayma, partitioning gift harvests by donor and lineage.",
-    "extended": "Inside a large open-walled bwayma, upright poles divide the log crib (liku) into distinct vertical compartments, while the term liku also designates the monumental chiefly storehouse as a whole. Each bin can hold yams contributed by a specific brother-in-law or tributary headman, layered carefully with the largest, smoothest tubers facing outward toward the gaps between the liku logs so passers-by on the baku can gauge the fullness and age of the stores.",
+    "altSpellings": [],
+    "summary": "Liku can refer to a storage compartment or log of a yam house and to a wooden receptacle.",
+    "extended": "Lawton describes divisions of storage space and layers marked by the logs in a bwaima. Malinowski also records senses for a log cabin, a wooden crate and the contents of a yam house.",
     "significance": "Shows how interior architectural geometry indexes social accounting—preserving who gave what within the collective store.",
     "layers": ["exchange", "people", "words"],
     "spatialContext": "Structural interior of prominent bwayma facing the village baku.",
     "temporalPhaseIds": ["phase-urigubu-bwayma", "phase-vilamalia-milamala"],
     "illustration": "bwayma",
-    "passageIds": ["p-v1-13", "p-v2-07"],
+    "passageIds": ["p-v1-13", "p-v2-07", "p-word-storehouse", "p-word-liku"],
     "evidenceCategory": "documented_account",
-    "reviewStatus": "verified"
+    "reviewStatus": "verified",
+    "uncertainties": "Usage depends on the object and what the speaker is referring to. The sources record additional senses outside yam storage."
   },
   {
     "id": "baku",
@@ -435,12 +436,12 @@
     "type": "kinship",
     "name": "Matrilineal Sub-Clan",
     "kilivila": "dala",
-    "altSpellings": ["veyola", "sub-clan"],
+    "altSpellings": ["sub-clan"],
     "summary": "Localized matrilineal descent group tracing origin from a common ancestress's emergence place, holding collective title to soil, rank, and hereditary magic.",
     "extended": "Every Trobriander inherits identity, bodily substance, ancestral spirit continuity (baloma), social rank, and localized land citizenship through the mother's line (dala). While four broad clans span the islands, it is the specific local dala—such as the aristocratic Tabalu of Omarakana—that owns named tracts of garden soil, holds hereditary towosi garden magic, obligates brothers to provision married sisters through urigubu, and renews its unity through women's doba distributions at mortuary sagali.",
     "significance": "Serves as the structural backbone linking soil ownership, magical inheritance, brother-sister exchange, and ancestral return.",
     "layers": ["people", "land", "exchange", "magic"],
-    "spatialContext": "Anchored to localized emergence sites (obukula), village sections, and named baleko garden tracts.",
+    "spatialContext": "Anchored to local histories of ancestral emergence, village sections and named baleko garden tracts.",
     "temporalPhaseIds": ["phase-kayaku", "phase-urigubu-bwayma", "phase-vilamalia-milamala"],
     "illustration": "dala",
     "passageIds": ["p-v1-12", "p-v1-16", "p-v1-17", "p-ls-01"],
@@ -460,7 +461,7 @@
     "spatialContext": "Resides beside the central baku and great open-log bwayma in Omarakana.",
     "temporalPhaseIds": ["phase-kayaku", "phase-urigubu-bwayma", "phase-vilamalia-milamala"],
     "illustration": "bwayma",
-    "passageIds": ["p-v1-04", "p-v1-05", "p-v1-12", "p-v1-13"],
+    "passageIds": ["p-v1-04", "p-v1-05", "p-v1-12", "p-v1-13", "p-word-guyau", "p-v1-20"],
     "evidenceCategory": "documented_account",
     "uncertainties": "By 1915–1918, colonial magistrates and mission pressure were already curtailing chiefly polygyny, measurably shrinking To'uluwa's annual urigubu receipts during Malinowski's stay.",
     "reviewStatus": "verified"
@@ -513,7 +514,7 @@
     "spatialContext": "Rooted in localized village territories and surrounding buyagu tracts.",
     "temporalPhaseIds": ["phase-kayaku"],
     "illustration": "dala",
-    "passageIds": ["p-v1-16", "p-v1-17", "p-v2-06"],
+    "passageIds": ["p-v1-16", "p-v1-17", "p-v2-06", "p-word-tenure", "p-word-land"],
     "evidenceCategory": "reported_knowledge",
     "reviewStatus": "verified"
   },
@@ -521,16 +522,15 @@
     "id": "sister-household",
     "type": "social_group",
     "name": "Sister's Marital Household",
-    "kilivila": "lubou / veyola household",
     "altSpellings": ["affinal recipient household"],
     "summary": "The virilocal household formed by a woman's marriage—recipient of annual urigubu yams cultivated by her matrilineal brother.",
-    "extended": "Because marriage residence is virilocal (a wife moves to her husband's village) while descent is matrilineal (she and her children remain members of her brother's dala), every married household sits at an intersection of two lineages. A brother remains lifelong guardian of his sister and maternal uncle (kada) to her children; delivering urigubu baskets into her marital household's bwayma publicly honours her standing, provisions her children, and sustains ongoing reciprocal obligations with her husband (lubou).",
+    "extended": "In the arrangement described here, a married woman resides with her husband and remains a member of her own dala along with her children. Her brother is the children’s maternal uncle, kada. His annual urigubu gift goes to his sister’s marital household, an obligation involving the in-law relation described by lubou.",
     "significance": "A basket’s destination links the grower to the people who will store and use the yams.",
     "layers": ["people", "exchange"],
     "spatialContext": "Situated in the outer ring of family dwellings paired with an inner-ring bwayma around the village plaza.",
     "temporalPhaseIds": ["phase-urigubu-bwayma"],
     "illustration": "urigubu",
-    "passageIds": ["p-v1-12", "p-ls-01", "p-ls-02"],
+    "passageIds": ["p-v1-12", "p-v2-09", "p-word-kada", "p-word-lubou", "p-word-affinity"],
     "evidenceCategory": "documented_account",
     "reviewStatus": "verified"
   },
@@ -547,7 +547,7 @@
     "spatialContext": "Convenes publicly on the Omarakana baku before moving out to inspect the chosen buyagu site.",
     "temporalPhaseIds": ["phase-kayaku"],
     "illustration": "kayaku",
-    "passageIds": ["p-v1-05", "p-v2-01", "p-v2-06"],
+    "passageIds": ["p-v1-05", "p-v2-01", "p-v2-06", "p-word-council"],
     "evidenceCategory": "documented_account",
     "reviewStatus": "verified"
   },
@@ -558,7 +558,7 @@
     "kilivila": "takaywa",
     "altSpellings": ["cutting the bush"],
     "summary": "Energetic communal and household felling of fallow saplings and brushwood with kema axes immediately following inaugural rites.",
-    "extended": "Once the towosi has struck the soil at yowota, groups of men enter the rested odila tract wielding kema axes to slash undergrowth, fell low trees,lop branches so sunlight can dry the slash, and set aside straight poles useful for fencing or staking. Often enlivened by friendly rivalry and occasional communal work feasts (tammwala), takaywa converts dense green scrub into an open expanse awaiting the dry-season burn.",
+    "extended": "Once the towosi has struck the soil at yowota, groups of men enter the rested odila tract wielding kema axes to slash undergrowth, fell low trees,lop branches so sunlight can dry the slash, and set aside straight poles useful for fencing or staking. Often enlivened by friendly rivalry and occasional communal work feasts, takaywa converts dense green scrub into an open expanse awaiting the dry-season burn.",
     "significance": "Marks the physical opening of the garden landscape and coordinates shared clearing across adjacent plots.",
     "layers": ["growth", "people", "land"],
     "spatialContext": "Sweeps across the newly designated buyagu tract at the edge of the odila bush.",
@@ -572,16 +572,16 @@
     "id": "gabugabu",
     "type": "practice",
     "name": "Burning the Dried Scrub",
-    "kilivila": "gabugabu",
-    "altSpellings": ["wakayse", "firing the garden"],
-    "summary": "Controlled firing of sun-dried brushwood across the cleared tract, releasing mineral-rich wood ash into the shallow coral soil.",
-    "extended": "After weeks of drying under sun and breeze, the towosi initiates ritual firing and the dried slash blazes across the future buyagu in gabugabu, followed immediately by koumwala—gathering unburned sticks into small secondary bonfires, sweeping ash into crevices, piling coral stones into tukulumwala, and laying out gubwatala squares. Agronomically, ash enriches potassium and phosphorus in limestone humus while heat suppresses surface pests and weed seeds.",
+    "kilivila": "gabu",
+    "altSpellings": [],
+    "summary": "Burning dried brush after cutting back fallow growth.",
+    "extended": "In Malinowski’s account, gabu names the burning of the garden or the ceremony that includes it. Gardeners follow the burn by clearing the remaining stones and debris, a task called koumwala.",
     "significance": "Combines ritual purification and ecological nutrient cycling at the transition from fallow scrub to ordered plot.",
     "layers": ["growth", "magic", "land"],
     "spatialContext": "Across the newly cleared buyagu floor prior to planting.",
     "temporalPhaseIds": ["phase-takaywa-gabugabu", "phase-yowota-koumwala"],
     "illustration": "baleko",
-    "passageIds": ["p-v1-07"],
+    "passageIds": ["p-v1-07", "p-word-burning", "p-word-gabu"],
     "evidenceCategory": "documented_account",
     "culturalSensitivityNote": "Describes agronomic burning and plot-clearing stages only; restricted towosi torch-rites are not reproduced.",
     "reviewStatus": "verified"
@@ -599,7 +599,7 @@
     "spatialContext": "Begins in the towosi's dwelling on the baku and culminates on the showcase leywota plot inside the buyagu.",
     "temporalPhaseIds": ["phase-yowota-koumwala"],
     "illustration": "towosi",
-    "passageIds": ["p-v1-06", "p-v2-08"],
+    "passageIds": ["p-v1-06", "p-v2-08", "p-word-burning"],
     "evidenceCategory": "documented_account",
     "culturalSensitivityNote": "Public ceremonial sequence summarized from Vol. I Chapter II; hereditary verbal spells are withheld.",
     "reviewStatus": "verified"
@@ -628,7 +628,7 @@
     "kilivila": "pwakova",
     "altSpellings": ["weeding the plots"],
     "summary": "Essential, sustained care of growing plots—performed predominantly by women working individually or in lively communal groups.",
-    "extended": "Tropical rains awaken fast-growing weeds that would quickly smother young taytu shoots if left unchecked. Across the growing months, women kneel systematically square by gubwatala square with short digging sticks or shell scrapers to uproot weeds (pwakova), keeping the coral earth spotless around climbing vines. Communal weeding parties (kammamalu) bring women of a village or lineage together in reciprocal work groups, highlighting gender complementarity inside plot production.",
+    "extended": "Tropical rains awaken fast-growing weeds that would quickly smother young taytu shoots if left unchecked. Across the growing months, women kneel systematically square by gubwatala square with short digging sticks or shell scrapers to uproot weeds (pwakova), keeping the coral earth spotless around climbing vines. Communal weeding parties bring women of a village or lineage together in reciprocal work groups, highlighting gender complementarity inside plot production.",
     "significance": "Corrects any impression that Trobriand gardening is exclusively male labour: women's meticulous pwakova is indispensable to every harvest.",
     "layers": ["growth", "people"],
     "spatialContext": "Across planted gubwatala squares throughout the buyagu enclosure.",
@@ -643,7 +643,7 @@
     "type": "ritual",
     "name": "First-Fruits Harvest Rite",
     "kilivila": "isunapulo",
-    "altSpellings": ["okwala", "early harvest rite"],
+    "altSpellings": [],
     "summary": "Ritual lifting of custom-bound restrictions allowing the harvest of early uri taro and kuvi yams before the main taytu crop matures.",
     "extended": "As the wet season yields to cooler breezes, early gardens (kaymugwa) produce mature taro corms and large kuvi tubers while main taytu vines are still swelling underground. Performing isunapulo (paired later with okwala over maturing main gardens), the towosi ritually opens early digging, ending lean-season belt-tightening and providing fresh food for households and small exchanges.",
     "significance": "Demonstrates how ritual thresholds pace staggered crop harvests across different garden types.",
@@ -651,7 +651,7 @@
     "spatialContext": "Focused on kaymugwa early plots and selected corners of the buyagu.",
     "temporalPhaseIds": ["phase-isunapulo"],
     "illustration": "uri",
-    "passageIds": ["p-v1-10", "p-v2-08"],
+    "passageIds": ["p-v1-10", "p-v2-08", "p-word-harvest"],
     "evidenceCategory": "documented_account",
     "culturalSensitivityNote": "Summarizes seasonal timing and public observance without reproducing restricted spell texts.",
     "reviewStatus": "verified"
@@ -704,7 +704,7 @@
     "spatialContext": "Centred on the swept Omarakana baku surrounded by filled bwayma storehouses.",
     "temporalPhaseIds": ["phase-vilamalia-milamala"],
     "illustration": "milamala",
-    "passageIds": ["p-v1-14", "p-ls-07"],
+    "passageIds": ["p-v1-14", "p-ls-07", "p-word-milamala", "p-word-abundance", "p-1916-baloma"],
     "evidenceCategory": "documented_account",
     "reviewStatus": "verified"
   },
@@ -739,7 +739,7 @@
     "spatialContext": "Staged in measured heaps across the central village baku.",
     "temporalPhaseIds": ["phase-vilamalia-milamala"],
     "illustration": "peta",
-    "passageIds": ["p-v1-14", "p-v2-09", "p-ls-01"],
+    "passageIds": ["p-v1-14", "p-v2-09", "p-ls-01", "p-word-council", "p-word-doba"],
     "evidenceCategory": "documented_account",
     "reviewStatus": "verified"
   },
@@ -799,16 +799,16 @@
     "id": "doba-womens-wealth",
     "type": "interpretation",
     "name": "Women's Banana-Leaf Wealth (Weiner Critique)",
-    "kilivila": "doba / nununiga",
-    "altSpellings": ["banana-leaf bundles", "fibrous skirts"],
-    "summary": "Annette Weiner's landmark ethnographic discovery that women's banana-leaf bundles and skirts (doba) anchor matrilineal continuity alongside men's yam stores.",
-    "extended": "Conducting fieldwork in Kiriwina in the 1970s–1980s, Annette B. Weiner demonstrated a critical blind spot in Coral Gardens: because Malinowski centred men's yam plots and bwayma storehouses, he treated women largely as recipients rather than autonomous economic actors. In reality, women manufacture and control tens of thousands of scraped banana-leaf bundles and dyed fibrous skirts (doba), distributed at vast mortuary sagali to reclaim dala land and identity when a lineage member dies—and men's annual urigubu yams directly help provision husbands to support wives' doba obligations.",
+    "kilivila": "doba",
+    "altSpellings": [],
+    "summary": "Women’s banana-leaf wealth, including skirts and bundles, is central to Trobriand mortuary distributions.",
+    "extended": "Annette Weiner’s research foregrounded women’s work in producing and distributing skirts and bundles at sagali. Later accounts distinguish the bundles, nununiga, from other forms of doba. Lawton records doba as a word for a skirt, and ethnographers also use it as a collective label for these forms of wealth.",
     "significance": "Essential critical perspective showing how later feminist ethnography transforms our understanding of why urigubu yams move as they do.",
     "layers": ["exchange", "people", "words"],
     "spatialContext": "Produced beneath village kaboma shade and distributed in counted heaps across the central baku at mortuary sagali.",
     "temporalPhaseIds": ["phase-urigubu-bwayma", "phase-vilamalia-milamala"],
     "illustration": "peta",
-    "passageIds": ["p-ls-01", "p-ls-02"],
+    "passageIds": ["p-ls-01", "p-ls-02", "p-word-doba", "p-word-doba-lawton"],
     "evidenceCategory": "later_scholarship",
     "reviewStatus": "verified"
   },
@@ -953,6 +953,509 @@
     "illustration": "rayboag",
     "passageIds": ["p-v1-01", "p-v1-04", "p-ls-08"],
     "evidenceCategory": "illustrative_reconstruction",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "bwarita",
+    "type": "linguistic_concept",
+    "name": "Sea",
+    "kilivila": "bwarita",
+    "altSpellings": [
+      "bolita"
+    ],
+    "summary": "Used when distinguishing the sea from dry land.",
+    "extended": "The contrast with pwaypwaya can distinguish the visible land from the sea even far from any garden.",
+    "significance": "The contrast between bwarita and pwaypwaya distinguishes sea from dry land.",
+    "layers": [
+      "land",
+      "words"
+    ],
+    "illustration": "rayboag",
+    "passageIds": [
+      "p-word-land",
+      "p-word-bolita"
+    ],
+    "evidenceCategory": "documented_account",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "lumata",
+    "type": "linguistic_concept",
+    "name": "Open sea or shoreline, depending on usage",
+    "kilivila": "lumata",
+    "altSpellings": [],
+    "summary": "Malinowski locates lumata in the open water to the east and north of Kiriwina.",
+    "extended": "The historical topographic sense and Lawton’s shoreline sense refer to different parts of the coastal landscape.",
+    "significance": "Malinowski’s open-sea sense of lumata sits within the broader vocabulary of bwarita, the sea.",
+    "layers": [
+      "land",
+      "words"
+    ],
+    "illustration": "rayboag",
+    "passageIds": [
+      "p-word-land",
+      "p-word-lumata"
+    ],
+    "evidenceCategory": "documented_account",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "pwaypwaya",
+    "type": "linguistic_concept",
+    "name": "Earth, land, or cultivable soil",
+    "kilivila": "pwaypwaya",
+    "altSpellings": [
+      "pwaipwaia"
+    ],
+    "summary": "The meaning can shift from dry land at sea to the earth worked in a named garden.",
+    "extended": "In accounts of landholding it can also refer to the land over which a community holds rights.",
+    "significance": "Pwaypwaya in tolipwaypwaya refers to the land in which people hold rights.",
+    "layers": [
+      "land",
+      "words"
+    ],
+    "illustration": "baleko",
+    "passageIds": [
+      "p-word-land",
+      "p-word-soil"
+    ],
+    "evidenceCategory": "documented_account",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "dakuna",
+    "type": "linguistic_concept",
+    "name": "Stone, rock, or stony ground",
+    "kilivila": "dakuna",
+    "altSpellings": [],
+    "summary": "Used of a stone and, in a classification of terrain, of rocky ground.",
+    "extended": "The word can name a discrete object or help describe whether a stretch of land can be cultivated.",
+    "significance": "Malinowski distinguishes stony ground from cultivable soil in the narrower sense of pwaypwaya.",
+    "layers": [
+      "land",
+      "words"
+    ],
+    "illustration": "rayboag",
+    "passageIds": [
+      "p-word-land"
+    ],
+    "evidenceCategory": "documented_account",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "tapopu",
+    "type": "linguistic_concept",
+    "name": "Garden planted with taro",
+    "kilivila": "tapopu",
+    "altSpellings": [],
+    "summary": "Used of a garden devoted to uri rather than the mixed crops of a kaymugwa garden.",
+    "extended": "The word identifies land by the crop grown on it. Moisture is part of the setting that makes such gardens possible.",
+    "significance": "Malinowski identifies tapopu as a type of garden cultivated specifically for uri.",
+    "layers": [
+      "growth",
+      "words"
+    ],
+    "illustration": "uri",
+    "passageIds": [
+      "p-word-land"
+    ],
+    "evidenceCategory": "documented_account",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "leywota",
+    "type": "linguistic_concept",
+    "name": "Representative plot in a garden enclosure",
+    "kilivila": "leywota",
+    "altSpellings": [],
+    "summary": "Malinowski describes leywota as specially designated plots by the route into the garden.",
+    "extended": "The designation concerns a plot’s place within the larger garden and the collective work carried out there.",
+    "significance": "Leywota gives a special designation to certain baleko in the enclosure.",
+    "layers": [
+      "land",
+      "words"
+    ],
+    "illustration": "baleko",
+    "passageIds": [
+      "p-word-clearing"
+    ],
+    "evidenceCategory": "documented_account",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "tula",
+    "type": "linguistic_concept",
+    "name": "Stick or line marking a garden subdivision",
+    "kilivila": "tula",
+    "altSpellings": [],
+    "summary": "Sticks and boundary lines mark off the planting squares inside a baleko.",
+    "extended": "The term can refer to the physical marker or the boundary it marks. In gardening texts the context anchors the sense.",
+    "significance": "Tula sticks helped mark the boundaries of a gubwatala.",
+    "layers": [
+      "growth",
+      "words"
+    ],
+    "illustration": "baleko",
+    "passageIds": [
+      "p-word-clearing"
+    ],
+    "evidenceCategory": "documented_account",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "koumwala",
+    "type": "linguistic_concept",
+    "name": "Clearing a plot for planting",
+    "kilivila": "koumwala",
+    "altSpellings": [],
+    "summary": "After the burn, gardeners remove stones, charred sticks, and other debris.",
+    "extended": "Malinowski treats this as garden-specific preparation and connects it to laying out the squares inside the plot.",
+    "significance": "After gabu, koumwala prepares the ground for subdivision and planting.",
+    "layers": [
+      "growth",
+      "words"
+    ],
+    "illustration": "baleko",
+    "passageIds": [
+      "p-word-clearing",
+      "p-word-koumwala"
+    ],
+    "evidenceCategory": "documented_account",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "kammamalu",
+    "type": "ritual",
+    "name": "Rite associated with taytu forming tuber clusters",
+    "kilivila": "kammamalu",
+    "altSpellings": [],
+    "summary": "The name appears in Malinowski’s discussion of rites during yam growth.",
+    "extended": "The public description relates the rite to tubers forming in the ground.",
+    "significance": "The documented rite concerns the formation of taytu tuber clusters.",
+    "layers": [
+      "magic",
+      "words"
+    ],
+    "illustration": "taytu",
+    "passageIds": [
+      "p-word-growth"
+    ],
+    "evidenceCategory": "documented_account",
+    "reviewStatus": "verified",
+    "culturalSensitivityNote": "The entry gives the public name and agricultural context of the rite. Formulae and performance instructions are outside this reading."
+  },
+  {
+    "id": "okwala",
+    "type": "ritual",
+    "name": "Rite associated with the ripening and harvest of taytu",
+    "kilivila": "okwala",
+    "altSpellings": [],
+    "summary": "Accounts from Omarakana and Sinaketa connect the rite to ripening taytu and bringing the new crop home.",
+    "extended": "Its place in the taytu cycle distinguishes it from isunapulo, which concerns taro and large yams.",
+    "significance": "Okwala concerns taytu, while isunapulo concerns uri and kuvi.",
+    "layers": [
+      "magic",
+      "words"
+    ],
+    "illustration": "taytu",
+    "passageIds": [
+      "p-word-harvest"
+    ],
+    "evidenceCategory": "documented_account",
+    "reviewStatus": "verified",
+    "culturalSensitivityNote": "The entry gives the public name and agricultural context of the rite. Formulae and performance instructions are outside this reading."
+  },
+  {
+    "id": "tonagowa",
+    "type": "linguistic_concept",
+    "name": "Foolish or inept person",
+    "kilivila": "tonagowa",
+    "altSpellings": [],
+    "summary": "Malinowski records the term in criticism of a gardener’s work. Other uses concern a person’s general ability.",
+    "extended": "The English gloss may sound like a description of an occupation if the gardening example is read in isolation.",
+    "significance": "In the gardening example, tonagowa is a criticism, while tokwaybagula praises a capable and dedicated gardener.",
+    "layers": [
+      "exchange",
+      "words"
+    ],
+    "illustration": "dayma",
+    "passageIds": [
+      "p-word-tonagowa",
+      "p-word-tonagowa-lawton"
+    ],
+    "evidenceCategory": "documented_account",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "wasi",
+    "type": "practice",
+    "name": "Ceremonial partnership exchanging produce for fish",
+    "kilivila": "wasi",
+    "altSpellings": [],
+    "summary": "Inland partners bring yams, taro or other garden produce to fishing partners, who return fish later.",
+    "extended": "The obligation to accept and repay an initial gift continues across transactions between the same partners.",
+    "significance": "Malinowski describes inland partners using fish received through wasi for large food distributions.",
+    "layers": [
+      "exchange",
+      "words"
+    ],
+    "illustration": "peta",
+    "passageIds": [
+      "p-word-wasi"
+    ],
+    "evidenceCategory": "documented_account",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "nununiga",
+    "type": "object_plant",
+    "name": "Bundles of prepared banana leaves",
+    "kilivila": "nununiga",
+    "altSpellings": [],
+    "summary": "Women prepare and count the bundles for mortuary distributions and other exchanges.",
+    "extended": "The bundles are one form of wealth discussed under doba and have their own uses in exchange.",
+    "significance": "Nununiga identifies the bundles within the collective ethnographic category doba.",
+    "layers": [
+      "exchange",
+      "words"
+    ],
+    "illustration": "peta",
+    "passageIds": [
+      "p-word-doba"
+    ],
+    "evidenceCategory": "later_scholarship",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "malia",
+    "type": "linguistic_concept",
+    "name": "Plenty or prosperity",
+    "kilivila": "malia",
+    "altSpellings": [],
+    "summary": "Used for abundant food and for a period marked by good harvests.",
+    "extended": "The word can describe well-being made possible by abundance as well as the amount of food available.",
+    "significance": "Malinowski uses malia for abundance and prosperity in his discussion of plenty and dearth.",
+    "layers": [
+      "exchange",
+      "words"
+    ],
+    "illustration": "bwayma",
+    "passageIds": [
+      "p-word-abundance"
+    ],
+    "evidenceCategory": "documented_account",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "molu",
+    "type": "linguistic_concept",
+    "name": "Hunger, dearth, or famine",
+    "kilivila": "molu",
+    "altSpellings": [],
+    "summary": "Used for hunger and for periods when food runs short.",
+    "extended": "The scale depends on context, from the experience of hunger to a season of widespread shortage.",
+    "significance": "Malinowski uses molu for hunger and for the seasons and conditions associated with food shortage.",
+    "layers": [
+      "exchange",
+      "words"
+    ],
+    "illustration": "bwayma",
+    "passageIds": [
+      "p-word-abundance"
+    ],
+    "evidenceCategory": "documented_account",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "veyola",
+    "type": "kinship",
+    "name": "Kindred, especially close maternal relatives",
+    "kilivila": "veyola",
+    "altSpellings": [],
+    "summary": "Used in reference to people one recognises as kin, especially within the local maternal group.",
+    "extended": "Dala names a descent group. Veyola centres on who counts as kin in a given relationship or setting.",
+    "significance": "Close maternal relatives may belong to one’s dala and be described as veyola.",
+    "layers": [
+      "exchange",
+      "words"
+    ],
+    "illustration": "dala",
+    "passageIds": [
+      "p-word-veyola"
+    ],
+    "evidenceCategory": "later_scholarship",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "kada",
+    "type": "kinship",
+    "name": "Mother’s brother, or his sister’s child in reciprocal use",
+    "kilivila": "kada",
+    "altSpellings": [
+      "kadala"
+    ],
+    "summary": "The word identifies a relation between a maternal uncle and his sister’s child.",
+    "extended": "Which relative is meant depends on the direction of the relationship and whose kin are being described.",
+    "significance": "A married woman’s brother is the kada of her children in the maternal-uncle sense.",
+    "layers": [
+      "exchange",
+      "words"
+    ],
+    "illustration": "dala",
+    "passageIds": [
+      "p-word-kada",
+      "p-word-affinity"
+    ],
+    "evidenceCategory": "later_scholarship",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "lubou",
+    "type": "kinship",
+    "name": "Term between in-laws, including a man and his wife’s brother",
+    "kilivila": "lubou",
+    "altSpellings": [
+      "luboula",
+      "lubou-la"
+    ],
+    "summary": "The term identifies an affinal relationship. One use concerns the men connected through a sister’s marriage.",
+    "extended": "Some accounts record it reciprocally for the sister’s husband. Lawton also gives a use between women related by marriage.",
+    "significance": "The husband and his wife’s brother can be described through this relation without naming the household itself.",
+    "layers": [
+      "exchange",
+      "words"
+    ],
+    "illustration": "urigubu",
+    "passageIds": [
+      "p-word-lubou",
+      "p-word-affinity"
+    ],
+    "evidenceCategory": "later_scholarship",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "mona",
+    "type": "linguistic_concept",
+    "name": "Pudding usually made from taro",
+    "kilivila": "mona",
+    "altSpellings": [
+      "momola"
+    ],
+    "summary": "A preparation of cooked and crushed taro. Malinowski includes it among possible forms of repayment.",
+    "extended": "Mona describes a prepared food that can be given in its own right.",
+    "significance": "Both Malinowski and Lawton describe a form of mona made with uri.",
+    "layers": [
+      "growth",
+      "words"
+    ],
+    "illustration": "uri",
+    "passageIds": [
+      "p-word-mona-kayasa",
+      "p-word-mona"
+    ],
+    "evidenceCategory": "documented_account",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "kayasa",
+    "type": "practice",
+    "name": "Organised communal undertaking or period of competition",
+    "kilivila": "kayasa",
+    "altSpellings": [],
+    "summary": "Malinowski illustrates the term with a competitive harvest at Omarakana in 1918.",
+    "extended": "The scale of the undertaking matters. Lawton also records the term in contexts outside gardening.",
+    "significance": "Malinowski’s Omarakana example concerns a kayasa organised around the harvest.",
+    "layers": [
+      "exchange",
+      "words"
+    ],
+    "illustration": "kuvi",
+    "passageIds": [
+      "p-word-mona-kayasa",
+      "p-word-kayasa"
+    ],
+    "evidenceCategory": "documented_account",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "obukula",
+    "type": "place",
+    "name": "Named ancestral emergence place near Laba’i",
+    "kilivila": "Obukula",
+    "altSpellings": [],
+    "summary": "Malinowski identifies Obukula as a particular site in accounts of ancestral emergence near Laba’i.",
+    "extended": "The name refers to a place in these accounts. The narratives connect this site with the histories and rank of particular groups.",
+    "significance": "Accounts of emergence at Obukula bear on the histories and rank of descent groups.",
+    "layers": [
+      "land",
+      "words"
+    ],
+    "illustration": "dala",
+    "passageIds": [
+      "p-word-obukula"
+    ],
+    "evidenceCategory": "documented_account",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "waiwaia",
+    "type": "linguistic_concept",
+    "name": "Child in the womb or spirit child in accounts of rebirth",
+    "kilivila": "waiwaia",
+    "altSpellings": [],
+    "summary": "Malinowski and Senft record the word in accounts of new life and the return of a spirit from Tuma.",
+    "extended": "The word also occurs in descriptions of human development. The sources differ in how far they extend its use after birth.",
+    "significance": "In the accounts cited, a baloma can return as a waiwaia.",
+    "layers": [
+      "magic",
+      "words"
+    ],
+    "illustration": "milamala",
+    "passageIds": [
+      "p-word-waiwaia",
+      "p-word-waiwaia-senft"
+    ],
+    "evidenceCategory": "documented_account",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "biga-sopa",
+    "type": "linguistic_concept",
+    "name": "Register of joking, indirect or unvouched-for speech",
+    "kilivila": "biga sopa",
+    "altSpellings": [],
+    "summary": "Senft describes a register used for forms of talk that include jokes, stories, gossip and harvest shouts.",
+    "extended": "Calling speech sopa can signal how listeners should take it, including whether the speaker is vouching for its truth.",
+    "significance": "Senft distinguishes biga sopa from other registers, including biga megwa.",
+    "layers": [
+      "magic",
+      "words"
+    ],
+    "illustration": "baku",
+    "passageIds": [
+      "p-word-biga-sopa"
+    ],
+    "evidenceCategory": "later_scholarship",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "tamgogula",
+    "type": "practice",
+    "name": "An organised period of communal garden work",
+    "kilivila": "tamgogula",
+    "altSpellings": [],
+    "summary": "Malinowski uses tamgogula when a chief or headman calls neighbours together to work on the village gardens. People cut the bush together and then take turns working individual plots.",
+    "extended": "The term applies to the arrangement for joint work. The work could include shared meals or feasts during the period and at its close.",
+    "significance": "People could cut the bush together within a period of communal work Malinowski calls tamgogula.",
+    "layers": [
+      "growth",
+      "words"
+    ],
+    "illustration": "kema",
+    "passageIds": [
+      "p-word-tamgogula"
+    ],
+    "evidenceCategory": "documented_account",
     "reviewStatus": "verified"
   }
 ]

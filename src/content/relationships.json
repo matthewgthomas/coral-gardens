@@ -926,7 +926,7 @@
     "target": "gabugabu",
     "type": "precedes",
     "label": "dries felled slash for seasonal burning",
-    "explanation": "Saplings and brushwood felled during takaywa dry under trade-wind sun for several weeks before controlled gabugabu firing sweeps the tract.",
+    "explanation": "Saplings and brushwood felled during takaywa dry under trade-wind sun for several weeks before controlled gabu firing sweeps the tract.",
     "layers": [
       "growth",
       "land"
@@ -945,7 +945,7 @@
     "target": "gubwatala",
     "type": "precedes",
     "label": "clears ash floor for plot squaring",
-    "explanation": "Following gabugabu burning, gardeners sweep unburned sticks, pile coral stones into tukulumwala, and lay poles dividing each plot into gubwatala squares.",
+    "explanation": "Following gabu burning, gardeners sweep unburned sticks, pile coral stones into tukulumwala, and lay poles dividing each plot into gubwatala squares.",
     "layers": [
       "growth",
       "land"
@@ -2230,6 +2230,448 @@
     ],
     "scope": "Kiriwina villages (1915–1980s)",
     "evidenceCategory": "later_scholarship",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-word-bwarita",
+    "source": "bwarita",
+    "target": "pwaypwaya",
+    "type": "is_associated_with",
+    "label": "contrasts with dry land",
+    "explanation": "The contrast between bwarita and pwaypwaya distinguishes sea from dry land.",
+    "layers": [
+      "land",
+      "words"
+    ],
+    "passageIds": [
+      "p-word-land",
+      "p-word-bolita"
+    ],
+    "scope": "Trobriand usage in the cited records",
+    "evidenceCategory": "documented_account",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-word-lumata",
+    "source": "lumata",
+    "target": "bwarita",
+    "type": "is_associated_with",
+    "label": "names a coastal or marine setting",
+    "explanation": "Malinowski’s open-sea sense of lumata sits within the broader vocabulary of bwarita, the sea.",
+    "layers": [
+      "land",
+      "words"
+    ],
+    "passageIds": [
+      "p-word-land",
+      "p-word-lumata"
+    ],
+    "scope": "Trobriand usage in the cited records",
+    "evidenceCategory": "documented_account",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-word-pwaypwaya",
+    "source": "pwaypwaya",
+    "target": "tolipwaypwaya",
+    "type": "is_associated_with",
+    "label": "appears in the title of landholders",
+    "explanation": "Pwaypwaya in tolipwaypwaya refers to the land in which people hold rights.",
+    "layers": [
+      "land",
+      "words"
+    ],
+    "passageIds": [
+      "p-word-land",
+      "p-word-soil"
+    ],
+    "scope": "Trobriand usage in the cited records",
+    "evidenceCategory": "documented_account",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-word-dakuna",
+    "source": "dakuna",
+    "target": "pwaypwaya",
+    "type": "is_associated_with",
+    "label": "contrasts with workable soil",
+    "explanation": "Malinowski distinguishes stony ground from cultivable soil in the narrower sense of pwaypwaya.",
+    "layers": [
+      "land",
+      "words"
+    ],
+    "passageIds": [
+      "p-word-land"
+    ],
+    "scope": "Trobriand usage in the cited records",
+    "evidenceCategory": "documented_account",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-word-tapopu",
+    "source": "tapopu",
+    "target": "uri",
+    "type": "is_associated_with",
+    "label": "names a garden devoted to taro",
+    "explanation": "Malinowski identifies tapopu as a type of garden cultivated specifically for uri.",
+    "layers": [
+      "growth",
+      "words"
+    ],
+    "passageIds": [
+      "p-word-land"
+    ],
+    "scope": "Trobriand usage in the cited records",
+    "evidenceCategory": "documented_account",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-word-leywota",
+    "source": "leywota",
+    "target": "baleko",
+    "type": "is_associated_with",
+    "label": "designates a representative garden plot",
+    "explanation": "Leywota gives a special designation to certain baleko in the enclosure.",
+    "layers": [
+      "land",
+      "words"
+    ],
+    "passageIds": [
+      "p-word-clearing"
+    ],
+    "scope": "Trobriand usage in the cited records",
+    "evidenceCategory": "documented_account",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-word-tula",
+    "source": "tula",
+    "target": "gubwatala",
+    "type": "is_associated_with",
+    "label": "marks out a planting square",
+    "explanation": "Tula sticks helped mark the boundaries of a gubwatala.",
+    "layers": [
+      "growth",
+      "words"
+    ],
+    "passageIds": [
+      "p-word-clearing"
+    ],
+    "scope": "Trobriand usage in the cited records",
+    "evidenceCategory": "documented_account",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-word-koumwala",
+    "source": "koumwala",
+    "target": "gabugabu",
+    "type": "is_associated_with",
+    "label": "follows the garden burn",
+    "explanation": "After gabu, koumwala prepares the ground for subdivision and planting.",
+    "layers": [
+      "growth",
+      "words"
+    ],
+    "passageIds": [
+      "p-word-clearing",
+      "p-word-koumwala"
+    ],
+    "scope": "Trobriand usage in the cited records",
+    "evidenceCategory": "documented_account",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-word-kammamalu",
+    "source": "kammamalu",
+    "target": "taytu",
+    "type": "is_associated_with",
+    "label": "concerns the growth of taytu",
+    "explanation": "The documented rite concerns the formation of taytu tuber clusters.",
+    "layers": [
+      "magic",
+      "words"
+    ],
+    "passageIds": [
+      "p-word-growth"
+    ],
+    "scope": "Trobriand usage in the cited records",
+    "evidenceCategory": "documented_account",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-word-okwala",
+    "source": "okwala",
+    "target": "isunapulo",
+    "type": "is_associated_with",
+    "label": "concerns a different crop at harvest",
+    "explanation": "Okwala concerns taytu, while isunapulo concerns uri and kuvi.",
+    "layers": [
+      "magic",
+      "words"
+    ],
+    "passageIds": [
+      "p-word-harvest"
+    ],
+    "scope": "Trobriand usage in the cited records",
+    "evidenceCategory": "documented_account",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-word-tonagowa",
+    "source": "tonagowa",
+    "target": "tokwaybagula",
+    "type": "is_associated_with",
+    "label": "contrasts with praise of a gardener",
+    "explanation": "In the gardening example, tonagowa is a criticism, while tokwaybagula praises a capable and dedicated gardener.",
+    "layers": [
+      "exchange",
+      "words"
+    ],
+    "passageIds": [
+      "p-word-tonagowa",
+      "p-word-tonagowa-lawton"
+    ],
+    "scope": "Trobriand usage in the cited records",
+    "evidenceCategory": "documented_account",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-word-wasi",
+    "source": "wasi",
+    "target": "sagali",
+    "type": "is_associated_with",
+    "label": "can supply fish for a distribution",
+    "explanation": "Malinowski describes inland partners using fish received through wasi for large food distributions.",
+    "layers": [
+      "exchange",
+      "words"
+    ],
+    "passageIds": [
+      "p-word-wasi"
+    ],
+    "scope": "Trobriand usage in the cited records",
+    "evidenceCategory": "documented_account",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-word-nununiga",
+    "source": "nununiga",
+    "target": "doba-womens-wealth",
+    "type": "is_associated_with",
+    "label": "is a form of women’s banana-leaf wealth",
+    "explanation": "Nununiga identifies the bundles within the collective ethnographic category doba.",
+    "layers": [
+      "exchange",
+      "words"
+    ],
+    "passageIds": [
+      "p-word-doba"
+    ],
+    "scope": "Trobriand usage in the cited records",
+    "evidenceCategory": "later_scholarship",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-word-malia",
+    "source": "malia",
+    "target": "malia-molu",
+    "type": "is_associated_with",
+    "label": "names the experience of plenty",
+    "explanation": "Malinowski uses malia for abundance and prosperity in his discussion of plenty and dearth.",
+    "layers": [
+      "exchange",
+      "words"
+    ],
+    "passageIds": [
+      "p-word-abundance"
+    ],
+    "scope": "Trobriand usage in the cited records",
+    "evidenceCategory": "documented_account",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-word-molu",
+    "source": "molu",
+    "target": "malia-molu",
+    "type": "is_associated_with",
+    "label": "names the experience of dearth",
+    "explanation": "Malinowski uses molu for hunger and for the seasons and conditions associated with food shortage.",
+    "layers": [
+      "exchange",
+      "words"
+    ],
+    "passageIds": [
+      "p-word-abundance"
+    ],
+    "scope": "Trobriand usage in the cited records",
+    "evidenceCategory": "documented_account",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-word-veyola",
+    "source": "veyola",
+    "target": "dala",
+    "type": "is_associated_with",
+    "label": "often refers to relatives in one’s descent group",
+    "explanation": "Close maternal relatives may belong to one’s dala and be described as veyola.",
+    "layers": [
+      "exchange",
+      "words"
+    ],
+    "passageIds": [
+      "p-word-veyola"
+    ],
+    "scope": "Trobriand usage in the cited records",
+    "evidenceCategory": "later_scholarship",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-word-kada",
+    "source": "kada",
+    "target": "sister-household",
+    "type": "is_associated_with",
+    "label": "names a maternal relation across households",
+    "explanation": "A married woman’s brother is the kada of her children in the maternal-uncle sense.",
+    "layers": [
+      "exchange",
+      "words"
+    ],
+    "passageIds": [
+      "p-word-kada",
+      "p-word-affinity"
+    ],
+    "scope": "Trobriand usage in the cited records",
+    "evidenceCategory": "later_scholarship",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-word-lubou",
+    "source": "lubou",
+    "target": "sister-household",
+    "type": "is_associated_with",
+    "label": "names an in-law relation through the marriage",
+    "explanation": "The husband and his wife’s brother can be described through this relation without naming the household itself.",
+    "layers": [
+      "exchange",
+      "words"
+    ],
+    "passageIds": [
+      "p-word-lubou",
+      "p-word-affinity"
+    ],
+    "scope": "Trobriand usage in the cited records",
+    "evidenceCategory": "later_scholarship",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-word-mona",
+    "source": "mona",
+    "target": "uri",
+    "type": "is_associated_with",
+    "label": "uses taro as its usual ingredient",
+    "explanation": "Both Malinowski and Lawton describe a form of mona made with uri.",
+    "layers": [
+      "growth",
+      "words"
+    ],
+    "passageIds": [
+      "p-word-mona-kayasa",
+      "p-word-mona"
+    ],
+    "scope": "Trobriand usage in the cited records",
+    "evidenceCategory": "documented_account",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-word-kayasa",
+    "source": "kayasa",
+    "target": "kousisuwa",
+    "type": "is_associated_with",
+    "label": "can organise a competitive harvest",
+    "explanation": "Malinowski’s Omarakana example concerns a kayasa organised around the harvest.",
+    "layers": [
+      "exchange",
+      "words"
+    ],
+    "passageIds": [
+      "p-word-mona-kayasa",
+      "p-word-kayasa"
+    ],
+    "scope": "Trobriand usage in the cited records",
+    "evidenceCategory": "documented_account",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-word-obukula",
+    "source": "obukula",
+    "target": "dala",
+    "type": "is_associated_with",
+    "label": "figures in accounts of ancestral emergence",
+    "explanation": "Accounts of emergence at Obukula bear on the histories and rank of descent groups.",
+    "layers": [
+      "land",
+      "words"
+    ],
+    "passageIds": [
+      "p-word-obukula"
+    ],
+    "scope": "Trobriand usage in the cited records",
+    "evidenceCategory": "documented_account",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-word-waiwaia",
+    "source": "waiwaia",
+    "target": "baloma",
+    "type": "is_associated_with",
+    "label": "appears in accounts of rebirth from Tuma",
+    "explanation": "In the accounts cited, a baloma can return as a waiwaia.",
+    "layers": [
+      "magic",
+      "words"
+    ],
+    "passageIds": [
+      "p-word-waiwaia",
+      "p-word-waiwaia-senft"
+    ],
+    "scope": "Trobriand usage in the cited records",
+    "evidenceCategory": "documented_account",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-word-biga-sopa",
+    "source": "biga-sopa",
+    "target": "biga-megwa",
+    "type": "is_associated_with",
+    "label": "is a distinct register of Kilivila speech",
+    "explanation": "Senft distinguishes biga sopa from other registers, including biga megwa.",
+    "layers": [
+      "magic",
+      "words"
+    ],
+    "passageIds": [
+      "p-word-biga-sopa"
+    ],
+    "scope": "Trobriand usage in the cited records",
+    "evidenceCategory": "later_scholarship",
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "rel-word-tamgogula",
+    "source": "tamgogula",
+    "target": "takaywa",
+    "type": "is_associated_with",
+    "label": "can organise the cutting of garden bush",
+    "explanation": "People could cut the bush together within a period of communal work Malinowski calls tamgogula.",
+    "layers": [
+      "growth",
+      "words"
+    ],
+    "passageIds": [
+      "p-word-tamgogula"
+    ],
+    "scope": "Trobriand usage in Malinowski’s account",
+    "evidenceCategory": "documented_account",
     "reviewStatus": "verified"
   }
 ]

@@ -44,7 +44,7 @@ const notes: Record<LayerId, Note[]> = {
     { at: [472, 562], title: 'Wasi', detail: 'Coastal fish and inland yams' },
   ],
   words: [
-    { at: [88, 142], title: 'bwarita / lumata', detail: 'Sea and reef flat' },
+    { at: [88, 142], title: 'bwarita / lumata', detail: 'Sea and shoreline' },
     { at: [438, 172], title: 'baleko / gubwatala', detail: 'Plot and planting square' },
     { at: [854, 436], title: 'baku / bwayma', detail: 'Plaza and storehouse' },
     { at: [214, 148], title: 'rayboag', detail: 'Coral ridge' },

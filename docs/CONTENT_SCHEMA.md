@@ -10,13 +10,13 @@ All six perspectives of the atlas—**The Living Garden**, **The Turning Year**,
 
 | File | Collection Key | Purpose | Count |
 |---|---|---|---:|
-| `src/content/entities.json` | `entities` | Core nodes of the knowledge graph (crops, places, tools, roles, kinship, rituals, interpretations) | 56 |
-| `src/content/relationships.json` | `relationships` | First-class, source-backed directed edges with explicit ethnographic predicates | 117 |
-| `src/content/passages.json` | `passages` | Reading notes from the historical accounts, later scholarship and the atlas editors | 42 |
+| `src/content/entities.json` | `entities` | Core nodes of the knowledge graph (crops, places, tools, roles, kinship, rituals, interpretations) | 80 |
+| `src/content/relationships.json` | `relationships` | First-class, source-backed directed edges with explicit ethnographic predicates | 141 |
+| `src/content/passages.json` | `passages` | Reading notes from the historical accounts, later scholarship and the atlas editors | 76 |
 | `src/content/hotspots.json` | `hotspots` | Spatial coordinates (`0..1000 × 0..680`) and layer bindings for The Living Garden | 20 |
 | `src/content/calendar.json` | `calendar` | Ten-phase Kiriwinian agricultural cycle across five temporal rhythms | 10 |
 | `src/content/journey.json` | `journey` | Seven-stage flagship narrative with branching transfer pathways at Stage 5 | 7 |
-| `src/content/lexicon.json` | `lexicon` | Illustrated Kilivila terminology, untranslatability notes, and linguistic commentary | 36 |
+| `src/content/lexicon.json` | `lexicon` | Illustrated Kilivila terminology, untranslatability notes, and linguistic commentary | 70 |
 | `src/content/notebook.json` | `essays` | Framing essays on colonial context, methodology, interpretation layers, and ethics | 6 |
 | `src/content/bibliography.json` | `bibliography` | Primary archival editions and secondary anthropological/linguistic sources | 16 |
 

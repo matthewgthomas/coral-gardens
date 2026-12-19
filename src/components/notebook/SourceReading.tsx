@@ -1,5 +1,6 @@
 import { passages } from '../../content';
 import { EVIDENCE_META } from '../../lib/labels';
+import { normalizeSearch } from '../../lib/search';
 import type { AtlasDataset, SourcePassage } from '../../types/atlas';
 
 export function SourceLinks({ ids, onRead, compact }: { ids: string[]; onRead: (id:string) => void; compact?:boolean }) {
@@ -32,8 +33,10 @@ export function SourceReading({ passage:p, dataset, onTerm, modal }: Props) {
     {p.editorialNotes && <p className="reading-margin">{p.editorialNotes}</p>}
     {p.indigenousTerms.length > 0 && <ul aria-label="Attested Kilivila terms">
       {p.indigenousTerms.map(term => {
-        const entry = dataset.lexicon.find(l => l.term.toLowerCase() === term.toLowerCase());
-        const id = entry?.entityId ?? dataset.entities.find(e => e.id === term || e.kilivila === term)?.id;
+        const normalizedTerm = normalizeSearch(term);
+        const entry = dataset.lexicon.find(word => normalizeSearch(word.term) === normalizedTerm)
+          ?? dataset.lexicon.find(word => word.altSpellings.some(spelling => normalizeSearch(spelling) === normalizedTerm));
+        const id = entry?.entityId ?? dataset.entities.find(e => e.id === term || e.kilivila?.toLowerCase() === term.toLowerCase())?.id;
         return <li key={term}>{id ? <button className="source-link" onClick={() => onTerm(id)}>{term}</button> : <i>{term}</i>}</li>;
       })}
     </ul>}

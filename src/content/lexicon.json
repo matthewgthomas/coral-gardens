@@ -184,13 +184,11 @@
   {
     "id": "lex-gubwatala",
     "term": "gubwatala",
-    "altSpellings": [
-      "tula square"
-    ],
+    "altSpellings": [],
     "gloss": "Rectangular subdivision square laid out with sticks inside a plot",
     "untranslatabilityNote": "Unites practical work pacing (planting and weeding one square at a time) with aesthetic symmetry and corner ritual focus.",
     "domain": "land_space",
-    "contextOfUse": "Laid out during koumwala clearing after burning and referenced throughout sopu planting and pwakova weeding.",
+    "contextOfUse": "Gardeners lay out the squares with tula sticks during koumwala clearing, then use the grid to organise planting and weeding.",
     "malinowskiInterpretation": "Cited in Vol. I Ch. III as material evidence that Trobriand cultivators prize geometric order beyond bare subsistence.",
     "laterCommentary": "Senft notes specific spatial classifiers triggered by stick-bounded subdivisions such as gubwatala.",
     "entityId": "gubwatala",
@@ -483,7 +481,7 @@
       "weeding"
     ],
     "gloss": "Systematic hand-weeding of garden squares, primarily by women",
-    "untranslatabilityNote": "Encodes gendered agricultural expertise and reciprocal women's work parties (kammamalu) inside plot care.",
+    "untranslatabilityNote": "The account of pwakova highlights the expertise and coordination involved in women’s work weeding the garden.",
     "domain": "labour_tools",
     "contextOfUse": "Performed repeatedly across wet-season growth so young taytu vines remain completely clear of weeds.",
     "malinowskiInterpretation": "Documented in Vol. I Ch. IV as essential practical labour never replaced by growth magic.",
@@ -559,11 +557,10 @@
     "id": "lex-bwayma",
     "term": "bwayma",
     "altSpellings": [
-      "bwaima",
-      "liku"
+      "bwaima"
     ],
     "gloss": "Raised round-log yam storehouse",
-    "untranslatabilityNote": "English \"granary\" or \"barn\" misses how open liku log walls display affinal alliances and chiefly rank on the central plaza.",
+    "untranslatabilityNote": "The bwayma is a whole yam storehouse. Its log construction can display harvest gifts and chiefly rank. Liku can refer to a storage division, a log, or a wooden container.",
     "domain": "exchange_kinship",
     "contextOfUse": "Rings the village baku, receives urigubu processions, and undergoes post-harvest vilamalia rites.",
     "malinowskiInterpretation": "In Volume I, Chapter VIII, Malinowski describes how storehouses are built and how their appearance relates to rank.",
@@ -572,19 +569,19 @@
     "passageIds": [
       "p-v1-04",
       "p-v1-13",
-      "p-ls-02"
+      "p-v2-07",
+      "p-ls-02",
+      "p-word-storehouse",
+      "p-word-liku"
     ],
     "illustration": "bwayma"
   },
   {
     "id": "lex-dala",
     "term": "dala",
-    "altSpellings": [
-      "veyola",
-      "matrilineal sub-clan"
-    ],
+    "altSpellings": [],
     "gloss": "Localized matrilineal descent group sharing ancestral emergence, land title, and hereditary magic",
-    "untranslatabilityNote": "More specific than the four broad Trobriand clans: dala names the corporate lineage uniting blood, baloma spirits, soil, and megwa.",
+    "untranslatabilityNote": "Dala names a matrilineal descent group with claims to land and hereditary responsibilities. Veyola refers to kindred, especially close maternal relatives.",
     "domain": "exchange_kinship",
     "contextOfUse": "Invoked in land-tenure claims (tolipwaypwaya), urigubu obligations, towosi succession, and mortuary sagali.",
     "malinowskiInterpretation": "Positioned in Vol. I Chs. XI–XII as the legal charter of territorial citizenship and ritual inheritance.",
@@ -594,7 +591,8 @@
       "p-v1-16",
       "p-v1-17",
       "p-ls-01",
-      "p-ls-07"
+      "p-ls-07",
+      "p-word-veyola"
     ],
     "illustration": "dala"
   },
@@ -607,7 +605,7 @@
     "gloss": "Devoted, masterly cultivator admired for clean plots and generous harvests",
     "untranslatabilityNote": "A moral and aesthetic civic title—never reducible to commercial output or private accumulation.",
     "domain": "exchange_kinship",
-    "contextOfUse": "Bestowed in praise along garden paths and contrasted sharply with tonagowa (careless cultivator).",
+    "contextOfUse": "Used in praise of a skilled and diligent gardener. The contrasting term tonagowa can express a judgement of incompetence or foolishness.",
     "malinowskiInterpretation": "Celebrated in Vol. I Chs. I–III and Vol. II Part V Div. V to refute narrow utilitarian theories of labour.",
     "laterCommentary": "Shows how honour in Trobriand society attaches to giving away excellence.",
     "entityId": "tokwaybagula",
@@ -714,5 +712,580 @@
       "p-ls-03"
     ],
     "illustration": "vilamalia"
+  },
+  {
+    "id": "lex-bwarita",
+    "term": "bwarita",
+    "altSpellings": [
+      "bolita"
+    ],
+    "gloss": "Sea",
+    "untranslatabilityNote": "The contrast with pwaypwaya can distinguish the visible land from the sea even far from any garden.",
+    "domain": "land_space",
+    "contextOfUse": "Used when distinguishing the sea from dry land.",
+    "malinowskiInterpretation": "Malinowski uses this pair to introduce the vocabulary of land and gardens.",
+    "laterCommentary": "Lawton records bolita for the sea or open ocean.",
+    "entityId": "bwarita",
+    "passageIds": [
+      "p-word-land",
+      "p-word-bolita"
+    ],
+    "illustration": "rayboag"
+  },
+  {
+    "id": "lex-lumata",
+    "term": "lumata",
+    "altSpellings": [],
+    "gloss": "Open sea or shoreline, depending on usage",
+    "untranslatabilityNote": "The historical topographic sense and Lawton’s shoreline sense refer to different parts of the coastal landscape.",
+    "domain": "land_space",
+    "contextOfUse": "Malinowski locates lumata in the open water to the east and north of Kiriwina.",
+    "malinowskiInterpretation": "",
+    "laterCommentary": "Lawton uses lumata as a general term for the shoreline or littoral zone.",
+    "entityId": "lumata",
+    "passageIds": [
+      "p-word-land",
+      "p-word-lumata"
+    ],
+    "illustration": "rayboag"
+  },
+  {
+    "id": "lex-pwaypwaya",
+    "term": "pwaypwaya",
+    "altSpellings": [
+      "pwaipwaia"
+    ],
+    "gloss": "Earth, land, or cultivable soil",
+    "untranslatabilityNote": "In accounts of landholding it can also refer to the land over which a community holds rights.",
+    "domain": "land_space",
+    "contextOfUse": "The meaning can shift from dry land at sea to the earth worked in a named garden.",
+    "malinowskiInterpretation": "Malinowski distinguishes the senses through contrasts with other words for terrain.",
+    "laterCommentary": "",
+    "entityId": "pwaypwaya",
+    "passageIds": [
+      "p-word-land",
+      "p-word-soil"
+    ],
+    "illustration": "baleko"
+  },
+  {
+    "id": "lex-dakuna",
+    "term": "dakuna",
+    "altSpellings": [],
+    "gloss": "Stone, rock, or stony ground",
+    "untranslatabilityNote": "The word can name a discrete object or help describe whether a stretch of land can be cultivated.",
+    "domain": "land_space",
+    "contextOfUse": "Used of a stone and, in a classification of terrain, of rocky ground.",
+    "malinowskiInterpretation": "",
+    "laterCommentary": "",
+    "entityId": "dakuna",
+    "passageIds": [
+      "p-word-land"
+    ],
+    "illustration": "rayboag"
+  },
+  {
+    "id": "lex-tapopu",
+    "term": "tapopu",
+    "altSpellings": [],
+    "gloss": "Garden planted with taro",
+    "untranslatabilityNote": "The word identifies land by the crop grown on it. Moisture is part of the setting that makes such gardens possible.",
+    "domain": "crops_growth",
+    "contextOfUse": "Used of a garden devoted to uri rather than the mixed crops of a kaymugwa garden.",
+    "malinowskiInterpretation": "",
+    "laterCommentary": "",
+    "entityId": "tapopu",
+    "passageIds": [
+      "p-word-land"
+    ],
+    "illustration": "uri"
+  },
+  {
+    "id": "lex-leywota",
+    "term": "leywota",
+    "altSpellings": [],
+    "gloss": "Representative plot in a garden enclosure",
+    "untranslatabilityNote": "The designation concerns a plot’s place within the larger garden and the collective work carried out there.",
+    "domain": "land_space",
+    "contextOfUse": "Malinowski describes leywota as specially designated plots by the route into the garden.",
+    "malinowskiInterpretation": "Malinowski gives the names of several such plots and treats his derivation of leywota as tentative.",
+    "laterCommentary": "",
+    "entityId": "leywota",
+    "passageIds": [
+      "p-word-clearing"
+    ],
+    "illustration": "baleko"
+  },
+  {
+    "id": "lex-tula",
+    "term": "tula",
+    "altSpellings": [],
+    "gloss": "Stick or line marking a garden subdivision",
+    "untranslatabilityNote": "The term can refer to the physical marker or the boundary it marks. In gardening texts the context anchors the sense.",
+    "domain": "labour_tools",
+    "contextOfUse": "Sticks and boundary lines mark off the planting squares inside a baleko.",
+    "malinowskiInterpretation": "",
+    "laterCommentary": "",
+    "entityId": "tula",
+    "passageIds": [
+      "p-word-clearing"
+    ],
+    "illustration": "baleko"
+  },
+  {
+    "id": "lex-kayaku",
+    "term": "kayaku",
+    "altSpellings": [],
+    "gloss": "Preseason garden gathering",
+    "untranslatabilityNote": "In Malinowski’s examples, people also share food at the meeting. Kayaku has wider uses for a social gathering.",
+    "domain": "labour_tools",
+    "contextOfUse": "Cultivators gather before opening a garden and coordinate work such as counting the plots and setting the line of the fence.",
+    "malinowskiInterpretation": "Malinowski describes how the garden context narrows the wider meaning of the term.",
+    "laterCommentary": "",
+    "entityId": "kayaku",
+    "passageIds": [
+      "p-word-council"
+    ],
+    "illustration": "kayaku"
+  },
+  {
+    "id": "lex-gabu",
+    "term": "gabu",
+    "altSpellings": [],
+    "gloss": "Burning the garden",
+    "untranslatabilityNote": "The historical account uses the same form for an ordinary act of burning and for an event that combines garden work and ritual.",
+    "domain": "labour_tools",
+    "contextOfUse": "Used for burning dried brush as the garden is prepared, and for the ceremony that includes that burning.",
+    "malinowskiInterpretation": "Malinowski distinguishes the act, the ceremony, and the ordinary verb by how speakers use the form.",
+    "laterCommentary": "",
+    "entityId": "gabugabu",
+    "passageIds": [
+      "p-word-burning",
+      "p-word-gabu"
+    ],
+    "illustration": "kema"
+  },
+  {
+    "id": "lex-koumwala",
+    "term": "koumwala",
+    "altSpellings": [],
+    "gloss": "Clearing a plot for planting",
+    "untranslatabilityNote": "Malinowski treats this as garden-specific preparation and connects it to laying out the squares inside the plot.",
+    "domain": "labour_tools",
+    "contextOfUse": "After the burn, gardeners remove stones, charred sticks, and other debris.",
+    "malinowskiInterpretation": "",
+    "laterCommentary": "",
+    "entityId": "koumwala",
+    "passageIds": [
+      "p-word-clearing",
+      "p-word-koumwala"
+    ],
+    "illustration": "baleko"
+  },
+  {
+    "id": "lex-yowota",
+    "term": "yowota",
+    "altSpellings": [],
+    "gloss": "Inaugural rite for preparing garden soil",
+    "untranslatabilityNote": "Yowota can refer to a particular ritual action within the opening ceremony. Malinowski also records the verb in descriptions of clearing.",
+    "domain": "magic_speech",
+    "contextOfUse": "The name is used in public accounts of opening the garden before cultivation.",
+    "malinowskiInterpretation": "In the terminology of garden inauguration, Malinowski associates the word with preparing the soil.",
+    "laterCommentary": "",
+    "entityId": "yowota",
+    "passageIds": [
+      "p-word-burning"
+    ],
+    "illustration": "towosi"
+  },
+  {
+    "id": "lex-kammamalu",
+    "term": "kammamalu",
+    "altSpellings": [],
+    "gloss": "Rite associated with taytu forming tuber clusters",
+    "untranslatabilityNote": "The public description relates the rite to tubers forming in the ground.",
+    "domain": "magic_speech",
+    "contextOfUse": "The name appears in Malinowski’s discussion of rites during yam growth.",
+    "malinowskiInterpretation": "",
+    "laterCommentary": "",
+    "entityId": "kammamalu",
+    "passageIds": [
+      "p-word-growth"
+    ],
+    "illustration": "taytu"
+  },
+  {
+    "id": "lex-isunapulo",
+    "term": "isunapulo",
+    "altSpellings": [],
+    "gloss": "Harvest rite for taro and large yams",
+    "untranslatabilityNote": "Naming the crops clarifies which part of the harvest the rite concerns. Okwala belongs to the taytu cycle.",
+    "domain": "magic_speech",
+    "contextOfUse": "In Malinowski’s classification the rite concerns uri and kuvi.",
+    "malinowskiInterpretation": "Malinowski treats isunapulo as one of three harvest rites and singles it out by the crops concerned.",
+    "laterCommentary": "",
+    "entityId": "isunapulo",
+    "passageIds": [
+      "p-word-harvest"
+    ],
+    "illustration": "uri"
+  },
+  {
+    "id": "lex-okwala",
+    "term": "okwala",
+    "altSpellings": [],
+    "gloss": "Rite associated with the ripening and harvest of taytu",
+    "untranslatabilityNote": "Its place in the taytu cycle distinguishes it from isunapulo, which concerns taro and large yams.",
+    "domain": "magic_speech",
+    "contextOfUse": "Accounts from Omarakana and Sinaketa connect the rite to ripening taytu and bringing the new crop home.",
+    "malinowskiInterpretation": "",
+    "laterCommentary": "",
+    "entityId": "okwala",
+    "passageIds": [
+      "p-word-harvest"
+    ],
+    "illustration": "taytu"
+  },
+  {
+    "id": "lex-milamala",
+    "term": "milamala",
+    "altSpellings": [],
+    "gloss": "Festival after the taytu harvest",
+    "untranslatabilityNote": "The name can refer to the festivities or to a month or season associated with them.",
+    "domain": "magic_speech",
+    "contextOfUse": "Dancing, feasting and gift-giving follow the harvest. In Malinowski’s account, people also welcome ancestral spirits.",
+    "malinowskiInterpretation": "",
+    "laterCommentary": "Lawton records local variation in the festival’s timing.",
+    "entityId": "milamala",
+    "passageIds": [
+      "p-word-milamala",
+      "p-word-abundance",
+      "p-1916-baloma"
+    ],
+    "illustration": "milamala"
+  },
+  {
+    "id": "lex-guyau",
+    "term": "guyau",
+    "altSpellings": [],
+    "gloss": "Chief or person of chiefly rank",
+    "untranslatabilityNote": "Chiefly rank shapes the right to display wealth and the possibilities for organising communal work.",
+    "domain": "exchange_kinship",
+    "contextOfUse": "Used of people with chiefly standing, including the ranking chief in accounts of Omarakana.",
+    "malinowskiInterpretation": "",
+    "laterCommentary": "Lawton records gweguya as the plural.",
+    "entityId": "guyau",
+    "passageIds": [
+      "p-word-guyau",
+      "p-v1-20"
+    ],
+    "illustration": "baku"
+  },
+  {
+    "id": "lex-tolipwaypwaya",
+    "term": "tolipwaypwaya",
+    "altSpellings": [
+      "toli-pwaypwaya"
+    ],
+    "gloss": "Holder of customary rights in the land",
+    "untranslatabilityNote": "Malinowski’s explanation connects rights over cultivable land with standing in the village community.",
+    "domain": "exchange_kinship",
+    "contextOfUse": "The term identifies people with rights to a village’s land by virtue of belonging to the landholding group.",
+    "malinowskiInterpretation": "",
+    "laterCommentary": "",
+    "entityId": "tolipwaypwaya",
+    "passageIds": [
+      "p-word-tenure",
+      "p-word-land"
+    ],
+    "illustration": "dala"
+  },
+  {
+    "id": "lex-tonagowa",
+    "term": "tonagowa",
+    "altSpellings": [],
+    "gloss": "Foolish or inept person",
+    "untranslatabilityNote": "The English gloss may sound like a description of an occupation if the gardening example is read in isolation.",
+    "domain": "exchange_kinship",
+    "contextOfUse": "Malinowski records the term in criticism of a gardener’s work. Other uses concern a person’s general ability.",
+    "malinowskiInterpretation": "",
+    "laterCommentary": "Lawton records the broader judgement of foolishness.",
+    "entityId": "tonagowa",
+    "passageIds": [
+      "p-word-tonagowa",
+      "p-word-tonagowa-lawton"
+    ],
+    "illustration": "dayma"
+  },
+  {
+    "id": "lex-wasi",
+    "term": "wasi",
+    "altSpellings": [],
+    "gloss": "Ceremonial partnership exchanging produce for fish",
+    "untranslatabilityNote": "The obligation to accept and repay an initial gift continues across transactions between the same partners.",
+    "domain": "exchange_kinship",
+    "contextOfUse": "Inland partners bring yams, taro or other garden produce to fishing partners, who return fish later.",
+    "malinowskiInterpretation": "",
+    "laterCommentary": "",
+    "entityId": "wasi",
+    "passageIds": [
+      "p-word-wasi"
+    ],
+    "illustration": "peta"
+  },
+  {
+    "id": "lex-sagali",
+    "term": "sagali",
+    "altSpellings": [],
+    "gloss": "Ceremonial distribution of food or wealth",
+    "untranslatabilityNote": "What is distributed and who contributes depend on the occasion. Food and women’s wealth can circulate in different parts of the proceedings.",
+    "domain": "exchange_kinship",
+    "contextOfUse": "Used for organised distributions, including those at mortuary gatherings and events connected with garden work.",
+    "malinowskiInterpretation": "",
+    "laterCommentary": "MacCarthy describes distributions involving women’s banana-leaf wealth at mortuary gatherings.",
+    "entityId": "sagali",
+    "passageIds": [
+      "p-word-council",
+      "p-word-doba"
+    ],
+    "illustration": "peta"
+  },
+  {
+    "id": "lex-doba",
+    "term": "doba",
+    "altSpellings": [],
+    "gloss": "Banana-leaf skirt or, collectively, women’s banana-leaf wealth",
+    "untranslatabilityNote": "The collective use identifies a sphere of women’s work and exchange. Nununiga names the bundles specifically.",
+    "domain": "exchange_kinship",
+    "contextOfUse": "Lawton records the garment sense. In ethnographic accounts, doba can include both skirts and banana-leaf bundles.",
+    "malinowskiInterpretation": "",
+    "laterCommentary": "MacCarthy describes how the roles of skirts and bundles differ in contemporary mortuary distributions.",
+    "entityId": "doba-womens-wealth",
+    "passageIds": [
+      "p-word-doba",
+      "p-word-doba-lawton"
+    ],
+    "illustration": "peta"
+  },
+  {
+    "id": "lex-nununiga",
+    "term": "nununiga",
+    "altSpellings": [],
+    "gloss": "Bundles of prepared banana leaves",
+    "untranslatabilityNote": "The bundles are one form of wealth discussed under doba and have their own uses in exchange.",
+    "domain": "exchange_kinship",
+    "contextOfUse": "Women prepare and count the bundles for mortuary distributions and other exchanges.",
+    "malinowskiInterpretation": "",
+    "laterCommentary": "",
+    "entityId": "nununiga",
+    "passageIds": [
+      "p-word-doba"
+    ],
+    "illustration": "peta"
+  },
+  {
+    "id": "lex-malia",
+    "term": "malia",
+    "altSpellings": [],
+    "gloss": "Plenty or prosperity",
+    "untranslatabilityNote": "The word can describe well-being made possible by abundance as well as the amount of food available.",
+    "domain": "exchange_kinship",
+    "contextOfUse": "Used for abundant food and for a period marked by good harvests.",
+    "malinowskiInterpretation": "",
+    "laterCommentary": "",
+    "entityId": "malia",
+    "passageIds": [
+      "p-word-abundance"
+    ],
+    "illustration": "bwayma"
+  },
+  {
+    "id": "lex-molu",
+    "term": "molu",
+    "altSpellings": [],
+    "gloss": "Hunger, dearth, or famine",
+    "untranslatabilityNote": "The scale depends on context, from the experience of hunger to a season of widespread shortage.",
+    "domain": "exchange_kinship",
+    "contextOfUse": "Used for hunger and for periods when food runs short.",
+    "malinowskiInterpretation": "",
+    "laterCommentary": "",
+    "entityId": "molu",
+    "passageIds": [
+      "p-word-abundance"
+    ],
+    "illustration": "bwayma"
+  },
+  {
+    "id": "lex-liku",
+    "term": "liku",
+    "altSpellings": [],
+    "gloss": "Yam-store compartment, log or wooden container",
+    "untranslatabilityNote": "Malinowski also records senses for a wooden receptacle, a log cabin and the stored contents. The intended sense depends on what is being described.",
+    "domain": "exchange_kinship",
+    "contextOfUse": "In accounts of the bwayma, liku can name part of the construction or the space marked out by the logs.",
+    "malinowskiInterpretation": "",
+    "laterCommentary": "Lawton records storage divisions and tiers, and related uses for canoe bays and wooden display containers.",
+    "entityId": "liku",
+    "passageIds": [
+      "p-word-storehouse",
+      "p-word-liku"
+    ],
+    "illustration": "bwayma"
+  },
+  {
+    "id": "lex-veyola",
+    "term": "veyola",
+    "altSpellings": [],
+    "gloss": "Kindred, especially close maternal relatives",
+    "untranslatabilityNote": "Dala names a descent group. Veyola centres on who counts as kin in a given relationship or setting.",
+    "domain": "exchange_kinship",
+    "contextOfUse": "Used in reference to people one recognises as kin, especially within the local maternal group.",
+    "malinowskiInterpretation": "Malinowski contrasts close maternal kin with a wider group of people who can claim affiliation.",
+    "laterCommentary": "Shapiro compares Weiner’s and Senft’s differing reports about applying the term to a person’s father.",
+    "entityId": "veyola",
+    "passageIds": [
+      "p-word-veyola"
+    ],
+    "illustration": "dala"
+  },
+  {
+    "id": "lex-kada",
+    "term": "kada",
+    "altSpellings": [
+      "kadala"
+    ],
+    "gloss": "Mother’s brother, or his sister’s child in reciprocal use",
+    "untranslatabilityNote": "Which relative is meant depends on the direction of the relationship and whose kin are being described.",
+    "domain": "exchange_kinship",
+    "contextOfUse": "The word identifies a relation between a maternal uncle and his sister’s child.",
+    "malinowskiInterpretation": "",
+    "laterCommentary": "",
+    "entityId": "kada",
+    "passageIds": [
+      "p-word-kada",
+      "p-word-affinity"
+    ],
+    "illustration": "dala"
+  },
+  {
+    "id": "lex-lubou",
+    "term": "lubou",
+    "altSpellings": [
+      "luboula",
+      "lubou-la"
+    ],
+    "gloss": "Term between in-laws, including a man and his wife’s brother",
+    "untranslatabilityNote": "Some accounts record it reciprocally for the sister’s husband. Lawton also gives a use between women related by marriage.",
+    "domain": "exchange_kinship",
+    "contextOfUse": "The term identifies an affinal relationship. One use concerns the men connected through a sister’s marriage.",
+    "malinowskiInterpretation": "",
+    "laterCommentary": "",
+    "entityId": "lubou",
+    "passageIds": [
+      "p-word-lubou",
+      "p-word-affinity"
+    ],
+    "illustration": "urigubu"
+  },
+  {
+    "id": "lex-mona",
+    "term": "mona",
+    "altSpellings": [
+      "momola"
+    ],
+    "gloss": "Pudding usually made from taro",
+    "untranslatabilityNote": "Mona describes a prepared food that can be given in its own right.",
+    "domain": "crops_growth",
+    "contextOfUse": "A preparation of cooked and crushed taro. Malinowski includes it among possible forms of repayment.",
+    "malinowskiInterpretation": "",
+    "laterCommentary": "",
+    "entityId": "mona",
+    "passageIds": [
+      "p-word-mona-kayasa",
+      "p-word-mona"
+    ],
+    "illustration": "uri"
+  },
+  {
+    "id": "lex-kayasa",
+    "term": "kayasa",
+    "altSpellings": [],
+    "gloss": "Organised communal undertaking or period of competition",
+    "untranslatabilityNote": "The scale of the undertaking matters. Lawton also records the term in contexts outside gardening.",
+    "domain": "exchange_kinship",
+    "contextOfUse": "Malinowski illustrates the term with a competitive harvest at Omarakana in 1918.",
+    "malinowskiInterpretation": "",
+    "laterCommentary": "",
+    "entityId": "kayasa",
+    "passageIds": [
+      "p-word-mona-kayasa",
+      "p-word-kayasa"
+    ],
+    "illustration": "kuvi"
+  },
+  {
+    "id": "lex-obukula",
+    "term": "Obukula",
+    "altSpellings": [],
+    "gloss": "Named ancestral emergence place near Laba’i",
+    "untranslatabilityNote": "The name refers to a place in these accounts. The narratives connect this site with the histories and rank of particular groups.",
+    "domain": "land_space",
+    "contextOfUse": "Malinowski identifies Obukula as a particular site in accounts of ancestral emergence near Laba’i.",
+    "malinowskiInterpretation": "",
+    "laterCommentary": "",
+    "entityId": "obukula",
+    "passageIds": [
+      "p-word-obukula"
+    ],
+    "illustration": "dala"
+  },
+  {
+    "id": "lex-waiwaia",
+    "term": "waiwaia",
+    "altSpellings": [],
+    "gloss": "Child in the womb or spirit child in accounts of rebirth",
+    "untranslatabilityNote": "The word also occurs in descriptions of human development. The sources differ in how far they extend its use after birth.",
+    "domain": "magic_speech",
+    "contextOfUse": "Malinowski and Senft record the word in accounts of new life and the return of a spirit from Tuma.",
+    "malinowskiInterpretation": "",
+    "laterCommentary": "",
+    "entityId": "waiwaia",
+    "passageIds": [
+      "p-word-waiwaia",
+      "p-word-waiwaia-senft"
+    ],
+    "illustration": "milamala"
+  },
+  {
+    "id": "lex-biga-sopa",
+    "term": "biga sopa",
+    "altSpellings": [],
+    "gloss": "Register of joking, indirect or unvouched-for speech",
+    "untranslatabilityNote": "Calling speech sopa can signal how listeners should take it, including whether the speaker is vouching for its truth.",
+    "domain": "magic_speech",
+    "contextOfUse": "Senft describes a register used for forms of talk that include jokes, stories, gossip and harvest shouts.",
+    "malinowskiInterpretation": "",
+    "laterCommentary": "Senft treats biga sopa as a register that spans many everyday and festive genres.",
+    "entityId": "biga-sopa",
+    "passageIds": [
+      "p-word-biga-sopa"
+    ],
+    "illustration": "baku"
+  },
+  {
+    "id": "lex-tamgogula",
+    "term": "tamgogula",
+    "altSpellings": [],
+    "gloss": "An organised period of communal garden work",
+    "untranslatabilityNote": "The term applies to the arrangement for joint work. The work could include shared meals or feasts during the period and at its close.",
+    "domain": "labour_tools",
+    "contextOfUse": "Malinowski uses tamgogula when a chief or headman calls neighbours together to work on the village gardens. People cut the bush together and then take turns working individual plots.",
+    "malinowskiInterpretation": "Malinowski distinguishes this village arrangement from other ways of organising collective garden work.",
+    "laterCommentary": "",
+    "entityId": "tamgogula",
+    "passageIds": [
+      "p-word-tamgogula"
+    ],
+    "illustration": "kema"
   }
 ]

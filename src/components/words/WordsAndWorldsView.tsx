@@ -217,16 +217,22 @@ export function WordsAndWorldsView({
         <h3 className="cg-words-prose-heading">Sources</h3>
         <div className="atlas-study__actions">{citations(entry.passageIds)}</div>
       </div>
-      <div className="cg-words-commentary">
-        <details>
-          <summary>Malinowski’s interpretation</summary>
-          <p className="cg-words-prose-text">{entry.malinowskiInterpretation}</p>
-        </details>
-        <details>
-          <summary>Later readings</summary>
-          <p className="cg-words-prose-text">{entry.laterCommentary}</p>
-        </details>
-      </div>
+      {(entry.malinowskiInterpretation || entry.laterCommentary) && (
+        <div className="cg-words-commentary">
+          {entry.malinowskiInterpretation && (
+            <details>
+              <summary>Malinowski’s interpretation</summary>
+              <p className="cg-words-prose-text">{entry.malinowskiInterpretation}</p>
+            </details>
+          )}
+          {entry.laterCommentary && (
+            <details>
+              <summary>Later readings</summary>
+              <p className="cg-words-prose-text">{entry.laterCommentary}</p>
+            </details>
+          )}
+        </div>
+      )}
       <footer className="atlas-study__actions">
         {wordTopic && <button type="button" className="atlas-study__action" onClick={showMagic}>Explore this topic in magic</button>}
         <button type="button" className="atlas-study__action" onClick={() => onNavigate('relations', { entityId: entry.entityId })}>View connections</button>

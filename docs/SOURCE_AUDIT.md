@@ -31,3 +31,11 @@ Use one line per claim. Keep restricted material out of public notes.
 | p-v1-22, regional comparison | 1935, vol. I, ch. X and doc. VI | Pending | Read the full text | Keep local seasonal detail open |
 
 Expand the log to all remaining historical readings, including the 1916 essay and the works published after 1935. Record approved corrections with their stable IDs and rerun the content and browser tests. Cultural review has a separate [paid collaboration brief](TROBRIAND_COLLABORATION.md).
+
+## Garden Lexicon additions
+
+The new source notes record spelling and meaning in the passages used for each entry. Malinowski’s Volume II supplies the historical gardening terminology. Lawton’s dictionary and later ethnography give further senses or spellings where available. The atlas uses *gabu* for garden burning and *kammamalu* for a rite concerned with yam growth. Lawton records *lumata* for the shoreline, while Malinowski uses it for the open sea off Kiriwina. The new entry gives both senses. [Malinowski, Volume II](https://archive.org/details/coralgardensandt031834mbp), [Lawton’s dictionary](https://caringforkiriwina.org.au/buki-biga-kiriwina-by-rev-dr-ralph-lawton/)
+
+*Liku* has several senses related to yam storage and wooden containers. *Veyola* refers to kindred, with close maternal relatives at the centre of the historical usage and some variation in later field accounts. Each has a headword and its own sources. [Lawton, *liku*](https://caringforkiriwina.org.au/Buki-Biga-Kiriwina-Kiriwina-Dictionary-Rev-Dr-Ralph-Stanley-Lawton/inc/html/383.html), [Shapiro on *veyola*](https://press-files.anu.edu.au/downloads/press/n4128/html/ch01.xhtml)
+
+The sources consulted did not substantiate *tammwala* for a communal work feast. Malinowski documents *tamgogula* for the communal work period, which could include feasts. The lexicon gives that term its own entry. [*Argonauts of the Western Pacific*, Chapter VI](https://wolnelektury.pl/media/book/pdf/argonauts-of-the-western-pacific.pdf#page=92)

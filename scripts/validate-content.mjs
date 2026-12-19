@@ -158,11 +158,11 @@ const lexiconIds = checkUniqueIds(lexicon, 'lexicon.json');
 const essayIds = checkUniqueIds(essays, 'notebook.json');
 const bibliographyIds = checkUniqueIds(bibliography, 'bibliography.json');
 
-if (entities.length < 40 || entities.length > 60) {
-  fail('cardinality', `Expected 40–60 entities, found ${entities.length}`);
+if (entities.length < 40) {
+  fail('cardinality', `Expected at least 40 entities, found ${entities.length}`);
 }
-if (relationships.length < 80 || relationships.length > 125) {
-  fail('cardinality', `Expected 80–125 relationships, found ${relationships.length}`);
+if (relationships.length < 80) {
+  fail('cardinality', `Expected at least 80 relationships, found ${relationships.length}`);
 }
 if (passages.length < 36) {
   fail('cardinality', `Expected at least 36 passages, found ${passages.length}`);
@@ -505,12 +505,24 @@ for (const j of journey) {
   }
 }
 
+const lexiconHeadwords = new Map(lexicon.map(entry => [entry.term.toLowerCase(), entry.id]));
+const lexiconEntities = new Set();
 for (const l of lexicon) {
   if (!LEXICON_DOMAINS.has(l.domain)) {
     fail('broken-links', `LexiconEntry "${l.id}" has invalid domain "${l.domain}"`);
   }
   if (!entityIds.has(l.entityId)) {
     fail('broken-links', `LexiconEntry "${l.id}" references unknown entityId "${l.entityId}"`);
+  }
+  if (lexiconEntities.has(l.entityId)) {
+    fail('broken-links', `LexiconEntry "${l.id}" shares a subject route with another headword`);
+  }
+  lexiconEntities.add(l.entityId);
+  for (const spelling of l.altSpellings) {
+    const otherEntry = lexiconHeadwords.get(spelling.toLowerCase());
+    if (otherEntry && otherEntry !== l.id) {
+      fail('broken-links', `LexiconEntry "${l.id}" lists headword "${spelling}" as an alternate spelling`);
+    }
   }
 }
 

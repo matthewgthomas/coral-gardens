@@ -337,6 +337,30 @@ test.describe('3. Complete Vertical Slice & All 6 Perspectives', () => {
       .toEqual(progress);
   });
 
+  test('Liku and veyola open as independent lexicon headwords', async ({ page }) => {
+    await page.goto('./words/');
+    const index = page.getByRole('list', { name: 'Word index' });
+    await page.getByLabel('Find a word').fill('liku');
+    await expect(index.getByRole('button').first()).toHaveAccessibleName(/^liku\b/i);
+    await index.getByRole('button').first().click();
+    await expect(page.getByRole('heading', { name: 'liku', exact: true })).toBeVisible();
+    await expect(page).toHaveURL(/entity=liku/);
+
+    await page.getByRole('button', { name: /Read source, Ralph Stanley Lawton/ }).click();
+    const reading = page.getByRole('dialog');
+    await expect(reading.getByRole('link', { name: 'Open the source record' })).toHaveAttribute('href', /\/383\.html$/);
+    await reading.getByRole('button', { name: 'liku', exact: true }).click();
+    await expect(reading).toBeHidden();
+
+    await page.getByRole('button', { name: 'Search the atlas, Kilivila terms and source notes' }).click();
+    await page.getByRole('dialog').getByRole('button', { name: 'Kilivila Lexicon' }).click();
+    await page.locator('#atlas-global-search-input').fill('veyola');
+    await page.getByRole('list', { name: 'Search results' }).getByRole('button', { name: /^veyola\b/i }).click();
+    await expect(page.getByRole('heading', { name: 'veyola', exact: true })).toBeVisible();
+    await expect(page).toHaveURL(/entity=veyola/);
+    await expect(page.getByRole('button', { name: /Read source, Warren Shapiro/ })).toBeVisible();
+  });
+
   test('The Field Notebook (Source Passages + 6 Layers of Interpretation) & Global Search (/ and Cmd+K)', async ({
     page,
   }) => {
