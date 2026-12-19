@@ -3,10 +3,11 @@ import type { AtlasViewProps } from '../../types/atlas';
 import { normalizeSearch } from '../../lib/search';
 import { EVIDENCE_META } from '../../lib/labels';
 import { SourceLinks, SourceReading } from './SourceReading';
+import { NotebookMaps } from './NotebookMaps';
 import './FieldNotebookView.css';
 
 type Props = AtlasViewProps & { highlightedPassageId: string | null };
-const tabs = { readings:'Read together', sources:'Source index', essays:'Essays', method:'Methodology', bibliography:'Bibliography' };
+const tabs = { readings:'Read together', maps:'Maps', sources:'Source index', essays:'Essays', method:'Methodology', bibliography:'Bibliography' };
 const pageSize = 6;
 const pairs = [
   ['Who receives the harvest?', 'p-v1-12', 'p-ls-02',
@@ -80,7 +81,8 @@ export function FieldNotebookView(props: Props) {
           <p>Malinowski gave his gaps in knowledge an appendix of their own. Where did the record run out?</p>
           <button className="source-link" onClick={() => read('p-v1-21')}>Read the note on Appendix II</button>
         </section>
-      </section> : tab === 'sources' ? <section className="nb-page">
+      </section> : tab === 'maps' ? <NotebookMaps onInspectPassage={props.onInspectPassage}/>
+      : tab === 'sources' ? <section className="nb-page">
         <h2>{subject ? 'Sources for ' + (subject.kilivila ?? subject.name) : 'Source index'}</h2>
         <div className="nb-filter">
           <input type="search" value={query} placeholder="Search by word, author or subject" aria-label="Search source notes"

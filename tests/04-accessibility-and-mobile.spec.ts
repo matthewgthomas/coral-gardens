@@ -10,6 +10,7 @@ const PERSPECTIVE_PATHS = [
   { name: 'Web of Relations', path: './relations/' },
   { name: 'Words and Worlds', path: './words/' },
   { name: 'Field Notebook', path: './notebook/' },
+  { name: 'Field Notebook maps', path: './notebook/?view=maps' },
   { name: 'Entity Folio (taytu)', path: './entity/taytu/' },
 ];
 

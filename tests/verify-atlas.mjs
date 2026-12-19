@@ -263,7 +263,7 @@ const buildResult = await esbuild.build({
     loader: 'tsx',
   },
   bundle: true,
-  loader: { '.webp': 'empty', '.jpg':'empty' },
+  loader: { '.webp': 'empty', '.jpg':'empty', '.svg':'dataurl' },
   write: false,
   platform: 'node',
   format: 'cjs',
@@ -772,6 +772,13 @@ function makeViewProps(overrides = {}) {
 
   const renderNotebook = (activeViewMode) => renderWithOverrides(
     React.createElement(H.FieldNotebookView, makeViewProps({activeViewMode})));
+  const maps = renderNotebook('maps');
+  auditRenderedMarkup(maps, 'FieldNotebookView(maps)');
+  assert.match(maps, /World map locating the Trobriands/);
+  assert.match(maps, /aria-pressed="true"[^>]*>Kiriwina<\/button>/);
+  for (const place of ['Kaile’una', 'Kitava', 'Vakuta', 'Tuma', 'Omarakana', 'Sinaketa']) {
+    assert.ok(maps.includes('>' + place + '</button>'), 'Missing map button for ' + place);
+  }
   const nbLayerHtml = renderNotebook('method');
   auditRenderedMarkup(nbLayerHtml, 'FieldNotebookView(method)');
   assert.equal((nbLayerHtml.match(/<details>/g) ?? []).length, 6);
