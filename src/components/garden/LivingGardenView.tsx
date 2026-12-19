@@ -407,9 +407,9 @@ export function LivingGardenView(props: LivingGardenViewProps): JSX.Element {
       <header className="garden-head">
         <h1>The Living Garden</h1>
         <div className="garden-tools" role="group" aria-label="Garden view">
-          <button type="button" aria-pressed={viewMode === 'study'} onClick={() => onViewMode('study')}>Yam study</button>
-          <button type="button" aria-pressed={isMapVisible} onClick={() => onViewMode('map')}>Whole garden</button>
-          <button type="button" aria-pressed={viewMode === 'textual'} onClick={() => onViewMode('textual')}>Explore as text</button>
+          <button type="button" aria-pressed={viewMode === 'study'} onClick={() => onViewMode('study')}>Study a yam</button>
+          <button type="button" aria-pressed={isMapVisible} onClick={() => onViewMode('map')}>Garden map</button>
+          <button type="button" aria-pressed={viewMode === 'textual'} onClick={() => onViewMode('textual')}>Explore landmarks</button>
         </div>
       </header>
       {isMapVisible && seasonPicker}

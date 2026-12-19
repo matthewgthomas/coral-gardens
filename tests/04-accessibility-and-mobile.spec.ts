@@ -66,7 +66,7 @@ test.describe('4. WCAG 2.2 AA Accessibility, Textual Explorers, Reduced Motion &
   test('Garden text view passes the WCAG 2.2 AA audit', async ({ page }) => {
     const monitor = attachPageHealthMonitor(page);
     await page.goto('./garden/');
-    await page.getByRole('button', { name: 'Explore as text', exact: true }).click();
+    await page.getByRole('button', { name: 'Explore landmarks', exact: true }).click();
     await expect(page.locator('body')).toContainText(/Omarakana|buyagu|baleko|taytu/i);
     const results = await new AxeBuilder({ page }).withTags(WCAG_TAGS).analyze();
     expect(results.violations.map((violation) => violation.id)).toEqual([]);

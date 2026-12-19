@@ -18,7 +18,7 @@ test.describe('The Living Garden diorama', () => {
     await expect(page.getByRole('heading', { name: 'Above and below ground' })).toBeVisible();
     expect(threeRequests).toHaveLength(0);
 
-    await page.getByRole('button', { name: 'Whole garden', exact: true }).click();
+    await page.getByRole('button', { name: 'Garden map', exact: true }).click();
     await expect(page.locator('.cg-garden-svg')).toBeVisible();
     expect(threeRequests).toHaveLength(0);
     await page.getByRole('button',{name:'3D garden'}).click();
@@ -166,7 +166,7 @@ test.describe('The Living Garden diorama', () => {
     await expect(page.locator('.cg-garden-svg')).toBeVisible();
     await expect(page.locator('#cg-garden-season-select')).toHaveValue('phase-kousisuwa');
     await expect(page.getByRole('button', { name: 'Illustrated map', exact: true })).toHaveAttribute('aria-pressed', 'true');
-    await page.getByRole('button', { name: 'Explore as text', exact: true }).click();
+    await page.getByRole('button', { name: 'Explore landmarks', exact: true }).click();
     await expect(page.getByRole('heading', { name: /Textual Landscape Explorer/i })).toBeVisible();
     monitor.assertClean('The illustrated map fallback');
   });
