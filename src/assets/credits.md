@@ -42,6 +42,18 @@ The edits preserve the panorama’s framing, graphite and watercolour treatment,
 - [Planting plots](garden-plots-planting.webp). Retain the gridded rows of delicate wooden poles. Show dark planting mounds and sparse shoots with heart-shaped leaves emerging at the bases of some poles.
 - [Harvest plots](garden-plots-harvest.webp). Show remaining foliage in yellow olive and bronze, empty stakes, and disturbed earth. Place conical twig-lattice bowers over short brown yams in the right-middle and both lower beds.
 
+## [From fallow bush to yam house](garden-transect.webp)
+
+OpenAI ImageGen, built-in tool. This interpretive landscape brings the six places in Words in Context together in one scene. The close-ups use details of the same illustration.
+
+> Scientific-educational illustration for the digital ethnographic atlas Coral Gardens. Paint one extremely wide 3:1 horizontal foldout natural-history plate on pure plain WHITE paper. A single uninterrupted, exquisitely detailed strip of the garden landscape on Kiriwina in Papua New Guinea, from wild bush at far left to a thatched yam storehouse on the far right. Like a museum-quality botanical watercolour field drawing in fine graphite, sepia pen hatching and translucent granulating washes of moss, jade, olive, golden thatch, deep umber earth and touches of distant lagoon turquoise. Bright tropical side light, lush, varied leaf silhouettes, cool rich shadows and luminous sunlit foliage.
+>
+> See the whole strip from slightly above ground, like an architectural section in shallow three-quarter oblique perspective. Along the bottom, show a continuous narrow cutaway of the dark fertile soil with carefully drawn fine roots, porous white coral stones and small brown oval yam tubers directly under the cultivated plants. Irregular delicate edges dissolve into pure white paper at the bottom and sides. The composition is long and low, with large trees and architecture at the two ends and a lower garden in the middle. Slender footpath threads through the scene. Hint of distant palms and a thin pale turquoise lagoon through the middle distance. Leave the sky unpainted white.
+>
+> Across the ENTIRE width from left to right give each of the following six subjects a clear silhouette and its own space, all in one landscape. At 7%, wild dense low fallow tropical scrub with pandanus, ferns, grasses and limestone rocks. At 22%, a grove dominated by one grand, tall, spreading banyan with beautiful hanging roots and buttressed trunk. At 32%, a rustic low fence made of thin lashed sticks runs into the distance separating grove from garden. At 40%, the entrance to a broad communal fenced garden with rows of small mounds and many thin climbing stakes receding in perspective. At 54%, a distinct foreground plot of thriving green yam vines with heart-shaped leaves twining up slim straight wooden stakes. At 70%, a square of cleared brown soil outlined by poles laid flat and small piles of coral stones, with a taller bare wooden upright braced by two diagonal poles forming a triangular support at the corner. At 88%, in a sunlit open village clearing, a prominent raised yam storehouse on four short posts with a steep gable of golden palm thatch and horizontal spaced log slats revealing many stacked small brown yams inside. A few leaning coconut palms and smaller thatched roofs recede behind it.
+>
+> Entire artwork fits the frame with very small white margins. Wide PANORAMA aspect ratio 3:1. No lettering, no annotations, no leader lines, no markers, no borders or panels, no people, no invented ceremonial motifs, no modern objects.
+
 ## Journey studies
 
 

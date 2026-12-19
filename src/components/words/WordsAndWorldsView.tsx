@@ -1,6 +1,7 @@
 import { normalizeSearch } from '../../lib/search';
 import { landscapeAnchors } from '../../lib/focus';
 import { subjectArt } from '../illustrations/plates';
+import transect from '../../assets/garden-transect.webp';
 
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import type { JSX, KeyboardEvent } from 'react';
@@ -19,6 +20,18 @@ const MODE_LABELS = {
 type WordsMode = keyof typeof MODE_LABELS;
 const MODE_ORDER = Object.keys(MODE_LABELS) as WordsMode[];
 const ALL_DOMAINS = Object.keys(LEXICON_DOMAIN_META) as LexiconDomain[];
+
+// The continuous landscape folds into two rows on narrow screens.
+const TRANSECT_PANELS = [
+  {
+    stations: SPATIAL_CONTEXT_STATIONS.slice(0, 3),
+    alt: 'Fallow bush and a large banyan beside the kali fence at the entrance to the communal garden.',
+  },
+  {
+    stations: SPATIAL_CONTEXT_STATIONS.slice(3),
+    alt: 'Yam vines above a cutaway of the soil, a braced corner post and a raised storehouse full of yams.',
+  },
+];
 
 const YAM_JOURNEY_STAGES: Record<string, string> = {
   yagogu: 'seed-yam',
@@ -276,7 +289,7 @@ export function WordsAndWorldsView({
               className="cg-words-context-card"
               aria-labelledby={`${uid}-spatial-heading`}
             >
-              <div>
+              <div className="cg-transect-intro">
                 <h2 id={`${uid}-spatial-heading`} className="cg-words-section-title">
                   From fallow bush to yam house
                 </h2>
@@ -289,150 +302,43 @@ export function WordsAndWorldsView({
                 </p>
               </div>
 
-              <div role="region" aria-label="Interactive Kilivila spatial transect">
-                <svg
-                  className="cg-words-transect-svg"
-                  viewBox="0 0 980 280"
-                  role="img"
-                  aria-label="Cross-section from odila bush through buyagu and baleko to village bwayma"
-                >
-                  {/* Stylized island profile & enclosure lines */}
-                  <g aria-hidden="true">
-                    <path
-                      d="M 20 225 Q 110 205 215 168 Q 305 182 420 198 L 760 198 Q 855 184 960 192 L 960 265 L 20 265 Z"
-                      fill="#dce4d5"
-                      stroke="#315C70"
-                      strokeOpacity="0.35"
-                      strokeWidth="1.5"
-                    />
-                    {/* Connecting speech arc */}
-                    <path
-                      d="M 95 195 C 165 140, 225 135, 375 175 C 455 195, 525 190, 685 155 C 770 138, 825 140, 865 145"
-                      fill="none"
-                      stroke="#886315"
-                      strokeWidth="2"
-                      strokeDasharray="5 5"
-                      strokeOpacity="0.65"
-                    />
-                    {/* Fence & architectural cues */}
-                    <line
-                      x1="315"
-                      y1="145"
-                      x2="315"
-                      y2="215"
-                      stroke="#405D42"
-                      strokeWidth="2.5"
-                      strokeDasharray="3 3"
-                    />
-                    <text
-                      x="315"
-                      y="135"
-                      textAnchor="middle"
-                      fill="#405D42"
-                      fontSize="10"
-                    >
-                      kali boundary
-                    </text>
-                  </g>
-
-                  {SPATIAL_CONTEXT_STATIONS.map((station) => {
-                    const isActive = station.id === activeStation.id;
-                    return (
-                      <g
-                        key={station.id}
-                        className="cg-words-svg-node"
-                        transform={`translate(${station.x}, ${station.y})`}
-                        onClick={() => onNavigate('words', { entityId: station.entityId, mode: 'context' })}
-                      >
-                        {isActive && (
-                          <circle
-                            r="26"
-                            fill="none"
-                            stroke="#886315"
-                            strokeWidth="2.2"
-                            strokeOpacity="0.9"
-                          />
-                        )}
-                        <circle
-                          r="18"
-                          fill={isActive ? '#e6d8b0' : '#F4F5EE'}
-                          stroke={isActive ? '#302C28' : '#315C70'}
-                          strokeWidth="2"
-                        />
-                        <circle
-                          r="5"
-                          fill={isActive ? '#302C28' : '#886315'}
-                        />
-                        <g transform="translate(0, -30)">
-                          <rect
-                            x={-(station.term.length * 4 + 12)}
-                            y="-13"
-                            width={station.term.length * 8 + 24}
-                            height="22"
-                            rx="8"
-                            fill={isActive ? '#e6d8b0' : '#F4F5EE'}
-                            stroke="#886315"
-                            strokeOpacity={isActive ? 1 : 0.45}
-                          />
-                          <text
-                            x="0"
-                            y="2"
-                            textAnchor="middle"
-                            fill="#302C28"
-                            fontSize="11.5"
-                            fontWeight="700"
-                            fontStyle="italic"
-                          >
-                            {station.term}
-                          </text>
-                        </g>
-                        <text
-                          x="0"
-                          y="38"
-                          textAnchor="middle"
-                          fill="#515a50"
-                          fontSize="10"
-                        >
-                          {station.zoneTag}
-                        </text>
-                      </g>
-                    );
-                  })}
-                </svg>
-              </div>
-              <div className="cg-words-diagram-options atlas-study__actions" role="group" aria-label="Places in the transect">
-                {SPATIAL_CONTEXT_STATIONS.map((station) => (
-                  <button key={station.id} type="button" className="atlas-study__tab"
-                    aria-pressed={station.id === activeStation.id} onClick={() => onNavigate('words', { entityId: station.entityId, mode: 'context' })}>
-                    {station.term}
-                  </button>
-                ))}
-              </div>
+              <figure className="cg-transect" aria-label="Interactive Kilivila spatial transect">
+                <div className="cg-transect-places" role="group" aria-label="Places in the transect">
+                  {TRANSECT_PANELS.map(({ stations, alt }) => (
+                    <div className="cg-transect-panel" key={stations[0].id}>
+                      <img src={transect} alt={alt} />
+                      {stations.map((station, index) => (
+                        <button key={station.id} type="button" style={{ gridColumn: index + 1 }}
+                          aria-label={station.term} aria-pressed={station.id === activeStation.id}
+                          aria-describedby={`${uid}-${station.id}`} aria-controls={`${uid}-station`}
+                          onClick={() => onNavigate('words', { entityId: station.entityId, mode: 'context' })}>
+                          <span className="cg-transect-line" style={{ height: `${station.markerHeight}%` }} />
+                          <i>{station.term}</i>
+                          <span id={`${uid}-${station.id}`}>{station.zoneTag}</span>
+                        </button>
+                      ))}
+                    </div>
+                  ))}
+                </div>
+                <figcaption>
+                  <span>The <em>kali</em> fence marks the edge of the <em>buyagu</em>.</span>
+                  <span>Interpretive illustration made with AI</span>
+                </figcaption>
+              </figure>
 
               {/* Active Spatial Station Utterance Detail */}
               {activeStation && (
                 <article
+                  id={`${uid}-station`}
                   className="cg-words-station-detail"
                   aria-label={`Context of use for ${activeStation.term}`}
                 >
-                  <div className="cg-words-art-frame">
-                    <BotanicalArt name={activeStation.illustration} size={62} />
-                  </div>
+                  <div className="cg-transect-detail" style={{ backgroundPosition: activeStation.detailPosition }} />
                   <div className="cg-words-prose-block">
                     <div>
                       <span className="cg-words-domain-tag">{activeStation.zoneTag}</span>
-                      <h3 className="cg-words-term" style={{ fontSize: '1.45rem' }}>
-                        {activeStation.term}{' '}
-                        <span
-                          style={{
-                            fontStyle: 'normal',
-                            fontSize: '1rem',
-                            fontWeight: 600,
-                            color: '#1F3336',
-                          }}
-                        >
-                          — {activeStation.english}
-                        </span>
+                      <h3 className="cg-words-term" aria-live="polite">
+                        {activeStation.term} <span>{activeStation.english}</span>
                       </h3>
                     </div>
 

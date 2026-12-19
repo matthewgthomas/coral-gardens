@@ -110,10 +110,105 @@
   margin: 0 0 .4rem;
   font: 450 clamp(1.7rem, 2.9vw, 3rem)/1.2 var(--font-display);
   letter-spacing: -.045em;
+  text-wrap: balance;
 }
 .cg-words-section-lead { margin: 0; max-width: 65ch; font: 1rem/1.65 var(--font-reading); }
 
-.cg-words-transect-svg, .cg-words-constellation-svg {
+.cg-transect { margin: .65rem 0 0; container-type: inline-size; }
+.cg-transect-places { display: grid; grid-template-columns: 45% 55%; }
+
+/* Split the 3:1 plate just before the climbing vines. Each column centres a
+   label and its vertical leader on the corresponding feature in the drawing. */
+.cg-transect-panel {
+  display: grid;
+  grid-template-columns: 28% 33% 39%;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+}
+.cg-transect-panel:last-child { grid-template-columns: 25% 42% 33%; }
+.cg-transect-panel img {
+  grid-area: 1 / 1 / 2 / -1;
+  width: 100%;
+  min-width: 0;
+  aspect-ratio: 1.35;
+  object-fit: cover;
+  object-position: left;
+  mix-blend-mode: multiply;
+}
+.cg-transect-panel:last-child img { aspect-ratio: 1.65; object-position: right; }
+.cg-transect-panel button {
+  --marker: var(--vine-green);
+  grid-row: 1 / 4;
+  display: grid;
+  grid-template-rows: subgrid;
+  position: relative;
+  min-width: 0;
+  padding: 0 .15rem .5rem;
+  border: 0;
+  background: transparent;
+  color: var(--study-muted);
+  font: 500 clamp(.76rem, 1.15cqi, .94rem)/1.4 var(--font-ui);
+  text-wrap: balance;
+}
+.cg-transect-line {
+  position: relative;
+  place-self: end center;
+  width: 1px;
+  color: var(--marker);
+  background: currentColor;
+  box-shadow: 0 0 0 1px #fff9e8ba;
+}
+.cg-transect-line::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 14px;
+  height: 14px;
+  border: 3px solid #fff9e8;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 0 1px #423323;
+  transition: transform var(--duration-fast) ease;
+}
+.cg-transect-panel i {
+  align-self: center;
+  margin-block: .5rem .25rem;
+  color: var(--marker);
+  font: italic 480 clamp(1rem, 1.75cqi, 1.6rem)/1.25 var(--font-display);
+  letter-spacing: -.035em;
+}
+.cg-transect-panel button:is(:hover, :focus-visible, [aria-pressed='true']) { --marker: var(--copper); }
+.cg-transect-panel button:is(:hover, :focus-visible) .cg-transect-line::before {
+  transform: translate(-50%, -50%) scale(1.25);
+}
+.cg-transect-panel button[aria-pressed='true'] .cg-transect-line { width: 2px; }
+.cg-transect-panel button[aria-pressed='true'] .cg-transect-line::before {
+  width: 18px;
+  height: 18px;
+  box-shadow: 0 0 0 2px var(--copper), 0 0 0 4px #fff9e8;
+}
+.cg-transect-panel button[aria-pressed='true'] i {
+  text-decoration: underline;
+  text-underline-offset: .16em;
+}
+.cg-transect figcaption {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .25rem 1rem;
+  margin-top: .85rem;
+  color: var(--study-muted);
+  font: .76rem/1.5 var(--font-ui);
+}
+.cg-transect figcaption em { font-family: var(--font-display); }
+@container (max-width: 36rem) {
+  .cg-transect-places { grid-template-columns: 100%; }
+  .cg-transect-panel + .cg-transect-panel { margin-top: 1.25rem; }
+  .cg-transect-panel i { font-size: clamp(.94rem, 4cqi, 1.25rem); }
+}
+
+.cg-words-constellation-svg {
   display: block;
   width: 100%;
   height: auto;
@@ -127,13 +222,44 @@
 
 .cg-words-station-detail {
   border-block: 1px solid var(--study-rule);
-  padding-block: 1.2rem;
+  padding-block: clamp(1.2rem, 2.5vw, 2.5rem);
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: start;
-  gap: .75rem 1.1rem;
+  grid-template-columns: min(22vw, 7rem) minmax(0, 1fr);
+  align-items: center;
+  gap: .75rem 1rem;
 }
-.cg-words-station-detail .cg-words-prose-block { display: grid; gap: .55rem; }
+.cg-transect-detail {
+  justify-self: center;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: url('../../assets/garden-transect.webp') no-repeat;
+  background-size: 555% auto;
+  mix-blend-mode: multiply;
+}
+.cg-words-station-detail .cg-words-term { color: var(--copper); }
+.cg-words-station-detail .cg-words-term span {
+  display: block;
+  margin-top: .25rem;
+  font: 560 1rem/1.5 var(--font-reading);
+  letter-spacing: normal;
+  color: var(--soil-ink);
+}
+@media (min-width: 960px) {
+  .cg-transect-intro, .cg-words-station-detail {
+    display: grid;
+    grid-template-columns: 2fr 3fr;
+    align-items: center;
+    gap: 4vw;
+  }
+  .cg-transect-intro .cg-words-section-title { margin: 0; }
+  .cg-transect-detail { width: min(85%, 18rem); }
+  .cg-words-station-detail .cg-words-prose-block { display: grid; gap: .55rem; }
+}
+@media (width < 960px) {
+  .cg-words-station-detail .cg-words-prose-block { display: contents; }
+  .cg-words-station-detail .cg-words-prose-block > :not(:first-child) { grid-column: 1 / -1; }
+}
 .cg-words-yam-stages {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -172,7 +298,6 @@
 @media (max-width: 530px) {
   .cg-words-yam-stages { grid-template-columns: minmax(0, 1fr); }
   .cg-words-lex-card .cg-words-lex-top { grid-template-columns: minmax(0, 1.3fr) minmax(0, .7fr); }
-  .cg-words-transect-svg text,
   .cg-words-constellation-svg text { display: none; }
   .cg-words-svg-node rect { display: none; }
 }

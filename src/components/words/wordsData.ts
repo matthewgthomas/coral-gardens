@@ -41,12 +41,13 @@ export interface SpatialContextStation {
   entityId: string;
   term: string;
   english: string;
-  x: number;
-  y: number;
+  /** Height of the marker above the bottom of the illustration, in percent. */
+  markerHeight: number;
+  /** Background position for the circular detail of the same landscape. */
+  detailPosition: string;
   zoneTag: string;
   speechInAction: string;
   pragmaticInsight: string;
-  illustration: IllustrationKey;
 }
 
 export const SPATIAL_CONTEXT_STATIONS: SpatialContextStation[] = [
@@ -55,84 +56,78 @@ export const SPATIAL_CONTEXT_STATIONS: SpatialContextStation[] = [
     entityId: 'odila',
     term: 'odila',
     english: 'Uncultivated bush & fallow land',
-    x: 95,
-    y: 195,
+    markerHeight: 35,
+    detailPosition: '1% 61%',
     zoneTag: 'Outer Bush',
     speechInAction:
       'Named during kayaku council deliberations when elders and the towosi weigh which tract of regenerating bush is ready to become this year’s garden.',
     pragmaticInsight:
       'Contrasts directly with buyagu: the same soil shifts lexical category once chosen, consecrated, and fenced.',
-    illustration: 'rayboag',
   },
   {
     id: 'station-kaboma',
     entityId: 'kaboma',
     term: 'kaboma',
     english: 'Tabooed sacred grove',
-    x: 225,
-    y: 135,
+    markerHeight: 58,
+    detailPosition: '13% 20%',
     zoneTag: 'Uncut Grove',
     speechInAction:
       'Invoked as a spatial prohibition during clearing (takaywa): axes must stop at its edge, preserving ancestral trees and spirits associated with the locality.',
     pragmaticInsight:
       'Demonstrates how a single topological noun carries binding ecological and ritual restraint.',
-    illustration: 'kaboma',
   },
   {
     id: 'station-buyagu',
     entityId: 'buyagu',
     term: 'buyagu',
     english: 'Enclosed communal garden site',
-    x: 375,
-    y: 175,
+    markerHeight: 43,
+    detailPosition: '30% 63%',
     zoneTag: 'Garden Whole',
     speechInAction:
       'Used to coordinate collective fencing (kali) and shared protection against bush pigs; marks the consecrated arena of a season’s collective labour.',
     pragmaticInsight:
       'Not merely physical acreage — buyagu names a bounded project of coordinated seasonal work and towosi oversight.',
-    illustration: 'kali',
   },
   {
     id: 'station-baleko',
     entityId: 'baleko',
     term: 'baleko',
     english: 'Individual named garden plot',
-    x: 525,
-    y: 190,
+    markerHeight: 36,
+    detailPosition: '52% 95%',
     zoneTag: 'Tenure Unit',
     speechInAction:
       'Claimed, leased, or assigned by proper name at the kayaku council; pairs sub-clan land title (dala / tolipwaypwaya) with an active cultivator’s skill.',
     pragmaticInsight:
       'Anchors accountability: neighbours praise a clean, well-staked baleko as the mark of a tokwaybagula (model gardener).',
-    illustration: 'baleko',
   },
   {
     id: 'station-gubwatala',
     entityId: 'gubwatala',
     term: 'gubwatala & kamkokola',
     english: 'Subdivided square & magical corner prism',
-    x: 685,
-    y: 155,
+    markerHeight: 44,
+    detailPosition: '75% 58%',
     zoneTag: 'Plot Geometry',
     speechInAction:
       'Measured out with boundary stone heaps (tukulumwala) and upright corner poles (kamkokola), ordering both daily weeding (pwakova) and ritual progression.',
     pragmaticInsight:
       'Aesthetics, agronomy, and ceremony converge inside the geometry of a single plot.',
-    illustration: 'kamkokola',
   },
   {
     id: 'station-bwayma',
     entityId: 'bwayma',
     term: 'baku & bwayma',
     english: 'Central plaza & open-log yam house',
-    x: 865,
-    y: 145,
+    markerHeight: 54,
+    detailPosition: '98% 24%',
     zoneTag: 'Village Ring',
     speechInAction:
       'At harvest, conical kalimomyo heaps are carried into the village baku and stacked in raised log bwayma where fullness is publicly admired — yet hedged by etiquette.',
     pragmaticInsight:
       'Completes the spatial arc: words of soil and vine become words of affinal obligation, prestige, and permanence (vilamalia).',
-    illustration: 'bwayma',
   },
 ];
 
