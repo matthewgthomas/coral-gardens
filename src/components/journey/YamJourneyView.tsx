@@ -1,4 +1,5 @@
 import type { AtlasViewProps, JourneyStage } from '../../types/atlas';
+import { gardenLandmarkId } from '../../lib/focus';
 import { ThreadPlate } from '../illustrations/ThreadPlate';
 import { SourceLinks } from '../notebook/SourceReading';
 import './YamJourneyView.css';
@@ -17,8 +18,10 @@ export function YamJourneyView(props: AtlasViewProps & { onReturn: () => void })
   const route = stage.branches && !activeBranchId
     ? stage.inspectionPrompts.findIndex(c => c.entityId === props.selectedEntityId)
     : branches.findIndex(b => b.id === activeBranchId);
-  const activeId = stage.inspectionPrompts.find(c => c.entityId === props.selectedEntityId)?.entityId
-    ?? stage.inspectionPrompts[stage.branches ? Math.max(0,route) : 0].entityId;
+  const choiceIndex = Math.max(0, stage.branches
+    ? route : stage.inspectionPrompts.findIndex(c => c.entityId === props.selectedEntityId));
+  const activeId = stage.inspectionPrompts[choiceIndex].entityId;
+  const compare = Boolean(stage.branches && activeBranchId === 'compare');
 
   function visit(target: JourneyStage) {
     const carry = (target.step === 6 && stage.step === 5) || (target.step === 5 && stage.step === 6);
@@ -44,7 +47,7 @@ export function YamJourneyView(props: AtlasViewProps & { onReturn: () => void })
       </header>
       <div className="yj-spread">
         <h2>{stage.question}</h2>
-        <Chapter key={stage.id} {...props} stage={stage} route={route} />
+        <Chapter key={stage.id} {...props} stage={stage} route={route} choiceIndex={choiceIndex} compare={compare} />
       </div>
       <div className="yj-turn">
         {previous && <button className="atlas-study__action" onClick={() => visit(previous)}>Back to {names[stage.step-2].toLowerCase()}</button>}
@@ -60,7 +63,9 @@ export function YamJourneyView(props: AtlasViewProps & { onReturn: () => void })
             <p>{stage.subtitle}</p>
             <div className="atlas-study__actions">
               <button className="atlas-study__action" onClick={() => onNavigate('year', { seasonId: stage.calendarPhaseId, entityId: activeId })}>Locate this moment in the year</button>
-              <button className="atlas-study__action" onClick={() => onNavigate('garden', { mode:'map', entityId: activeId, seasonId: stage.calendarPhaseId })}>Find it in the garden</button>
+              {!compare && gardenLandmarkId(dataset.hotspots, activeId) && (
+                <button className="atlas-study__action" onClick={() => onNavigate('garden', { mode: 'map', entityId: activeId, seasonId: stage.calendarPhaseId })}>Find it in the garden</button>
+              )}
             </div>
             <h4>People, places and words</h4>
             <div className="atlas-study__actions">{[stage.primaryEntityId, ...stage.connectedEntityIds].map(id => {
@@ -79,14 +84,12 @@ export function YamJourneyView(props: AtlasViewProps & { onReturn: () => void })
   </section>;
 }
 
-function Chapter({ stage, route, dataset, selectedEntityId, activeBranchId, onSelectBranch, onSelectEntity, onNavigate, onInspectPassage }:
-  AtlasViewProps & { stage: JourneyStage; route: number }) {
+function Chapter({ stage, route, choiceIndex, compare, dataset, onSelectBranch, onSelectEntity, onNavigate, onInspectPassage }:
+  AtlasViewProps & { stage: JourneyStage; route: number; choiceIndex: number; compare: boolean }) {
   const { inspectionPrompts: choices, branches } = stage;
-  const index = branches ? Math.max(0, route) : Math.max(0, choices.findIndex(c => c.entityId === selectedEntityId));
-  const selected = choices[index];
-  const compare = branches && activeBranchId === 'compare';
+  const selected = choices[choiceIndex];
   const note = stage.questionsRevealed[0];
-  const showGift = branches && index === 0 && !compare;
+  const showGift = branches && choiceIndex === 0 && !compare;
   return <>
     <ThreadPlate scene={stage.slug} name={branches ? 'Documented yam transfer pathways' : stage.question}
       choices={choices.map(c => ({id:c.entityId, term:dataset.entities.find(e => e.id === c.entityId)?.kilivila?.split(' / ')[0] ?? c.entityId, label:c.label}))}
@@ -99,7 +102,7 @@ function Chapter({ stage, route, dataset, selectedEntityId, activeBranchId, onSe
     <div className="yj-reading">
       {stage.step === 6 && route >= 0 && <p className="yj-arrival">{recipients[route]}</p>}
       <div aria-live="polite">
-        {compare ? branches.map(b => <p key={b.id}><strong>{b.title}.</strong> {b.socialMeaning}</p>) :
+        {branches && compare ? branches.map(b => <p key={b.id}><strong>{b.title}.</strong> {b.socialMeaning}</p>) :
           <>
             <h3>{showGift ? stage.title : selected.label}</h3>
             <p>{selected.detail}</p>

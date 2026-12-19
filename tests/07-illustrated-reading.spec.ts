@@ -46,6 +46,46 @@ test('the last chapter returns to the same yam and opens each connection', async
   }
 });
 
+test('folio garden links appear only for subjects with a landmark', async ({ page }) => {
+  const find = page.getByRole('button', { name: 'Find in the garden', exact: true });
+  for (const [entity, landmark] of [['uri', 'uri'], ['liku', 'bwayma'], ['veyola', null]]) {
+    await page.goto(`./words/?entity=${entity}`);
+    await expect(page.locator('.entity-folio')).toBeVisible();
+    if (!landmark) {
+      await expect(find).toHaveCount(0);
+      continue;
+    }
+    await find.click();
+    const marker = page.locator('.cg-garden-svg [data-hotspot-entity][aria-pressed="true"]');
+    await expect(marker).toHaveAttribute('data-hotspot-entity', landmark);
+    await expect(marker).toBeInViewport();
+    expect(new URL(page.url()).searchParams.get('entity')).toBe(entity);
+  }
+});
+
+test('the journey locates the chosen gift and keeps its season', async ({ page }) => {
+  await page.goto('./journey/gift-transfer/');
+  await page.getByText('Field notes and sources', { exact: true }).click();
+  const find = page.getByRole('button', { name: 'Find it in the garden', exact: true });
+  await page.getByRole('button', { name: 'Compare all pathways' }).click();
+  await expect(find).toHaveCount(0);
+  await page.getByRole('button', { name: 'Return to the gift' }).click();
+  await page.locator('.thread-choices').getByRole('button', { name: /The chief’s storehouse/ }).click();
+  await find.click();
+  await expect(page.locator('.cg-garden-svg [data-hotspot-entity="bwayma"]'))
+    .toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('#cg-garden-season-select')).toHaveValue('phase-urigubu-bwayma');
+  expect(new URL(page.url()).searchParams.get('entity')).toBe('guyau');
+});
+
+test('the lexicon locates taytu on the map on a first visit', async ({ page }) => {
+  await page.goto('./words/');
+  await page.getByRole('button', { name: 'View in the Garden', exact: true }).click();
+  const marker = page.locator('.cg-garden-svg [data-hotspot-entity="taytu"]');
+  await expect(marker).toHaveAttribute('aria-pressed', 'true');
+  await expect(marker).toBeInViewport();
+});
+
 test('the index opens one source and keeps the reader’s search', async ({page}) => {
   await page.goto('./notebook/');
   await page.getByRole('button',{name:'Source index',exact:true}).click();

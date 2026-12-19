@@ -6,6 +6,7 @@ import type {
   PerspectiveId,
 } from '../../types/atlas';
 import { ENTITY_TYPE_LABELS } from '../../lib/labels';
+import { gardenLandmarkId } from '../../lib/focus';
 import { subjectArt } from '../illustrations/plates';
 import { SourceLinks } from '../notebook/SourceReading';
 
@@ -140,7 +141,9 @@ export function EntitySheet({
           <div className="atlas-study__actions">
             {lexiconEntry && activePerspective !== 'words' && <button className="source-link" onClick={() => onNavigate('words',{entityId:entity.id})}>Read the word</button>}
             {activePerspective !== 'relations' && <button className="source-link" onClick={() => onNavigate('relations',{entityId:entity.id})}>Trace connections</button>}
-            {activePerspective !== 'garden' && <button className="source-link" onClick={() => onNavigate('garden',{entityId:entity.id,mode:'map'})}>Find in the garden</button>}
+            {activePerspective !== 'garden' && gardenLandmarkId(dataset.hotspots, entity.id) && (
+              <button className="source-link" onClick={() => onNavigate('garden', { mode: 'map', entityId: entity.id })}>Find in the garden</button>
+            )}
           </div>
           {subjectArt[entity.id] && <img className="folio-plate" src={subjectArt[entity.id]} alt="" />}
           <details><summary>In context</summary>

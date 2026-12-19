@@ -15,7 +15,7 @@ import type {
   GardenZone,
 } from '../../types/atlas';
 import { HarvestStudy } from '../journey/YamJourneyView';
-import { landscapeAnchors } from '../../lib/focus';
+import { gardenLandmarkId } from '../../lib/focus';
 import { GardenLayers, GardenSeason } from './GardenControls';
 import { GardenAnnotations, GardenLayerKey } from './GardenAnnotations';
 import { GardenDiorama } from './GardenDiorama';
@@ -123,6 +123,16 @@ export function LivingGardenView(props: LivingGardenViewProps): JSX.Element {
   const svgRef = useRef<SVGSVGElement | null>(null);
   const hotspotRefs = useRef<(SVGGElement | null)[]>([]);
 
+  useEffect(() => {
+    const marker = svgRef.current?.querySelector('[data-hotspot-entity][aria-pressed="true"]');
+    if (!marker) return;
+    // Reveal the selected landmark after the shell resets scroll on navigation.
+    const frame = requestAnimationFrame(() => {
+      marker.scrollIntoView({ behavior: 'instant', block: 'nearest', inline: 'nearest' });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, []);
+
   // Entity & Hotspot lookup maps
   const entityMap = useMemo(() => {
     const m = new Map<string, AtlasEntity>();
@@ -184,8 +194,7 @@ export function LivingGardenView(props: LivingGardenViewProps): JSX.Element {
     });
   }, [dataset.relationships, selectedEntityId, hotspotByEntityId]);
 
-  const landscapeId = selectedEntityId && !hotspotByEntityId.has(selectedEntityId)
-    ? landscapeAnchors[selectedEntityId] ?? null : selectedEntityId;
+  const landscapeId = gardenLandmarkId(dataset.hotspots, selectedEntityId);
 
   // Spatial Bezier connection threads drawn directly across the SVG landscape
   const spatialConnectionThreads = useMemo((): SpatialConnectionThread[] => {

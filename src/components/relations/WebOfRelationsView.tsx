@@ -2,7 +2,7 @@ import { useId, useMemo, useRef, useState } from 'react';
 import type { JSX, KeyboardEvent } from 'react';
 import type { AtlasEntity, AtlasRelationship, AtlasViewProps, EvidenceCategory, LayerId, RelationshipType } from '../../types/atlas';
 import { subjectArt } from '../illustrations/plates';
-import { landscapeAnchors } from '../../lib/focus';
+import { gardenLandmarkId } from '../../lib/focus';
 import {
   EVIDENCE_META, ENTITY_TYPE_META, LAYER_META, RELATIONSHIP_META,
   compareConcepts, computeCoralGraphLayout, findDocumentedPaths, getCuratedPairs,
@@ -198,7 +198,7 @@ export function WebOfRelationsView({
   }
 
   const phase = focusedEntity && dataset.calendar.find((item) => item.entityIds.includes(focusedEntity.id));
-  const hasGardenContext = landscapeAnchors[focusedId] || dataset.hotspots.some((item) => item.entityId === focusedId);
+  const hasGardenContext = gardenLandmarkId(dataset.hotspots, focusedId);
   const hasWord = dataset.lexicon.some((word) => word.entityId === focusedId);
 
   return (
@@ -235,7 +235,7 @@ export function WebOfRelationsView({
                     setRailTab('compare');
                     pathHeadingRef.current?.focus();
                   }}>Compare concepts</button>
-                  {hasGardenContext && <button type="button" className="atlas-study__action" onClick={() => onNavigate('garden', { entityId: focusedId })}>View in the Garden</button>}
+                  {hasGardenContext && <button type="button" className="atlas-study__action" onClick={() => onNavigate('garden', { mode: 'map', entityId: focusedId })}>View in the Garden</button>}
                   {phase && <button type="button" className="atlas-study__action" onClick={() => onNavigate('year', { entityId: focusedId, seasonId: phase.id })}>View in the Turning Year</button>}
                   {hasWord && <button type="button" className="atlas-study__action" onClick={() => onNavigate('words', { entityId: focusedId })}>Read the lexicon entry</button>}
                 </div>

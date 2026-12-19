@@ -1,5 +1,5 @@
 import { normalizeSearch } from '../../lib/search';
-import { landscapeAnchors } from '../../lib/focus';
+import { gardenLandmarkId } from '../../lib/focus';
 import { subjectArt } from '../illustrations/plates';
 import transect from '../../assets/garden-transect.webp';
 
@@ -236,8 +236,8 @@ export function WordsAndWorldsView({
       <footer className="atlas-study__actions">
         {wordTopic && <button type="button" className="atlas-study__action" onClick={showMagic}>Explore this topic in magic</button>}
         <button type="button" className="atlas-study__action" onClick={() => onNavigate('relations', { entityId: entry.entityId })}>View connections</button>
-        {(landscapeAnchors[entry.entityId] || dataset.hotspots.some((item) => item.entityId === entry.entityId)) && (
-          <button type="button" className="atlas-study__action" onClick={() => onNavigate('garden', { entityId: entry.entityId })}>View in the Garden</button>
+        {gardenLandmarkId(dataset.hotspots, entry.entityId) && (
+          <button type="button" className="atlas-study__action" onClick={() => onNavigate('garden', { mode: 'map', entityId: entry.entityId })}>View in the Garden</button>
         )}
         <button type="button" className="atlas-study__action"
           onClick={() => onSelectEntity(entry.entityId, { openDrawer: true })}>Open folio</button>
@@ -367,15 +367,17 @@ export function WordsAndWorldsView({
                         <button type="button" className="atlas-study__action"
                           onClick={() => readWord(activeStation.entityId, true)}>Read lexicon entry</button>
                       )}
-                      <button
-                        type="button"
-                        className="atlas-study__action"
-                        onClick={() =>
-                          onNavigate('garden', { entityId: activeStation.entityId })
-                        }
-                      >
-                        Locate in Living Garden
-                      </button>
+                      {gardenLandmarkId(dataset.hotspots, activeStation.entityId) && (
+                        <button
+                          type="button"
+                          className="atlas-study__action"
+                          onClick={() =>
+                            onNavigate('garden', { mode: 'map', entityId: activeStation.entityId })
+                          }
+                        >
+                          Locate in Living Garden
+                        </button>
+                      )}
                       <button
                         type="button"
                         className="atlas-study__action"
