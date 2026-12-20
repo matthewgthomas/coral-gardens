@@ -1,7 +1,41 @@
 import type { MouseEvent } from 'react';
 import { buildAtlasUrl } from '../../lib/router';
 import { PERSPECTIVES } from '../../lib/labels';
+import type { PerspectiveId } from '../../types/atlas';
 import yamStudy from '../../assets/taytu.webp';
+
+type ContentsItem = PerspectiveId | 'about';
+
+const contentsIcons: Record<ContentsItem, JSX.Element> = {
+  garden: <path d="M12 21v-7C12 7 15 4 22 3c0 6-3 10-10 10M12 17C6 17 2 14 2 8c6 0 10 3 10 9M6 21h12" />,
+  year: <>
+    <circle cx="12" cy="12" r="5" />
+    <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" />
+  </>,
+  journey: <>
+    <circle cx="5" cy="19" r="2.5" /><circle cx="19" cy="5" r="2.5" />
+    <path d="M7.5 19H17a3.5 3.5 0 0 0 0-7H7a3.5 3.5 0 0 1 0-7h9.5" />
+  </>,
+  relations: <>
+    <circle cx="12" cy="5" r="3" /><circle cx="5" cy="18" r="3" /><circle cx="19" cy="18" r="3" />
+    <path d="M10.5 7.7l-4 7.6M13.5 7.7l4 7.6M8 18h8" />
+  </>,
+  words: <path d="M21 11c0 4.5-4 8-9 8-1.3 0-2.6-.2-3.8-.7L3 21l1.5-5.5A7.5 7.5 0 0 1 3 11c0-4.5 4-8 9-8s9 3.5 9 8ZM8 9h8m-8 4h5" />,
+  notebook: <>
+    <rect x="5" y="3" width="15" height="18" rx="2" />
+    <path d="M3 8h4m-4 4h4m-4 4h4m4-8h5" />
+  </>,
+  about: <><circle cx="12" cy="12" r="9.5" /><path d="M11 11h1v6m-1.5 0h3M12 7v.5" /></>,
+};
+
+function ContentsIcon({ item }: { item: ContentsItem }) {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      {contentsIcons[item]}
+    </svg>
+  );
+}
 
 interface ArrivalHeroProps {
   returning: boolean;
@@ -21,12 +55,18 @@ export function ArrivalHero({
         <h1>Coral Gardens <span>&amp; Their Magic</span></h1>
         <div className="arrival-tools">
           <details className="arrival-index" id="atlas-index">
-            <summary>Atlas index</summary>
-            <nav aria-label="Atlas index">
+            <summary>Contents</summary>
+            <nav aria-label="Contents">
               {PERSPECTIVES.map((item) => (
-                <a key={item.id} href={buildAtlasUrl({ perspective: item.id, mode: item.id === 'garden' ? 'map' : undefined })} onClick={onFollowLink}>{item.title}</a>
+                <a key={item.id} href={buildAtlasUrl({ perspective: item.id, mode: item.id === 'garden' ? 'map' : undefined })} onClick={onFollowLink}>
+                  <ContentsIcon item={item.id} />
+                  {item.title}
+                </a>
               ))}
-              <button onClick={onOpenAbout}>About this atlas</button>
+              <button type="button" onClick={onOpenAbout}>
+                <ContentsIcon item="about" />
+                About this atlas
+              </button>
             </nav>
           </details>
           <button onClick={onOpenSearch} aria-label="Search the atlas">

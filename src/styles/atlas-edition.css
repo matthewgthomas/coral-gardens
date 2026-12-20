@@ -30,8 +30,18 @@
   position: absolute; right: 0; top: calc(100% - 4px); width: min(20rem, 100%);
   display: grid; background: #f7f8f2; padding: .8rem 1.25rem; box-shadow: 0 8px 28px #302c281a; border: 1px solid #bdc4b6;
 }
-.arrival-index nav :is(a, button) { text-align: left; }
-.arrival-index nav a { padding: .65rem .2rem; color: var(--soil-ink); }
+.arrival-index nav :is(a, button) {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  padding: .65rem .2rem;
+  font: inherit;
+  color: var(--soil-ink);
+  text-align: left;
+  text-decoration: underline;
+}
+.arrival-index nav svg { flex: none; color: var(--vine-green); }
+.arrival-index nav a:hover { text-underline-offset: .24em; }
 .arrival button:hover, .arrival summary:hover { text-decoration: underline; text-underline-offset: .24em; }
 .arrival :focus-visible, .garden-study :focus-visible { outline: 3px solid var(--lagoon-blue); outline-offset: 3px; }
 .specimen {
