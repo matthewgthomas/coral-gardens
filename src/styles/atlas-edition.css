@@ -6,7 +6,7 @@
   color: var(--soil-ink);
   background: var(--chalk);
 }
-.arrival-mast, .arrival-colophon {
+.arrival-mast {
   margin-inline: var(--margin);
   display: flex;
   justify-content: space-between;
@@ -17,13 +17,13 @@
 .arrival-mast h1 { margin: 0; font: 520 clamp(1.1rem, 2.1vw, 1.8rem)/1.3 var(--font-display); letter-spacing: -.055em; }
 .arrival-tools { display: flex; align-items: center; gap: 1rem; }
 .arrival button, .arrival summary { cursor: pointer; }
-.arrival-tools button, .arrival-index summary, .arrival-colophon button, .arrival-colophon summary {
+.arrival-tools button, .arrival-index summary {
   background: transparent; color: inherit; border: 0; font: 500 .89rem/1.45 var(--font-ui);
   min-height: 44px; padding: .5rem .2rem;
 }
 .arrival-tools > button { width: 44px; display: grid; place-items: center; }
 .arrival-tools > button[aria-pressed='true'] { color: var(--vine-green); background: #405d4214; border-radius: 3px; }
-.arrival-index summary, .arrival-colophon summary { display: flex; align-items: center; gap: .55rem; list-style: none; }
+.arrival-index summary { display: flex; align-items: center; gap: .55rem; list-style: none; }
 .arrival summary::-webkit-details-marker { display: none; }
 .arrival-index summary::after { content: ''; width: 6px; height: 6px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg) translateY(-2px); }
 .arrival-index[open] summary::after { transform: rotate(225deg); }
@@ -56,13 +56,6 @@
 .specimen-caption p { margin: 0; font: 400 clamp(1.15rem, 1.75vw, 1.7rem)/1.5 var(--font-reading); letter-spacing: -.025em; }
 .garden-entry { margin-top: 2.3rem; background: var(--vine-green); color: #fff; border: 0; border-radius: 3px; padding: .92rem 1.45rem; font: 550 1rem/1.45 var(--font-ui); }
 .specimen-name { position: absolute; bottom: 2%; right: var(--margin); color: #55584e; font: italic .95rem var(--font-reading); }
-.arrival-colophon { position: relative; align-items: baseline; border-top: 1px solid #b5bcb0; padding-block: .8rem; font: .82rem var(--font-ui); color: #4c5048; }
-.arrival-colophon > div { display: flex; align-items: baseline; gap: 1.4rem; }
-.arrival-colophon strong { font-weight: 550; }
-.arrival-colophon button, .arrival-colophon summary { font-size: .82rem; text-decoration: underline; text-underline-offset: .22em; }
-.arrival-colophon details { max-width: 27rem; }
-.arrival-colophon details p { margin: .2rem 0 1rem; line-height: 1.6; }
-.arrival-colophon a { color: var(--lagoon-blue); }
 @media (max-width: 650px) {
   .arrival { --margin: 1.25rem; }
   .arrival-mast { padding-block: .6rem; }
@@ -77,9 +70,6 @@
   .specimen-caption h2 { font-size: clamp(4.6rem, 19vw, 7rem); margin-bottom: .5rem; }
   .garden-entry { margin-top: 1.2rem; }
   .specimen-name { display: none; }
-  .arrival-colophon { display: block; padding-block: .6rem; }
-  .arrival-colophon > div { justify-content: space-between; gap: .7rem; flex-wrap: wrap; }
-  .arrival-colophon summary { min-height: 36px; }
 }
 @media (max-width: 365px) {
   .arrival-mast { margin-inline: .75rem; }
@@ -102,7 +92,6 @@
   .vine-plate img { animation: garden-pullback 820ms cubic-bezier(.18,.62,.24,1) both; }
   @keyframes garden-pullback { from { transform: scale(2.5); } to { transform: scale(1); } }
 }
-.vine-plate figcaption { margin-top: .45rem; font: .76rem/1.45 var(--font-ui); color: #55594e; }
 .vine-reading { max-width: 32rem; padding-block: .5rem; }
 .vine-reading h2 { font: 450 clamp(2rem,4.6vw,5rem)/1.08 var(--font-display); letter-spacing: -.065em; margin: 0 0 1.3rem; }
 .vine-reading p { font: 400 1.13rem/1.72 var(--font-reading); margin: 0; }

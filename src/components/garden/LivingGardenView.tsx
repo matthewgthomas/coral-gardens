@@ -417,13 +417,11 @@ export function LivingGardenView(props: LivingGardenViewProps): JSX.Element {
       {viewMode === 'textual' && seasonPicker}
       <GardenLayers {...props} />
       {viewMode === 'textual' && (
-        <>
-          <button type="button" onClick={() => onNavigate('year', { seasonId: activePhase.id, entityId: selectedEntityId })}>
-            See this season in the Turning Year
-          </button>
-          {reconstruction}
-        </>
+        <button type="button" onClick={() => onNavigate('year', { seasonId: activePhase.id, entityId: selectedEntityId })}>
+          See this season in the Turning Year
+        </button>
       )}
+      {reconstruction}
     </div>
   );
 
@@ -442,7 +440,6 @@ export function LivingGardenView(props: LivingGardenViewProps): JSX.Element {
         <section className="garden-study" aria-label="Taytu in a garden plot">
           <figure className="vine-plate">
             <img src={vineStudy} width="1024" height="1024" alt="A yam vine winds around its pole above ground. Below, fine roots reach into coral soil around a cluster of small yams." />
-            <figcaption>Interpretive botanical study, made with AI for the atlas.</figcaption>
           </figure>
           <div className="vine-reading">
             <h2>Above and below ground</h2>
@@ -635,14 +632,7 @@ export function LivingGardenView(props: LivingGardenViewProps): JSX.Element {
               <span>{activePhase?.summary ?? seasonalPalette.landscapeNote}</span>{' '}
               <button className="source-link" onClick={() => onNavigate('year', {seasonId:activeSeasonId, entityId:selectedEntityId})}>See this season in the Turning Year</button>
             </div>
-            <span className="garden-map__credit">
-              Interpretive reconstruction of Kiriwina and Omarakana
-              <small>{renderer === 'illustrated'
-                ? 'Illustration made with AI for the atlas.'
-                : 'Textures drawn from the atlas’s AI illustrations.'}</small>
-            </span>
           </footer>
-          {reconstruction}
         </section>
       )}
 

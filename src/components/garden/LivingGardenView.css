@@ -256,8 +256,7 @@
 
 .cg-layer-synthesis span + span { font-weight: 650; }
 .garden-reconstruction { font: 500 .85rem/1.55 var(--font-ui); }
-.garden-map .garden-reconstruction { border-top: 1px solid var(--map-rule); padding: 0 1rem; }
-.garden-map .garden-reconstruction[open] { padding-bottom: 1rem; }
+.garden-map .garden-reconstruction { color: #254239; }
 .garden-reconstruction summary { cursor: pointer; padding: .75rem 0; color: var(--lagoon-blue); }
 .garden-reconstruction p { max-width: 75ch; margin: 0 0 .6rem; }
 .garden-reconstruction button { margin-right: 1.35rem; }
@@ -565,14 +564,6 @@
   max-width: 76ch;
 }
 
-.garden-map__credit {
-  flex: 0 1 27ch;
-  text-align: right;
-  color: #42594e;
-}
-
-.garden-map__credit small { display: block; font: inherit; }
-
 .garden-map__notice {
   margin: 0;
   padding: 0.6rem 1rem;
@@ -604,7 +595,6 @@
   .garden-map .cg-zone-jump-btn { grid-column: span 2; padding-inline: .2rem; font-size: .78rem; }
   .garden-map .cg-zone-jump-btn:nth-child(-n+2) { grid-column: span 3; }
   .garden-map .garden-map__caption { display: grid; padding: 0.65rem 0.75rem; }
-  .garden-map__credit { text-align: left; }
 }
 
 .garden-annotations {

@@ -193,10 +193,6 @@
   text-underline-offset: .16em;
 }
 .cg-transect figcaption {
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: .25rem 1rem;
   margin-top: .85rem;
   color: var(--study-muted);
   font: .76rem/1.5 var(--font-ui);

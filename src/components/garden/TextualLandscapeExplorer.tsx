@@ -137,7 +137,6 @@ export function TextualLandscapeExplorer({
             </button>
           ))}
         </div>
-        <p className="garden-index__credit">Illustrative landscape made with AI.</p>
         {activeLayers.length > 0 && (
           <p className="garden-index__layers">Showing {activeLayers.map(id => LAYER_MAP[id].label).join(' or ')}</p>
         )}

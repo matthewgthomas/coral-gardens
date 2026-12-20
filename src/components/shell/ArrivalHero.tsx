@@ -43,12 +43,11 @@ interface ArrivalHeroProps {
   onEnterGarden: () => void;
   onOpenAbout: () => void;
   onOpenSearch: () => void;
-  onOpenSource: () => void;
   onFollowLink: (event: MouseEvent<HTMLAnchorElement>) => void;
 }
 
 export function ArrivalHero({
-  returning, onEnterGarden, onOpenAbout, onOpenSearch, onOpenSource, onFollowLink,
+  returning, onEnterGarden, onOpenAbout, onOpenSearch, onFollowLink,
 }: ArrivalHeroProps): JSX.Element {
   return (
     <div className="arrival">
@@ -116,13 +115,6 @@ export function ArrivalHero({
         </div>
         <p className="specimen-name" lang="la">Dioscorea esculenta</p>
       </main>
-      <footer className="arrival-colophon">
-        <div><strong>Kiriwina, Trobriand Islands</strong><button onClick={onOpenSource}>Malinowski’s 1935 account</button></div>
-        <details>
-          <summary>About the illustration</summary>
-          <p>AI-generated botanical study for this atlas. The form and skin of the tuber follow the species description from the <a href="https://www.jircas.go.jp/en/database/thaivege/046">Japan International Research Center for Agricultural Sciences</a>.</p>
-        </details>
-      </footer>
     </div>
   );
 }

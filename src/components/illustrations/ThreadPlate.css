@@ -28,10 +28,9 @@
 .thread-choices i { font:italic 440 clamp(1.1rem,3.9cqi,2.4rem)/1.14 var(--font-reading); letter-spacing:-.045em; color:var(--vine-green); }
 .thread-choices button[aria-pressed="true"] i { color:var(--copper); font-weight:550; }
 .thread-choices button:is(:hover,[aria-pressed="true"]) span { text-decoration:underline; text-underline-offset:.24em; }
-.thread-plate figcaption { display:flex; align-items:center; flex-wrap:wrap; gap:0 1rem; margin-top:.7rem; color:#515a50; font:.76rem/1.5 var(--font-ui); }
+.thread-plate > .atlas-study__action { margin-top: .7rem; }
 @container(max-width:510px) {
   .thread-study { --start:39%; --end:56%; grid-template-columns:48% 8% 44%; }
   .thread-plate[data-scene="cultivation"] .thread-study { --start:26%; }
   .thread-choices i { font-size:clamp(1rem,5.4cqi,1.4rem); }
-  .thread-plate figcaption { font-size:.71rem; }
 }

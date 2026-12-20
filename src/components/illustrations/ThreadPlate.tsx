@@ -37,11 +37,10 @@ export function ThreadPlate({ scene, name, choices, selected, onChoose, inspect 
           </button>)}
       </div>
     </div>
-    <figcaption>
-      {inspect && <button className="atlas-study__action" aria-pressed={close} onClick={() => setClose(!close)}>
+    {inspect && (
+      <button className="atlas-study__action" aria-pressed={close} onClick={() => setClose(!close)}>
         {close ? 'See the whole storehouse' : 'Inspect the stored yams'}
-      </button>}
-      Interpretive illustration made with AI
-    </figcaption>
+      </button>
+    )}
   </figure>;
 }

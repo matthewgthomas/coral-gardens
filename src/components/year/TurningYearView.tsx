@@ -300,7 +300,6 @@ export function TurningYearView({
                 <figcaption>
                   <strong>{state.label}</strong>
                   <span>{state.botanicalNote}.</span>
-                  <small>Illustrative reconstruction</small>
                 </figcaption>
               </figure>
             </div>

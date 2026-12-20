@@ -247,10 +247,6 @@
   color: var(--soil-ink);
 }
 
-.ty-season-plate figcaption small {
-  font-size: .76rem;
-}
-
 .ty-rhythm-controls {
   border-block: 1px solid var(--ty-rule);
   padding-block: .2rem;

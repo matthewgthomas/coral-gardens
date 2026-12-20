@@ -947,7 +947,7 @@
     "kilivila": "Illustrative Reconstruction",
     "altSpellings": ["cartographic synthesis"],
     "summary": "Editorial explanation of how this digital atlas combines Malinowski's village diagrams, plot maps, and ecological descriptions into one explorable frame.",
-    "extended": "In geographical reality, several kilometres of flat coral plain and uncut odila scrub separate Kiriwina's coastal rayboag ridge from inland Omarakana. To make spatial, ecological, and social relationships simultaneously legible on screen, The Living Garden compresses lagoon reef, rayboag, odila, fenced buyagu plots, sacred kaboma grove, and concentric baku storehouses into a single continuous panorama—explicitly badged as an Illustrative Reconstruction grounded in Vol. I Figures 1–5.",
+    "extended": "Several kilometres of flat coral plain and uncut odila scrub separate Kiriwina's coastal rayboag ridge from inland Omarakana. The Living Garden brings the lagoon reef, rayboag, odila, fenced buyagu plots, sacred kaboma grove, and concentric baku storehouses into one panorama so readers can follow the connections between them. The map draws on Volume I, Figures 1–5.",
     "significance": "Models visual honesty in digital humanities: visitors can always tell where historical survey ends and editorial visualisation begins.",
     "layers": ["land", "words"],
     "illustration": "rayboag",

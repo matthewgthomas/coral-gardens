@@ -138,11 +138,6 @@
 .garden-index__view[data-zone='rayboag_odila'] { background-position: 16% 44%; }
 .garden-index__view[data-zone='buyagu_garden'] { background-position: 51% 53%; }
 .garden-index__view[data-zone='village_baku'] { background-position: 91% 50%; }
-.garden-index .garden-index__credit {
-  margin: .55rem 0 1rem;
-  font: 450 .78rem/1.4 var(--font-ui);
-  color: var(--muted);
-}
 .garden-index__layers { font-weight: 650; padding-bottom: .6rem; }
 .garden-index .garden-options-toggle { justify-content: flex-start; }
 .garden-index:has(.garden-options:not([hidden])) {
@@ -257,7 +252,6 @@
   .garden-index__zones button:first-child { grid-column: 1 / -1; }
   .garden-index__zones button { font-size: .875rem; gap: .42rem; padding-inline: .3rem; }
   .garden-index__view { flex-basis: min(22%, 4.5rem); aspect-ratio: 1.2; }
-  .garden-index .garden-index__credit { margin: .4rem 0 .65rem; }
   .garden-zone__back { display: inline-block; }
   .garden-entry-text__actions button:last-child { margin-inline-start: 0; }
 }
@@ -275,6 +269,6 @@
 }
 
 @media (max-width: 369px) {
-  .garden-index__view, .garden-index .garden-index__credit { display: none; }
+  .garden-index__view { display: none; }
   .garden-index__zones { margin-bottom: .5rem; }
 }

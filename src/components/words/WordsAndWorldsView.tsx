@@ -327,8 +327,7 @@ export function WordsAndWorldsView({
                   ))}
                 </div>
                 <figcaption>
-                  <span>The <em>kali</em> fence marks the edge of the <em>buyagu</em>.</span>
-                  <span>Interpretive illustration made with AI</span>
+                  The <em>kali</em> fence marks the edge of the <em>buyagu</em>.
                 </figcaption>
               </figure>
 

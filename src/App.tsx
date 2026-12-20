@@ -201,7 +201,6 @@ export function App(): JSX.Element {
       {isArrival ? (
         <ArrivalHero returning={mode === 'return'}
           onEnterGarden={() => navigate('garden', { entityId: 'taytu', mode: 'study' })}
-          onOpenSource={() => inspectPassage('p-v1-02')}
           onOpenAbout={() => setAboutOpen(true)}
           onOpenSearch={() => setSearchOpen(true)}
           onFollowLink={followLink}
