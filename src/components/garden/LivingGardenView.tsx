@@ -15,6 +15,7 @@ import type {
   GardenZone,
 } from '../../types/atlas';
 import { HarvestStudy } from '../journey/YamJourneyView';
+import { ambientAudio } from '../../lib/ambientAudio';
 import { gardenLandmarkId } from '../../lib/focus';
 import { GardenLayers, GardenSeason } from './GardenControls';
 import { GardenAnnotations, GardenLayerKey } from './GardenAnnotations';
@@ -239,6 +240,21 @@ export function LivingGardenView(props: LivingGardenViewProps): JSX.Element {
     if (phone) requestAnimationFrame(() => document.getElementById('garden-landmark-heading')?.focus());
   };
   const selectedHotspot = landscapeId ? hotspotByEntityId.get(landscapeId) : null;
+  // Follow intentional changes of focus, never incidental pointer movement.
+  // In the 3D view the camera reports its own position as it moves.
+  useEffect(() => {
+    if (isMapVisible && renderer === '3d') return;
+    let position = selectedHotspot ? selectedHotspot.x / 10 : 18;
+    if (viewMode === 'study') position = 48;
+    if (isMapVisible && viewport.scale > 1) {
+      // Map the available pan range to the reef and village centres. A zone
+      // jump and a manual drag to the same view should sound identical.
+      const pan = -viewport.tx / (1000 * (viewport.scale - 1));
+      position = 9 + 76 * pan;
+    }
+    ambientAudio.setGardenPosition(position);
+  }, [viewMode, isMapVisible, renderer, selectedHotspot, viewport]);
+
   const nearbyHotspots = selectedHotspot
     ? sortedHotspots.filter(hotspot => hotspot.zone === selectedHotspot.zone && hotspot.entityId !== landscapeId)
       .sort((a, b) => Math.hypot(a.x - selectedHotspot.x, a.y - selectedHotspot.y)

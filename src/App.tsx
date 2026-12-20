@@ -1,3 +1,4 @@
+import { ambientAudio } from './lib/ambientAudio';
 import { perspectiveFocus } from './lib/focus';
 import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import { atlasDataset } from './content';
@@ -56,6 +57,11 @@ export function App(): JSX.Element {
   const [localPassageId, setLocalPassageId] = useState<string | null>(null);
   const inspectedPassageId = localPassageId ?? (perspective !== 'notebook' ? highlightedPassageId : null);
   const inspectedPassage = inspectedPassageId ? passageMap.get(inspectedPassageId) ?? null : null;
+
+  useEffect(() => {
+    const chapter = atlasDataset.journey.find(stage => stage.slug === journeySlug || stage.id === journeySlug);
+    ambientAudio.setView(isArrival ? 'arrival' : perspective, activeSeasonId, chapter?.slug ?? 'seed-yam');
+  }, [isArrival, perspective, activeSeasonId, journeySlug]);
 
   const pageKey = isArrival ? 'arrival' : `${perspective}/${journeySlug ?? ''}/${perspective === 'notebook' ? highlightedPassageId ?? mode ?? section ?? '' : ''}`;
   const previousPage = useRef(pageKey);

@@ -22,6 +22,7 @@
   min-height: 44px; padding: .5rem .2rem;
 }
 .arrival-tools > button { width: 44px; display: grid; place-items: center; }
+.arrival-tools > button[aria-pressed='true'] { color: var(--vine-green); background: #405d4214; border-radius: 3px; }
 .arrival-index summary, .arrival-colophon summary { display: flex; align-items: center; gap: .55rem; list-style: none; }
 .arrival summary::-webkit-details-marker { display: none; }
 .arrival-index summary::after { content: ''; width: 6px; height: 6px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg) translateY(-2px); }
@@ -67,7 +68,8 @@
   .arrival-mast { padding-block: .6rem; }
   .arrival-mast h1 { max-width: 13rem; }
   .arrival-mast h1 span { display: block; }
-  .arrival-tools { gap: .45rem; }
+  .arrival-tools { gap: 0; }
+  .arrival-mast { gap: .4rem; }
   .arrival-index summary { white-space: nowrap; }
   .specimen { display: flex; flex-direction: column; justify-content: center; align-items: stretch; padding: 0 var(--margin) 2rem; min-height: 0; }
   .specimen-image { position: relative; inset: auto; height: clamp(170px, 35svh, 350px); margin: 0 -1.25rem; flex: 0 0 auto; }
@@ -78,6 +80,11 @@
   .arrival-colophon { display: block; padding-block: .6rem; }
   .arrival-colophon > div { justify-content: space-between; gap: .7rem; flex-wrap: wrap; }
   .arrival-colophon summary { min-height: 36px; }
+}
+@media (max-width: 365px) {
+  .arrival-mast { margin-inline: .75rem; }
+  .arrival-mast h1 { font-size: 1rem; }
+  .arrival-tools > button { width: 38px; }
 }
 .cg-living-garden {
   min-height: calc(100svh - var(--nav-height)); background: var(--chalk); color: var(--soil-ink);

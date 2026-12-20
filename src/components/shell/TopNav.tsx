@@ -1,9 +1,9 @@
 import { perspectiveFocus } from '../../lib/focus';
 import type { AtlasEntity } from '../../types/atlas';
-import { useState, useRef, useEffect, type MouseEvent } from 'react';
+import { useRef, useEffect, type MouseEvent } from 'react';
 import type { PerspectiveId } from '../../types/atlas';
 import { PERSPECTIVES, PERSPECTIVE_BY_ID } from '../../lib/labels';
-import { ambientAudio } from '../../lib/ambientAudio';
+import { SoundToggle } from './SoundToggle';
 
 import { buildAtlasUrl } from '../../lib/router';
 
@@ -24,7 +24,6 @@ export function TopNav({
   onOpenSearch,
   onOpenAbout,
 }: TopNavProps): JSX.Element {
-  const [soundPlaying, setSoundPlaying] = useState(() => ambientAudio.isPlaying());
   const menu = useRef<HTMLDetailsElement>(null);
   useEffect(() => {
     const desktop = window.matchMedia('(min-width: 1061px)');
@@ -33,11 +32,6 @@ export function TopNav({
     desktop.addEventListener('change', sync);
     return () => desktop.removeEventListener('change', sync);
   }, []);
-
-  const handleToggleSound = async () => {
-    const next = await ambientAudio.toggle();
-    setSoundPlaying(next);
-  };
 
   return (
     <>
@@ -86,23 +80,7 @@ export function TopNav({
           <kbd className="top-nav__kbd">/</kbd>
         </button>
 
-        <button
-          type="button"
-          className="top-nav__icon-btn"
-          aria-pressed={soundPlaying}
-          onClick={handleToggleSound}
-          aria-label={
-            soundPlaying
-              ? 'Mute optional ambient lagoon water soundscape'
-              : 'Enable optional ambient lagoon water soundscape (currently off)'
-          }
-          title="Optional environmental lagoon ambience (no voice or ritual audio)"
-        >
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
-            <path d="M3 9h4l5-4v14l-5-4H3z" />
-            <path d={soundPlaying ? 'M16 8q4 4 0 8 M19 5q7 7 0 14' : 'm16 9 6 6m0-6-6 6'} />
-          </svg>
-        </button>
+        <SoundToggle className="top-nav__icon-btn" />
 
         <button
           type="button"

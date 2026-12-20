@@ -2,6 +2,7 @@ import type { MouseEvent } from 'react';
 import { buildAtlasUrl } from '../../lib/router';
 import { PERSPECTIVES } from '../../lib/labels';
 import type { PerspectiveId } from '../../types/atlas';
+import { SoundToggle } from './SoundToggle';
 import yamStudy from '../../assets/taytu.webp';
 
 type ContentsItem = PerspectiveId | 'about';
@@ -69,6 +70,7 @@ export function ArrivalHero({
               </button>
             </nav>
           </details>
+          <SoundToggle />
           <button onClick={onOpenSearch} aria-label="Search the atlas">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
               <circle cx="10" cy="10" r="6.2" /><path d="m15 15 5 5" />

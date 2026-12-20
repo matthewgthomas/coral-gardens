@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react';
+import { ambientAudio } from '../../lib/ambientAudio';
 import type { AtlasEntity, GardenHotspot, GardenZone, LayerId } from '../../types/atlas';
 import { LayerPips, renderInSituSpotGlyph, type SpatialConnectionThread } from './GardenLayerOverlays';
 import type { createDiorama, Direction, MapTool, ProjectedPoint } from './dioramaEngine';
@@ -77,8 +78,10 @@ export function GardenDiorama(props: GardenDioramaProps) {
       if (!cancelled) current.current.onFailure();
     };
 
-    function onFrame(markers: ProjectedPoint[], links: ProjectedPoint[][], projectSite: (site: Site) => ProjectedPoint) {
+    function onFrame(markers: ProjectedPoint[], links: ProjectedPoint[][], projectSite: (site: Site) => ProjectedPoint, focusX: number) {
       if (!viewport) return;
+      // The landing is near x = -32, the plots at 0 and the village at 36.
+      ambientAudio.setGardenPosition(Math.max(8, 46 + focusX));
       const { activeLayers: layers, hotspots: points, selectedEntityId: selected, threads: relationships } = current.current;
       const width = viewport.clientWidth;
       const spacing = (markerRefs.current[0]?.offsetWidth ?? 26) + 2;

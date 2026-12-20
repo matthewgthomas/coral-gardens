@@ -26,7 +26,7 @@ interface DioramaOptions {
   palette: SeasonalPalette;
   threads: SpatialConnectionThread[];
   zone: GardenZone | 'all';
-  onFrame: (markers: ProjectedPoint[], links: ProjectedPoint[][], projectSite: (site: Site) => ProjectedPoint) => void;
+  onFrame: (markers: ProjectedPoint[], links: ProjectedPoint[][], projectSite: (site: Site) => ProjectedPoint, focusX: number) => void;
   onFailure: () => void;
   onReset: () => void;
   onExitWalk: () => void;
@@ -186,7 +186,8 @@ export function createDiorama(options: DioramaOptions) {
 
   // Layer changes need the camera projection, not another WebGL render.
   function updateOverlay() {
-    onFrame(anchors.map(project), perspective ? [] : threadPositions.map((points) => points.map(project)), projectSite);
+    onFrame(anchors.map(project), perspective ? [] : threadPositions.map((points) => points.map(project)),
+      projectSite, perspective ? walk.camera.position.x : controls.target.x);
   }
 
   function cameraPose(zone: GardenZone | 'all') {
