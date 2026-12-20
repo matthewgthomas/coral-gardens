@@ -26,8 +26,8 @@ const OVERVIEW_LANDMARKS = new Set(['composite-garden-map', 'rayboag', 'taytu', 
 
 const directionButtons: { direction: Direction; symbol: string; action: WalkAction; walkLabel: string }[] = [
   { direction: 'left', symbol: '←', action: 'turnLeft', walkLabel: 'Turn left' },
-  { direction: 'up', symbol: '↑', action: 'forward', walkLabel: 'Walk forward' },
-  { direction: 'down', symbol: '↓', action: 'back', walkLabel: 'Walk backward' },
+  { direction: 'up', symbol: '↑', action: 'forward', walkLabel: 'Walk forwards' },
+  { direction: 'down', symbol: '↓', action: 'back', walkLabel: 'Walk backwards' },
   { direction: 'right', symbol: '→', action: 'turnRight', walkLabel: 'Turn right' },
 ];
 

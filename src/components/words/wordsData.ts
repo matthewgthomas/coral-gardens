@@ -159,7 +159,7 @@ export const YAM_CLASSIFICATION_STAGES: YamClassificationStage[] = [
     term: 'taytu',
     gloss: 'Staple small yam (Dioscorea esculenta) in cultivation',
     situation:
-      'Twines upward on kavatam poles inside the baleko plot; the central crop around which Kiriwinian time-reckoning and prestige revolve.',
+      'Twines upwards on kavatam poles inside the baleko plot; the central crop around which Kiriwinian time-reckoning and prestige revolve.',
     contrastNote:
       'Distinguished sharply from kuvi (large ceremonial yams) and uri (taro) in soil needs, labour, and exchange destiny.',
     illustration: 'taytu',
@@ -209,15 +209,15 @@ export const MAGIC_CONSTELLATION_NODES: MagicConstellationNode[] = [
     entityId: 'megwa',
     title: 'System of Agricultural Magic',
     kilivila: 'megwa',
-    roleTag: 'Centerpiece Institution',
+    roleTag: 'Centrepiece Institution',
     x: 480,
     y: 255,
     accent: '#E8C879',
     illustration: 'towosi',
     synthesis:
-      'In Malinowski’s account, garden magic is not an occasional emergency appeal; it is a public, institutionalized sequence accompanying every turning point of cultivation from yowota inaugurative rites to vilamalia storehouse magic.',
+      'In Malinowski’s account, garden magic is not an occasional emergency appeal; it is a public, institutionalised sequence accompanying every turning point of cultivation from yowota inaugurative rites to vilamalia storehouse magic.',
     analyticalLens:
-      'Malinowski emphasizes how megwa sets collective tempo and confidence, while never substituting for empirical agronomic labour.',
+      'Malinowski emphasises how megwa sets collective tempo and confidence, while never substituting for empirical agronomic labour.',
     connectedNodeIds: [
       'mc-towosi',
       'mc-dala',
@@ -233,7 +233,7 @@ export const MAGIC_CONSTELLATION_NODES: MagicConstellationNode[] = [
     entityId: 'towosi',
     title: 'Hereditary Garden Magician',
     kilivila: 'towosi',
-    roleTag: 'Ritual & Organizational Authority',
+    roleTag: 'Ritual & Organisational Authority',
     x: 245,
     y: 120,
     accent: '#E8C879',
@@ -241,7 +241,7 @@ export const MAGIC_CONSTELLATION_NODES: MagicConstellationNode[] = [
     synthesis:
       'The towosi convenes the kayaku garden council alongside the village leader, inspects soil and plot readiness, and performs the inherited rites of the locality in strict coordination with practical work.',
     analyticalLens:
-      'Shows that magical speech requires legitimate social office: words carry force only when spoken by the authorized specialist.',
+      'Shows that magical speech requires legitimate social office: words carry force only when spoken by the authorised specialist.',
     connectedNodeIds: ['mc-megwa', 'mc-dala', 'mc-labour', 'mc-anchors'],
   },
   {

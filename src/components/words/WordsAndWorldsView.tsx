@@ -199,7 +199,7 @@ export function WordsAndWorldsView({
           <h2 id={`${uid}-entry`} ref={entryHeadingRef} tabIndex={-1} className="cg-words-term">{entry.term}</h2>
           <p className="cg-words-gloss">{entry.gloss}</p>
           {entry.altSpellings.length > 0 && (
-            <p className="cg-words-spellings">Also spelled {entry.altSpellings.join(', ')}.</p>
+            <p className="cg-words-spellings">Also spelt {entry.altSpellings.join(', ')}.</p>
           )}
           {wordStation && <button type="button" className="atlas-study__action" onClick={showContext}>See this word in context</button>}
           <button type="button" className="atlas-study__action cg-words-back" onClick={() => searchRef.current?.focus()}>
@@ -480,7 +480,7 @@ export function WordsAndWorldsView({
               <p className="cg-words-ethics-text">
                 In Trobriand society, agricultural magical formulae (<em>megwa</em>) are not
                 generic public poems: they are hereditary cultural knowledge belonging to
-                specific matrilineal <em>dala</em> sub-clans and entrusted to authorized{' '}
+                specific matrilineal <em>dala</em> sub-clans and entrusted to authorised{' '}
                 <em>towosi</em> garden magicians. Although Malinowski printed transcriptions in
                 1935 under colonial administration, public availability of a historical book
                 does not confer permission to publish, translate verbatim, animate, or invite

@@ -1030,7 +1030,7 @@ function makeViewProps(overrides = {}) {
     assert.ok(fs.existsSync(htmlFile), `Missing prerendered HTML: ${htmlFile}`);
     const html = fs.readFileSync(htmlFile, 'utf8');
 
-    assert.match(html, /<html\s+lang="en">/i, `${htmlFile} missing lang="en"`);
+    assert.match(html, /<html\s+lang="en-GB">/i, `${htmlFile} missing lang="en-GB"`);
     const titleMatch = html.match(/<title>([\s\S]*?)<\/title>/i);
     assert.ok(titleMatch && titleMatch[1].trim().length > 10, `${htmlFile} missing <title>`);
     const descMatch = html.match(/<meta\s+name="description"\s+content="([^"]+)"/i);

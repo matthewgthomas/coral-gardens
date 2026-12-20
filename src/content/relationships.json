@@ -83,8 +83,8 @@
     "source": "taytu",
     "target": "kavatam",
     "type": "is_associated_with",
-    "label": "twines upward on support pole",
-    "explanation": "Emerging taytu shoots twine upward around slender peeled kavatam stakes that lift foliage into sunlight and display garden neatness.",
+    "label": "twines upwards on support pole",
+    "explanation": "Emerging taytu shoots twine upwards around slender peeled kavatam stakes that lift foliage into sunlight and display garden neatness.",
     "layers": [
       "growth",
       "words"
@@ -310,7 +310,7 @@
     "target": "peta",
     "type": "precedes",
     "label": "measured into round carrying baskets",
-    "explanation": "After public display under the kalimomyo bower on the garden plot, urigubu yams are loaded into standardized peta baskets for noisy ceremonial carriage to the village.",
+    "explanation": "After public display under the kalimomyo bower on the garden plot, urigubu yams are loaded into standardised peta baskets for noisy ceremonial carriage to the village.",
     "layers": [
       "exchange",
       "people"
@@ -733,7 +733,7 @@
     "target": "dayma",
     "type": "cultivates",
     "label": "works coral pockets with digging stick",
-    "explanation": "Kneeling on the cleared plot, a skilled tokwaybagula uses the fire-hardened wooden dayma to pry stones, loosen humus, bed yagogu, and lift mature tubers unbruised.",
+    "explanation": "Kneeling on the cleared plot, a skilled tokwaybagula uses the fire-hardened wooden dayma to prise stones, loosen humus, bed yagogu, and lift mature tubers unbruised.",
     "layers": [
       "growth",
       "people"
@@ -906,7 +906,7 @@
     "source": "yowota",
     "target": "takaywa",
     "type": "precedes",
-    "label": "authorizes collective cutting of scrub",
+    "label": "authorises collective cutting of scrub",
     "explanation": "Only after the towosi strikes the soil at yowota may axes enter the fallow tract to begin collective takaywa clearing.",
     "layers": [
       "magic",
@@ -945,7 +945,7 @@
     "target": "gubwatala",
     "type": "precedes",
     "label": "clears ash floor for plot squaring",
-    "explanation": "Following gabu burning, gardeners sweep unburned sticks, pile coral stones into tukulumwala, and lay poles dividing each plot into gubwatala squares.",
+    "explanation": "Following gabu burning, gardeners sweep unburnt sticks, pile coral stones into tukulumwala, and lay poles dividing each plot into gubwatala squares.",
     "layers": [
       "growth",
       "land"
@@ -982,7 +982,7 @@
     "target": "pwakova",
     "type": "precedes",
     "label": "followed by sustained women's weeding",
-    "explanation": "As monsoon showers sprout both yagogu shoots and wild herbs after sopu, women organize systematic pwakova weeding across the squares.",
+    "explanation": "As monsoon showers sprout both yagogu shoots and wild herbs after sopu, women organise systematic pwakova weeding across the squares.",
     "layers": [
       "growth",
       "people"
@@ -1057,7 +1057,7 @@
     "target": "uri",
     "type": "is_associated_with",
     "label": "lifts taboo on early taro corms",
-    "explanation": "Performing isunapulo authorizes households to harvest ripe uri taro and early kuvi yams from kaymugwa plots during the pre-harvest lean period.",
+    "explanation": "Performing isunapulo authorises households to harvest ripe uri taro and early kuvi yams from kaymugwa plots during the pre-harvest lean period.",
     "layers": [
       "magic",
       "growth"
@@ -1189,7 +1189,7 @@
     "target": "megwa",
     "type": "has_access_to",
     "label": "owns hereditary magical system",
-    "explanation": "Each localized system of towosi garden megwa belongs as hereditary property to a specific matrilineal dala chartered by ancestral emergence traditions.",
+    "explanation": "Each localised system of towosi garden megwa belongs as hereditary property to a specific matrilineal dala chartered by ancestral emergence traditions.",
     "layers": [
       "magic",
       "people"
@@ -1519,7 +1519,7 @@
     "target": "malia-molu",
     "type": "is_associated_with",
     "label": "seeks to anchor malia and ward off molu",
-    "explanation": "Vilamalia rites over filled storehouses express the Trobriand moral imperative to preserve malia abundance and prevent reckless consumption leading toward molu.",
+    "explanation": "Vilamalia rites over filled storehouses express the Trobriand moral imperative to preserve malia abundance and prevent reckless consumption leading towards molu.",
     "layers": [
       "magic",
       "words",
@@ -1578,7 +1578,7 @@
     "source": "biga-megwa",
     "target": "context-of-situation",
     "type": "is_interpreted_as",
-    "label": "analyzed via coefficient of weirdness and intelligibility",
+    "label": "analysed via coefficient of weirdness and intelligibility",
     "explanation": "Malinowski interpreted biga megwa in Volume II as uniting sacred lexical alterity with vivid agricultural metaphors grounded in the context of situation.",
     "layers": [
       "words",
@@ -1672,8 +1672,8 @@
     "source": "baleko",
     "target": "malinowski-ethnographer",
     "type": "is_interpreted_as",
-    "label": "modeled as bundle of overlapping tenure claims",
-    "explanation": "Against colonial debates over \"communal vs. individual property\", Malinowski analyzed baleko rights as intersecting layers of dala citizenship, magic, rank, and labour.",
+    "label": "modelled as bundle of overlapping tenure claims",
+    "explanation": "Against colonial debates over \"communal vs. individual property\", Malinowski analysed baleko rights as intersecting layers of dala citizenship, magic, rank, and labour.",
     "layers": [
       "land",
       "people"
@@ -1822,7 +1822,7 @@
     "target": "tambiah-performative",
     "type": "is_disputed_by",
     "label": "critiqued for reducing ritual speech to anxiety relief",
-    "explanation": "Tambiah disputed Malinowski's claim that magical words stem primarily from individual emotional tension, emphasizing instead public performative convention.",
+    "explanation": "Tambiah disputed Malinowski's claim that magical words stem primarily from individual emotional tension, emphasising instead public performative convention.",
     "layers": [
       "magic",
       "words"
@@ -2008,7 +2008,7 @@
     "target": "omarakana",
     "type": "takes_place_at",
     "label": "pitched tent beside Omarakana baku",
-    "explanation": "Living in Omarakana during 1915–1916 and 1917–1918, Malinowski learned Kilivila and followed Bagido'u and neighbours across the full gardening cycle.",
+    "explanation": "Living in Omarakana during 1915–1916 and 1917–1918, Malinowski learnt Kilivila and followed Bagido'u and neighbours across the full gardening cycle.",
     "layers": [
       "people",
       "words"
@@ -2085,7 +2085,7 @@
     "source": "composite-garden-map",
     "target": "omarakana",
     "type": "is_interpreted_as",
-    "label": "synthesizes concentric village plan into atlas view",
+    "label": "synthesises concentric village plan into atlas view",
     "explanation": "The village in the garden map adapts Malinowski's documented Figure 2 plan of Omarakana into an interactive schematic illustration.",
     "layers": [
       "land"

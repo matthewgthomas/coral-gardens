@@ -171,7 +171,7 @@ export const SEASONAL_PALETTES: Record<GardenVisualState, SeasonalPalette> = {
     bwaymaFullness: 0.35,
     showFestiveGlow: false,
     landscapeNote:
-      'Following the kayaku council on the baku, scrub is cut (takaywa) and burned (gabu); pale wood-ash enriches the coral humus before fencing.',
+      'Following the kayaku council on the baku, scrub is cut (takaywa) and burnt (gabu); pale wood-ash enriches the coral humus before fencing.',
   },
   planting: {
     state: 'planting',
