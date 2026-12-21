@@ -172,6 +172,8 @@
 
 .ty-wheel-center { fill: #fff9e9; }
 .ty-study, .ty-vines { mix-blend-mode: multiply; }
+/* Bring the off-white edges of the compressed vine plate up to pure white. */
+.ty-vines { filter: brightness(1.02); }
 .ty-wheel-guide {
   fill: none;
   stroke: #aa8c51;

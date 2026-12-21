@@ -243,6 +243,8 @@ export function AgriculturalWheelSvg({
           <path stroke="#e2c361" d="M-26 -3 Q-22 -13 -3 -16 M27 7 L36 -14" />
         </g>
       </defs>
+      {/* Give the vines the same paper to blend against beyond the rim. */}
+      <rect width="100%" height="100%" fill="var(--chalk)" pointerEvents="none" aria-hidden="true" />
       <circle className="ty-wheel-paper" fill={`url(#${uid}-parchment)`} cx={CX} cy={CY} r="376" aria-hidden="true" />
       <g aria-hidden="true" transform={`translate(${CX} ${CY})`}>
         {[113, 122, 230, 330, 370, 382].map(r => <circle key={r} r={r} className="ty-wheel-guide" />)}
