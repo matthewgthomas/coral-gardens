@@ -1,6 +1,7 @@
 import { useMemo, useState, type CSSProperties, type JSX } from 'react';
 import type { AtlasViewProps, CalendarPhase, RhythmId } from '../../types/atlas';
 import { GardenIllustratedLandscape } from '../garden/GardenIllustratedLandscape';
+import almanac from '../../assets/garden-year.webp';
 import { BotanicalArt } from '../illustrations/BotanicalArt';
 import { AgriculturalWheelSvg } from './AgriculturalWheelSvg';
 import { EVIDENCE_LABELS, RHYTHM_META, RHYTHM_ORDER, VISUAL_STATE_META } from './yearMeta';
@@ -291,11 +292,9 @@ export function TurningYearView({
               </section>
 
               <figure className="ty-season-plate">
-                <svg
-                  viewBox={activePhase.gardenVisualState === 'storage_festive' ? '680 177 320 240' : '320 150 380 285'}
-                  aria-hidden="true"
-                >
-                  <GardenIllustratedLandscape season={activePhase.gardenVisualState} />
+                {/* Leave the narrow seams between the five painted panels outside the viewport. */}
+                <svg key={state.panel} viewBox={`0 ${state.panel * 280 + 3} 1122 274`} aria-hidden="true">
+                  <image href={almanac} width="1122" height="1402" />
                 </svg>
                 <figcaption>
                   <strong>{state.label}</strong>

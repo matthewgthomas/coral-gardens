@@ -1,18 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Coral Gardens emblem">
-  <circle cx="32" cy="32" r="30" fill="#102E32" stroke="#54B9B2" stroke-width="2" />
-  <path
-    d="M32 14 C23 19, 19 28, 32 37 C45 28, 41 19, 32 14 Z"
-    fill="#B6CB87"
-    stroke="#F1E9D6"
-    stroke-width="1.5"
-  />
-  <path
-    d="M32 18 L32 50 M32 38 C26 42, 21 45, 17 50 M32 41 C38 44, 43 47, 47 50 M32 44 C28 48, 26 51, 25 54 M32 44 C36 48, 38 51, 39 54"
-    fill="none"
-    stroke="#E8C879"
-    stroke-width="1.8"
-    stroke-linecap="round"
-  />
-  <circle cx="17" cy="50" r="2.2" fill="#DD826D" />
-  <circle cx="47" cy="50" r="2.2" fill="#54B9B2" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Coral Gardens">
+  <circle cx="32" cy="32" r="32" fill="#103c32"/>
+  <g stroke="#ffd690" stroke-linecap="round" stroke-width="3" fill="none">
+    <path d="M16 38a16 16 0 0 1 32 0M32 10v6M19 14l3 5m23-5-3 5M9 25l5 3m41-3-5 3"/>
+    <path d="M9 39h46M17 46h30M27 53h10"/>
+  </g>
+  <path fill="#fff3d6" d="M32 39c-7 0-11-4-11-10 6 0 11 3 11 10 0-7 4-12 11-12 0 7-5 12-11 12Z"/>
 </svg>

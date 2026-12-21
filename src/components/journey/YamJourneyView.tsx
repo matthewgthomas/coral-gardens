@@ -1,5 +1,6 @@
 import type { AtlasViewProps, JourneyStage } from '../../types/atlas';
 import { gardenLandmarkId } from '../../lib/focus';
+import { plates } from '../illustrations/plates';
 import { ThreadPlate } from '../illustrations/ThreadPlate';
 import { SourceLinks } from '../notebook/SourceReading';
 import './YamJourneyView.css';
@@ -42,7 +43,17 @@ export function YamJourneyView(props: AtlasViewProps & { onReturn: () => void })
         </select>
         <nav aria-label="Stages in The Journey of a Yam">
           {stages.map(s => <button key={s.id} className="yj-stage-tab" onClick={() => visit(s)}
-            aria-current={s === stage ? 'step' : undefined}><span>{s.step}</span> {names[s.step-1]}</button>)}
+            aria-label={`${s.step} ${names[s.step-1]}`}
+            aria-current={s === stage ? 'step' : undefined}>
+            {s.step < stages.length && (
+              <svg viewBox="0 0 120 36" preserveAspectRatio="none" aria-hidden="true"
+                className="yj-thread" data-traced={s.step < stage.step}>
+                <path vectorEffect="non-scaling-stroke" d="M0 18 C36 18 41 3 59 12 S49 29 56 18 S100 15 120 18" />
+              </svg>
+            )}
+            <img src={plates[s.slug].src} alt="" />
+            <span><small>{s.step}</small> {names[s.step-1]}</span>
+          </button>)}
         </nav>
       </header>
       <div className="yj-spread">

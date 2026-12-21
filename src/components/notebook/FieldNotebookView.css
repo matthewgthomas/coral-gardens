@@ -29,8 +29,67 @@
 .folio-reading {overflow-wrap:anywhere}
 .folio-reading .atlas-study__actions {margin:1rem 0; font:.92rem var(--font-ui)}
 .folio-plate {display:block; width:100%; max-height:13rem; object-fit:contain; mix-blend-mode:multiply; margin:.5rem 0 1rem}
-@media (max-width:640px) {
- .notebook nav.atlas-study__actions {gap:.15rem 1rem}
- .notebook .reading-pair {display:grid; grid-template-columns:1fr;gap:1.75rem}
- .notebook .notebook-reading {margin-top:1.25rem}
+.atlas-main .atlas-study.notebook {
+  background: radial-gradient(ellipse at 36% 25%, #fffae9, transparent 65%),
+              linear-gradient(115deg, #f1e7ce, #f5ecd8 68%, #eadabd);
+}
+.nb-opening { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-block: 1.25rem; }
+.nb-opening h2 { font: 450 clamp(2.2rem,4.3vw,4.3rem)/1.07 var(--font-display); margin: .4rem 0; }
+.nb-opening button {
+  width: clamp(11rem,17vw,15rem);
+  padding: 0;
+  background: none;
+  border: none;
+  flex-shrink: 0;
+  color: #514c30;
+}
+.nb-chart { display: block; width: 100%; mask-image: linear-gradient(#000 75%, transparent); }
+.nb-opening button:hover { color: var(--copper); }
+.reading-pair {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  background: #fffae9;
+  box-shadow: 0 1px 0 #cab68a, 0 4px 0 #f7eacf, 0 5px 0 #c7ae7b, 0 9px 0 -1px #805f39,
+    0 16px 26px -12px #43270e66;
+  margin-bottom: 2.2rem;
+}
+.reading-pair::before {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: 5%;
+  width: 1rem;
+  height: 2.4rem;
+  clip-path: polygon(0 0,100% 0,100% 100%,50% 82%,0 100%);
+  background: linear-gradient(90deg,#76281a,#b05432 20%,#973520 85%,#722417);
+}
+.reading-pair article {
+  padding: clamp(1.25rem,2.8vw,2.8rem) clamp(1.25rem,3.6vw,3.6rem);
+  background: linear-gradient(90deg,#eeddb659,transparent 6%,transparent 88%,#b89e6721 96%,#765c363d);
+  border-right: 1px solid #ad9464;
+}
+.reading-pair article + article {
+  background: linear-gradient(90deg,#95744a59,#e5d4b34d 4%,transparent 15%,#fcf2d799);
+  border-right: 0;
+}
+.reading-pair header { display: flex; align-items: center; justify-content: space-between; gap: .7rem; padding-bottom: .8rem; border-bottom: 1px solid #bcad87; }
+.notebook .field-sketch { display: block; width: 38%; flex: none; mix-blend-mode: multiply; }
+.reading-pair h3 { margin: 0; font: 480 clamp(1.3rem,2.1vw,2rem)/1.12 var(--font-display); letter-spacing: -.025em; color: var(--palm-ink); }
+.reading-pair h3 span { display: block; margin-top: .45rem; font: italic 470 1.18rem/1.2 var(--font-display); color: var(--copper); }
+.reading-pair p { font: clamp(1rem,1.2vw,1.16rem)/1.7 var(--font-reading); margin: 1rem 0; }
+.reading-pair button { font: 600 .92rem/1.55 var(--font-ui); }
+.nb-limits .field-sketch { float: right; width: min(28%,17rem); margin: .8rem 0 0 1rem; }
+.nb-limits { display: flow-root; }
+@media (max-width:740px) {
+  .notebook nav.atlas-study__actions { gap: .15rem 1rem; }
+  .reading-pair { grid-template-columns: 1fr; }
+  .reading-pair article { border-right: 0; padding: 1.9rem 1.15rem 1.35rem; }
+  .reading-pair article + article { border-top: 1px solid #bcad87; padding-top: 1.35rem; }
+  .nb-opening { margin-block: .9rem; }
+  .nb-opening button { width: 27%; }
+  .nb-opening h2 { font-size: clamp(1.65rem,6vw,2.2rem); }
+  .nb-chart text { display: none; }
+  .reading-pair h3 { overflow-wrap: anywhere; }
+  .nb-limits .field-sketch { float: none; width: 55%; margin: 1rem auto; }
 }

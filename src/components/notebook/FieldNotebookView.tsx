@@ -3,12 +3,14 @@ import type { AtlasViewProps } from '../../types/atlas';
 import { normalizeSearch } from '../../lib/search';
 import { EVIDENCE_META } from '../../lib/labels';
 import { SourceLinks, SourceReading } from './SourceReading';
-import { NotebookMaps } from './NotebookMaps';
+import { FieldSketch } from '../illustrations/FieldSketch';
+import { NotebookMaps, NotebookMapDetail } from './NotebookMaps';
 import './FieldNotebookView.css';
 
 type Props = AtlasViewProps & { highlightedPassageId: string | null };
 const tabs = { readings:'Read together', maps:'Maps', sources:'Source index', essays:'Essays', method:'Methodology', bibliography:'Bibliography' };
 const pageSize = 6;
+const drawings = [['basket','house'], ['house','leaves'], ['garden','shore']] as const;
 const pairs = [
   ['Who receives the harvest?', 'p-v1-12', 'p-ls-02',
     'Malinowski followed the baskets from a grower’s plot to his married sister’s household. He used urigubu to describe this harvest gift.',
@@ -66,10 +68,19 @@ export function FieldNotebookView(props: Props) {
         {essay.paragraphs.map(p => <p key={p}>{p}</p>)}
         <SourceLinks ids={essay.passageIds} onRead={read}/>
       </article> : tab === 'readings' ? <section className="notebook-reading" aria-labelledby="gift-readings">
-        <h2 id="gift-readings">{question}</h2>
+        <div className="nb-opening">
+          <h2 id="gift-readings">{question}</h2>
+          <button type="button" onClick={() => open('maps')} aria-label="Explore the map of the Trobriand Islands">
+            <NotebookMapDetail />
+          </button>
+        </div>
         <div className="reading-pair">{[early,later].map((id,index) => {
           const p = dataset.passages.find(item => item.id === id)!;
-          return <article key={id}><h3>{p.author}<span>{p.year}</span></h3>
+          return <article key={id}>
+            <header>
+              <h3>{p.author}<span>{p.year}</span></h3>
+              <FieldSketch name={drawings[pair][index]} />
+            </header>
             <p>{index ? revision : observation}</p>
             <button className="source-link" onClick={() => read(id)}>Read the source note<span className="sr-only"> by {p.author}</span></button>
           </article>;
@@ -77,6 +88,7 @@ export function FieldNotebookView(props: Props) {
         <div className="nb-other">{pairs.map(([title],index) => index !== pair &&
           <button key={title} className="source-link" onClick={() => setPair(index)}>{title}</button>)}</div>
         <section className="nb-limits">
+          <FieldSketch name="shore" />
           <h3>Confessions of Ignorance and Failure</h3>
           <p>Malinowski gave his gaps in knowledge an appendix of their own. Where did the record run out?</p>
           <button className="source-link" onClick={() => read('p-v1-21')}>Read the note on Appendix II</button>

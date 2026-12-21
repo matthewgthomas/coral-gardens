@@ -4,6 +4,7 @@ import { useRef, useEffect, type MouseEvent } from 'react';
 import type { PerspectiveId } from '../../types/atlas';
 import { PERSPECTIVES, PERSPECTIVE_BY_ID } from '../../lib/labels';
 import { SoundToggle } from './SoundToggle';
+import { GardenMark } from './GardenMark';
 
 import { buildAtlasUrl } from '../../lib/router';
 
@@ -37,7 +38,8 @@ export function TopNav({
     <>
     <header className="top-nav">
       <a className="top-nav__brand" href={buildAtlasUrl({ isArrival: true, perspective: 'garden' })}
-        onClick={onFollowLink} title="Return to the yam study">
+        onClick={onFollowLink} title="Return to the atlas cover">
+        <GardenMark />
         <span className="top-nav__brand-title">Coral Gardens</span>
       </a>
 

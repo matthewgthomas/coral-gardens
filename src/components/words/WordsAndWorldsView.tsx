@@ -1,5 +1,7 @@
 import { normalizeSearch } from '../../lib/search';
 import { gardenLandmarkId } from '../../lib/focus';
+import { FieldSketch, type Sketch } from '../illustrations/FieldSketch';
+import vine from '../../assets/yam-vine.webp';
 import { subjectArt } from '../illustrations/plates';
 import transect from '../../assets/garden-transect.webp';
 
@@ -11,6 +13,13 @@ import {
   LEXICON_DOMAIN_META, MAGIC_CONSTELLATION_NODES, SPATIAL_CONTEXT_STATIONS, YAM_CLASSIFICATION_STAGES,
 } from './wordsData';
 import './WordsAndWorldsView.css';
+
+// The smaller marginal sketches evoke a subject area. Only the larger
+// colour plates are illustrations tied to an individual entry.
+const marginSketches: Record<LexiconDomain, Sketch> = {
+  crops_growth: 'leaves', land_space: 'shore', labour_tools: 'garden',
+  exchange_kinship: 'basket', magic_speech: 'garden',
+};
 
 const MODE_LABELS = {
   lexicon: 'The Garden Lexicon',
@@ -203,10 +212,13 @@ export function WordsAndWorldsView({
           )}
           {wordStation && <button type="button" className="atlas-study__action" onClick={showContext}>See this word in context</button>}
           <button type="button" className="atlas-study__action cg-words-back" onClick={() => searchRef.current?.focus()}>
-            Back to word index
+            {linkedEntry ? 'Back to word index' : 'Find another word'}
           </button>
         </div>
-        {wordPlate && <div className="cg-words-art-frame"><img src={wordPlate} alt="" /></div>}
+        <div className="cg-words-art-frame" aria-hidden="true">
+          {wordPlate ? <img src={wordPlate} alt="" /> : <FieldSketch name={marginSketches[entry.domain]} />}
+          {wordPlate === subjectArt.taytu && <FieldSketch name={entry.entityId === 'yagogu' ? 'tuber' : 'leaves'} />}
+        </div>
       </div>
       <div className="cg-words-prose-block">
         <h3 className="cg-words-prose-heading">Context of use</h3>
@@ -265,6 +277,7 @@ export function WordsAndWorldsView({
             <h1 id={`${uid}-title`} className="atlas-study__title">Words and Worlds</h1>
             <p className="atlas-study__lead">Kilivila words for the crops, places and exchanges of the garden.</p>
           </div>
+          <img className="cg-words-vine" src={vine} alt="" />
           <div className="atlas-study__actions" role="tablist" aria-label="Words and Worlds sections">
             {MODE_ORDER.map((tab) => (
               <button key={tab} type="button" role="tab" id={`${uid}-tab-${tab}`} className="atlas-study__tab"
@@ -278,7 +291,7 @@ export function WordsAndWorldsView({
 
         <div role="tabpanel" id={`${uid}-panel-lexicon`} aria-labelledby={`${uid}-tab-lexicon`}
           hidden={mode !== 'lexicon'} className="cg-words-lexicon">
-          {linkedEntry ? [wordCard, wordIndex] : [wordIndex, wordCard]}
+          {entry ? [wordCard, wordIndex] : [wordIndex, wordCard]}
         </div>
         {/* TAB 2: WORDS IN CONTEXT */}
         <div

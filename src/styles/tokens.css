@@ -1,10 +1,12 @@
 :root {
   --copper: #994325;
-  --chalk: #E8EAE3;
-  --soil-ink: #302C28;
+  --chalk: #FAF5E7;
+  --soil-ink: #292F25;
+  --palm-ink: #103C32;
+  --sun-paper: #FFF3D6;
   --yam-skin: #98775F;
-  --vine-green: #405D42;
-  --lagoon-blue: #315C70;
+  --vine-green: #27583F;
+  --lagoon-blue: #155763;
   /* SPEC Section 5.2 Core Palette */
   --color-deep-lagoon: #102E32;
   --color-reef-turquoise: #54B9B2;
@@ -39,7 +41,7 @@
   --indigo-elevated: #343F69;
   --indigo-border: rgba(232, 200, 121, 0.24);
 
-  --limestone-light: #F4F5EE;
+  --limestone-light: #FFFCF4;
   --limestone-surface: var(--chalk);
   --limestone-muted: #E6DCC3;
   --limestone-deep: #D8CCB0;
@@ -65,7 +67,7 @@
   --accent-gold-ink: #684B10;
 
   /* Typography —SPEC Section 5.3 */
-  --font-display: 'Literata Variable', 'Literata', Georgia, serif;
+  --font-display: 'Fraunces Variable', Georgia, serif;
   --font-heading: var(--font-display);
   --font-reading: 'Literata Variable', 'Literata', Georgia, Cambria, serif;
   --font-serif: var(--font-reading);

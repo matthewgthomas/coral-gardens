@@ -2,6 +2,7 @@ import {
   useCallback,
   useEffect,
   useMemo,
+  useId,
   useRef,
   useState,
   type JSX,
@@ -84,6 +85,7 @@ export function LivingGardenView(props: LivingGardenViewProps): JSX.Element {
     onOpenWholeGarden,
   } = props;
 
+  const leafClip = useId();
   const viewMode: GardenViewMode = activeViewMode === 'study' || activeViewMode === 'map' ||
     activeViewMode === 'textual' || activeViewMode === 'split'
     ? activeViewMode : firstDiscoveryActive ? 'study' : 'map';
@@ -439,11 +441,37 @@ export function LivingGardenView(props: LivingGardenViewProps): JSX.Element {
       {viewMode === 'study' && (
         <section className="garden-study" aria-label="Taytu in a garden plot">
           <figure className="vine-plate">
-            <img src={vineStudy} width="1024" height="1024" alt="A yam vine winds around its pole above ground. Below, fine roots reach into coral soil around a cluster of small yams." />
+            <img src={vineStudy} width="1254" height="1254" alt="A yam vine winds around its pole above ground. Below, fine roots reach into coral soil around a cluster of small yams." />
+            <svg viewBox="0 0 100 100" aria-hidden="true">
+              <g className="vine-detail">
+                <path d="M57 24 Q61 13 70.5 15" />
+                <circle cx="57" cy="24" r=".72"/>
+                <defs>
+                  <clipPath id={leafClip}><circle cx="82" cy="15" r="11" /></clipPath>
+                </defs>
+                <g clipPath={`url(#${leafClip})`}>
+                  <image href={vineStudy} width="100" height="100" transform="translate(82 15) scale(1.55) translate(-56 -28)" />
+                </g>
+                <circle className="vine-lens" cx="82" cy="15" r="11.5" />
+                <text x="82" y="31" textAnchor="middle">Vine leaf</text>
+              </g>
+              <g className="vine-pole">
+                <path d="M45.5 28C37 28 31 34 18 34" pathLength="1" />
+                <circle cx="45.5" cy="28" r="1.1" />
+              </g>
+              <g className="vine-tuber">
+                <path d="M77 78Q85 72 85 56" pathLength="1" />
+                <circle cx="77" cy="78" r="1.1" />
+              </g>
+            </svg>
+            <button type="button" className="vine-label vine-pole" aria-label="Inspect kavatam, the support pole"
+              onClick={() => handleSelectFromGarden('kavatam')}>kavatam<small>Support pole</small></button>
+            <button type="button" className="vine-label vine-tuber" aria-label="Inspect taytu, the staple yam"
+              onClick={() => handleSelectFromGarden('taytu')}>taytu<small>Staple yam</small></button>
           </figure>
           <div className="vine-reading">
             <h2>Above and below ground</h2>
-            <p>The vine climbs a <button onClick={() => handleSelectFromGarden('kavatam')}>kavatam</button>, a wooden pole. Under the soil grows <button onClick={() => handleSelectFromGarden('taytu')}>taytu</button>, the small staple yam.</p>
+            <p>In the gardens Malinowski described on Kiriwina, a vine climbs a wooden pole called a <button className="vine-pole" onClick={() => handleSelectFromGarden('kavatam')}>kavatam</button>. Beneath the soil grows <button className="vine-tuber" onClick={() => handleSelectFromGarden('taytu')}>taytu</button>, the small staple yam.</p>
             <button className="study-question" aria-expanded={harvestOpen} onClick={() => {
               if (!harvestOpen) {
                 onCompleteFirstDiscovery?.();

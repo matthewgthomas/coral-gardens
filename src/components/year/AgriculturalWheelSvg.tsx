@@ -1,5 +1,9 @@
 import React, { useId, useRef, type JSX, type KeyboardEvent } from 'react';
 import type { CalendarPhase, RhythmId } from '../../types/atlas';
+import { FieldSketch } from '../illustrations/FieldSketch';
+import almanac from '../../assets/garden-year.webp';
+import { plates } from '../illustrations/plates';
+import vine from '../../assets/yam-vine.webp';
 import { RHYTHM_META, VISUAL_STATE_META } from './yearMeta';
 
 interface AgriculturalWheelSvgProps {
@@ -154,6 +158,32 @@ export function renderBotanicalGrowthVignette(
   }
 }
 
+function PhaseStudy({ phase }: { phase: CalendarPhase }) {
+  const uid = useId();
+  // The first panel contains both the standing grove and the cut brush.
+  if (phase.id === 'phase-kayaku' || phase.id === 'phase-takaywa-gabugabu') {
+    const grove = phase.id === 'phase-kayaku';
+    return (
+      <g transform={`translate(${CX} ${CY - 19})`}>
+        <clipPath id={uid}><circle r="68" /></clipPath>
+        <image clipPath={`url(#${uid})`} href={almanac} x={grove ? -823 : -304} y={grove ? -95 : -193} width="1122" height="1402" />
+        <circle r="71" fill="none" stroke="#a88441" />
+      </g>
+    );
+  }
+  if (phase.id === 'phase-kamkokola-growth') {
+    return (
+      <svg x={CX - 88} y={CY - 84} width="176" height="136">
+        <FieldSketch name="leaves" />
+      </svg>
+    );
+  }
+  const study = phase.id === 'phase-vilamalia-milamala' ? 'consumption-feast'
+    : phase.id === 'phase-isunapulo' ? 'gift-transfer'
+    : VISUAL_STATE_META[phase.gardenVisualState].plate;
+  return <image href={plates[study].src} x={CX - 91} y={CY - 91} width="182" height="146" />;
+}
+
 export function AgriculturalWheelSvg({
   phases,
   activePhaseId,
@@ -199,8 +229,30 @@ export function AgriculturalWheelSvg({
 
   return (
     <svg className="ty-wheel-svg" viewBox="0 0 780 780" role="group" aria-label="Kiriwinian agricultural calendar wheel">
-      <circle className="ty-wheel-paper" cx={CX} cy={CY} r="376" aria-hidden="true" />
-      <circle className="ty-wheel-guide" cx={CX} cy={CY} r="339" aria-hidden="true" />
+      <defs>
+        <radialGradient id={`${uid}-parchment`}>
+          <stop stopColor="#fffaf0" offset="0" />
+          <stop stopColor="#fff8df" offset=".86" />
+          <stop stopColor="#eee1b9" offset="1" />
+        </radialGradient>
+        <clipPath id={`${uid}-lens`}><circle cx={CX} cy={CY} r="102" /></clipPath>
+        <g id={`${uid}-sprig`} stroke="#526b36" strokeWidth="1.6" fill="none">
+          <path d="M-80 10 Q-47 -14 -3 0 T80 10 M-45 -2 Q-38 13 -18 14 C-4 14 -9 2 -15 7 Q-17 9 -14 10 M30 7 C49 11 60 -13 48 -13 Q41 -11 46 -7" />
+          <path fill="#617639" d="M-54 1 Q-76 -2 -78 -9 Q-59 -13 -54 1 M23 6 Q14 18 0 16 Q9 5 23 6" />
+          <path fill="#7a8f3a" d="M-23 -4 C-43 -17 -22 -28 4 -16 C-7 -14 -9 2 -23 -4Z M29 6 C20 6 20 -10 37 -17 Q44 -2 29 6" />
+          <path stroke="#e2c361" d="M-26 -3 Q-22 -13 -3 -16 M27 7 L36 -14" />
+        </g>
+      </defs>
+      <circle className="ty-wheel-paper" fill={`url(#${uid}-parchment)`} cx={CX} cy={CY} r="376" aria-hidden="true" />
+      <g aria-hidden="true" transform={`translate(${CX} ${CY})`}>
+        {[113, 122, 230, 330, 370, 382].map(r => <circle key={r} r={r} className="ty-wheel-guide" />)}
+        {Array.from({ length: 120 }, (_, i) => (
+          <path key={i} transform={`rotate(${i * 3})`} stroke="#9c793d" d={i % 3 ? 'M0 -115v4' : 'M0 -121v10'} />
+        ))}
+        {phases.map((phase, i) => (
+          <use key={phase.id} href={`#${uid}-sprig`} transform={`rotate(${step * i}) translate(0 -352)`}/>
+        ))}
+      </g>
 
       <g aria-hidden="true">
         {activeRhythms.map((id) => {
@@ -225,7 +277,7 @@ export function AgriculturalWheelSvg({
         const end = (index + 1) * step - 1.5;
         const middle = (start + end) / 2;
         const number = polarToCartesian(CX, CY, 265, middle);
-        const vignette = polarToCartesian(CX, CY, 345, middle);
+        const vignette = polarToCartesian(CX, CY, 350, middle);
         const labelId = `${uid}-phase-${index}`;
         return (
           <g
@@ -252,7 +304,8 @@ export function AgriculturalWheelSvg({
                 {index + 1}
               </text>
               <g transform={`translate(${vignette.x} ${vignette.y})`}>
-                {renderBotanicalGrowthVignette(phase.gardenVisualState, selected)}
+                <circle r="21" fill={selected ? '#ffd680' : '#fff8df'} stroke="#a58241" strokeWidth="1.5" />
+                <g transform="scale(.86)">{renderBotanicalGrowthVignette(phase.gardenVisualState, selected)}</g>
               </g>
             </g>
           </g>
@@ -262,15 +315,18 @@ export function AgriculturalWheelSvg({
       {activePhase && (
         <g aria-hidden="true" pointerEvents="none">
           <circle className="ty-wheel-center" cx={CX} cy={CY} r="105" />
-          <circle className="ty-wheel-guide" cx={CX} cy={CY} r="96" />
-          <g transform={`translate(${CX} ${CY - 15}) scale(3.1)`}>
-            {renderBotanicalGrowthVignette(activePhase.gardenVisualState, true)}
+          <g clipPath={`url(#${uid}-lens)`} className="ty-study" key={activePhase.id}>
+            <PhaseStudy phase={activePhase} />
           </g>
-          <text className="ty-wheel-center-label" x={CX} y={CY + 48} textAnchor="middle">
+          <text className="ty-wheel-center-label" x={CX} y={CY + 69} textAnchor="middle">
             Phase {activeIndex + 1} of {count}
           </text>
         </g>
       )}
+      <g className="ty-vines" pointerEvents="none" aria-hidden="true">
+        <image href={vine} width="245" height="82" transform="translate(-19 158) rotate(-32)" />
+        <image href={vine} width="245" height="82" transform="translate(799 622) rotate(148)" />
+      </g>
     </svg>
   );
 }

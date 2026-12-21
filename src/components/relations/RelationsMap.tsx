@@ -1,34 +1,34 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 import type { JSX } from 'react';
 import * as d3 from 'd3';
+import { subjectArt } from '../illustrations/plates';
 import type { RelationshipType } from '../../types/atlas';
 import {
   buildCoralFilamentPath,
   RELATIONSHIP_META,
-  type CoralGraphLayout,
   type CoralGraphLink,
   type CoralGraphNode,
   type DocumentedPath,
 } from './graphHelpers';
 
 const EDGE_INK: Record<RelationshipType, string> = {
-  cultivates: 'var(--vine-green)',
-  gives_to: '#9c4f3e',
-  receives_from: '#795648',
-  has_access_to: 'var(--lagoon-blue)',
-  is_associated_with: '#52736b',
-  precedes: '#687849',
-  takes_place_at: 'var(--lagoon-blue)',
-  is_described_by: '#505e7b',
-  is_interpreted_as: '#886315',
-  is_disputed_by: '#9c4f3e',
+  cultivates: '#b4f7b0',
+  gives_to: '#ffb27d',
+  receives_from: '#ffc698',
+  has_access_to: '#aaddff',
+  is_associated_with: '#84eddf',
+  precedes: '#d8de89',
+  takes_place_at: '#92d8ff',
+  is_described_by: '#d5c4ff',
+  is_interpreted_as: '#f0cd6c',
+  is_disputed_by: '#ffad9d',
 };
 
 const MIN_SCALE = .12;
 const MAX_SCALE = 4.5;
 
 interface RelationsMapProps {
-  layout: CoralGraphLayout;
+  nearby: boolean;
   nodes: CoralGraphNode[];
   links: CoralGraphLink[];
   focusedId: string;
@@ -37,13 +37,31 @@ interface RelationsMapProps {
 }
 
 export function RelationsMap({
-  layout, nodes, links, focusedId, activePath, onFocusConcept,
+  nearby, nodes: visibleNodes, links, focusedId, activePath, onFocusConcept,
 }: RelationsMapProps): JSX.Element {
+  const uid = useId();
   const svgRef = useRef<SVGSVGElement>(null);
   const zoomRef = useRef<d3.ZoomBehavior<SVGSVGElement, unknown> | null>(null);
   const [size, setSize] = useState({ width: 680, height: 440 });
   const [transform, setTransform] = useState(d3.zoomIdentity);
   const [inspectedId, setInspectedId] = useState<string | null>(null);
+
+  // The local view uses the sky around one specimen. Keep the force layout
+  // for larger networks, where there is no single centre.
+  const orbit = nearby && visibleNodes.length <= 16;
+  const nodes = useMemo(() => {
+    if (!orbit) return visibleNodes;
+    const count = visibleNodes.length - 1;
+    const rx = Math.max(60, size.width / 2 - (size.width < 500 ? 43 : 88));
+    const ry = Math.max(60, size.height / 2 - 54);
+    let i = 0;
+    return visibleNodes.map(node => {
+      if (node.id === focusedId) return { ...node, x: 0, y: 0 };
+      const angle = Math.PI * 2 * i++ / count - Math.PI / 2;
+      const radius = count > 4 && i % 2 === 0 ? .84 : 1;
+      return { ...node, x: Math.cos(angle) * rx * radius, y: Math.sin(angle) * ry * radius };
+    });
+  }, [orbit, visibleNodes, focusedId, size]);
 
   useEffect(() => {
     const svg = svgRef.current;
@@ -79,6 +97,10 @@ export function RelationsMap({
     const svg = svgRef.current;
     const zoom = zoomRef.current;
     if (!svg || !zoom || nodes.length === 0) return;
+    if (orbit) {
+      zoom.transform(d3.select(svg), d3.zoomIdentity.translate(size.width / 2, size.height / 2 - 6));
+      return;
+    }
     const [left = 0, right = 0] = d3.extent(nodes, (node) => node.x);
     const [top = 0, bottom = 0] = d3.extent(nodes, (node) => node.y);
     const paddingX = Math.min(80, Math.max(40, size.width * .16));
@@ -93,16 +115,19 @@ export function RelationsMap({
       .scale(scale)
       .translate(-(left + right) / 2, -(top + bottom) / 2);
     zoom.transform(d3.select(svg), fitted);
-  }, [nodes, size]);
+  }, [nodes, size, orbit]);
 
   useEffect(fitMap, [fitMap]);
 
-  const filaments = useMemo(() => links.map((link) => {
-    const source = layout.nodeMap.get(link.sourceId)!;
-    const target = layout.nodeMap.get(link.targetId)!;
-    const shape = buildCoralFilamentPath(source.x, source.y, target.x, target.y, link.id, link.parallelIndex, link.parallelTotal);
-    return { link, shape };
-  }), [layout, links]);
+  const filaments = useMemo(() => {
+    const coordinates = new Map(nodes.map(node => [node.id, node]));
+    return links.map(link => {
+      const source = coordinates.get(link.sourceId)!;
+      const target = coordinates.get(link.targetId)!;
+      const shape = buildCoralFilamentPath(source.x, source.y, target.x, target.y, link.id, link.parallelIndex, link.parallelTotal);
+      return { link, shape };
+    });
+  }, [nodes, links]);
 
   function zoomBy(factor: number) {
     if (svgRef.current && zoomRef.current) {
@@ -125,39 +150,60 @@ export function RelationsMap({
     return [];
   }));
 
-  const labeledNodes = new Set<string>();
+  const compact = size.width < 500;
+  const radiusFor = (id: string) => {
+    if (!subjectArt[id] || !orbit) return 0;
+    if (id === focusedId) return compact ? 24 : 40;
+    return compact ? 0 : 18;
+  };
+
+  const labels = new Map<string, {text: string; dx: number; dy: number}>();
   const labelBoxes: { x: number; y: number; width: number }[] = [];
   const labelCandidates = [
     ...nodes.filter((node) => node.id === focusedId || node.id === inspectedId),
     ...nodes.filter((node) => activePath?.entityIds.has(node.id)),
     ...nodes.filter((node) => focusNeighborhood.has(node.id) || nodes.length <= 12),
   ];
-  for (const node of labelCandidates) {
-    if (labeledNodes.has(node.id)) continue;
-    const [x, y] = transform.apply([node.x, node.y]);
-    const width = Math.min(23, (node.entity.kilivila ?? node.entity.name).length) * 6.5 + 10;
-    const overlaps = labelBoxes.some((box) => Math.abs(box.x - x) < (box.width + width) / 2 && Math.abs(box.y - y) < 22);
-    if (!overlaps || node.id === focusedId || node.id === inspectedId) {
-      labeledNodes.add(node.id);
-      labelBoxes.push({ x, y, width });
-    }
+  for (const { id, entity, x, y } of labelCandidates) {
+    if (labels.has(id)) continue;
+    const label = entity.kilivila?.split(' / ')[0] ?? entity.name;
+    const limit = compact ? 15 : 23;
+    const text = label.length > limit ? `${label.slice(0, limit - 1)}…` : label;
+    const [cx, cy] = transform.apply([x, y]);
+    const width = Math.min(size.width, text.length * (compact ? 6.3 : 7.2) + 10);
+    const left = Math.max(width / 2, Math.min(size.width - width / 2, cx));
+    const dx = Math.abs(left - cx) < width / 2 ? left - cx : 0;
+    const r = radiusFor(id) || 7;
+    // Try above the point as well, especially for long names on a phone.
+    const offsets = [r + 17, -r - 9];
+    const free = offsets.find(dy => cy + dy > 12 && cy + dy < size.height - 3 &&
+      !labelBoxes.some(box => Math.abs(box.x - cx - dx) < (box.width + width) / 2 && Math.abs(box.y - cy - dy) < 18));
+    if (free === undefined && id !== focusedId && id !== inspectedId) continue;
+    const dy = free ?? offsets[0];
+    labels.set(id, { text, dx, dy });
+    labelBoxes.push({ x: cx + dx, y: cy + dy, width });
   }
 
   return (
     <div className="cg-rel-map">
       <svg ref={svgRef} className="cg-rel-svg" viewBox={`0 0 ${size.width} ${size.height}`}
         role="group" aria-label="Interactive map of garden relationships">
+        <defs>
+          <clipPath id={uid}><circle r="1"/></clipPath>
+        </defs>
         <g transform={transform.toString()}>
           <g aria-hidden="true">
             {filaments.map(({ link, shape }) => {
               const type = link.relationship.type;
               const onPath = activePath?.relationshipIds.has(link.id);
+              const inspected = link.sourceId === inspectedId || link.targetId === inspectedId;
               const nearby = link.sourceId === focusedId || link.targetId === focusedId;
               return (
                 <g key={link.id}>
                   {onPath && <path d={shape.d} className="cg-rel-filament-path-glow" vectorEffect="non-scaling-stroke" />}
-                  <path d={shape.d} fill="none" stroke={onPath ? '#805322' : EDGE_INK[type]}
-                    strokeWidth={onPath ? 2.6 : nearby ? 1.8 : 1.2}
+                  <path d={shape.d} fill="none" stroke={onPath ? '#ffda83' : EDGE_INK[type]}
+                    strokeWidth={onPath ? 2.4 : nearby ? 1.4 : 1.1}
+                    className={inspected ? 'cg-rel-lit' : orbit && nearby ? 'cg-rel-branch' : undefined}
                     strokeOpacity={onPath || nearby ? .9 : activePath ? .24 : .55}
                     strokeDasharray={RELATIONSHIP_META[type].dashArray} vectorEffect="non-scaling-stroke">
                     <title>{link.relationship.label}</title>
@@ -170,12 +216,9 @@ export function RelationsMap({
             const { entity } = node;
             const isFocused = node.id === focusedId;
             const onPath = activePath?.entityIds.has(node.id);
-            const label = entity.kilivila?.split(' / ')[0] ?? entity.name;
-            const labelLimit = size.width < 450 ? 15 : 23;
-            const displayLabel = label.length > labelLimit ? `${label.slice(0, labelLimit-1)}…` : label;
-            const margin = Math.min(size.width/2, displayLabel.length * 3.6 + 5);
-            const x = transform.applyX(node.x);
-            const shift = Math.min(size.width-margin, Math.max(margin,x)) - x;
+            const miniature = subjectArt[node.id];
+            const radius = radiusFor(node.id);
+            const label = labels.get(node.id);
             return (
               <g key={node.id} className="cg-rel-svg-node" data-entity-id={node.id}
                 transform={`translate(${node.x}, ${node.y}) scale(${1 / transform.k})`}
@@ -190,13 +233,19 @@ export function RelationsMap({
                     onFocusConcept(node.id);
                   }
                 }}>
-                <circle r="16" fill="transparent" />
+                <circle r={Math.max(16, radius + 5)} fill="transparent" />
                 {(isFocused || onPath) && <circle className="cg-rel-node-ring" r="12" data-path={onPath || undefined} />}
                 <circle className="cg-rel-node-dot" r={isFocused ? 8 : 5.5} data-path={onPath || undefined} />
-                {labeledNodes.has(node.id) && (
-                  <text x={Math.abs(shift) < margin ? shift : 0} y="25" textAnchor="middle" className="cg-rel-node-label"
+                {radius > 0 && (
+                  <g className="cg-rel-miniature" transform={`scale(${radius})`} aria-hidden="true">
+                    <circle r="1" fill="#fff5d8" stroke={onPath || isFocused ? '#ffcf72' : '#88e0ce'} strokeWidth={2 / radius} />
+                    <image href={miniature} x="-1" y="-1" width="2" height="2" clipPath={`url(#${uid})`} />
+                  </g>
+                )}
+                {label && (
+                  <text x={label.dx} y={label.dy} textAnchor="middle" className="cg-rel-node-label"
                     fontStyle={entity.kilivila ? 'italic' : undefined} pointerEvents="none">
-                    {displayLabel}
+                    {label.text}
                   </text>
                 )}
               </g>

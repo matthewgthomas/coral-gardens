@@ -225,7 +225,7 @@ export function WebOfRelationsView({
                     <h2 id={`${uid}-concept`}>{term(focusedEntity)}</h2>
                     {focusedEntity.kilivila && <p className="cg-rel-concept-name">{focusedEntity.name}</p>}
                   </div>
-                  {subjectArt[focusedId] && <img className="cg-rel-concept-art" src={subjectArt[focusedId]} alt=""/>}
+                  {subjectArt[focusedId] && <img key={focusedId} className="cg-rel-concept-art" src={subjectArt[focusedId]} alt=""/>}
                 </div>
                 <p className="cg-rel-concept-summary">{focusedEntity.summary}</p>
                 <div className="atlas-study__actions">
@@ -274,6 +274,10 @@ export function WebOfRelationsView({
                   </div>
                 )}
               </div>
+              {viewMode === 'graph' && layout && (
+                <RelationsMap nearby={scope === 'nearby'} nodes={visibleGraph.nodes} links={visibleGraph.links}
+                  focusedId={focusedId} activePath={activePath} onFocusConcept={focusConcept} />
+              )}
               <details ref={filtersRef} className="cg-rel-filters">
                 <summary>Filters{filtersActive && ' · Active'}</summary>
                 <div className="cg-rel-filter-fields">
@@ -309,10 +313,7 @@ export function WebOfRelationsView({
                   searchRef.current?.focus();
                 }}>Clear search</button>}
               </div>
-              {viewMode === 'graph' && layout ? (
-                <RelationsMap layout={layout} nodes={visibleGraph.nodes} links={visibleGraph.links}
-                  focusedId={focusedId} activePath={activePath} onFocusConcept={focusConcept} />
-              ) : (
+              {viewMode === 'textual' && (
                 <>
                   {listedConcepts.length ? (
                     <ul className="cg-rel-index" role="list" aria-label="Concepts">

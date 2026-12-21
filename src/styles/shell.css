@@ -13,16 +13,10 @@
   justify-content: space-between;
   gap: 12px;
   padding: 8px 20px;
-  background: rgba(12, 35, 38, 0.96);
-  backdrop-filter: blur(10px);
+  background: var(--palm-ink);
   border-bottom: 1px solid rgba(182, 203, 135, 0.2);
   color: var(--ink-on-dark);
   font-family: var(--font-ui);
-}
-
-[data-atlas-theme='indigo'] .top-nav {
-  background: rgba(25, 31, 54, 0.96);
-  border-bottom-color: rgba(232, 200, 121, 0.22);
 }
 
 .top-nav__brand {
@@ -43,18 +37,19 @@
   border-color: rgba(241, 233, 214, 0.16);
 }
 
-.top-nav__brand-emblem {
-  width: 28px;
+.top-nav__brand .garden-mark {
+  width: 46px;
   height: 28px;
   flex-shrink: 0;
+  color: #ffd690;
 }
 
 .top-nav__brand-title {
   font-family: var(--font-display);
-  font-size: 1rem;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  color: var(--color-warm-limestone);
+  font-size: 1.2rem;
+  font-weight: 510;
+  letter-spacing: -0.035em;
+  color: var(--sun-paper);
   white-space: nowrap;
 }
 
@@ -93,10 +88,11 @@
 }
 
 .top-nav__tab[aria-current='page'] {
-  background: var(--color-warm-limestone);
-  color: var(--color-deep-lagoon);
-  font-weight: 700;
-  border-color: var(--color-luminous-gold);
+  color: #ffe2a5;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: .46em;
+  text-decoration-thickness: 2px;
 }
 
 .top-nav__actions {
@@ -113,8 +109,8 @@
   min-height: 38px;
   padding: 6px 12px;
   border-radius: var(--radius-pill);
-  border: 1px solid rgba(182, 203, 135, 0.32);
-  background: rgba(20, 56, 61, 0.85);
+  border: 1px solid #ffefbc52;
+  background: transparent;
   color: var(--ink-on-dark);
   font-size: 0.84rem;
   font-weight: 500;
@@ -123,7 +119,7 @@
 
 .top-nav__search-btn:hover {
   border-color: var(--color-luminous-gold);
-  background: rgba(26, 69, 75, 0.95);
+  background: #ffefbc14;
 }
 
 .top-nav__kbd {
@@ -192,7 +188,7 @@
   .top-nav__perspectives {
     position: absolute;
     inset: 100% 0 auto;
-    background: #263a31;
+    background: var(--palm-ink);
     box-shadow: 0 8px 18px #15261c44;
     border: 1px solid #738071;
     display: grid;
@@ -230,7 +226,7 @@
   justify-content: space-between;
   gap: 8px;
   padding: 12px 20px;
-  background: rgba(241, 233, 214, 0.96);
+  background: var(--chalk);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--limestone-border);
 }

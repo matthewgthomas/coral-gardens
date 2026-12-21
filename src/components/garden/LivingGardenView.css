@@ -339,6 +339,20 @@
   height: 100%;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .cg-garden-svg .cg-lagoon-light path { animation: lagoon-ripple 5.8s ease-in-out infinite; }
+  .cg-garden-svg .cg-morning-light { animation: garden-morning 17s ease-in-out infinite alternate; }
+  @keyframes lagoon-ripple {
+    0%,100% { opacity: 0; stroke-dasharray: 1 32; stroke-dashoffset: 2; }
+    45% { opacity: .82; stroke-dasharray: 22 32; stroke-dashoffset: -5; }
+    90% { opacity: 0; stroke-dasharray: 2 32; stroke-dashoffset: -17; }
+  }
+  @keyframes garden-morning {
+    from { opacity: .55; transform: translate(-75px,-25px); }
+    to { opacity: 1; transform: translate(95px,50px); }
+  }
+}
+
 /* SVG Interactive Hotspot & Thread Animations */
 .cg-hotspot-node {
   cursor: pointer;
@@ -353,7 +367,7 @@
   outline: none;
 }
 
-.cg-hotspot-medallion {
+.cg-landmark-plaque, .cg-hotspot-medallion {
   filter: drop-shadow(0 1px 1px #24281d9c);
 }
 
@@ -425,13 +439,21 @@
   }
 }
 
+@media (min-width: 761px) {
+  .atlas-main .cg-living-garden:is([data-view=map],[data-view=split]) {
+    padding: 1rem clamp(1rem, 2.4vw, 3rem) 3rem;
+    gap: .65rem;
+  }
+  .cg-living-garden:is([data-view=map],[data-view=split]) .garden-head { padding-bottom: .45rem; }
+  .cg-living-garden:is([data-view=map],[data-view=split]) h1 { font-size: clamp(2rem, 3.1vw, 3.5rem); }
+}
 .garden-map.cg-stage-frame {
   --map-paper: #faf6e9;
   --map-rule: #c7bca2;
   color: #254239;
   background: var(--map-paper);
   border: 1px solid var(--map-rule);
-  border-radius: 7px;
+  border-radius: 2px;
   box-shadow: 0 12px 32px #203b3712;
 }
 
@@ -602,6 +624,7 @@
   text-anchor: middle;
 }
 .garden-annotations__guide { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.garden-annotations__label > text:first-of-type { font: 550 13px var(--font-display); }
 .garden-annotations__label { filter: drop-shadow(0 1px 1px #1119); }
 @media (max-width: 380px) {
   .atlas-shell .cg-living-garden:is([data-view='map'], [data-view='split']) { padding-inline: .7rem; }

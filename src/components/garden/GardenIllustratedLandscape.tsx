@@ -25,6 +25,7 @@ export function GardenIllustratedLandscape({ season }: GardenIllustratedLandscap
   const plotArtwork = PLOT_ART[season];
   const plotMask = `${id}-plots`;
   const plotFeather = `${id}-feather`;
+  const sunlight = `${id}-sunlight`;
   const villageLight = `${id}-village-light`;
 
   return (
@@ -50,6 +51,28 @@ export function GardenIllustratedLandscape({ season }: GardenIllustratedLandscap
             </mask>
           </defs>
           <image href={plotArtwork} {...PLOT_BOUNDS} preserveAspectRatio="none" mask={`url(#${plotMask})`} />
+        </>
+      )}
+
+      <g className="cg-lagoon-light" stroke="#fff8c7" strokeLinecap="round">
+        {Array.from({length: 34}, (_, i) => (
+          <path key={i} opacity=".46" strokeWidth={i % 3 === 0 ? 1.5 : .85}
+            style={{animationDelay: `${-i * .81}s`}}
+            transform={`translate(${5 + (i * 47) % 102} ${15 + (i * 157) % 640}) rotate(-8)`}
+            d={`M0 0 q3 -1 7 0 t${5 + i % 7} -.25 m3 0 h2`} />
+        ))}
+      </g>
+      {season !== 'storage_festive' && (
+        <>
+          <defs>
+            <radialGradient id={sunlight}>
+              <stop stopColor="#ffdf8c" stopOpacity=".38" />
+              <stop offset=".47" stopColor="#ffe09e" stopOpacity=".14" />
+              <stop offset="1" stopColor="#fff4c6" stopOpacity="0" />
+            </radialGradient>
+          </defs>
+          <ellipse className="cg-morning-light" fill={`url(#${sunlight})`}
+            cx={season === 'harvest' ? 735 : 255} cy="40" rx="500" ry="420" />
         </>
       )}
 

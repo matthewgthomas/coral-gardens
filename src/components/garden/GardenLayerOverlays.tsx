@@ -207,7 +207,7 @@ export function GardenLayerOverlays({
         const displayTitle = hotspot.kilivila
           ? `${hotspot.kilivila} · ${hotspot.label}`
           : hotspot.label;
-        const labelWidth = Math.min(186, Math.max(76, displayTitle.length * 5.7 + 18));
+        const labelWidth = Math.min(196, Math.max(76, displayTitle.length * 5.6 + 22));
         // Clamp plaque horizontally & vertically so it never clips outside 0..1000 x 0..680
         const plaqueOffsetX =
           hotspot.x - labelWidth / 2 < 12
@@ -216,7 +216,7 @@ export function GardenLayerOverlays({
               ? 988 - (hotspot.x + labelWidth / 2)
               : 0;
         const placeAbove = hotspot.y > 68;
-        const plaqueY = placeAbove ? -29 : 17;
+        const plaqueY = placeAbove ? -40 : 20;
 
         const handleKeyDown = (e: KeyboardEvent<SVGGElement>) => {
           if (e.key === 'Enter' || e.key === ' ') {
@@ -334,24 +334,25 @@ export function GardenLayerOverlays({
                 transform={`translate(${plaqueOffsetX}, ${plaqueY})`}
                 pointerEvents="none"
               >
+                <path stroke="#fff0b4" strokeWidth="1.5" d={placeAbove ? 'M0 20V28' : 'M0 0V-8'} />
                 <rect
                   x={-labelWidth / 2}
                   y="0"
                   width={labelWidth}
-                  height="19"
-                  rx="3"
+                  height="21"
+                  rx="10.5"
                   fill="#F9F2DF"
                   stroke={isSelected ? '#8E682C' : '#66624B'}
                   strokeWidth="1.1"
                 />
                 <text
                   x="0"
-                  y="12.6"
+                  y="14"
                   textAnchor="middle"
                   fill="#29382D"
-                  fontSize="9.4"
-                  fontFamily="'DM Sans', system-ui, sans-serif"
-                  fontWeight="600"
+                  fontSize="10"
+                  fontFamily="var(--font-display)"
+                  fontWeight="520"
                 >
                   {displayTitle.length > 31
                     ? `${displayTitle.slice(0, 29)}…`

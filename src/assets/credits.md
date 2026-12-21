@@ -1,6 +1,67 @@
 # Illustration credits
 
-The WebP illustrations in this directory were generated for Coral Gardens with OpenAI ImageGen. They are interpretive studies. The botanical description used for the opening plate comes from the Japan International Research Center for Agricultural Sciences. [Dioscorea esculenta](https://www.jircas.go.jp/en/database/thaivege/046)
+The WebP illustrations in this directory were generated for Coral Gardens with OpenAI ImageGen. They are interpretive studies. The yam plate draws on the description of [Dioscorea esculenta](https://www.jircas.go.jp/en/database/thaivege/046) by the Japan International Research Center for Agricultural Sciences.
+
+## The illustrated cover
+
+The [landscape](garden-cover.webp), [square](garden-cover-square.webp) and [portrait](garden-cover-portrait.webp) versions were made with the built-in OpenAI ImageGen tool. The square and portrait versions use the landscape as a reference. The cover brings a village storehouse, a garden and the lagoon into a single view. Their relative positions are illustrative.
+
+### Landscape prompt
+
+> Use case: illustration-story. A single spectacular full-bleed panoramic illustrated endpaper for a fine art ethnographic atlas about the yam gardens of Kiriwina, Trobriand Islands, Papua New Guinea. Wide landscape 16:10, high definition. ART ONLY, NO LETTERING.
+>
+> Paint the view from just within the leafy garden, looking out through lush plants and a clearing towards a sunlit aquamarine lagoon and very low flat distant wooded coral islands. A curving narrow ochre garden path from bottom centre leads us into the picture. On the RIGHT in the middle distance, at 75% across and 76% down, one beautifully detailed small plain yam storehouse, raised on four short posts, with slatted timber sides and a steep golden palm-thatch gable roof, among coconut palms. Carefully tended small fields with many slender vertical wooden yam poles and heart-leaved vines climbing them, earth mounds, rustic stick fences. A fine bright ribbon of TURQUOISE SEA in the distance, tiny white flecks on the waves and one tiny outrigger canoe to the LEFT. Rim light, long shadows, honey sunlight. A few very tiny distant seabirds to one side.
+>
+> Essential book-cover composition: abundant open negative space. Keep a great expanse of luminous warm ivory pale apricot SKY across the entire upper centre. Horizon is LOW at 68% down from top. Keep the middle 56% width completely clear, bright and quiet from the top all the way down to 63% height for future typography. Delicate streaks of golden peach cloud at the distant horizon, pale celadon sky towards upper corners, no obvious sun disc. Frame the side margins asymmetrically with tall curving coconut palms rising on the far left and right, exquisite dark palm fronds reaching in at top corners. Dramatic foreground closeup botanical detail on both lower corners, very dark petrol-teal shadows, massive overlapping heart-shaped glossy yam leaves, curled tendrils, broad banana blades, fern fronds, a few small accents of vivid vermilion red tropical flowers. Let these push into the picture at the outer edges, keeping the central vista wide open. Strong feeling of looking through a proscenium of living plants.
+>
+> Extraordinarily beautiful hand-crafted illustration in the tradition of fine Japanese woodblock landscape prints and an intricately etched hand-coloured natural history book. Confident sweeping shapes in layers of rich colour, exquisite fine ink hatching with individually engraved leaf veins and delicate precise outlines, luminous painterly gouache washes, subtle tooth of real paper and dry brush. Deep near-black Prussian green, jade, malachite, sea turquoise, moss, lemony chartreuse highlights, persimmon red and sunlit golden amber. Clear atmospheric perspective, dreamlike natural light at the beginning of a summer day. Richly detailed, sophisticated, evocative, never kitsch. No mountains, no fantasy, no modern buildings, no people, no invented patterns or ceremonial objects. No signs, labels, typography, text, letters, symbols, frames, margins or watermark.
+
+### Square prompt
+
+> Recompose the supplied illustration into a new almost SQUARE 1:1 book endpaper, for the tablet edition. ART ONLY. Same art direction, colours, landscape composition and detail. Keep the curving path going from the bottom centre through the staked yam plots to the distant bright turquoise sea. Small log yam storehouse with steep golden thatch roof on posts in the middle distance on right edge. A sliver of lagoon and low wooded islands on a LOW horizon at 69% from top, a tiny canoe on left. Bold dark green leaves and red flowers close in both lower corners. Tall coconut palms frame the outermost edges curving in at the upper corners, extending no more than 18% into the page. IMPORTANT: Preserve a wide clear opening of luminous pale warm ivory apricot sky for lettering to be added later. Keep the middle 65% of the width completely free from the top to 60% down, absolutely clear. The interior sky is pale warm cream paper, faint apricot clouds only at the edges of the horizon. Gorgeously detailed tropical woodblock landscape print, exquisite engraved fine ink line and subtle gouache washes on finely textured paper. No lettering, no symbols, no graphic elements, no margins, no people.
+
+### Portrait prompt
+
+> Recompose the supplied book illustration as a PORTRAIT book cover endpaper, 9:18, for a phone. Artwork only. Match this print very closely in all details and colour. The bottom third should contain the complete vista in miniature from left edge to right edge including the path, the slender staked small yam gardens, the strip of turquoise lagoon and tiny flat distant islands, the canoe way to left and the plain steep thatch-roofed yam storehouse to the right. Very low flat horizon at about 70% from top. Lush foreground heart shaped yam leaves, fern and a few little bursts of red flowers at bottom. At top, coconut palms arch in to frame ONLY the top two corners. Leave the central area completely free for text to be added later. From 17% down to 57% down the picture should be just pure open pale warm ivory luminous sky across the full width, subtle paper tooth as in the input, no encroaching leaves at that height, beautiful silky apricot golden wisps of sunrise cloud only just above the horizon. Exquisite engraved fine-line hand-coloured woodblock and gouache natural history illustration on delicate toothy paper. No people. No text or letters, frames, graphic elements or borders.
+
+## The illustrated perspectives
+
+These four interpretive illustrations were made with OpenAI ImageGen for the digital atlas. The landscapes are imagined settings. The sketches are new drawings, separate from the historical sources and the geographical outlines used in the Notebook maps.
+
+### [The Web of Relations](lagoon-dusk.webp)
+
+The illustrated landscape cover supplied the reference.
+
+> Reimagine this illustrated atlas landscape from a new viewpoint on the water at blue hour. Produce a very wide landscape-format 2:1 full bleed image, an exquisitely detailed vintage colour woodblock nocturne in the same natural history print style. We are afloat on a tranquil tropical Pacific lagoon just after dusk. Deep, very dark Prussian blue sky over dark petrol-blue water. Pinpricks of faint stars. At far left, at about 12% from the left edge, a very small golden near-full moon with a broken thread of delicate warm gold highlights reflected in the water. A narrow band of peach sunset light at the far horizon about 75% down. A distant slender silhouette of palm island, subtle low rippling water in turquoise & indigo. Inky finely engraved palm fronds encroach just on the far right edge and a few foreground heart-shaped yam leaves at bottom right with luminous teal veins. Keep the central 75% of the image open, quiet, DARK and low contrast with sumptuous fine print texture, so we can overlay our own diagram. Evocative of a rare Japanese shin-hanga print. No people or buildings. No text or graphic design, no labels, no border, no diagram.
+
+### [The Turning Year](garden-year.webp)
+
+The illustrated landscape cover supplied the reference.
+
+> Create a season-by-season strip of FIVE equally high panoramic colour illustrations stacked vertically, five separate rows from top to bottom. Overall sheet is PORTRAIT 4:5, with five individual very wide panorama panels, each panel exactly 1/5 of the height, 4:1 width to height. Edge to edge art, each scene fills full width. Strictly horizontal divisions with no gutters, no borders and absolutely no text. Use the reference only to match this extraordinary vintage natural history woodcut style, setting and thatched architecture. A series for an illustrated almanac of yam gardening, same low coral island, coconut palms framing distant tropical lagoon and luminous sky in every panel. Please show different stages of the garden through a year, from top to bottom.
+> Panel 1. Golden sunrise over a clearing of cut bush, felled brush on the earth, coral limestone stones, edge of dense green woodland.
+> Panel 2. Pale morning, reddish soil in low flat bare garden squares marked by long slender wooden poles lying along the ground as a grid. A simple pointed wooden digging stick leaning against a stump.
+> Panel 3. Luminous turquoise sky, luxurious green heart shaped yam vines twine around a field of individual tall slim wooden stakes as shown in the reference, close-up of leaves at one side.
+> Panel 4. Amber late afternoon, a harvest of small oval brown yams heaped beneath an airy open bower of green leaves on poles, a plaited basket of yams in foreground.
+> Panel 5. Indigo twilight with glowing orange horizon, full moon over lagoon, small raised log yam storehouse with a very steep golden thatched roof on short posts exactly as in reference on right and palms on left.
+> Small-scale highly detailed engraved linework, luminous gouache colour, richly atmospheric. Uninhabited landscapes, no humans. Be precise about five equal horizontal bands.
+
+### [Yam vine](yam-vine.webp)
+
+> Botanical marginal ornament for a fine printed atlas. On a PURE WHITE BLANK background, one botanically convincing graceful slender yam vine (Dioscorea) curling and climbing horizontally across the page from lower left to upper right. Wide horizontal image 3:1. It has an elegant organic S-shaped sinuous form with fine, winding tips, warm golden green stems, five or six varied heart-shaped broad yam leaves with long tapering pointed ends and distinct arcing veins from the leaf base, one partially unfurling young leaf, a few light unfinished graphite contour lines in a single leaf like a botanist's study. Hand-coloured antique copperplate engraving of extraordinary delicacy and rich luminous detail, deep malachite green, ink olive and yellow-green sunlight. Botanical detail on one isolated branch only, no shadows, no ground, no frame, no extra drawings, absolutely no text or lettering or numbers. The whole length must be in view with a tiny white margin on all sides. Very natural, airy asymmetrical composition.
+
+### [Field sketches](field-sketches.webp)
+
+The yam storehouse and harvest basket plates supplied the references.
+
+> An illustrator's sheet of six independent, highly detailed brown sepia ink sketches, in a precise TWO-COLUMN, THREE-ROW grid. Overall sheet square. Each sketch a 3:2 landscape surrounded by plenty of pure white paper. No borders, no text or numbering. Naturalist's field notebook drawings in fine pen and sepia ink, incredibly delicate, inquisitive confident contours, crosshatching and a few pale washes. Airy and sketchy edges with a few trailing strokes. No other colours. Keep each little engraving isolated from the others, centered well within its allotted space. They are separate and don't touch.
+> Row 1 LEFT. A deep woven basket filled with small yams exactly like the second supplied reference, two loose yams on ground beside the basket.
+> Row 1 RIGHT. The small raised thatched yam storehouse exactly as the first reference, with faint coconut palms in the distance.
+> Row 2 LEFT. A lightly curling sprig of three broad heart-shaped, pointed yam leaves with conspicuous veins from the base and a coiling vine tip.
+> Row 2 RIGHT. A single large rough mottled yam tuber lying diagonally on bare ground with tiny fine trailing roots and a short sprout emerging at one end.
+> Row 3 LEFT. A small landscape sketch, ground view of an island garden of leafy yam vines climbing individual slender tall vertical stakes, path winding between the rows, coconut palms on horizon.
+> Row 3 RIGHT. A small horizontal landscape sketch of an uninhabited tropical Pacific shoreline, crooked coconut palms shading a bit of rock, tide ripples and a distant palm island.
+> No people, no labels, no writing or letters. White background.
 
 ## Field Notebook maps
 

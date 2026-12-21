@@ -17,6 +17,24 @@ type Place = {
   note: string;
 } & ({ passage: string } | { page: number });
 
+// A detail from the same chart links the paired readings to the full map.
+export function NotebookMapDetail() {
+  const village = places.find(place => place.name === 'Omarakana')!;
+  return <svg aria-hidden="true" className="nb-chart" viewBox="65 12 650 318">
+    <g stroke="currentColor" strokeWidth="1.5" opacity=".45">
+      <path d="M110 88H695 M110 210H695 M215 30V305 M425 30V305 M635 30V305" strokeDasharray="5 7" />
+      <path d="M155 36V160 M125 106H185" />
+      <path d="M155 44L141 109L155 97L169 109Z" fill="currentColor"/>
+    </g>
+    <g stroke="currentColor" strokeWidth="2.5" fill="#ddce9e">
+      {Object.entries(shores).map(([island,d]) => <path key={island} d={d}/>)}
+    </g>
+    <path d={`M${village.point} L462 136 H690`} fill="none" stroke="#984526" strokeWidth="3"/>
+    <circle cx={village.point[0]} cy={village.point[1]} r="9" fill="#984526" />
+    <text x="470" y="113" fill="currentColor" fontFamily="var(--font-display)" fontStyle="italic" fontSize="44">{village.name}</text>
+  </svg>;
+}
+
 // Points and type positions are in the local chart's 720 × 610 coordinate system.
 const places: Place[] = [
   {

@@ -18,6 +18,8 @@ export const RHYTHM_META: Record<RhythmId, RhythmMeta> = {
 };
 
 interface VisualStateMeta {
+  panel: number;
+  plate: string;
   label: string;
   accent: string;
   botanicalNote: string;
@@ -25,26 +27,31 @@ interface VisualStateMeta {
 
 export const VISUAL_STATE_META: Record<GardenVisualState, VisualStateMeta> = {
   clearing: {
+    panel: 0, plate: 'garden-plot',
     label: 'Council and land preparation',
     accent: '#795648',
     botanicalNote: 'Gardeners cut and dry fallow odila bush, exposing pockets of coral limestone',
   },
   planting: {
+    panel: 1, plate: 'seed-yam',
     label: 'Consecration and planting',
     accent: '#687849',
     botanicalNote: 'Gardeners use a dayma digging stick to set seed tubers (yagogu) in loosened humus',
   },
   growing: {
+    panel: 2, plate: 'cultivation',
     label: 'Vine growth and tending',
     accent: '#405D42',
     botanicalNote: 'Taytu vines twine counter-clockwise up tall kavatam stakes above weeded plots',
   },
   harvest: {
+    panel: 3, plate: 'harvest',
     label: 'Digging and harvest display',
     accent: '#8C493C',
     botanicalNote: 'Gardeners lift and clean mature tubers, then stack them in conical kalimomyo bowers',
   },
   storage_festive: {
+    panel: 4, plate: 'yam-house',
     label: 'Presentation, storage and renewal',
     accent: '#315C70',
     botanicalNote: 'Urigubu yams go to village bwayma storehouses ahead of the Milamala moon',
