@@ -192,7 +192,9 @@ export interface MagicConstellationNode {
   id: string;
   entityId: string;
   title: string;
-  kilivila?: string;
+  kilivila: string;
+  caption: string;
+  shortLabel?: string;
   roleTag: string;
   x: number;
   y: number;
@@ -200,33 +202,24 @@ export interface MagicConstellationNode {
   illustration: IllustrationKey;
   synthesis: string;
   analyticalLens: string;
-  connectedNodeIds: string[];
 }
 
-export const MAGIC_CONSTELLATION_NODES: MagicConstellationNode[] = [
+export const MAGIC_CONSTELLATION_NODES = [
   {
     id: 'mc-megwa',
     entityId: 'megwa',
     title: 'System of Agricultural Magic',
     kilivila: 'megwa',
     roleTag: 'Centrepiece Institution',
-    x: 480,
-    y: 255,
+    caption: 'Garden magic',
+    x: 50,
+    y: 44,
     accent: '#E8C879',
     illustration: 'towosi',
     synthesis:
       'In Malinowski’s account, garden magic is not an occasional emergency appeal; it is a public, institutionalised sequence accompanying every turning point of cultivation from yowota inaugurative rites to vilamalia storehouse magic.',
     analyticalLens:
       'Malinowski emphasises how megwa sets collective tempo and confidence, while never substituting for empirical agronomic labour.',
-    connectedNodeIds: [
-      'mc-towosi',
-      'mc-dala',
-      'mc-biga',
-      'mc-labour',
-      'mc-anchors',
-      'mc-context',
-      'mc-tambiah',
-    ],
   },
   {
     id: 'mc-towosi',
@@ -234,15 +227,15 @@ export const MAGIC_CONSTELLATION_NODES: MagicConstellationNode[] = [
     title: 'Hereditary Garden Magician',
     kilivila: 'towosi',
     roleTag: 'Ritual & Organisational Authority',
-    x: 245,
-    y: 120,
+    caption: 'Garden magician',
+    x: 18.5,
+    y: 35,
     accent: '#E8C879',
     illustration: 'towosi',
     synthesis:
       'The towosi convenes the kayaku garden council alongside the village leader, inspects soil and plot readiness, and performs the inherited rites of the locality in strict coordination with practical work.',
     analyticalLens:
       'Shows that magical speech requires legitimate social office: words carry force only when spoken by the authorised specialist.',
-    connectedNodeIds: ['mc-megwa', 'mc-dala', 'mc-labour', 'mc-anchors'],
   },
   {
     id: 'mc-dala',
@@ -250,15 +243,15 @@ export const MAGIC_CONSTELLATION_NODES: MagicConstellationNode[] = [
     title: 'Matrilineal Sub-clan Charter',
     kilivila: 'dala',
     roleTag: 'Kinship & Mythic Provenance',
-    x: 480,
-    y: 78,
+    caption: 'Sub-clan',
+    x: 34,
+    y: 15,
     accent: '#DD826D',
     illustration: 'dala',
     synthesis:
       'Specific garden magic systems are hereditary possessions of a local dala sub-clan, linked in Trobriand tradition to ancestors who emerged from local limestone openings bringing crops, land title, and rites together.',
     analyticalLens:
       'Explains why ritual formulae are hereditary cultural property rather than generic public folklore.',
-    connectedNodeIds: ['mc-towosi', 'mc-megwa', 'mc-weiner'],
   },
   {
     id: 'mc-biga',
@@ -266,15 +259,15 @@ export const MAGIC_CONSTELLATION_NODES: MagicConstellationNode[] = [
     title: 'Magical Register & Poetics',
     kilivila: 'biga megwa',
     roleTag: 'Volume II Linguistic Analysis',
-    x: 735,
-    y: 125,
+    caption: 'Ritual speech',
+    x: 66,
+    y: 72,
     accent: '#BCC8EB',
     illustration: 'kamkokola',
     synthesis:
       'Malinowski analyses biga megwa through twin poles: a “coefficient of weirdness” (archaic compounds, rhythmic cadence, sacred names setting ritual speech apart) and a “coefficient of intelligibility” (concrete metaphors of rooting, anchoring, and lush foliage understood by listeners).',
     analyticalLens:
       'Discussed analytically here without reproducing restricted spell texts.',
-    connectedNodeIds: ['mc-megwa', 'mc-context', 'mc-tambiah'],
   },
   {
     id: 'mc-labour',
@@ -282,15 +275,15 @@ export const MAGIC_CONSTELLATION_NODES: MagicConstellationNode[] = [
     title: 'Skilled Practical Agriculture',
     kilivila: 'tokwaybagula',
     roleTag: 'Empirical Knowledge & Skill',
-    x: 185,
-    y: 315,
+    caption: 'Skilled cultivation',
+    x: 18.5,
+    y: 53,
     accent: '#B6CB87',
     illustration: 'dayma',
     synthesis:
       'Trobriand gardeners distinguish sharply between technical soil knowledge — choosing fertile pockets, clearing, burning, staking kavatam, weeding — and megwa rites that address uncertainties beyond human control such as drought, blight, or bush pigs.',
     analyticalLens:
       'Refutes colonial caricatures of “primitive mysticism”: no amount of magic excuses poor fencing or negligent weeding.',
-    connectedNodeIds: ['mc-megwa', 'mc-towosi', 'mc-anchors'],
   },
   {
     id: 'mc-anchors',
@@ -298,15 +291,16 @@ export const MAGIC_CONSTELLATION_NODES: MagicConstellationNode[] = [
     title: 'Material Anchors & Substances',
     kilivila: 'kamkokola & vilamalia',
     roleTag: 'Objects, Herbs & Architecture',
-    x: 305,
-    y: 440,
+    caption: '& vilamalia',
+    shortLabel: 'kamkokola',
+    x: 34,
+    y: 72,
     accent: '#54B9B2',
     illustration: 'kamkokola',
     synthesis:
       'Ritual words act upon concrete material media: botanical leaves, mineral pigments, axe blades, upright kamkokola corner structures in the plot, and foundation stones of bwayma yam houses during vilamalia.',
     analyticalLens:
       'Connects spoken imagery of firmness, anchoring, and heaviness directly to garden architecture.',
-    connectedNodeIds: ['mc-megwa', 'mc-towosi', 'mc-labour'],
   },
   {
     id: 'mc-context',
@@ -314,15 +308,15 @@ export const MAGIC_CONSTELLATION_NODES: MagicConstellationNode[] = [
     title: 'Context of Situation',
     kilivila: 'Vol. II, Part IV',
     roleTag: 'Pragmatic Theory of Language',
-    x: 775,
-    y: 315,
+    caption: 'Context of situation',
+    x: 81.5,
+    y: 53,
     accent: '#6FD0C9',
     illustration: 'kayaku',
     synthesis:
       'Reflecting on why word-for-word glosses of Kilivila garden speech fail, Malinowski formulated his influential argument that utterances are modes of social action intelligible only within their full cultural, material, and institutional situation.',
     analyticalLens:
       'Became foundational for J. R. Firth, systemic functional linguistics, and linguistic anthropology.',
-    connectedNodeIds: ['mc-megwa', 'mc-biga', 'mc-tambiah'],
   },
   {
     id: 'mc-tambiah',
@@ -330,15 +324,15 @@ export const MAGIC_CONSTELLATION_NODES: MagicConstellationNode[] = [
     title: 'Performative Speech Acts',
     kilivila: 'Stanley Tambiah',
     roleTag: 'Later Linguistic Critique',
-    x: 685,
-    y: 440,
+    caption: 'Speech acts',
+    x: 81.5,
+    y: 35,
     accent: '#F3A18D',
     illustration: 'kayaku',
     synthesis:
       'Stanley Tambiah reinterpreted Trobriand ritual language not as emotional catharsis or pseudo-science, but as persuasive metaphorical transfer and performative action uniting poetic form with social authority.',
     analyticalLens:
       'Reframes Malinowski’s Volume II material through speech-act theory and formal poetics.',
-    connectedNodeIds: ['mc-megwa', 'mc-biga', 'mc-context', 'mc-weiner'],
   },
   {
     id: 'mc-weiner',
@@ -346,14 +340,39 @@ export const MAGIC_CONSTELLATION_NODES: MagicConstellationNode[] = [
     title: 'Women’s Wealth & Cosmic Renewal',
     kilivila: 'doba · Annette Weiner',
     roleTag: 'Feminist Reinterpretation',
-    x: 485,
-    y: 455,
+    caption: 'Annette Weiner',
+    shortLabel: 'doba',
+    x: 66,
+    y: 15,
     accent: '#DD826D',
     illustration: 'urigubu',
     synthesis:
       'Annette Weiner demonstrated that Malinowski’s focus on male garden magic and urigubu yams missed half the system: women’s banana-leaf bundles (doba) and skirts in sagali distributions regenerate matrilineal dala identity across generations.',
     analyticalLens:
       'Reveals the gendered limits of viewing Trobriand exchange and ritual solely through men’s yam houses.',
-    connectedNodeIds: ['mc-dala', 'mc-megwa', 'mc-tambiah'],
   },
+] as const satisfies readonly MagicConstellationNode[];
+
+type TopicId = typeof MAGIC_CONSTELLATION_NODES[number]['id'];
+
+// Each undirected link appears once. The control points share the buttons'
+// percentage coordinates, so the curves follow the stars on a taller sky too.
+export const MAGIC_CONSTELLATION_LINKS: [TopicId, TopicId, string][] = [
+  ['mc-megwa', 'mc-dala', 'Q41 34'],
+  ['mc-megwa', 'mc-weiner', 'Q59 34'],
+  ['mc-megwa', 'mc-towosi', 'Q37 36'],
+  ['mc-megwa', 'mc-tambiah', 'Q63 36'],
+  ['mc-megwa', 'mc-labour', 'Q37 51'],
+  ['mc-megwa', 'mc-context', 'Q63 51'],
+  ['mc-megwa', 'mc-anchors', 'Q41 54'],
+  ['mc-megwa', 'mc-biga', 'Q59 54'],
+  ['mc-dala', 'mc-weiner', 'Q50 9'],
+  ['mc-towosi', 'mc-dala', 'C35 34 36 28'],
+  ['mc-weiner', 'mc-tambiah', 'C64 28 65 34'],
+  ['mc-towosi', 'mc-labour', 'Q15 43'],
+  ['mc-tambiah', 'mc-context', 'Q85 43'],
+  ['mc-labour', 'mc-anchors', 'C36 53 37 60'],
+  ['mc-context', 'mc-biga', 'C64 53 63 60'],
+  ['mc-towosi', 'mc-anchors', 'C-3 42 -7 78'],
+  ['mc-tambiah', 'mc-biga', 'C103 42 107 78'],
 ];

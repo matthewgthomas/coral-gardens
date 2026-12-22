@@ -255,18 +255,6 @@
   .cg-transect-panel i { font-size: clamp(.94rem, 4cqi, 1.25rem); }
 }
 
-.cg-words-constellation-svg {
-  display: block;
-  width: 100%;
-  height: auto;
-  background: var(--limestone-light);
-  border: 1px solid var(--study-rule);
-  border-radius: 3px;
-  font-family: var(--font-ui);
-}
-.cg-words-svg-node { cursor: pointer; }
-.cg-words-diagram-options { gap: 0 .9rem; }
-
 .cg-words-station-detail {
   border-block: 1px solid var(--study-rule);
   padding-block: clamp(1.2rem, 2.5vw, 2.5rem);
@@ -329,14 +317,39 @@
 .cg-words-ethics-text { max-width: 84ch; margin: 0; font: .92rem/1.65 var(--font-reading); }
 .cg-words-magic-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  grid-template-rows: auto auto 1fr;
   align-items: start;
-  gap: clamp(1.4rem, 4vw, 4rem);
+  gap: 1.25rem clamp(1.5rem, 3.2vw, 3.5rem);
+}
+.cg-words-magic-intro {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .45rem 1rem;
+}
+.cg-words-magic-intro .cg-words-section-title { margin: 0; }
+.cg-words-magic-intro p {
+  margin: 0;
+  color: var(--study-muted);
+  font: 500 .95rem/1.5 var(--font-ui);
 }
 .cg-words-magic-inspector { display: grid; gap: .95rem; min-width: 0; }
+.cg-words-magic-inspector .cg-words-term { font-size: clamp(1.9rem, 3vw, 2.8rem); }
+.cg-words-magic-inspector .cg-words-gloss { font: 490 1.25rem/1.3 var(--font-display); }
+.cg-words-magic-inspector .cg-words-domain-tag { color: var(--copper); margin-bottom: .15rem; }
+.cg-words-magic-inspector .cg-words-lex-top { border-bottom: 3px double #baa578; padding-bottom: .95rem; }
+@media (min-width: 960px) {
+  .cg-words-magic-inspector { grid-area: 2 / 2 / 4 / 3; }
+}
+@media (width < 960px) {
+  .cg-words-magic-grid { grid-template-columns: minmax(0, 1fr); }
+}
 
 @media (max-width: 780px) {
-  .cg-words-lexicon, .cg-words-magic-grid { grid-template-columns: minmax(0, 1fr); }
+  .cg-words-lexicon { grid-template-columns: minmax(0, 1fr); }
   .cg-words-index-list { max-height: 13rem; }
   .cg-words-back { display: inline-block; text-align: start; }
   .cg-words-lex-card .cg-words-art-frame img { max-height: 165px; }
@@ -347,8 +360,6 @@
   .cg-words-lex-card .cg-words-lex-top { grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr); }
   .cg-words-lex-card .cg-words-domain-tag::before { display: none; }
   .cg-words-lex-card .cg-words-domain-tag { font-size: .7rem; }
-  .cg-words-constellation-svg text { display: none; }
-  .cg-words-svg-node rect { display: none; }
 }
 
 @media (min-width: 781px) {

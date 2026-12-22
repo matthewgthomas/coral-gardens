@@ -12,6 +12,7 @@ import { BotanicalArt } from '../illustrations/BotanicalArt';
 import {
   LEXICON_DOMAIN_META, MAGIC_CONSTELLATION_NODES, SPATIAL_CONTEXT_STATIONS, YAM_CLASSIFICATION_STAGES,
 } from './wordsData';
+import { MagicConstellation } from './MagicConstellation';
 import './WordsAndWorldsView.css';
 
 // The smaller marginal sketches evoke a subject area. Only the larger
@@ -100,18 +101,6 @@ export function WordsAndWorldsView({
   const magicCorpusRelationships = useMemo(() => magicCorpusEntity ? dataset.relationships.filter(
     (relationship) => relationship.source === magicCorpusEntity.id || relationship.target === magicCorpusEntity.id,
   ) : [], [dataset.relationships, magicCorpusEntity]);
-
-  const constellationLinks = useMemo(() => {
-    const nodes = new Map(MAGIC_CONSTELLATION_NODES.map((node) => [node.id, node]));
-    const links = new Map<string, { a: typeof activeMagicNode; b: typeof activeMagicNode }>();
-    for (const node of MAGIC_CONSTELLATION_NODES) {
-      for (const targetId of node.connectedNodeIds) {
-        const target = nodes.get(targetId);
-        if (target) links.set([node.id, target.id].sort().join(':'), { a: node, b: target });
-      }
-    }
-    return [...links.entries()].map(([id, link]) => ({ id, ...link }));
-  }, []);
 
   function handleTabKeyDown(event: KeyboardEvent<HTMLButtonElement>, current: WordsMode) {
     const index = MODE_ORDER.indexOf(current);
@@ -479,183 +468,27 @@ export function WordsAndWorldsView({
           hidden={mode !== 'magic'}
           className="cg-words-context-stack"
         >
-        {mode === 'magic' && (
-          <>
-            {/* Strict Cultural Responsibility & Non-Reproduction Framing (SPEC 12.3 & 17) */}
-            <aside
-              className="cg-words-ethics-banner"
-              aria-label="Cultural responsibility notice on restricted ritual formulae"
-            >
-              <h2 className="cg-words-ethics-title">
-                Custodianship of ritual knowledge
-              </h2>
-              <p className="cg-words-ethics-text">
-                In Trobriand society, agricultural magical formulae (<em>megwa</em>) are not
-                generic public poems: they are hereditary cultural knowledge belonging to
-                specific matrilineal <em>dala</em> sub-clans and entrusted to authorised{' '}
-                <em>towosi</em> garden magicians. Although Malinowski printed transcriptions in
-                1935 under colonial administration, public availability of a historical book
-                does not confer permission to publish, translate verbatim, animate, or invite
-                visitors to perform culturally restricted formulae. Coral Gardens presents
-                magic seriously as a documented social and linguistic institution — never as an
-                executable spell system or supernatural entertainment.
-              </p>
-            </aside>
-
-            <div className="cg-words-magic-grid">
-              {/* Illuminated Constellation SVG */}
-              <div
-                className="cg-words-context-card"
-                role="region"
-                aria-label="Illuminated constellation of agricultural magic, speech, and labour"
-              >
-                <div>
-                  <h2 className="cg-words-section-title">
-                    Ritual, speech, authority and skill
-                  </h2>
-                  <p className="cg-words-section-lead">
-                    Choose a topic to see how hereditary authority (
-                    <em>towosi</em>), matrilineal charter (<em>dala</em>), empirical agronomic
-                    labour, sacred speech registers, and later critiques by Stanley Tambiah and
-                    Annette Weiner connect.
-                  </p>
-                </div>
-
-                <svg
-                  className="cg-words-constellation-svg"
-                  viewBox="0 0 960 520"
-                  role="img"
-                  aria-label="Constellation linking megwa, towosi, dala, context of situation, practical labour, and later scholarship"
-                >
-                  <g aria-hidden="true">
-                    <circle
-                      cx="480"
-                      cy="255"
-                      r="195"
-                      fill="none"
-                      stroke="#886315"
-                      strokeOpacity="0.14"
-                      strokeDasharray="3 9"
-                    />
-                    <circle
-                      cx="480"
-                      cy="255"
-                      r="112"
-                      fill="none"
-                      stroke="#315C70"
-                      strokeOpacity="0.14"
-                      strokeDasharray="2 7"
-                    />
-                  </g>
-
-                  {/* Illuminated Filaments */}
-                  <g aria-hidden="true">
-                    {constellationLinks.map((link) => {
-                      const touchesActive =
-                        link.a.id === activeMagicNode.id ||
-                        link.b.id === activeMagicNode.id;
-                      const mx = (link.a.x + link.b.x) / 2;
-                      const my = (link.a.y + link.b.y) / 2 - 18;
-                      const d = `M ${link.a.x} ${link.a.y} Q ${mx} ${my} ${link.b.x} ${link.b.y}`;
-                      return (
-                        <path
-                          key={link.id}
-                          d={d}
-                          fill="none"
-                          strokeDasharray={touchesActive ? undefined : "4 5"}
-                          stroke={touchesActive ? '#886315' : '#315C70'}
-                          strokeWidth={touchesActive ? 2.6 : 1.2}
-                          strokeOpacity={touchesActive ? 0.92 : 0.25}
-                        />
-                      );
-                    })}
-                  </g>
-
-                  {/* Constellation Nodes */}
-                  <g>
-                    {MAGIC_CONSTELLATION_NODES.map((node) => {
-                      const isActive = node.id === activeMagicNode.id;
-                      const ink = `color-mix(in srgb, ${node.accent} 44%, var(--soil-ink))`;
-                      const isLinked =
-                        activeMagicNode.connectedNodeIds.includes(node.id) ||
-                        node.connectedNodeIds.includes(activeMagicNode.id);
-
-                      return (
-                        <g
-                          key={node.id}
-                          className="cg-words-svg-node"
-                          transform={`translate(${node.x}, ${node.y})`}
-                          onClick={() => onNavigate('words', { entityId: node.entityId, mode: 'magic' })}
-                        >
-                          {isActive && (
-                            <circle
-                              r="30"
-                              fill="none"
-                              stroke="#886315"
-                              strokeWidth="2.2"
-                              strokeOpacity="0.9"
-                            />
-                          )}
-                          <circle
-                            r="20"
-                            fill={isActive ? '#e6d8b0' : '#F4F5EE'}
-                            stroke={isActive ? '#302C28' : ink}
-                            strokeWidth={isActive || isLinked ? 2.4 : 1.5}
-                          />
-                          <path
-                            d="M 0 -7 L 2 -2 L 7 0 L 2 2 L 0 7 L -2 2 L -7 0 L -2 -2 Z"
-                            fill={isActive ? '#302C28' : ink}
-                          />
-                          <g transform="translate(0, 34)">
-                            <rect
-                              x={-(node.title.length * 3.4 + 10)}
-                              y="-11"
-                              width={node.title.length * 6.8 + 20}
-                              height="19"
-                              rx="7"
-                              fill="#F4F5EE"
-                              fillOpacity="0.92"
-                            />
-                            <text
-                              x="0"
-                              y="2"
-                              textAnchor="middle"
-                              fill={isActive ? '#684b10' : '#302C28'}
-                              fontSize="10.8"
-                              fontWeight={isActive ? '700' : '600'}
-                            >
-                              {node.title}
-                            </text>
-                          </g>
-                        </g>
-                      );
-                    })}
-                  </g>
-                </svg>
-                <div className="cg-words-diagram-options atlas-study__actions" role="group" aria-label="Topics in garden magic">
-                  {MAGIC_CONSTELLATION_NODES.map((node) => (
-                    <button key={node.id} type="button" className="atlas-study__tab"
-                      aria-pressed={node.id === activeMagicNode.id} onClick={() => onNavigate('words', { entityId: node.entityId, mode: 'magic' })}>
-                      {node.kilivila ?? node.title}
-                    </button>
-                  ))}
-                </div>
+          {mode === 'magic' && (
+            <section className="cg-words-magic-grid" aria-labelledby={`${uid}-magic-heading`}>
+              <div className="cg-words-magic-intro">
+                <h2 id={`${uid}-magic-heading`} className="cg-words-section-title">
+                  Ritual, speech, authority and skill
+                </h2>
+                <p>Choose a topic to trace its connections in gold.</p>
               </div>
+              <MagicConstellation active={activeMagicNode} detailsId={`${uid}-analysis`}
+                onChoose={(entityId) => onNavigate('words', { entityId, mode: 'magic' })} />
 
-              {/* Active Constellation Inspector */}
               <article
+                id={`${uid}-analysis`}
                 className="cg-words-magic-inspector"
                 aria-label={`Analysis of ${activeMagicNode.title}`}
               >
                 <div className="cg-words-lex-top">
                   <div>
                     <span className="cg-words-domain-tag">{activeMagicNode.roleTag}</span>
-                    {activeMagicNode.kilivila && (
-                      <p className="cg-words-term" style={{ fontSize: '1.35rem' }}>
-                        {activeMagicNode.kilivila}
-                      </p>
-                    )}
-                    <h3 className="cg-words-gloss" style={{ fontSize: '1.2rem' }}>
+                    <p className="cg-words-term">{activeMagicNode.kilivila}</p>
+                    <h3 className="cg-words-gloss" aria-live="polite">
                       {activeMagicNode.title}
                     </h3>
                   </div>
@@ -676,7 +509,7 @@ export function WordsAndWorldsView({
                 {magicCorpusEntity && (
                   <div className="cg-words-prose-block">
                     <h4 className="cg-words-prose-heading">
-                      Explore the {magicCorpusRelationships.length} connections
+                      {magicCorpusRelationships.length} connections in the Web of Relations
                     </h4>
                     <p className="cg-words-prose-text">{magicCorpusEntity.summary}</p>
                   </div>
@@ -723,9 +556,29 @@ export function WordsAndWorldsView({
                   )}
                 </footer>
               </article>
-            </div>
-          </>
-        )}
+
+              {/* Strict Cultural Responsibility & Non-Reproduction Framing (SPEC 12.3 & 17) */}
+              <aside
+                className="cg-words-ethics-banner"
+                aria-label="Cultural responsibility notice on restricted ritual formulae"
+              >
+                <h2 className="cg-words-ethics-title">
+                  Custodianship of ritual knowledge
+                </h2>
+                <p className="cg-words-ethics-text">
+                  In Trobriand society, agricultural magical formulae (<em>megwa</em>) are not
+                  generic public poems: they are hereditary cultural knowledge belonging to
+                  specific matrilineal <em>dala</em> sub-clans and entrusted to authorised{' '}
+                  <em>towosi</em> garden magicians. Although Malinowski printed transcriptions in
+                  1935 under colonial administration, public availability of a historical book
+                  does not confer permission to publish, translate verbatim, animate, or invite
+                  visitors to perform culturally restricted formulae. Coral Gardens presents
+                  magic seriously as a documented social and linguistic institution — never as an
+                  executable spell system or supernatural entertainment.
+                </p>
+              </aside>
+            </section>
+          )}
         </div>
       </div>
     </section>

@@ -26,7 +26,19 @@ The [landscape](garden-cover.webp), [square](garden-cover-square.webp) and [port
 
 ## The illustrated perspectives
 
-These four interpretive illustrations were made with OpenAI ImageGen for the digital atlas. The landscapes are imagined settings. The sketches are new drawings, separate from the historical sources and the geographical outlines used in the Notebook maps.
+These interpretive illustrations were made with OpenAI ImageGen for the digital atlas. The landscapes are imagined settings. The sketches are new drawings, separate from the historical sources and the geographical outlines used in the Notebook maps.
+
+### [The Ethnography of Magic](garden-night.jpg)
+
+The garden at night provides the setting for the topic diagram. The points and lines represent links between topics in the atlas.
+
+> Use case: illustration-story. A new, full bleed landscape-format 4:3 illustrated endpaper for the digital ethnographic atlas Coral Gardens. Imagine looking UP at the night sky through the yam vines of a quiet garden on Kiriwina, Papua New Guinea. Art only.
+>
+> Composition critical: almost all open sky, a deep dark inky Prussian blue with a soft subtle teal glow low down, faint scattered tiny flecks of pale gold stars and natural atmospheric variation like a hand-printed woodcut. Keep the entire middle 80% very DARK and quiet as space for a future interactive constellation. No moon, no large stars, no nebula, no drawn constellations.
+>
+> Frame only the extreme edges asymmetrically with exquisite botanical detail. A slender vine with several large heart-shaped dark malachite yam leaves with finely engraved veins and curling tips, fine amber rim light, climbing in the far left margin into the top-left corner. High on the far right edge a few arching, finely cut coconut palm fronds, golden green on deep petrol. Very low horizon at 90% down. In the bottom tenth, a slender sliver of luminous apricot dusk on the distant lagoon, tiny silhouettes of palm trees on a low flat coral island, with foreground silhouettes of thin upright garden stakes and lush yam foliage in the two bottom corners.
+>
+> Museum-quality colour woodblock nocturne, like a Japanese shin-hanga print crossed with a hand-coloured natural history engraving. Confident sweeping shapes in layers of rich colour, fine hatching and stippling, delicate gouache, soft visible grain of real print on paper. Enchanting and contemplative. No people, ritual imagery, symbols, buildings, lettering, graphics, frames, borders or watermark.
 
 ### [The Web of Relations](lagoon-dusk.webp)
 
