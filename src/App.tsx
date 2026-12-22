@@ -3,7 +3,7 @@ import { perspectiveFocus } from './lib/focus';
 import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import { atlasDataset } from './content';
 import type { AtlasNavigationOptions, LayerId, PerspectiveId } from './types/atlas';
-import { PERSPECTIVE_BY_ID } from './lib/labels';
+import { PERSPECTIVE_BY_ID, SITE_SUBTITLE } from './lib/labels';
 import { buildAtlasUrl, parseLocation, type BuildUrlInput } from './lib/router';
 import { useDiscoveryState } from './state/useDiscoveryState';
 import { ArrivalHero } from './components/shell/ArrivalHero';
@@ -18,6 +18,7 @@ import { YamJourneyView } from './components/journey/YamJourneyView';
 import { WebOfRelationsView } from './components/relations/WebOfRelationsView';
 import { WordsAndWorldsView } from './components/words/WordsAndWorldsView';
 import { FieldNotebookView } from './components/notebook/FieldNotebookView';
+import { focusNotebookEntry, rememberReadingPosition, restoreReadingPosition } from './components/notebook/readingPosition';
 
 const entityMap = new Map(atlasDataset.entities.map(entity => [entity.id, entity]));
 const validEntityIds = new Set(entityMap.keys());
@@ -54,8 +55,10 @@ export function App(): JSX.Element {
 
   const [searchOpen, setSearchOpen] = useState(false);
   const [aboutOpen, setAboutOpen] = useState(false);
-  const [localPassageId, setLocalPassageId] = useState<string | null>(null);
-  const inspectedPassageId = localPassageId ?? (perspective !== 'notebook' ? highlightedPassageId : null);
+  const [localPassage, setLocalPassage] = useState<{ id: string; trigger?: HTMLElement } | null>(null);
+  const notebookTrigger = perspective === 'notebook' && !highlightedPassageId ? localPassage?.trigger : undefined;
+  const fromEssay = mode === 'essays' || atlasDataset.essays.some(essay => essay.slug === mode);
+  const inspectedPassageId = localPassage?.id ?? (perspective !== 'notebook' ? highlightedPassageId : null);
   const inspectedPassage = inspectedPassageId ? passageMap.get(inspectedPassageId) ?? null : null;
 
   useEffect(() => {
@@ -64,18 +67,29 @@ export function App(): JSX.Element {
   }, [isArrival, perspective, activeSeasonId, journeySlug]);
 
   const pageKey = isArrival ? 'arrival' : `${perspective}/${journeySlug ?? ''}/${perspective === 'notebook' ? highlightedPassageId ?? mode ?? section ?? '' : ''}`;
-  const previousPage = useRef(pageKey);
+  const previousPage = useRef<string>();
+  useEffect(() => {
+    if (perspective !== 'notebook') return;
+    // Browser scroll restoration can otherwise override the saved note position on Forward.
+    const previous = window.history.scrollRestoration;
+    window.history.scrollRestoration = 'manual';
+    return () => { window.history.scrollRestoration = previous; };
+  }, [perspective]);
+
   useEffect(() => {
     if (previousPage.current === pageKey) return;
+    const firstLoad = previousPage.current === undefined;
     previousPage.current = pageKey;
+    if (perspective === 'notebook' && !highlightedPassageId && restoreReadingPosition(mode)) return;
+    if (firstLoad) return;
     window.scrollTo({ top: 0, behavior: 'instant' });
     document.getElementById('atlas-main')?.focus({ preventScroll: true });
-  }, [pageKey]);
+  }, [pageKey, perspective, mode, highlightedPassageId]);
 
   useEffect(() => {
     function onPopState() {
       setRoute(readRoute());
-      setLocalPassageId(null);
+      setLocalPassage(null);
       setSearchOpen(false);
       setAboutOpen(false);
     }
@@ -102,18 +116,18 @@ export function App(): JSX.Element {
   }, []);
 
   useEffect(() => {
-    const title = isArrival ? 'Coral Gardens & Their Magic — Interactive Ethnographic Atlas'
+    const title = isArrival ? `Coral Gardens & Their Magic — ${SITE_SUBTITLE}`
       : `${PERSPECTIVE_BY_ID[perspective].title} — Coral Gardens & Their Magic`;
     document.title = drawerOpen && selectedEntity ? `${selectedEntity.kilivila ?? selectedEntity.name} · ${title}` : title;
   }, [isArrival, perspective, drawerOpen, selectedEntity]);
 
   function visit(href: string, replace = false) {
     const next = new URL(href, window.location.origin);
-    if (next.href === window.location.href) { setLocalPassageId(null); return; }
+    if (next.href === window.location.href) { setLocalPassage(null); return; }
     if (replace) window.history.replaceState(null, '', next.href);
     else window.history.pushState(null, '', next.href);
     setRoute(readRoute());
-    setLocalPassageId(null);
+    setLocalPassage(null);
   }
 
   function followLink(e: MouseEvent<HTMLAnchorElement>) {
@@ -156,14 +170,27 @@ export function App(): JSX.Element {
     });
   }
 
-  function inspectPassage(passageId: string) {
+  function inspectPassage(passageId: string, trigger?: HTMLElement) {
     if (!passageMap.has(passageId)) return;
-    setLocalPassageId(passageId);
+    setLocalPassage({ id: passageId, trigger });
   }
 
   function closePassage() {
-    setLocalPassageId(null);
-    if (!localPassageId && inspectedPassageId) go({ ...route, passageId: null });
+    setLocalPassage(null);
+    if (!localPassage && inspectedPassageId) go({ ...route, passageId: null });
+  }
+
+  function followReference(target: string, trigger: HTMLElement, passageId?: string) {
+    rememberReadingPosition(trigger);
+    navigate('notebook', { entityId: selectedEntityId, mode: target, passageId });
+    const backLabel = mode === 'method' ? 'Back to Methodology'
+      : fromEssay ? 'Back to essay' : 'Back to Bibliography';
+    window.history.replaceState({ notebookBack: backLabel }, '');
+  }
+
+  function openFullPassage(passageId: string) {
+    if (notebookTrigger && mode) followReference(mode, notebookTrigger, passageId);
+    else navigate('notebook', { passageId, entityId: selectedEntityId });
   }
 
   const viewProps = {
@@ -225,7 +252,8 @@ export function App(): JSX.Element {
               {perspective === 'journey' && <YamJourneyView {...viewProps} onReturn={() => go({isArrival:true, perspective:'garden', mode:'return'})} />}
               {perspective === 'relations' && <WebOfRelationsView key={route.relatedId} {...viewProps} />}
               {perspective === 'words' && <WordsAndWorldsView {...viewProps} />}
-              {perspective === 'notebook' && <FieldNotebookView {...viewProps} highlightedPassageId={highlightedPassageId} />}
+              {perspective === 'notebook' && <FieldNotebookView {...viewProps} highlightedPassageId={highlightedPassageId}
+                onOpenEssay={followReference} backLabel={window.history.state?.notebookBack} />}
             </main>
             <EntitySheet
               entity={selectedEntity}
@@ -251,7 +279,11 @@ export function App(): JSX.Element {
           if (target) navigate(target, { entityId: id });
           else selectEntity(id);
         }}
-        onSelectBook={id => navigate('notebook',{mode:id})}
+        onSelectBook={id => {
+          if (perspective === 'notebook' && mode === id && !highlightedPassageId) {
+            requestAnimationFrame(() => focusNotebookEntry(id));
+          } else navigate('notebook', { mode: id });
+        }}
         onSelectPassage={(id) => {
           if (isArrival) navigate('notebook', { passageId: id });
           else inspectPassage(id);
@@ -266,7 +298,10 @@ export function App(): JSX.Element {
           if (atlasDataset.lexicon.some(entry => entry.entityId === id)) navigate('words',{entityId:id});
           else selectEntity(id);
         }}
-        onOpenInNotebook={(id) => navigate('notebook', { passageId: id, entityId:selectedEntityId })}
+        onOpenInNotebook={openFullPassage}
+        openLabel={notebookTrigger ? 'Open full source note' : undefined}
+        returnFocus={notebookTrigger}
+        onOpenPublication={fromEssay && notebookTrigger ? id => followReference(id, notebookTrigger) : undefined}
       />
       <AboutWorldDialog open={aboutOpen} onClose={() => setAboutOpen(false)} onOpenNotebook={() => navigate('notebook',{mode:'method'})} />
     </div>

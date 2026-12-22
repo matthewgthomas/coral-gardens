@@ -10,7 +10,7 @@ async function capture(page: Page, name: string) {
 
 test('the selected gift connects all six views and each link survives reload', async ({page}) => {
   await page.goto('./journey/gift-transfer/?entity=urigubu&folio=0');
-  const views = page.getByRole('navigation',{name:'Atlas perspectives'});
+  const views = page.getByRole('navigation',{name:'Contents'});
   for (const name of ['Garden','Relations','Words','Year','Notebook','Journey']) {
     await views.getByRole('link',{name,exact:true}).click();
     await page.reload();
@@ -138,7 +138,7 @@ test('the object comes first on a phone, with readable choices and citations',as
   await page.getByRole('button',{name:'Follow the household share'}).click();
   await expect(page.locator('.thread-choices [aria-pressed=true]')).toContainText('taytumwala');
   await page.getByRole('button',{name:'Inspect source passage'}).click();
-  await expect(page.getByRole('dialog')).toContainText('Atlas paraphrase');
+  await expect(page.getByRole('dialog').getByRole('heading', { name: 'Paraphrase', exact: true })).toBeVisible();
   await capture(page,'phone-citation');
   const audit = await new AxeBuilder({ page }).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();
   expect(audit.violations.map(v => v.id)).toEqual([]);
@@ -160,7 +160,7 @@ test('a line in the garden opens the same two subjects in Relations', async ({pa
 
 test('global search opens the requested book and formats pages once', async ({page}) => {
   await page.goto('./');
-  await page.getByRole('button',{name:'Search the atlas'}).click();
+  await page.getByRole('button',{name:'Search Coral Gardens'}).click();
   const input = page.locator('#atlas-global-search-input');
   await input.fill('Weiner');
   await expect(page.locator('.search-dialog__results')).not.toContainText('pp. pp.');

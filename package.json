@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "description": "Coral Gardens & Their Magic — An interactive ethnographic atlas",
+  "description": "Coral Gardens & Their Magic — An interactive exploration of gardening in the Trobriand Islands",
   "scripts": {
     "dev": "vite",
     "validate-content": "node scripts/validate-content.mjs",

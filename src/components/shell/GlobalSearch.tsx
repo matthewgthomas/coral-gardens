@@ -116,7 +116,7 @@ export function GlobalSearch({
               htmlFor="atlas-global-search-input"
               className="entity-folio__type-pill"
             >
-              Search the atlas
+              Search Coral Gardens
             </label>
             <button type="button" className="modal-card__close" onClick={onClose}>
               Esc

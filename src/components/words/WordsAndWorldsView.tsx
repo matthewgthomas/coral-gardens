@@ -496,7 +496,7 @@ export function WordsAndWorldsView({
                 <em>towosi</em> garden magicians. Although Malinowski printed transcriptions in
                 1935 under colonial administration, public availability of a historical book
                 does not confer permission to publish, translate verbatim, animate, or invite
-                visitors to perform culturally restricted formulae. This atlas therefore presents
+                visitors to perform culturally restricted formulae. Coral Gardens presents
                 magic seriously as a documented social and linguistic institution — never as an
                 executable spell system or supernatural entertainment.
               </p>

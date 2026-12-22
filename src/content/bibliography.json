@@ -6,7 +6,33 @@
     "title": "Coral Gardens and Their Magic: A Study of the Methods of Tilling the Soil and of Agricultural Rites in the Trobriand Islands, Volume I: The Description of Gardening",
     "publication": "London: George Allen & Unwin Ltd.",
     "url": "https://rcin.org.pl/dlibra/publication/20340/edition/42199",
-    "roleInAtlas": "Primary historical ethnography documenting Omarakana village layout, gardening sequences, crop varieties, land tenure, urigubu harvest gifts, bwayma architecture, and towosi rites."
+    "roleInAtlas": "Primary historical ethnography documenting Omarakana village layout, gardening sequences, crop varieties, land tenure, urigubu harvest gifts, bwayma architecture, and towosi rites.",
+    "shortTitle": "Coral Gardens and Their Magic, Vol. I",
+    "annotation": "Describes how people cultivate gardens, give yams and build storehouses in Omarakana.",
+    "passageIds": [
+      "p-v1-01",
+      "p-v1-02",
+      "p-v1-03",
+      "p-v1-04",
+      "p-v1-05",
+      "p-v1-06",
+      "p-v1-07",
+      "p-v1-08",
+      "p-v1-09",
+      "p-v1-10",
+      "p-v1-11",
+      "p-v1-12",
+      "p-v1-13",
+      "p-v1-14",
+      "p-v1-15",
+      "p-v1-16",
+      "p-v1-17",
+      "p-v1-18",
+      "p-v1-19",
+      "p-v1-20",
+      "p-v1-21",
+      "p-v1-22"
+    ]
   },
   {
     "id": "bib-malinowski-1935-v2",
@@ -15,7 +41,33 @@
     "title": "Coral Gardens and Their Magic, Volume II: The Language of Magic and Gardening",
     "publication": "London: George Allen & Unwin Ltd.",
     "url": "https://www.rcin.org.pl/ifis/dlibra/publication/20341/edition/31535/content",
-    "roleInAtlas": "Primary linguistic source providing Trobriand agricultural terminology, Malinowski's pragmatic 'context of situation' theory, and analytical commentary on magical speech (without reproducing restricted formulae)."
+    "roleInAtlas": "Primary linguistic source providing Trobriand agricultural terminology, Malinowski's pragmatic 'context of situation' theory, and analytical commentary on magical speech (without reproducing restricted formulae).",
+    "shortTitle": "Coral Gardens and Their Magic, Vol. II",
+    "annotation": "Records the Kilivila words people use in gardens and explains how context shapes their meaning.",
+    "passageIds": [
+      "p-v2-01",
+      "p-v2-02",
+      "p-v2-03",
+      "p-v2-04",
+      "p-v2-05",
+      "p-v2-06",
+      "p-v2-07",
+      "p-v2-08",
+      "p-v2-09",
+      "p-v2-10",
+      "p-v2-11",
+      "p-word-land",
+      "p-word-council",
+      "p-word-abundance",
+      "p-word-tenure",
+      "p-word-clearing",
+      "p-word-burning",
+      "p-word-growth",
+      "p-word-harvest",
+      "p-word-storehouse",
+      "p-word-mona-kayasa",
+      "p-word-tonagowa"
+    ]
   },
   {
     "id": "bib-ehraf-v1",
@@ -24,7 +76,14 @@
     "title": "eHRAF World Cultures — Trobriands (OL06), Document 002: Coral Gardens and Their Magic, Volume I",
     "publication": "New Haven, CT: Human Relations Area Files at Yale University",
     "url": "https://ehrafworldcultures.yale.edu/cultures/ol06/documents/002",
-    "roleInAtlas": "Cross-indexed digital repository reference used to verify subject classifications across land tenure, cultivation labour, and exchange."
+    "roleInAtlas": "Cross-indexed digital repository reference used to verify subject classifications across land tenure, cultivation labour, and exchange.",
+    "shortTitle": "eHRAF Index · Coral Gardens, Vol. I",
+    "annotation": "Indexes accounts of land tenure, cultivation and exchange by subject.",
+    "passageIds": [
+      "p-v1-03",
+      "p-v1-12",
+      "p-v1-16"
+    ]
   },
   {
     "id": "bib-ehraf-v2",
@@ -33,7 +92,13 @@
     "title": "eHRAF World Cultures — Trobriands (OL06), Document 003: Coral Gardens and Their Magic, Volume II",
     "publication": "New Haven, CT: Human Relations Area Files at Yale University",
     "url": "https://ehrafworldcultures.yale.edu/cultures/ol06/documents/003",
-    "roleInAtlas": "Cross-indexed digital repository reference supporting lexical verification and pragmatic context analysis."
+    "roleInAtlas": "Cross-indexed digital repository reference supporting lexical verification and pragmatic context analysis.",
+    "shortTitle": "eHRAF Index · Coral Gardens, Vol. II",
+    "annotation": "Helps readers locate gardening terms and examples of how speakers use them.",
+    "passageIds": [
+      "p-v2-03",
+      "p-v2-09"
+    ]
   },
   {
     "id": "bib-malinowski-1916",
@@ -42,7 +107,13 @@
     "title": "Baloma; the Spirits of the Dead in the Trobriand Islands",
     "publication": "Journal of the Royal Anthropological Institute of Great Britain and Ireland, 46, pp. 353–430",
     "roleInAtlas": "Foundational source on ancestral baloma spirits, Tuma, matrilineal continuity, and the annual milamala harvest return.",
-    "url": "https://www.jstor.org/stable/2843398"
+    "url": "https://www.jstor.org/stable/2843398",
+    "shortTitle": "Baloma",
+    "annotation": "Connects ancestral spirits and the island of Tuma with the annual harvest celebrations.",
+    "passageIds": [
+      "p-1916-baloma",
+      "p-word-waiwaia"
+    ]
   },
   {
     "id": "bib-malinowski-1922",
@@ -50,7 +121,13 @@
     "year": 1922,
     "title": "Argonauts of the Western Pacific: An Account of Native Enterprise and Adventure in the Archipelagoes of Melanesian New Guinea",
     "publication": "London: George Routledge & Sons",
-    "roleInAtlas": "Comparative context situating inland Kiriwinian yam agriculture alongside maritime Kula exchange and inter-district specialisation."
+    "roleInAtlas": "Comparative context situating inland Kiriwinian yam agriculture alongside maritime Kula exchange and inter-district specialisation.",
+    "shortTitle": "Argonauts of the Western Pacific",
+    "annotation": "Sets the island’s yam gardens in the wider world of seafaring and Kula exchange.",
+    "passageIds": [
+      "p-word-wasi",
+      "p-word-tamgogula"
+    ]
   },
   {
     "id": "bib-malinowski-1923",
@@ -58,7 +135,9 @@
     "year": 1923,
     "title": "The Problem of Meaning in Primitive Languages",
     "publication": "Supplement I in C. K. Ogden and I. A. Richards, The Meaning of Meaning, London: Kegan Paul, Trench, Trubner & Co., pp. 296–336",
-    "roleInAtlas": "Introduces the concept of 'context of situation' and speech as a mode of practical action later expanded in Coral Gardens Volume II."
+    "roleInAtlas": "Introduces the concept of 'context of situation' and speech as a mode of practical action later expanded in Coral Gardens Volume II.",
+    "annotation": "Explains why the setting of a conversation matters when interpreting a word.",
+    "passageIds": []
   },
   {
     "id": "bib-leach-1965",
@@ -66,7 +145,12 @@
     "year": 1965,
     "title": "Introduction to Coral Gardens and Their Magic, Volume I (Second Edition)",
     "publication": "Bloomington: Indiana University Press, pp. vii–xvii",
-    "roleInAtlas": "Critical reassessment of Malinowski's functionalism, empirical candour, kinship interpretations, and land-tenure analysis."
+    "roleInAtlas": "Critical reassessment of Malinowski's functionalism, empirical candour, kinship interpretations, and land-tenure analysis.",
+    "shortTitle": "Introduction to Coral Gardens and Their Magic, Vol. I",
+    "annotation": "Revisits Malinowski’s interpretation of kinship and rights to land.",
+    "passageIds": [
+      "p-ls-04"
+    ]
   },
   {
     "id": "bib-berry-1965",
@@ -74,7 +158,10 @@
     "year": 1965,
     "title": "Introduction to Coral Gardens and Their Magic, Volume II (Second Edition)",
     "publication": "Bloomington: Indiana University Press, pp. vii–xvi",
-    "roleInAtlas": "Evaluates Malinowski's contribution to British contextual linguistics (including J. R. Firth) and notes limits in his phonological transcription."
+    "roleInAtlas": "Evaluates Malinowski's contribution to British contextual linguistics (including J. R. Firth) and notes limits in his phonological transcription.",
+    "shortTitle": "Introduction to Coral Gardens and Their Magic, Vol. II",
+    "annotation": "Examines how Malinowski recorded the sounds of Kilivila and where his transcriptions fall short.",
+    "passageIds": []
   },
   {
     "id": "bib-tambiah-1968",
@@ -82,7 +169,11 @@
     "year": 1968,
     "title": "The Magical Power of Words",
     "publication": "Man (New Series), 3(2), pp. 175–208",
-    "roleInAtlas": "Major theoretical reinterpretation challenging Malinowski's emotionalist reading of magic and demonstrating how Trobriand rites unite performative speech, metaphor, and technical work."
+    "roleInAtlas": "Major theoretical reinterpretation challenging Malinowski's emotionalist reading of magic and demonstrating how Trobriand rites unite performative speech, metaphor, and technical work.",
+    "annotation": "Explores how spoken words, tools and actions work together in garden rituals.",
+    "passageIds": [
+      "p-ls-03"
+    ]
   },
   {
     "id": "bib-weiner-1976",
@@ -90,7 +181,12 @@
     "year": 1976,
     "title": "Women of Value, Men of Renown: New Perspectives in Trobriand Exchange",
     "publication": "Austin: University of Texas Press",
-    "roleInAtlas": "Landmark feminist and ethnographic critique revealing how women's banana-leaf wealth (doba) and mortuary sagali anchor dala continuity beyond male yam gardening."
+    "roleInAtlas": "Landmark feminist and ethnographic critique revealing how women's banana-leaf wealth (doba) and mortuary sagali anchor dala continuity beyond male yam gardening.",
+    "shortTitle": "Women of Value, Men of Renown",
+    "annotation": "Shows how women’s gifts of banana leaves and skirts sustain ties across generations.",
+    "passageIds": [
+      "p-ls-01"
+    ]
   },
   {
     "id": "bib-weiner-1988",
@@ -99,7 +195,11 @@
     "title": "The Trobrianders of Papua New Guinea",
     "publication": "New York: Holt, Rinehart and Winston",
     "roleInAtlas": "Clarifies the politics of urigubu yam transfers, brother-sister lifelong reciprocity, and historical transformations in twentieth-century Kiriwina.",
-    "url": "https://books.google.com/books?id=Ucq0AAAAIAAJ"
+    "url": "https://books.google.com/books?id=Ucq0AAAAIAAJ",
+    "annotation": "Traces how gifts of yams reflect lifelong obligations between brothers and sisters.",
+    "passageIds": [
+      "p-ls-02"
+    ]
   },
   {
     "id": "bib-senft-1986",
@@ -107,7 +207,11 @@
     "year": 1986,
     "title": "Kilivila: The Language of the Trobriand Islanders",
     "publication": "Berlin & New York: Mouton de Gruyter",
-    "roleInAtlas": "Modern descriptive grammar, phonology, numeral classifiers, and standardised orthography for Kilivila lexical entries."
+    "roleInAtlas": "Modern descriptive grammar, phonology, numeral classifiers, and standardised orthography for Kilivila lexical entries.",
+    "annotation": "Guides the spelling, pronunciation and grammar of Kilivila words in Coral Gardens.",
+    "passageIds": [
+      "p-ls-05"
+    ]
   },
   {
     "id": "bib-senft-2010",
@@ -115,7 +219,12 @@
     "year": 2010,
     "title": "The Trobriand Islanders' Ways of Speaking",
     "publication": "Berlin & New York: De Gruyter Mouton",
-    "roleInAtlas": "Ethnography of speaking documenting Kilivila genres, speech registers (including biga megwa and biga sopa), and contemporary metalinguistic awareness."
+    "roleInAtlas": "Ethnography of speaking documenting Kilivila genres, speech registers (including biga megwa and biga sopa), and contemporary metalinguistic awareness.",
+    "annotation": "Describes how Kilivila speakers adapt their language to different occasions.",
+    "passageIds": [
+      "p-ls-05",
+      "p-word-biga-sopa"
+    ]
   },
   {
     "id": "bib-young-2004",
@@ -123,7 +232,12 @@
     "year": 2004,
     "title": "Malinowski: Odyssey of an Anthropologist, 1884–1920",
     "publication": "New Haven, CT: Yale University Press",
-    "roleInAtlas": "Historical biography establishing the colonial Papua administration, wartime status, pearl-trading economy, and interpersonal realities of Malinowski's 1915–1918 expeditions."
+    "roleInAtlas": "Historical biography establishing the colonial Papua administration, wartime status, pearl-trading economy, and interpersonal realities of Malinowski's 1915–1918 expeditions.",
+    "shortTitle": "Malinowski: Odyssey of an Anthropologist",
+    "annotation": "Places the fieldwork in the history of colonial Papua and the First World War.",
+    "passageIds": [
+      "p-ls-06"
+    ]
   },
   {
     "id": "bib-mosko-2017",
@@ -132,6 +246,11 @@
     "title": "Ways of Baloma: Rethinking Magic and Kinship from the Trobriands",
     "publication": "Chicago: HAU Books / University of Chicago Press",
     "roleInAtlas": "Contemporary reanalysis of relational personhood, ancestral baloma agency, and hereditary towosi efficacy.",
-    "url": "https://press.uchicago.edu/ucp/books/book/distributed/W/bo27544335.html"
+    "url": "https://press.uchicago.edu/ucp/books/book/distributed/W/bo27544335.html",
+    "shortTitle": "Ways of Baloma",
+    "annotation": "Reconsiders the part that ancestors play in kinship and garden magic.",
+    "passageIds": [
+      "p-ls-07"
+    ]
   }
 ]

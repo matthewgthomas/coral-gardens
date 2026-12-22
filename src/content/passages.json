@@ -16,7 +16,7 @@
     "evidenceCategory": "documented_account",
     "ocrVerified": true,
     "permissionsNote": "Atlas paraphrase for study. No permission to reproduce original text or images is implied.",
-    "editorialNotes": "The walk from the lagoon to the garden is compressed into one view in this atlas."
+    "editorialNotes": "The garden illustration compresses the walk from the lagoon to the garden into one view."
   },
   {
     "id": "p-v1-02",
@@ -206,7 +206,7 @@
     "evidenceCategory": "documented_account",
     "ocrVerified": true,
     "permissionsNote": "Atlas paraphrase for study. No permission to reproduce original text or images is implied.",
-    "editorialNotes": "A basket in the atlas represents a choice about the crop. The three shares need not be equal."
+    "editorialNotes": "The basket in the illustration represents a choice about the crop. The three shares need not be equal."
   },
   {
     "id": "p-v1-12",
@@ -619,12 +619,12 @@
     "pages": "pp. 238–248",
     "scanUrl": "https://www.rcin.org.pl/ifis/dlibra/publication/20341/edition/31535/content",
     "excerpt": "In Trobriand law, a magical system belongs to a specific matrilineal dala; a towosi inherits or formally acquires the right to utter words bound to ancestral emergence sites, substances, and taboos.",
-    "contextSummary": "Documents that ritual speech is hereditary matrilineal property rather than public-domain folklore—providing the ethnographic basis for why this atlas withholds verbatim spell texts.",
+    "contextSummary": "Documents that ritual speech is hereditary matrilineal property rather than public-domain folklore. This informs our decision to leave out the texts of ritual formulae.",
     "indigenousTerms": ["dala", "towosi", "megwa", "biga-megwa"],
     "evidenceCategory": "documented_account",
     "ocrVerified": true,
     "permissionsNote": "Atlas paraphrase for study. No permission to reproduce original text or images is implied.",
-    "editorialNotes": "The atlas withholds ritual formulae. Printed access does not establish permission to reproduce them."
+    "editorialNotes": "We leave out the texts of ritual formulae. Printed access does not establish permission to reproduce them."
   },
   {
     "id": "p-1916-baloma",
@@ -777,7 +777,7 @@
     "id": "p-ls-08",
     "sourceTitle": "Notes on the garden illustration",
     "edition": "Illustrated edition",
-    "author": "Coral Gardens atlas",
+    "author": "Coral Gardens & Their Magic",
     "year": 2026,
     "volume": null,
     "part": "Editorial Documentation",
@@ -788,7 +788,7 @@
     "indigenousTerms": ["rayboag", "odila", "buyagu", "baleko", "baku", "bwayma"],
     "evidenceCategory": "illustrative_reconstruction",
     "ocrVerified": true,
-    "permissionsNote": "Original description of the atlas illustration.",
+    "permissionsNote": "Original description of the garden illustration.",
     "editorialNotes": "The illustration and the 3D view interpret the same historical material. Neither can establish distances or boundaries."
   },
   {
@@ -835,7 +835,7 @@
     "evidenceCategory": "later_scholarship",
     "ocrVerified": true,
     "permissionsNote": "Atlas paraphrase of a public source. Use the linked source for its publication terms. No ceremonial wording is reproduced.",
-    "editorialNotes": "Page number follows the online viewer. The gloss is an atlas paraphrase of the named entry."
+    "editorialNotes": "Page number follows the online viewer. The gloss paraphrases the named entry."
   },
   {
     "id": "p-word-bolita",
@@ -856,7 +856,7 @@
     "evidenceCategory": "later_scholarship",
     "ocrVerified": true,
     "permissionsNote": "Atlas paraphrase of a public source. Use the linked source for its publication terms. No ceremonial wording is reproduced.",
-    "editorialNotes": "Page number follows the online viewer. The gloss is an atlas paraphrase of the named entry."
+    "editorialNotes": "Page number follows the online viewer. The gloss paraphrases the named entry."
   },
   {
     "id": "p-word-soil",
@@ -877,7 +877,7 @@
     "evidenceCategory": "later_scholarship",
     "ocrVerified": true,
     "permissionsNote": "Atlas paraphrase of a public source. Use the linked source for its publication terms. No ceremonial wording is reproduced.",
-    "editorialNotes": "Page number follows the online viewer. The gloss is an atlas paraphrase of the named entry."
+    "editorialNotes": "Page number follows the online viewer. The gloss paraphrases the named entry."
   },
   {
     "id": "p-word-council",
@@ -936,14 +936,14 @@
     "pages": "Online viewer p. 175",
     "scanUrl": "https://caringforkiriwina.org.au/Buki-Biga-Kiriwina-Kiriwina-Dictionary-Rev-Dr-Ralph-Stanley-Lawton/inc/html/175.html",
     "excerpt": "Lawton records guyau for someone who holds chiefly rank and gives gweguya as its plural.",
-    "contextSummary": "In the atlas the term includes the ranking chief associated with Omarakana.",
+    "contextSummary": "Here the term includes the ranking chief associated with Omarakana.",
     "indigenousTerms": [
       "guyau"
     ],
     "evidenceCategory": "later_scholarship",
     "ocrVerified": true,
     "permissionsNote": "Atlas paraphrase of a public source. Use the linked source for its publication terms. No ceremonial wording is reproduced.",
-    "editorialNotes": "Page number follows the online viewer. The gloss is an atlas paraphrase of the named entry."
+    "editorialNotes": "Page number follows the online viewer. The gloss paraphrases the named entry."
   },
   {
     "id": "p-word-tenure",
@@ -1008,7 +1008,7 @@
     "evidenceCategory": "later_scholarship",
     "ocrVerified": true,
     "permissionsNote": "Atlas paraphrase of a public source. Use the linked source for its publication terms. No ceremonial wording is reproduced.",
-    "editorialNotes": "Page number follows the online viewer. The gloss is an atlas paraphrase of the named entry."
+    "editorialNotes": "Page number follows the online viewer. The gloss paraphrases the named entry."
   },
   {
     "id": "p-word-burning",
@@ -1030,7 +1030,7 @@
     "evidenceCategory": "documented_account",
     "ocrVerified": true,
     "permissionsNote": "Atlas paraphrase of a public source. Use the linked source for its publication terms. No ceremonial wording is reproduced.",
-    "editorialNotes": "See §§1–2 and 7–10. The atlas uses gabu as the historical headword for garden burning."
+    "editorialNotes": "See §§1–2 and 7–10. We use gabu as the historical headword for garden burning."
   },
   {
     "id": "p-word-gabu",
@@ -1051,7 +1051,7 @@
     "evidenceCategory": "later_scholarship",
     "ocrVerified": true,
     "permissionsNote": "Atlas paraphrase of a public source. Use the linked source for its publication terms. No ceremonial wording is reproduced.",
-    "editorialNotes": "Page number follows the online viewer. The gloss is an atlas paraphrase of the named entry."
+    "editorialNotes": "Page number follows the online viewer. The gloss paraphrases the named entry."
   },
   {
     "id": "p-word-growth",
@@ -1137,7 +1137,7 @@
     "evidenceCategory": "later_scholarship",
     "ocrVerified": true,
     "permissionsNote": "Atlas paraphrase of a public source. Use the linked source for its publication terms. No ceremonial wording is reproduced.",
-    "editorialNotes": "Page number follows the online viewer. The gloss is an atlas paraphrase of the named entry."
+    "editorialNotes": "Page number follows the online viewer. The gloss paraphrases the named entry."
   },
   {
     "id": "p-word-mona-kayasa",
@@ -1181,7 +1181,7 @@
     "evidenceCategory": "later_scholarship",
     "ocrVerified": true,
     "permissionsNote": "Atlas paraphrase of a public source. Use the linked source for its publication terms. No ceremonial wording is reproduced.",
-    "editorialNotes": "Page number follows the online viewer. The gloss is an atlas paraphrase of the named entry."
+    "editorialNotes": "Page number follows the online viewer. The gloss paraphrases the named entry."
   },
   {
     "id": "p-word-kayasa",
@@ -1202,7 +1202,7 @@
     "evidenceCategory": "later_scholarship",
     "ocrVerified": true,
     "permissionsNote": "Atlas paraphrase of a public source. Use the linked source for its publication terms. No ceremonial wording is reproduced.",
-    "editorialNotes": "Page number follows the online viewer. The gloss is an atlas paraphrase of the named entry."
+    "editorialNotes": "Page number follows the online viewer. The gloss paraphrases the named entry."
   },
   {
     "id": "p-word-milamala",
@@ -1216,14 +1216,14 @@
     "pages": "Online viewer p. 453",
     "scanUrl": "https://caringforkiriwina.org.au/Buki-Biga-Kiriwina-Kiriwina-Dictionary-Rev-Dr-Ralph-Stanley-Lawton/inc/html/453.html",
     "excerpt": "Lawton describes dancing, feasting and giving gifts after the taytu harvest.",
-    "contextSummary": "The timing of milamala varies by community. The atlas’s companion reading describes the return of ancestral spirits in Malinowski’s account.",
+    "contextSummary": "The timing of milamala varies by community. The companion reading describes the return of ancestral spirits in Malinowski’s account.",
     "indigenousTerms": [
       "milamala"
     ],
     "evidenceCategory": "later_scholarship",
     "ocrVerified": true,
     "permissionsNote": "Atlas paraphrase of a public source. Use the linked source for its publication terms. No ceremonial wording is reproduced.",
-    "editorialNotes": "Page number follows the online viewer. The gloss is an atlas paraphrase of the named entry."
+    "editorialNotes": "Page number follows the online viewer. The gloss paraphrases the named entry."
   },
   {
     "id": "p-word-tonagowa",
@@ -1266,7 +1266,7 @@
     "evidenceCategory": "later_scholarship",
     "ocrVerified": true,
     "permissionsNote": "Atlas paraphrase of a public source. Use the linked source for its publication terms. No ceremonial wording is reproduced.",
-    "editorialNotes": "Page number follows the online viewer. The gloss is an atlas paraphrase of the named entry."
+    "editorialNotes": "Page number follows the online viewer. The gloss paraphrases the named entry."
   },
   {
     "id": "p-word-wasi",
@@ -1330,7 +1330,7 @@
     "evidenceCategory": "later_scholarship",
     "ocrVerified": true,
     "permissionsNote": "Atlas paraphrase of a public source. Use the linked source for its publication terms. No ceremonial wording is reproduced.",
-    "editorialNotes": "Page number follows the online viewer. The gloss is an atlas paraphrase of the named entry."
+    "editorialNotes": "Page number follows the online viewer. The gloss paraphrases the named entry."
   },
   {
     "id": "p-word-lubou",
@@ -1351,7 +1351,7 @@
     "evidenceCategory": "later_scholarship",
     "ocrVerified": true,
     "permissionsNote": "Atlas paraphrase of a public source. Use the linked source for its publication terms. No ceremonial wording is reproduced.",
-    "editorialNotes": "Page number follows the online viewer. The gloss is an atlas paraphrase of the named entry."
+    "editorialNotes": "Page number follows the online viewer. The gloss paraphrases the named entry."
   },
   {
     "id": "p-word-affinity",
@@ -1417,7 +1417,7 @@
     "evidenceCategory": "later_scholarship",
     "ocrVerified": true,
     "permissionsNote": "Atlas paraphrase of a public source. Use the linked source for its publication terms. No ceremonial wording is reproduced.",
-    "editorialNotes": "Page number follows the online viewer. The gloss is an atlas paraphrase of the named entry."
+    "editorialNotes": "Page number follows the online viewer. The gloss paraphrases the named entry."
   },
   {
     "id": "p-word-obukula",

@@ -365,8 +365,9 @@ function makeViewProps(overrides = {}) {
   auditRenderedMarkup(arrivalHtml, 'ArrivalHero');
   assert.match(arrivalHtml, /Coral Gardens/);
   assert.match(arrivalHtml, /Dioscorea esculenta/);
-  assert.match(arrivalHtml, /Find it in the garden/);
-  assert.match(arrivalHtml, /Atlas index/);
+  assert.match(arrivalHtml, /An interactive exploration of gardening in the Trobriand Islands/);
+  assert.match(arrivalHtml, /Enter the garden/);
+  assert.match(arrivalHtml, /aria-label="Contents"/);
   assert.match(arrivalHtml, /id="atlas-main"/);
 
   // TopNav across all 6 perspectives + sound off by default
@@ -476,7 +477,7 @@ function makeViewProps(overrides = {}) {
     );
     auditRenderedMarkup(modalHtml, `PassageModal(${passage.id})`);
     assert.ok(modalHtml.includes(escapeReactHtml(passage.chapter)));
-    assert.match(modalHtml, /Atlas paraphrase|How we drew the map/);
+    assert.match(modalHtml, /<h3>(?:Paraphrase|How we drew the map)<\/h3>/);
     assert.doesNotMatch(modalHtml, /pp\. pp\.|Text &amp; spelling verified/);
   }
   recordPass(
@@ -781,7 +782,7 @@ function makeViewProps(overrides = {}) {
   }
   const nbLayerHtml = renderNotebook('method');
   auditRenderedMarkup(nbLayerHtml, 'FieldNotebookView(method)');
-  assert.equal((nbLayerHtml.match(/<details>/g) ?? []).length, 6);
+  assert.equal((nbLayerHtml.match(/<details\b[^>]*>/g) ?? []).length, 6);
   const nbIndexHtml = renderNotebook('sources');
   auditRenderedMarkup(nbIndexHtml, 'FieldNotebookView(index)');
   assert.match(nbIndexHtml,/Search source notes/);

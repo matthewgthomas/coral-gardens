@@ -8,9 +8,12 @@ test.describe('3. Complete Vertical Slice & All 6 Perspectives', () => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('./', { waitUntil: 'networkidle' });
     await expect(page.getByRole('heading', { name: /Coral Gardens.*Their Magic/ })).toBeVisible();
+    const subtitle = 'An interactive exploration of gardening in the Trobriand Islands';
+    await expect(page.getByText(subtitle, { exact: true })).toBeVisible();
+    await expect(page).toHaveTitle(`Coral Gardens & Their Magic — ${subtitle}`);
     await expect(page.getByRole('region', { name: 'Your trail' })).toHaveCount(0);
     await expect(page.getByRole('heading', { name: 'Taytu' })).toBeInViewport();
-    const enter = page.getByRole('button', { name: 'Find it in the garden' });
+    const enter = page.getByRole('button', { name: 'Enter the garden' });
     await expect(enter).toBeInViewport();
     await enter.focus();
     await page.keyboard.press('Enter');
@@ -28,7 +31,7 @@ test.describe('3. Complete Vertical Slice & All 6 Perspectives', () => {
     await page.getByRole('button', { name: 'Compare Malinowski and Weiner' }).click();
     await expect(page.getByRole('region', { name: 'Who receives the harvest?' }).getByRole('heading', { name: /Annette.*Weiner/ })).toBeVisible();
     await page.locator('.top-nav__destination summary').click();
-    await page.getByRole('navigation', { name: 'Atlas perspectives' }).getByRole('link', { name: 'Garden', exact: true }).click();
+    await page.getByRole('navigation', { name: 'Contents' }).getByRole('link', { name: 'Garden', exact: true }).click();
     await page.getByRole('button', { name: 'Map options' }).click();
 
     // Combinable Layers of Meaning: Land + People, then Growth + Magic (SPEC 8.3)
@@ -127,7 +130,7 @@ test.describe('3. Complete Vertical Slice & All 6 Perspectives', () => {
   test('The Turning Year keeps its entity, evidence, and Yam Journey links', async ({ page }) => {
     await page.goto('./year/?season=phase-kousisuwa');
     await page.getByRole('button', { name: /^Read source notes for/ }).first().click();
-    await expect(page.getByRole('dialog')).toContainText('Atlas paraphrase');
+    await expect(page.getByRole('dialog').getByRole('heading', { name: 'Paraphrase', exact: true })).toBeVisible();
     await page.keyboard.press('Escape');
     await expect(page.getByRole('dialog')).toHaveCount(0);
     const main = page.getByRole('main');
@@ -293,7 +296,7 @@ test.describe('3. Complete Vertical Slice & All 6 Perspectives', () => {
 
     await page.goto('./notebook/?passage=p-v1-12');
     const citation = page.locator('#notebook-passage-p-v1-12');
-    await expect(citation.getByText('Atlas paraphrase', { exact: true })).toBeVisible();
+    await expect(citation.getByText('Paraphrase', { exact: true })).toBeVisible();
     await citation.locator('[aria-label="Attested Kilivila terms"]').getByRole('button', { name: 'urigubu' }).click();
     await expect(page.getByRole('heading', { name: 'urigubu', exact: true })).toBeVisible();
     await expect(page.locator('.entity-folio')).toHaveCount(0);
@@ -352,7 +355,7 @@ test.describe('3. Complete Vertical Slice & All 6 Perspectives', () => {
     await reading.getByRole('button', { name: 'liku', exact: true }).click();
     await expect(reading).toBeHidden();
 
-    await page.getByRole('button', { name: 'Search the atlas, Kilivila terms and source notes' }).click();
+    await page.getByRole('button', { name: 'Search Coral Gardens' }).click();
     await page.getByRole('dialog').getByRole('button', { name: 'Kilivila Lexicon' }).click();
     await page.locator('#atlas-global-search-input').fill('veyola');
     await page.getByRole('list', { name: 'Search results' }).getByRole('button', { name: /^veyola\b/i }).click();

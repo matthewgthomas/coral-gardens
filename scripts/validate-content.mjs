@@ -353,6 +353,17 @@ for (const j of journey) {
 }
 for (const l of lexicon) checkPassageRefs(l.passageIds, `LexiconEntry "${l.id}"`);
 for (const es of essays) checkPassageRefs(es.passageIds, `NotebookEssay "${es.id}"`);
+for (const book of bibliography) {
+  if (!book.annotation?.trim()) fail('missing-sources', `Missing annotation for ${book.id}`);
+  if (!Array.isArray(book.passageIds)) {
+    fail('broken-links', `Missing list of source notes for ${book.id}`);
+    continue;
+  }
+  if (book.passageIds.length) checkPassageRefs(book.passageIds, `Publication "${book.id}"`);
+  if (new Set(book.passageIds).size !== book.passageIds.length) {
+    fail('broken-links', `Duplicate source note for ${book.id}`);
+  }
+}
 
 // ---------------------------------------------------------------------------
 // 5. ASSET ATTRIBUTION, ILLUSTRATIONS & PERMISSIONS

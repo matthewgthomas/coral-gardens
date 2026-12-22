@@ -11,6 +11,7 @@ const PERSPECTIVE_PATHS = [
   { name: 'Words and Worlds', path: './words/' },
   { name: 'Field Notebook', path: './notebook/' },
   { name: 'Field Notebook maps', path: './notebook/?view=maps' },
+  { name: 'Field Notebook Methodology', path: './notebook/?view=method' },
   { name: 'Entity Folio (taytu)', path: './entity/taytu/' },
 ];
 
@@ -109,6 +110,64 @@ test.describe('4. WCAG 2.2 AA Accessibility, Textual Explorers, Reduced Motion &
     await expect(page.getByRole('searchbox', { name: 'Find a word' })).toBeFocused();
   });
 
+  test('Methodology preserves comparison and keyboard focus when reading source notes on a phone', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('./notebook/?view=method');
+    const method = page.getByRole('region', { name: 'How to read the evidence' });
+    const documented = method.locator('summary').filter({ hasText: 'Documented account' });
+    const scholarship = method.locator('summary').filter({ hasText: 'Later scholarship' });
+    const source = method.getByRole('button', { name: 'Read the source note for Later scholarship' });
+    const preview = page.getByRole('dialog', { name: /Yam Houses, Marriage Politics/ });
+    await expect(method.locator('details')).toHaveCount(6);
+    await expect(method.locator('details[open]')).toHaveCount(0);
+    await expect(method.getByText('What a fieldworker saw, measured or described.')).toBeVisible();
+    await documented.press('Enter');
+    await scholarship.press('Space');
+    await expect(method.locator('details[open]')).toHaveCount(2);
+    await expect(method.getByText('No Trobriand community review is implied.', { exact: false })).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(2);
+    await source.focus();
+    const scrollBefore = await page.evaluate(() => scrollY);
+
+    await source.press('Enter');
+    await expect(preview.getByRole('button', { name: 'Close', exact: true })).toBeFocused();
+    await page.keyboard.press('Escape');
+    await expect(source).toBeFocused();
+    expect(await page.evaluate(() => scrollY)).toBe(scrollBefore);
+
+    await source.press('Enter');
+    await preview.getByRole('button', { name: 'Close', exact: true }).click();
+    await expect(source).toBeFocused();
+
+    await source.press('Enter');
+    await preview.getByRole('button', { name: 'Open full source note' }).press('Enter');
+    await expect(page.locator('#notebook-passage-p-ls-02')).toBeVisible();
+    await page.getByRole('button', { name: 'Back to Methodology' }).press('Enter');
+    await expect(method.locator('details[open]')).toHaveCount(2);
+    await expect(source).toBeFocused();
+    expect(await page.evaluate(() => scrollY)).toBe(scrollBefore);
+
+    await page.goto('./notebook/?passage=p-ls-02');
+    await expect(page.getByRole('button', { name: 'Back to source index' })).toBeVisible();
+  });
+
+  test('Methodology links open the cited source, subject and relationship', async ({ page }) => {
+    await page.goto('./notebook/');
+    await page.getByRole('button', { name: 'Methodology', exact: true }).click();
+    const account = page.locator('.nb-methodology details').filter({ hasText: 'Documented account' });
+    await account.locator('summary').click();
+    await account.getByRole('button', { name: 'Read the source note for Documented account' }).click();
+    await expect(page.getByRole('dialog', { name: /Harvest gifts and marriage/ })).toBeVisible();
+    await page.keyboard.press('Escape');
+    await account.getByRole('button', { name: 'Explore urigubu' }).click();
+    await expect(page.getByRole('complementary', { name: /Ethnographic folio: Annual Harvest Gift/ })).toBeVisible();
+    await page.getByRole('button', { name: 'Close entity folio' }).click();
+    await account.getByRole('button', { name: 'Follow the harvest gift' }).click();
+    await expect(page.getByRole('heading', { name: 'The Web of Relations' })).toBeVisible();
+    await expect(page.getByRole('list', { name: 'Documented path steps' }).getByRole('listitem')).toHaveCount(1);
+    await expect(page.getByRole('list', { name: 'Documented path steps' })).toContainText("provisions married sister's household");
+  });
+
   test('Relations fits the linked map at 320px with reduced motion', async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 844 });
     await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -154,7 +213,7 @@ test.describe('4. WCAG 2.2 AA Accessibility, Textual Explorers, Reduced Motion &
     await page.setViewportSize({ width: 320, height: 844 });
     await page.goto('./relations/');
     await page.locator('.top-nav__destination summary').press('Enter');
-    const navigation = page.getByRole('navigation', { name: 'Atlas perspectives' });
+    const navigation = page.getByRole('navigation', { name: 'Contents' });
     await expect(navigation.getByRole('link')).toHaveCount(6);
     await expect(navigation.getByRole('link', { name: 'Notebook' })).toBeInViewport();
     await page.locator('.top-nav__destination summary').press('Escape');

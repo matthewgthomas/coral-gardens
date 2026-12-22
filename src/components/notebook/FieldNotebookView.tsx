@@ -5,9 +5,15 @@ import { EVIDENCE_META } from '../../lib/labels';
 import { SourceLinks, SourceReading } from './SourceReading';
 import { FieldSketch } from '../illustrations/FieldSketch';
 import { NotebookMaps, NotebookMapDetail } from './NotebookMaps';
+import { NotebookMethodology } from './NotebookMethodology';
+import { NotebookReferences } from './NotebookReferences';
 import './FieldNotebookView.css';
 
-type Props = AtlasViewProps & { highlightedPassageId: string | null };
+type Props = AtlasViewProps & {
+  highlightedPassageId: string | null;
+  onOpenEssay: (slug: string, trigger: HTMLElement) => void;
+  backLabel?: string;
+};
 const tabs = { readings:'Read together', maps:'Maps', sources:'Source index', essays:'Essays', method:'Methodology', bibliography:'Bibliography' };
 const pageSize = 6;
 const drawings = [['basket','house'], ['house','leaves'], ['garden','shore']] as const;
@@ -33,10 +39,15 @@ export function FieldNotebookView(props: Props) {
   const essay = dataset.essays.find(e => e.slug === activeViewMode);
   const subject = dataset.entities.find(e => e.id === selectedEntityId);
   const book = dataset.bibliography.find(b => b.id === activeViewMode);
-  const tab = book ? 'bibliography' : passage ? 'sources' : essay ? 'essays' : activeViewMode && Object.hasOwn(tabs,activeViewMode)
-    ? activeViewMode : notebookSection ?? 'readings';
+  const tab = book ? 'bibliography' : essay ? 'essays'
+    : activeViewMode && Object.hasOwn(tabs, activeViewMode) ? activeViewMode
+    : passage ? 'sources' : notebookSection ?? 'readings';
   function open(mode:string, passageId?:string) {
     onNavigate('notebook', {entityId:selectedEntityId, mode, passageId});
+  }
+  function returnFromSource() {
+    if (props.backLabel) window.history.back();
+    else open(tab === 'method' || tab === 'essays' || tab === 'bibliography' ? activeViewMode ?? tab : 'sources');
   }
   const read = (id:string) => open('sources', id);
   const results = dataset.passages.filter(p =>
@@ -52,22 +63,24 @@ export function FieldNotebookView(props: Props) {
         <h1>The Field Notebook</h1>
         <nav className="atlas-study__actions" aria-label="Notebook">
           {Object.entries(tabs).map(([id,label]) => <button key={id} className="atlas-study__action"
-            aria-current={tab === id && !passage && !essay && !book ? 'page' : undefined} onClick={() => open(id)}>{label}</button>)}
+            aria-current={tab === id ? 'page' : undefined} onClick={() => open(id)}>{label}</button>)}
         </nav>
       </header>
 
+      {tab === 'method' && <NotebookMethodology dataset={dataset} hidden={Boolean(passage)}
+        onInspectPassage={props.onInspectPassage} onSelectEntity={onSelectEntity} onNavigate={onNavigate}
+        onOpenStewardship={() => open('cultural-stewardship-and-restricted-knowledge')} />}
+
       {passage ? <div className="nb-page">
-        <button className="source-link" onClick={() => open('sources')}>← Back to source index</button>
+        <button className="source-link" onClick={returnFromSource}>
+          ← {props.backLabel ?? (tab === 'method' ? 'Back to Methodology' : tab === 'essays' ? 'Back to essay'
+            : tab === 'bibliography' ? 'Back to Bibliography' : 'Back to source index')}
+        </button>
         <SourceReading passage={passage} dataset={dataset} onTerm={id => {
           if (dataset.lexicon.some(e => e.entityId === id)) onNavigate('words',{entityId:id});
           else onSelectEntity(id);
         }}/>
-      </div> : essay ? <article className="nb-page">
-        <button className="source-link" onClick={() => open('essays')}>← All essays</button>
-        <h2>{essay.title}</h2><i>{essay.subtitle}</i>
-        {essay.paragraphs.map(p => <p key={p}>{p}</p>)}
-        <SourceLinks ids={essay.passageIds} onRead={read}/>
-      </article> : tab === 'readings' ? <section className="notebook-reading" aria-labelledby="gift-readings">
+      </div> : tab === 'readings' ? <section className="notebook-reading" aria-labelledby="gift-readings">
         <div className="nb-opening">
           <h2 id="gift-readings">{question}</h2>
           <button type="button" onClick={() => open('maps')} aria-label="Explore the map of the Trobriand Islands">
@@ -115,35 +128,10 @@ export function FieldNotebookView(props: Props) {
           <span>Page {current+1} of {lastPage+1}</span>
           <button className="source-link" disabled={current === lastPage} onClick={() => setPage(current+1)}>Next</button>
         </div>}
-      </section> : tab === 'method' ? <section className="nb-page">
-        <h2>How to read the evidence</h2>
-        <p>The notes paraphrase historical and later accounts. The maps, seasons and seven chapters bring together material recorded in different places and years. Page references are reading guides pending a full check against the printed editions.</p>
-        <button className="source-link" onClick={() => read('p-v1-21')}>1935 · Confessions of Ignorance and Failure</button>
-        <h3>Six layers of interpretation</h3>
-        {Object.entries(EVIDENCE_META).map(([id,meta]) => {
-          const item = dataset.entities.find(e => id === 'uncertainty' ? e.uncertainties : e.evidenceCategory === id);
-          const edge = dataset.relationships.find(r => id === 'uncertainty' ? r.uncertaintyNote : r.evidenceCategory === id);
-          const example = dataset.passages.find(p => p.evidenceCategory === id);
-          return <details key={id}><summary>{meta.label}</summary>
-            <p>{meta.explanation}</p>
-            {example && <SourceLinks ids={[example.id]} onRead={read}/>}
-            {item && <button className="source-link" onClick={() => onSelectEntity(item.id)}>{item.kilivila ?? item.name}</button>}
-            {edge && <p><button className="source-link" onClick={() => onNavigate('relations',{entityId:edge.source})}>{edge.label}</button></p>}
-          </details>;
-        })}
-        <h3>Who speaks here?</h3>
-        <p>This edition draws on published accounts. No Trobriand community review is implied. Paid collaboration on wording, attribution, images and what should remain private is still to be arranged.</p>
-        <button className="source-link" onClick={() => open('cultural-stewardship-and-restricted-knowledge')}>Read about cultural stewardship</button>
-      </section> : tab === 'essays' ? <section className="nb-page">
-        <h2>Essays</h2>
-        <div className="source-links">{dataset.essays.map(e => <button key={e.id} onClick={() => open(e.slug)}>{e.title}<span>{e.subtitle}</span></button>)}</div>
-      </section> : <section className="nb-page"><h2>Bibliography</h2>
-        {book && <button className="source-link" onClick={() => open('bibliography')}>← All publications</button>}
-        {(book ? [book] : dataset.bibliography).map(b => <details key={b.id} open={book === b}><summary>{b.authors} ({b.year}) · <i>{b.title}</i></summary>
-          <p>{b.publication}</p><p>{b.roleInAtlas}</p>
-          {b.url && <a href={b.url} target="_blank" rel="noreferrer">Open publication record ↗</a>}
-        </details>)}
-      </section>}
+      </section> : (tab === 'essays' || tab === 'bibliography') &&
+        <NotebookReferences key={activeViewMode} section={tab} selected={essay?.slug ?? book?.id}
+          dataset={dataset} onInspectPassage={props.onInspectPassage} onOpenEssay={props.onOpenEssay}
+          onShowAll={() => open(tab)} backLabel={props.backLabel} />}
     </div>
   </div>;
 }

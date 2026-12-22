@@ -33,6 +33,123 @@
   background: radial-gradient(ellipse at 36% 25%, #fffae9, transparent 65%),
               linear-gradient(115deg, #f1e7ce, #f5ecd8 68%, #eadabd);
 }
+/* Keyboard navigation and restored reading positions should land without a second scroll. */
+html:has(.nb-guide) { scroll-behavior: auto; }
+.nb-guide {
+  --guide-rule: #354b3940;
+  --guide-inset: clamp(.9rem, 3vw, 2rem);
+  --guide-icon: clamp(1.6rem, 4vw, 2rem);
+  --guide-gap: clamp(.65rem, 2.4vw, 1rem);
+}
+.nb-guide h2 {
+  margin: 0 0 .55em;
+  font: 450 clamp(2rem, 4vw, 3.35rem)/1.12 var(--font-display);
+  letter-spacing: -.035em;
+  color: var(--palm-ink);
+  text-wrap: balance;
+}
+.nb-methodology__intro p,
+.nb-methodology__stewardship p {
+  max-width: 62ch;
+  margin: 0;
+}
+.nb-guide .source-link { min-height: 44px; text-align: start; }
+.nb-methodology__appendix {
+  margin-top: .3rem;
+  color: var(--copper);
+  font: 600 .88rem/1.4 var(--font-ui);
+}
+.nb-guide__sheet {
+  margin: clamp(1rem, 3vw, 1.65rem) 0;
+  padding-inline: var(--guide-inset);
+  background: #fffae9;
+  border: 1px solid var(--guide-rule);
+  border-top-color: var(--palm-ink);
+  box-shadow: 0 3px 0 var(--chalk), 0 4px 0 var(--guide-rule);
+}
+.nb-guide .nb-guide__entry {
+  padding: 0;
+  border-top: 0;
+}
+.nb-guide__entry + .nb-guide__entry { border-top: 1px solid var(--guide-rule); }
+.nb-guide .nb-guide__summary {
+  display: grid;
+  grid-template-columns: var(--guide-icon) minmax(0, 1fr) 1rem;
+  align-items: center;
+  gap: var(--guide-gap);
+  min-height: 44px;
+  padding: clamp(.85rem, 2.6vw, 1.1rem) 0;
+  list-style: none;
+}
+.nb-guide__summary::-webkit-details-marker { display: none; }
+.nb-guide__summary strong {
+  display: block;
+  color: var(--palm-ink);
+  font: 530 clamp(1.15rem, 2.15vw, 1.36rem)/1.18 var(--font-display);
+  letter-spacing: -.02em;
+}
+.nb-guide__entry[open] > .nb-guide__summary strong,
+.nb-guide__summary:hover strong { color: var(--copper); }
+.nb-guide__description {
+  display: block;
+  margin-top: .3rem;
+  color: var(--soil-ink);
+  font: 400 .95rem/1.4 var(--font-ui);
+}
+.nb-guide__symbol {
+  width: var(--guide-icon);
+  height: auto;
+  color: var(--lagoon-blue);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.nb-methodology [data-evidence="reported_knowledge"] .nb-guide__symbol { color: var(--vine-green); }
+.nb-methodology [data-evidence="malinowski_interpretation"] .nb-guide__symbol { color: var(--copper); }
+.nb-methodology [data-evidence="later_scholarship"] .nb-guide__symbol { color: #644364; }
+.nb-methodology [data-evidence="illustrative_reconstruction"] .nb-guide__symbol { color: var(--accent-gold-ink); }
+.nb-methodology [data-evidence="uncertainty"] .nb-guide__symbol { color: var(--accent-earth-ink); }
+.nb-guide__marker {
+  color: var(--copper);
+  font: 400 1.4rem/1 var(--font-ui);
+  text-align: center;
+}
+.nb-guide__marker::before { content: "+"; }
+.nb-guide__entry[open] .nb-guide__marker::before { content: "−"; }
+.nb-methodology__example {
+  margin: 0 0 1rem calc(var(--guide-icon) + var(--guide-gap));
+  padding-left: clamp(.65rem, 2vw, .9rem);
+  border-left: 2px solid var(--copper);
+}
+.nb-methodology__example p {
+  margin: 0 0 .35rem;
+  font: italic 450 1rem/1.55 var(--font-reading);
+}
+.nb-methodology__credit,
+.nb-methodology__example button { font: 500 .88rem/1.4 var(--font-ui); }
+.nb-methodology__credit { color: var(--accent-earth-ink); }
+.nb-methodology .nb-methodology__source {
+  color: var(--copper);
+  font-weight: 700;
+}
+.nb-methodology__related {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.1rem;
+}
+.nb-methodology__related button { color: var(--vine-green); }
+.nb-guide :is(summary, button, a):focus-visible {
+  outline: 2px solid var(--lagoon-blue);
+  outline-offset: 3px;
+}
+.nb-methodology__stewardship { margin-top: clamp(1.8rem, 5vw, 3rem); }
+.nb-methodology__stewardship h3 {
+  margin: 0 0 .45rem;
+  color: var(--palm-ink);
+  font: 500 clamp(1.35rem, 3vw, 1.75rem)/1.2 var(--font-display);
+}
 .nb-opening { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-block: 1.25rem; }
 .nb-opening h2 { font: 450 clamp(2.2rem,4.3vw,4.3rem)/1.07 var(--font-display); margin: .4rem 0; }
 .nb-opening button {

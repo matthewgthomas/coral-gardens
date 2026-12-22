@@ -385,7 +385,7 @@
     "altSpellings": ["Omarakana (Kiriwina)"],
     "summary": "Inland capital of the high-ranking Tabalu sub-clan in Northern Kiriwina and the primary empirical anchor of Malinowski's gardening study.",
     "extended": "Situated on the fertile northern plain of Kiriwina in the district of Kulumata/Luba borderlands, Omarakana was the seat of paramount chief To'uluwa and his nephew, the garden magician Bagido'u, when Malinowski pitched his tent beside the baku during 1915–1918. Its fertile taytu soils, concentric dual-ring village plan, and large chiefly yam houses made it Malinowski's flagship case study—though he repeatedly cautioned that its aristocratic scale differed from smaller commoner and coastal villages.",
-    "significance": "Situates the atlas in a specific, named historical community rather than an abstract or timeless 'typical village'.",
+    "significance": "Grounds Coral Gardens in a named historical community.",
     "layers": ["land", "people", "exchange", "magic"],
     "spatialContext": "A village surrounded by gardens in northern Kiriwina.",
     "temporalPhaseIds": ["phase-kayaku", "phase-urigubu-bwayma", "phase-vilamalia-milamala"],
@@ -758,7 +758,7 @@
     "illustration": "towosi",
     "passageIds": ["p-v1-17", "p-v1-19", "p-v2-02", "p-v2-11"],
     "evidenceCategory": "documented_account",
-    "culturalSensitivityNote": "Presented as a respected Trobriand legal and intellectual institution; hereditary performance texts are never reproduced or simulated in this atlas.",
+    "culturalSensitivityNote": "Coral Gardens treats this as a respected Trobriand legal and intellectual institution. It omits hereditary performance texts and their enactment.",
     "reviewStatus": "verified"
   },
   {
@@ -943,10 +943,10 @@
   {
     "id": "composite-garden-map",
     "type": "interpretation",
-    "name": "Schematic Reef-to-Baku Atlas Reconstruction",
+    "name": "Schematic Reef-to-Baku Reconstruction",
     "kilivila": "Illustrative Reconstruction",
     "altSpellings": ["cartographic synthesis"],
-    "summary": "Editorial explanation of how this digital atlas combines Malinowski's village diagrams, plot maps, and ecological descriptions into one explorable frame.",
+    "summary": "How the garden map combines Malinowski's village diagrams, plot maps, and ecological descriptions into one explorable view.",
     "extended": "Several kilometres of flat coral plain and uncut odila scrub separate Kiriwina's coastal rayboag ridge from inland Omarakana. The Living Garden brings the lagoon reef, rayboag, odila, fenced buyagu plots, sacred kaboma grove, and concentric baku storehouses into one panorama so readers can follow the connections between them. The map draws on Volume I, Figures 1–5.",
     "significance": "Models visual honesty in digital humanities: visitors can always tell where historical survey ends and editorial visualisation begins.",
     "layers": ["land", "words"],

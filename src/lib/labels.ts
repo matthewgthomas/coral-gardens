@@ -6,6 +6,8 @@ import type {
   RelationshipType,
 } from '../types/atlas';
 
+export const SITE_SUBTITLE = 'An interactive exploration of gardening in the Trobriand Islands';
+
 export interface PerspectiveMeta {
   id: PerspectiveId;
   shortLabel: string;
@@ -100,7 +102,7 @@ export const EVIDENCE_META: Record<
     label: 'Illustrative reconstruction',
     shortLabel: 'Illustrative reconstruction',
     explanation:
-      'Schematic visual or narrative synthesis created for this digital atlas, informed by documented layouts and plates rather than a literal survey photograph.',
+      'A schematic illustration or narrative created for Coral Gardens and informed by documented layouts and plates.',
   },
   uncertainty: {
     label: 'Uncertainty',

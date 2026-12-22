@@ -17,16 +17,24 @@ interface Props {
   passage: SourcePassage;
   dataset: AtlasDataset;
   onTerm: (id:string) => void;
+  onOpenPublication?: (id: string) => void;
   modal?: boolean;
 }
 
-export function SourceReading({ passage:p, dataset, onTerm, modal }: Props) {
+export function SourceReading({ passage:p, dataset, onTerm, modal, onOpenPublication }: Props) {
   const reconstruction = p.evidenceCategory === 'illustrative_reconstruction';
+  const books = onOpenPublication ? dataset.bibliography.filter(book => book.passageIds.includes(p.id)) : [];
   return <article className="source-reading" id={modal ? undefined : 'notebook-passage-' + p.id}>
     <div className="source-byline">{p.author} · {p.year}{p.volume ? ' · Volume ' + p.volume : ''}</div>
     <h2 id={modal ? 'passage-modal-title' : undefined}>{p.chapter}</h2>
     <cite>{p.sourceTitle}</cite>
-    <h3>{reconstruction ? 'How we drew the map' : 'Atlas paraphrase'}</h3>
+    {onOpenPublication && books.map(book => (
+      <button key={book.id} className="source-link source-reading__book" onClick={() => onOpenPublication(book.id)}>
+        {books.length === 1 ? 'View in Bibliography' : `View ${book.shortTitle ?? book.title} (${book.year}) in Bibliography`}
+        <span aria-hidden="true"> →</span>
+      </button>
+    ))}
+    <h3>{reconstruction ? 'How we drew the map' : 'Paraphrase'}</h3>
     <p>{p.excerpt}</p>
     <h3>{EVIDENCE_META[p.evidenceCategory].label}</h3>
     <p>{p.contextSummary}</p>

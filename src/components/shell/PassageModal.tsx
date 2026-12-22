@@ -8,6 +8,9 @@ export interface PassageModalProps {
   onClose: () => void;
   onSelectEntity: (entityId: string) => void;
   onOpenInNotebook: (passageId: string) => void;
+  onOpenPublication?: (id: string) => void;
+  openLabel?: string;
+  returnFocus?: HTMLElement;
 }
 
 export function PassageModal({
@@ -16,18 +19,28 @@ export function PassageModal({
   onClose,
   onSelectEntity,
   onOpenInNotebook,
+  onOpenPublication,
+  openLabel = 'Open in Field Notebook',
+  returnFocus,
 }: PassageModalProps): JSX.Element {
   const dialogRef = useRef<HTMLDialogElement | null>(null);
+
+  function dismiss() {
+    dialogRef.current?.close();
+    returnFocus?.focus({ preventScroll: true });
+    onClose();
+  }
 
   useEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) return;
     if (passage && !dialog.open) {
       dialog.showModal();
+      if (returnFocus) dialog.querySelector<HTMLButtonElement>('.modal-card__close')?.focus();
     } else if (!passage && dialog.open) {
       dialog.close();
     }
-  }, [passage]);
+  }, [passage, returnFocus]);
 
   return (
     <dialog
@@ -37,22 +50,23 @@ export function PassageModal({
       aria-label={passage ? undefined : 'Source passage record'}
       onCancel={(e) => {
         e.preventDefault();
-        onClose();
+        dismiss();
       }}
       onClick={(e) => {
         if (e.target === dialogRef.current) {
-          onClose();
+          dismiss();
         }
       }}
     >
       {passage && (
         <div className="modal-card">
           <header className="modal-card__header">
-            <button className="source-link" onClick={() => onOpenInNotebook(passage.id)}>Open in Field Notebook</button>
-            <button type="button" className="modal-card__close" onClick={onClose}>Close</button>
+            <button className="source-link" onClick={() => onOpenInNotebook(passage.id)}>{openLabel}</button>
+            <button type="button" className="modal-card__close" onClick={dismiss}>Close</button>
           </header>
           <div className="modal-card__body">
-            <SourceReading modal passage={passage} dataset={dataset} onTerm={onSelectEntity} />
+            <SourceReading modal passage={passage} dataset={dataset} onTerm={onSelectEntity}
+              onOpenPublication={onOpenPublication} />
           </div>
         </div>
       )}

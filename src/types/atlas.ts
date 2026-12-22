@@ -247,6 +247,9 @@ export interface BibliographyItem {
   authors: string;
   year: number;
   title: string;
+  shortTitle?: string;
+  annotation: string;
+  passageIds: string[];
   publication: string;
   url?: string;
   roleInAtlas: string;
@@ -298,6 +301,6 @@ export interface AtlasViewProps {
   onViewMode: (mode: string) => void;
   onSelectBranch: (branchId: string, entityId?: string) => void;
   onSelectSeason: (seasonId: string) => void;
-  onInspectPassage: (passageId: string) => void;
+  onInspectPassage: (passageId: string, trigger?: HTMLElement) => void;
   onCompleteFirstDiscovery?: () => void;
 }

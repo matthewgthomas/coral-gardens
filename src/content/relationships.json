@@ -2058,7 +2058,7 @@
     "scope": "Vol. I Appendix II methodological audit (1935)",
     "evidenceCategory": "uncertainty",
     "reviewStatus": "verified",
-    "uncertaintyNote": "The atlas cannot establish what share each household kept or gave away."
+    "uncertaintyNote": "The evidence shown here cannot establish what share each household kept or gave away."
   },
   {
     "id": "rel-109",
@@ -2085,7 +2085,7 @@
     "source": "composite-garden-map",
     "target": "omarakana",
     "type": "is_interpreted_as",
-    "label": "synthesises concentric village plan into atlas view",
+    "label": "adapts the concentric village plan for the garden map",
     "explanation": "The village in the garden map adapts Malinowski's documented Figure 2 plan of Omarakana into an interactive schematic illustration.",
     "layers": [
       "land"
@@ -2104,7 +2104,7 @@
     "target": "buyagu",
     "type": "is_interpreted_as",
     "label": "compresses reef-to-garden walk into single panorama",
-    "explanation": "To reveal spatial relationships at a glance, the atlas compresses kilometres of coral ridge, odila scrub, fenced buyagu, and village grove into one 1000×680 frame.",
+    "explanation": "To reveal spatial relationships at a glance, the garden map compresses kilometres of coral ridge, odila scrub, fenced buyagu, and village grove into one 1000×680 frame.",
     "layers": [
       "land",
       "words"

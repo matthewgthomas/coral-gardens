@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import { buildAtlasUrl } from '../../lib/router';
-import { PERSPECTIVES } from '../../lib/labels';
+import { PERSPECTIVES, SITE_SUBTITLE } from '../../lib/labels';
 import type { PerspectiveId } from '../../types/atlas';
 import { SoundToggle } from './SoundToggle';
 import { GardenMark, ForwardArrow } from './GardenMark';
@@ -187,7 +187,7 @@ export function ArrivalHero({
             Contents
           </summary>
           <nav aria-label="Contents">
-            <p>An interactive atlas of the Trobriand Islands, drawn from Bronisław Malinowski’s 1935 account and later readings.</p>
+            <p>Drawn from Bronisław Malinowski’s 1935 account of Trobriand gardening and later readings.</p>
             {PERSPECTIVES.map(item => (
               <a key={item.id} href={buildAtlasUrl({ perspective: item.id, mode: item.id === 'garden' ? 'map' : undefined })} onClick={onFollowLink}>
                 <ContentsIcon item={item.id} />
@@ -199,13 +199,13 @@ export function ArrivalHero({
               onOpenAbout();
             }}>
               <ContentsIcon item="about" />
-              About this atlas
+              About this project
             </button>
           </nav>
         </details>
         <div className="arrival-tools">
           <SoundToggle />
-          <button onClick={onOpenSearch} aria-label="Search the atlas">
+          <button onClick={onOpenSearch} aria-label="Search Coral Gardens">
             <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
               <circle cx="10.5" cy="10.5" r="7" /><path d="m16 16 5 5" />
             </svg>
@@ -222,9 +222,9 @@ export function ArrivalHero({
           <div className="cover-title">
             <GardenMark />
             <h1>Coral Gardens <span>&amp; Their Magic</span></h1>
-            <p>What can one yam tell us about life in the Trobriand Islands a century ago?</p>
+            <p>{SITE_SUBTITLE}</p>
             <button className="garden-entry" onClick={onEnterGarden}>
-              Find it in the garden <ForwardArrow />
+              Enter the garden <ForwardArrow />
             </button>
           </div>
           <CoverLandmarks onFollowLink={onFollowLink} />

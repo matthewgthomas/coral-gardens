@@ -65,7 +65,7 @@ test.describe('2. GitHub Pages Subpath Build & Deep Linking (/coral-gardens/)', 
     await page.goto(`${origin}/coral-gardens/garden/`, { waitUntil: 'networkidle' });
     await expect(page).toHaveURL(/\/coral-gardens\/garden\//);
 
-    const topPerspectivesNav = page.getByRole('navigation', { name: 'Atlas perspectives' });
+    const topPerspectivesNav = page.getByRole('navigation', { name: 'Contents' });
 
     // Navigate via persistent top navigation to Year, then Relations, then Words
     await topPerspectivesNav.getByRole('link', { name: 'Year', exact: true }).click();

@@ -38,7 +38,7 @@ export function TopNav({
     <>
     <header className="top-nav">
       <a className="top-nav__brand" href={buildAtlasUrl({ isArrival: true, perspective: 'garden' })}
-        onClick={onFollowLink} title="Return to the atlas cover">
+        onClick={onFollowLink} title="Return to the cover">
         <GardenMark />
         <span className="top-nav__brand-title">Coral Gardens</span>
       </a>
@@ -49,8 +49,8 @@ export function TopNav({
           menu.current.querySelector('summary')?.focus();
         }
       }}>
-        <summary>Atlas <span>{PERSPECTIVE_BY_ID[activePerspective].shortLabel}</span></summary>
-        <nav className="top-nav__perspectives" aria-label="Atlas perspectives">
+        <summary>Contents <span>{PERSPECTIVE_BY_ID[activePerspective].shortLabel}</span></summary>
+        <nav className="top-nav__perspectives" aria-label="Contents">
           {PERSPECTIVES.map(item => (
             <a key={item.id}
               href={buildAtlasUrl({ perspective: item.id, drawerOpen:false, seasonId:season, ...perspectiveFocus(item.id, subject?.id ?? null) })}
@@ -75,7 +75,7 @@ export function TopNav({
           type="button"
           className="top-nav__search-btn"
           onClick={onOpenSearch}
-          aria-label="Search the atlas, Kilivila terms and source notes"
+          aria-label="Search Coral Gardens"
         >
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><circle cx="10" cy="10" r="6.2" /><path d="m15 15 5 5" /></svg>
           <span className="top-nav__btn-label-desktop">Search</span>
@@ -88,7 +88,7 @@ export function TopNav({
           type="button"
           className="top-nav__icon-btn"
           onClick={onOpenAbout}
-          aria-label="About this world — historical, colonial, and cultural context"
+          aria-label="About this project"
         >
           <span aria-hidden="true">ⓘ</span>
           <span className="top-nav__btn-label-desktop">About</span>

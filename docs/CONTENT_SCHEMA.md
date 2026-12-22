@@ -97,7 +97,7 @@ All six perspectives of the atlas—**The Living Garden**, **The Turning Year**,
 - **`JourneyStage` (`journey.json`)**: `{ id, step, slug, title, question, kilivila, subtitle, narrative, questionsRevealed, illustration, primaryEntityId, connectedEntityIds, calendarPhaseId, passageIds, branches?, inspectionPrompts }`. Each illustrated chapter has three choices. Each choice supplies a label, detail, entity ID and a passage ID from the chapter’s reading list. In the gift chapter the choices correspond to the branches in order.
 - **`LexiconEntry` (`lexicon.json`)**: `{ id, term, altSpellings, gloss, untranslatabilityNote, domain, contextOfUse, malinowskiInterpretation, laterCommentary, entityId, passageIds, illustration }`.
 - **`NotebookEssay` (`notebook.json`)**: `{ id, slug, title, subtitle, category, paragraphs, passageIds }`.
-- **`BibliographyItem` (`bibliography.json`)**: `{ id, authors, year, title, publication, url?, roleInAtlas }`.
+- **`BibliographyItem` (`bibliography.json`)** uses `{ id, authors, year, title, shortTitle?, publication, url?, roleInAtlas, annotation, passageIds }`. The Notebook shows the optional short title and one-sentence annotation in the list. Keep the complete title for citations. List each matching source note ID once, in reading order, or use `[]` if none apply. A note covering several works can appear under each one. Shared note IDs connect publications and essays in both directions.
 
 ---
 

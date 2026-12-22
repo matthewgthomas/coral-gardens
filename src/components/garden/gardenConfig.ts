@@ -29,7 +29,7 @@ export const GARDEN_ZONES: ZoneDefinition[] = [
     summary:
       'A shallow reef fringes the island. Regular exchanges link the fishing villages along the lagoon with the yam gardens of inland Kiriwina.',
     reconstructionNote:
-      'The atlas brings the coast closer to inland Kiriwina to show the ties between fishing villages and yam gardens.',
+      'The illustration brings the coast closer to inland Kiriwina to show the ties between fishing villages and yam gardens.',
   },
   {
     id: 'rayboag_odila',
